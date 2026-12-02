@@ -18272,6 +18272,9 @@
     "founders": [
       "Amr Abdallah"
     ],
+    "links": {
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.linkedGates.VoooManagment"
+    },
     "ask": {
       "amountEGP": 14000000,
       "equityPct": null
@@ -18282,8 +18285,49 @@
       "en": "In Season 5, Episode 9, Amr Abdallah asked for EGP 14 million. Youm7's report gives the stake as 10% in one place and 25% in another, so the equity is not recorded here. He said the idea came from a small shop in Nasr City that handled 5,000 orders a month and got a steady stream of customer complaints about delivery. He reported 1,500 shops and 9,000 couriers on the app, and EGP 120 million in sales up to September. The outcome has not been confirmed.",
       "ar": "في الحلقة التاسعة من الموسم الخامس، طلب عمرو عبد الله 14 مليون جنيه. يذكر تقرير اليوم السابع النسبة 10% في موضع و25% في موضع آخر، لذلك لم تُسجَّل النسبة هنا. قال إن الفكرة جاءت من محل صغير في مدينة نصر كان يستقبل 5 آلاف أوردر في الشهر، وتصله شكاوى كثيرة من العملاء بسبب التوصيل. وأعلن أن على التطبيق 1,500 محل و9 آلاف مندوب، وأن المبيعات بلغت 120 مليون جنيه حتى سبتمبر. نتيجة العرض لم تتأكد بعد."
     },
+    "about": {
+      "city": {
+        "en": "Cairo",
+        "ar": "القاهرة"
+      },
+      "highlights": {
+        "en": [
+          "The shop-side app, VOOO SHOP, is on Google Play under the developer Vooo Inc., with an address in Nasr City, Cairo.",
+          "Its listing says shops can request a delivery at any hour, every day of the week.",
+          "In the pitch, the founder put the network at 1,500 shops and 9,000 couriers."
+        ],
+        "ar": [
+          "تطبيق المحلات VOOO SHOP منشور على Google Play باسم المطوّر Vooo Inc.، وعنوانه في مدينة نصر بالقاهرة.",
+          "تقول صفحة التطبيق إن المحل يستطيع طلب التوصيل في أي ساعة وطوال أيام الأسبوع.",
+          "قال المؤسس في العرض إن الشبكة تضم 1,500 محل و9 آلاف مندوب."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Courier on request",
+          "desc": "A shop places a delivery from the app and the nearest courier collects the order, so it needs no drivers of its own."
+        },
+        {
+          "name": "VOOO SHOP app",
+          "desc": "The app shops use to send delivery requests around the clock."
+        }
+      ],
+      "ar": [
+        {
+          "name": "مندوب عند الطلب",
+          "desc": "يطلب المحل التوصيل من التطبيق فيستلم أقرب مندوب الأوردر، ولا يحتاج المحل إلى طاقم توصيل خاص."
+        },
+        {
+          "name": "تطبيق VOOO SHOP",
+          "desc": "التطبيق الذي ترسل منه المحلات طلبات التوصيل على مدار الساعة."
+        }
+      ]
+    },
     "sources": [
       "https://www.youm7.com/7641202",
+      "https://play.google.com/store/apps/details?id=com.linkedGates.VoooManagment",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
     ]
   },
@@ -18296,8 +18340,8 @@
       "ar": "شغوف"
     },
     "description": {
-      "en": "Shaghouf teaches coding and robotics to children aged 3 to 18. It sells curricula and kits to schools and other institutions, which make up almost all of its clients.",
-      "ar": "شغوف تعلّم البرمجة والروبوتكس للأطفال من 3 إلى 18 سنة. تبيع المناهج والأدوات للمدارس والمؤسسات التعليمية، وهي تقريبًا كل عملائها."
+      "en": "Shaghouf teaches coding and robotics to children aged 3 to 18 by working through schools rather than selling to parents. It supplies curricula and teaching tools, and almost all of its clients are schools and other educational institutions.",
+      "ar": "شغوف تعلّم البرمجة والروبوتكس للأطفال من 3 إلى 18 سنة عن طريق المدارس، لا عن طريق البيع المباشر للأهل. تقدّم المناهج والأدوات التعليمية، وكل عملائها تقريبًا مدارس ومؤسسات تعليمية."
     },
     "category": "Education",
     "founders": [
@@ -18313,8 +18357,53 @@
       "en": "In Season 5, Episode 9, co-founder and CEO Shadi Souki asked for EGP 6 million for 15% of Shaghouf, valuing it at EGP 40 million. He said the idea came from his time as a parent and teacher: children could put a robot together but struggled to think creatively or solve problems. He reported working with 400 institutions over three years, with 99% of clients being schools and institutions, and sales of EGP 4 million in the first year, EGP 16 million in the second and EGP 21 million so far this year. The outcome has not been confirmed.",
       "ar": "في الحلقة التاسعة من الموسم الخامس، طلب الشريك المؤسس والرئيس التنفيذي شادي سوقي 6 ملايين جنيه مقابل 15% من شغوف، أي بتقييم 40 مليون جنيه. قال إن الفكرة جاءت من تجربته أبًا ومعلمًا: الأطفال يركّبون الروبوت لكن ينقصهم التفكير الإبداعي وحل المشكلات. وأعلن أن الشركة عملت مع 400 مؤسسة تعليمية خلال ثلاث سنوات، وأن 99% من عملائها مدارس ومؤسسات، وأن المبيعات بلغت 4 ملايين جنيه في السنة الأولى و16 مليونًا في الثانية و21 مليونًا حتى الآن هذا العام. نتيجة العرض لم تتأكد بعد."
     },
+    "about": {
+      "highlights": {
+        "en": [
+          "Work with a new school starts by setting its goals and the age groups it teaches, then choosing the tools for each stage.",
+          "Its founder said it had served 400 institutions in three years, and that schools and institutions make up 99% of its clients.",
+          "Reported sales rose from EGP 4 million in its first year to EGP 16 million in its second."
+        ],
+        "ar": [
+          "يبدأ العمل مع أي مدرسة جديدة بتحديد أهدافها والفئات العمرية التي تدرّسها، ثم اختيار الأدوات المناسبة لكل مرحلة.",
+          "قال مؤسسها إنها خدمت 400 مؤسسة تعليمية خلال ثلاث سنوات، وإن المدارس والمؤسسات تمثل 99% من عملائها.",
+          "ارتفعت المبيعات المعلنة من 4 ملايين جنيه في السنة الأولى إلى 16 مليونًا في الثانية."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Coding and robotics curricula",
+          "desc": "Lesson plans for ages 3 to 18 that schools run in their own classrooms."
+        },
+        {
+          "name": "Teaching tools",
+          "desc": "Robotics and coding kits matched to each age group's stage."
+        },
+        {
+          "name": "Programme setup for schools",
+          "desc": "Help defining a school's goals and age groups before the course starts."
+        }
+      ],
+      "ar": [
+        {
+          "name": "مناهج البرمجة والروبوتكس",
+          "desc": "خطط دروس للأعمار من 3 إلى 18 سنة تطبّقها المدارس في فصولها."
+        },
+        {
+          "name": "أدوات تعليمية",
+          "desc": "أدوات روبوتكس وبرمجة مناسبة لكل مرحلة عمرية."
+        },
+        {
+          "name": "إعداد البرنامج للمدارس",
+          "desc": "مساعدة المدرسة في تحديد أهدافها وفئاتها العمرية قبل بدء البرنامج."
+        }
+      ]
+    },
     "sources": [
       "https://www.youm7.com/7641228",
+      "https://www.newsminimalist.com/articles/shaghouf-ceo-seeks-dollar6m-investment-to-expand-coding-and-robotics-education-in-egypt-9ceaf17d",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
     ]
   },
@@ -18338,7 +18427,8 @@
     "website": "https://www.willma.life/",
     "links": {
       "appStore": "https://apps.apple.com/eg/app/willma/id6740177488",
-      "googlePlay": "https://play.google.com/store/apps/details?id=com.willma.client"
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.willma.client",
+      "linkedin": "https://www.linkedin.com/company/willmahealth"
     },
     "ask": {
       "amountEGP": 1000000,
@@ -18353,20 +18443,69 @@
     "about": {
       "highlights": {
         "en": [
-          "The company's website says its meal scanner recognises more than 5,000 local dishes.",
-          "The app is free to start; a Premium plan adds unlimited meal scanning and AI insights."
+          "StartupScene reports that Abdelrahman Ayoub started on the idea in July 2023, after years in fitness and online coaching, and that the app officially launched in January 2026.",
+          "The company's website lists Fady Gharbawy as co-founder and chief technology officer.",
+          "An early version tried to do too much; Ayoub told StartupScene it had become a crowded app.",
+          "The website says its meal scanner recognises more than 5,000 local dishes.",
+          "The app is free to start; a Premium plan adds unlimited meal scanning, AI insights and text logging.",
+          "A second app, WILLMA BUSINESS, is aimed at trainers and nutritionists."
         ],
         "ar": [
+          "تذكر StartupScene أن عبد الرحمن أيوب بدأ العمل على الفكرة في يوليو 2023 بعد سنوات في مجال اللياقة والتدريب أونلاين، وأن التطبيق انطلق رسميًا في يناير 2026.",
+          "يذكر موقع الشركة فادي الغرباوي شريكًا مؤسسًا ورئيسًا للتكنولوجيا.",
+          "حاولت النسخة الأولى أن تفعل أشياء كثيرة، وقال أيوب لـStartupScene إنها صارت تطبيقًا مزدحمًا.",
           "يقول موقع الشركة إن ماسح الوجبات يتعرّف على أكثر من 5 آلاف طبق محلي.",
-          "التطبيق مجاني في البداية، والاشتراك المدفوع يتيح مسح الوجبات بلا حد وتحليلات بالذكاء الاصطناعي."
+          "التطبيق مجاني في البداية، والاشتراك المدفوع يتيح مسح الوجبات بلا حد وتحليلات بالذكاء الاصطناعي والتسجيل بالكتابة.",
+          "للشركة تطبيق ثانٍ اسمه WILLMA BUSINESS موجّه للمدربين وأخصائيي التغذية."
         ]
       }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Photo meal logging",
+          "desc": "Point the camera at a plate and the app logs its calories and macros."
+        },
+        {
+          "name": "Text logging",
+          "desc": "Type what you ate when a photo isn't practical."
+        },
+        {
+          "name": "WILLMA Premium",
+          "desc": "Paid plan with unlimited scans and AI insights on eating habits."
+        },
+        {
+          "name": "WILLMA BUSINESS",
+          "desc": "Separate app for trainers and nutritionists who follow clients."
+        }
+      ],
+      "ar": [
+        {
+          "name": "تسجيل الوجبة بالصورة",
+          "desc": "صوّر الطبق فيسجّل التطبيق سعراته وعناصره الغذائية."
+        },
+        {
+          "name": "التسجيل بالكتابة",
+          "desc": "اكتب ما أكلته حين لا يكون التصوير مناسبًا."
+        },
+        {
+          "name": "ويلما بريميوم",
+          "desc": "اشتراك مدفوع بمسح غير محدود وتحليلات للعادات الغذائية بالذكاء الاصطناعي."
+        },
+        {
+          "name": "WILLMA BUSINESS",
+          "desc": "تطبيق منفصل للمدربين وأخصائيي التغذية الذين يتابعون عملاءهم."
+        }
+      ]
     },
     "sources": [
       "https://www.youm7.com/7641236",
       "https://www.willma.life/",
       "https://apps.apple.com/eg/app/willma/id6740177488",
       "https://play.google.com/store/apps/details?id=com.willma.client",
+      "https://thestartupscene.me/NextgenStartup/Willma-is-Turning-Egypt-s-Chaotic-Fitness-Habits-Into-One-System",
+      "https://play.google.com/store/apps/details?id=com.willma.business",
+      "https://www.linkedin.com/company/willmahealth",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
     ]
   }
