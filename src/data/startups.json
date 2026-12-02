@@ -18255,5 +18255,119 @@
       "https://www.youtube.com/watch?v=DqHbQtCCcEE",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-8-preview-2026-11-25.md"
     ]
+  },
+  {
+    "id": "vooo",
+    "season": 5,
+    "episode": 9,
+    "name": {
+      "en": "Vooo",
+      "ar": "فووو"
+    },
+    "description": {
+      "en": "Vooo is an app that lets a shop owner call a courier to take an order to a customer, so the shop doesn't need its own delivery staff. Its founder says a courier arrives within about three minutes.",
+      "ar": "فووو تطبيق يطلب منه صاحب المحل مندوبًا يوصّل الأوردر إلى العميل، فلا يحتاج المحل إلى طاقم توصيل خاص به. ويقول مؤسسه إن المندوب يصل خلال نحو ثلاث دقائق."
+    },
+    "category": "Tech",
+    "founders": [
+      "Amr Abdallah"
+    ],
+    "ask": {
+      "amountEGP": 14000000,
+      "equityPct": null
+    },
+    "deal": null,
+    "checked": "2026-12-02",
+    "pitch": {
+      "en": "In Season 5, Episode 9, Amr Abdallah asked for EGP 14 million. Youm7's report gives the stake as 10% in one place and 25% in another, so the equity is not recorded here. He said the idea came from a small shop in Nasr City that handled 5,000 orders a month and got a steady stream of customer complaints about delivery. He reported 1,500 shops and 9,000 couriers on the app, and EGP 120 million in sales up to September. The outcome has not been confirmed.",
+      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب عمرو عبد الله 14 مليون جنيه. يذكر تقرير اليوم السابع النسبة 10% في موضع و25% في موضع آخر، لذلك لم تُسجَّل النسبة هنا. قال إن الفكرة جاءت من محل صغير في مدينة نصر كان يستقبل 5 آلاف أوردر في الشهر، وتصله شكاوى كثيرة من العملاء بسبب التوصيل. وأعلن أن على التطبيق 1,500 محل و9 آلاف مندوب، وأن المبيعات بلغت 120 مليون جنيه حتى سبتمبر. نتيجة العرض لم تتأكد بعد."
+    },
+    "sources": [
+      "https://www.youm7.com/7641202",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
+    ]
+  },
+  {
+    "id": "shaghouf",
+    "season": 5,
+    "episode": 9,
+    "name": {
+      "en": "Shaghouf",
+      "ar": "شغوف"
+    },
+    "description": {
+      "en": "Shaghouf teaches coding and robotics to children aged 3 to 18. It sells curricula and kits to schools and other institutions, which make up almost all of its clients.",
+      "ar": "شغوف تعلّم البرمجة والروبوتكس للأطفال من 3 إلى 18 سنة. تبيع المناهج والأدوات للمدارس والمؤسسات التعليمية، وهي تقريبًا كل عملائها."
+    },
+    "category": "Education",
+    "founders": [
+      "Shadi Souki"
+    ],
+    "ask": {
+      "amountEGP": 6000000,
+      "equityPct": 15
+    },
+    "deal": null,
+    "checked": "2026-12-02",
+    "pitch": {
+      "en": "In Season 5, Episode 9, co-founder and CEO Shadi Souki asked for EGP 6 million for 15% of Shaghouf, valuing it at EGP 40 million. He said the idea came from his time as a parent and teacher: children could put a robot together but struggled to think creatively or solve problems. He reported working with 400 institutions over three years, with 99% of clients being schools and institutions, and sales of EGP 4 million in the first year, EGP 16 million in the second and EGP 21 million so far this year. The outcome has not been confirmed.",
+      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب الشريك المؤسس والرئيس التنفيذي شادي سوقي 6 ملايين جنيه مقابل 15% من شغوف، أي بتقييم 40 مليون جنيه. قال إن الفكرة جاءت من تجربته أبًا ومعلمًا: الأطفال يركّبون الروبوت لكن ينقصهم التفكير الإبداعي وحل المشكلات. وأعلن أن الشركة عملت مع 400 مؤسسة تعليمية خلال ثلاث سنوات، وأن 99% من عملائها مدارس ومؤسسات، وأن المبيعات بلغت 4 ملايين جنيه في السنة الأولى و16 مليونًا في الثانية و21 مليونًا حتى الآن هذا العام. نتيجة العرض لم تتأكد بعد."
+    },
+    "sources": [
+      "https://www.youm7.com/7641228",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
+    ]
+  },
+  {
+    "id": "willma",
+    "season": 5,
+    "episode": 9,
+    "name": {
+      "en": "WILLMA",
+      "ar": "ويلما"
+    },
+    "description": {
+      "en": "WILLMA is a nutrition-tracking app that uses AI to log meals from a photo of the plate. It is built around Egyptian food, so users can track calories and macros without giving up the dishes they eat every day.",
+      "ar": "ويلما تطبيق لمتابعة التغذية يستخدم الذكاء الاصطناعي لتسجيل الوجبة من صورة الطبق. صُمّم حول الأكل المصري، فيتابع المستخدم السعرات والعناصر الغذائية من غير أن يتخلى عن أكلاته المعتادة."
+    },
+    "category": "Health",
+    "founders": [
+      "Abdelrahman Ayoub",
+      "Mohamed Samy"
+    ],
+    "website": "https://www.willma.life/",
+    "links": {
+      "appStore": "https://apps.apple.com/eg/app/willma/id6740177488",
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.willma.client"
+    },
+    "ask": {
+      "amountEGP": 1000000,
+      "equityPct": 5
+    },
+    "deal": null,
+    "checked": "2026-12-02",
+    "pitch": {
+      "en": "In Season 5, Episode 9, founder and CEO Abdelrahman Ayoub and co-founder Mohamed Samy asked for EGP 1 million for 5% of WILLMA, valuing it at EGP 20 million. They presented an app that logs meals with AI, with a focus on Egyptian dishes, so users can follow their nutrition without cutting out the food they like. The outcome has not been confirmed.",
+      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب المؤسس والرئيس التنفيذي عبد الرحمن أيوب والشريك المؤسس محمد سامي مليون جنيه مقابل 5% من ويلما، أي بتقييم 20 مليون جنيه. عرضا تطبيقًا يسجّل الوجبات بالذكاء الاصطناعي ويركّز على الأكلات المصرية، فيتابع المستخدم تغذيته من غير أن يمتنع عن الأكل الذي يحبه. نتيجة العرض لم تتأكد بعد."
+    },
+    "about": {
+      "highlights": {
+        "en": [
+          "The company's website says its meal scanner recognises more than 5,000 local dishes.",
+          "The app is free to start; a Premium plan adds unlimited meal scanning and AI insights."
+        ],
+        "ar": [
+          "يقول موقع الشركة إن ماسح الوجبات يتعرّف على أكثر من 5 آلاف طبق محلي.",
+          "التطبيق مجاني في البداية، والاشتراك المدفوع يتيح مسح الوجبات بلا حد وتحليلات بالذكاء الاصطناعي."
+        ]
+      }
+    },
+    "sources": [
+      "https://www.youm7.com/7641236",
+      "https://www.willma.life/",
+      "https://apps.apple.com/eg/app/willma/id6740177488",
+      "https://play.google.com/store/apps/details?id=com.willma.client",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
+    ]
   }
 ]

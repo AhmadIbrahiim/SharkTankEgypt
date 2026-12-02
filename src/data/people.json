@@ -6195,5 +6195,81 @@
       "https://www.youm7.com/7632713",
       "https://www.youm7.com/7632716"
     ]
+  },
+  {
+    "id": "amr-abdallah",
+    "kind": "founder",
+    "name": {
+      "en": "Amr Abdallah",
+      "ar": "عمرو عبد الله"
+    },
+    "title": {
+      "en": "Founder, Vooo",
+      "ar": "مؤسس فووو"
+    },
+    "bio": {
+      "en": "Amr Abdallah founded Vooo, an app that lets shops call a courier for each delivery instead of keeping their own drivers. On Shark Tank Egypt in December 2026 he said the app had 1,500 shops and 9,000 couriers, with EGP 120 million in sales up to September.",
+      "ar": "عمرو عبد الله مؤسس فووو، تطبيق يطلب منه المحل مندوبًا لكل أوردر بدلًا من الاحتفاظ بطاقم توصيل خاص. قال في شارك تانك مصر في ديسمبر 2026 إن على التطبيق 1,500 محل و9 آلاف مندوب، وإن المبيعات بلغت 120 مليون جنيه حتى سبتمبر."
+    },
+    "sources": [
+      "https://www.youm7.com/7641202"
+    ]
+  },
+  {
+    "id": "shadi-souki",
+    "kind": "founder",
+    "name": {
+      "en": "Shadi Souki",
+      "ar": "شادي سوقي"
+    },
+    "title": {
+      "en": "Co-founder and CEO, Shaghouf",
+      "ar": "الشريك المؤسس والرئيس التنفيذي لشغوف"
+    },
+    "bio": {
+      "en": "Shadi Souki is co-founder and chief executive of Shaghouf, which teaches coding and robotics to children through schools. He told Shark Tank Egypt the idea came from his own experience as a parent and teacher.",
+      "ar": "شادي سوقي الشريك المؤسس والرئيس التنفيذي لشغوف، التي تعلّم الأطفال البرمجة والروبوتكس عبر المدارس. قال في شارك تانك مصر إن الفكرة جاءت من تجربته أبًا ومعلمًا."
+    },
+    "sources": [
+      "https://www.youm7.com/7641228"
+    ]
+  },
+  {
+    "id": "abdelrahman-ayoub",
+    "kind": "founder",
+    "name": {
+      "en": "Abdelrahman Ayoub",
+      "ar": "عبد الرحمن أيوب"
+    },
+    "title": {
+      "en": "Founder and CEO, WILLMA",
+      "ar": "مؤسس ويلما ورئيسها التنفيذي"
+    },
+    "bio": {
+      "en": "Abdelrahman Ayoub founded WILLMA, an AI nutrition-tracking app built around Egyptian food, and runs it as chief executive. He pitched it on Shark Tank Egypt in December 2026 with co-founder Mohamed Samy.",
+      "ar": "عبد الرحمن أيوب مؤسس ويلما ورئيسها التنفيذي، تطبيق لمتابعة التغذية بالذكاء الاصطناعي مصمم حول الأكل المصري. عرضه في شارك تانك مصر في ديسمبر 2026 مع شريكه المؤسس محمد سامي."
+    },
+    "sources": [
+      "https://www.youm7.com/7641236"
+    ]
+  },
+  {
+    "id": "mohamed-samy",
+    "kind": "founder",
+    "name": {
+      "en": "Mohamed Samy",
+      "ar": "محمد سامي"
+    },
+    "title": {
+      "en": "Co-founder, WILLMA",
+      "ar": "شريك مؤسس في ويلما"
+    },
+    "bio": {
+      "en": "Mohamed Samy is a co-founder of WILLMA, an AI nutrition-tracking app for Egyptian meals. He pitched it on Shark Tank Egypt in December 2026 with founder Abdelrahman Ayoub.",
+      "ar": "محمد سامي شريك مؤسس في ويلما، تطبيق لمتابعة التغذية بالذكاء الاصطناعي للوجبات المصرية. عرضه في شارك تانك مصر في ديسمبر 2026 مع المؤسس عبد الرحمن أيوب."
+    },
+    "sources": [
+      "https://www.youm7.com/7641236"
+    ]
   }
 ]
