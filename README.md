@@ -2,17 +2,17 @@
 
 **English** · [العربية](README.ar.md)
 
-<a href="https://sharktank.ahmed-ibrahim.com/"><img src=".github/social-preview.jpg" alt="Shark Tank Egypt Directory: every startup that pitched on Shark Tank Egypt" width="760"></a>
+<a href="https://shark-tank-egypt.directory/"><img src=".github/social-preview.jpg" alt="Shark Tank Egypt Directory: every startup that pitched on Shark Tank Egypt" width="760"></a>
 
 # Shark Tank Egypt Directory
 
 **Every startup, shark, founder and deal from Shark Tank Egypt, in Arabic and English.**
 
 [![Deploy](https://github.com/AhmadIbrahiim/SharkTankEgypt/actions/workflows/deploy.yml/badge.svg)](https://github.com/AhmadIbrahiim/SharkTankEgypt/actions/workflows/deploy.yml)
-[![Website](https://img.shields.io/badge/site-sharktank.ahmed--ibrahim.com-8E1B1B)](https://sharktank.ahmed-ibrahim.com/)
+[![Website](https://img.shields.io/badge/site-shark--tank--egypt.directory-8E1B1B)](https://shark-tank-egypt.directory/)
 [![Built with Astro](https://img.shields.io/badge/built%20with-Astro-FF5D01?logo=astro&logoColor=white)](https://astro.build)
 
-**[Website (Arabic)](https://sharktank.ahmed-ibrahim.com/)** · **[Website (English)](https://sharktank.ahmed-ibrahim.com/en/)** · **[Add or fix a startup](https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?template=new-startup.yml)**
+**[Website (Arabic)](https://shark-tank-egypt.directory/)** · **[Website (English)](https://shark-tank-egypt.directory/en/)** · **[Add or fix a startup](https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?template=new-startup.yml)**
 
 </div>
 
@@ -31,7 +31,7 @@ An unofficial, community-run directory of *Shark Tank Egypt* (شارك تانك 
 - **All deals** with analytics (average and median deal, valuations, deals by sector), a methodology note and a valuation calculator.
 - **Compare startups** side by side, and related startups on every page.
 - A **verification status** and last-checked date on every startup, derived from its sources.
-- **Open data**: [CSV](https://sharktank.ahmed-ibrahim.com/data/deals.csv), [JSON](https://sharktank.ahmed-ibrahim.com/data/startups.json) and [llms.txt](https://sharktank.ahmed-ibrahim.com/llms.txt).
+- **Open data**: [CSV](https://shark-tank-egypt.directory/data/deals.csv), [JSON](https://shark-tank-egypt.directory/data/startups.json) and [llms.txt](https://shark-tank-egypt.directory/llms.txt).
 - A generated **share image** for every page, and full **schema.org** structured data.
 
 ## How it works
@@ -74,7 +74,7 @@ Audit reports: [AUDIT_REPORT.md](AUDIT_REPORT.md) · [SEO_AUDIT.md](SEO_AUDIT.md
 
 Code: [MIT](LICENSE). Data in `src/data/`: [CC BY 4.0](src/data/LICENSE.md). Please credit the directory if you reuse it. Photos and screenshots belong to their owners.
 
-Reusing the directory's original logo and share-card artwork requires permission. See [Image usage](https://sharktank.ahmed-ibrahim.com/en/image-usage/) for the terms and how to request it. These terms do not change permissions already granted.
+Reusing the directory's original logo and share-card artwork requires permission. See [Image usage](https://shark-tank-egypt.directory/en/image-usage/) for the terms and how to request it. These terms do not change permissions already granted.
 
 ## Disclaimer
 

@@ -4,17 +4,17 @@
 
 [English](README.md) · **العربية**
 
-<a href="https://sharktank.ahmed-ibrahim.com/"><img src=".github/social-preview-ar.jpg" alt="دليل شارك تانك مصر: كل الشركات الناشئة التي ظهرت في شارك تانك مصر" width="760"></a>
+<a href="https://shark-tank-egypt.directory/"><img src=".github/social-preview-ar.jpg" alt="دليل شارك تانك مصر: كل الشركات الناشئة التي ظهرت في شارك تانك مصر" width="760"></a>
 
 # دليل شارك تانك مصر
 
 **كل الشركات والمستثمرين والمؤسسين والصفقات في شارك تانك مصر، بالعربية والإنجليزية.**
 
 [![Deploy](https://github.com/AhmadIbrahiim/SharkTankEgypt/actions/workflows/deploy.yml/badge.svg)](https://github.com/AhmadIbrahiim/SharkTankEgypt/actions/workflows/deploy.yml)
-[![Website](https://img.shields.io/badge/site-sharktank.ahmed--ibrahim.com-8E1B1B)](https://sharktank.ahmed-ibrahim.com/)
+[![Website](https://img.shields.io/badge/site-shark--tank--egypt.directory-8E1B1B)](https://shark-tank-egypt.directory/)
 [![Built with Astro](https://img.shields.io/badge/built%20with-Astro-FF5D01?logo=astro&logoColor=white)](https://astro.build)
 
-**[الموقع بالعربية](https://sharktank.ahmed-ibrahim.com/)** · **[الموقع بالإنجليزية](https://sharktank.ahmed-ibrahim.com/en/)** · **[أضف شركة أو صحّح معلومة](https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?template=new-startup.yml)**
+**[الموقع بالعربية](https://shark-tank-egypt.directory/)** · **[الموقع بالإنجليزية](https://shark-tank-egypt.directory/en/)** · **[أضف شركة أو صحّح معلومة](https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?template=new-startup.yml)**
 
 </div>
 
@@ -33,7 +33,7 @@
 - **كل الصفقات** مع تحليلات (متوسط الصفقة والوسيط والتقييمات والصفقات حسب القطاع)، وشرح للمنهجية، وحاسبة للتقييم.
 - **مقارنة الشركات** جنبًا إلى جنب، وشركات مشابهة في كل صفحة.
 - **حالة التحقق** وتاريخ آخر مراجعة لكل شركة، مأخوذة من مصادرها.
-- **بيانات مفتوحة**: [CSV](https://sharktank.ahmed-ibrahim.com/data/deals.csv) و[JSON](https://sharktank.ahmed-ibrahim.com/data/startups.json) و[llms.txt](https://sharktank.ahmed-ibrahim.com/llms.txt).
+- **بيانات مفتوحة**: [CSV](https://shark-tank-egypt.directory/data/deals.csv) و[JSON](https://shark-tank-egypt.directory/data/startups.json) و[llms.txt](https://shark-tank-egypt.directory/llms.txt).
 - **صورة مشاركة** مولّدة لكل صفحة، وبيانات منظّمة كاملة بصيغة schema.org.
 
 ## كيف يعمل المشروع
