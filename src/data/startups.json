@@ -7457,8 +7457,8 @@
       "ar": "دواية"
     },
     "description": {
-      "en": "Duaya is a B2B health-tech marketplace, founded in 2021 by Dr. Ahmed Fazara, that connects more than 500 medical suppliers with over 12,000 pharmacies, clinics, hospitals and labs, helping companies in the sector use technology to fix problems in Egypt's healthcare supply market. It became one of Ayman Abbas's first investments on the show, closing at EGP 12.5 million for 27%.",
-      "ar": "دواية منصة تكنولوجيا صحية بين الشركات أسسها الدكتور أحمد فزارة عام 2021، تربط أكثر من 500 مورد للمستلزمات الطبية بأكثر من 12 ألف صيدلية وعيادة ومستشفى ومعمل، وتساعد شركات القطاع على تبنّي التكنولوجيا لحل مشكلات سوق الإمداد الصحي في مصر. وكانت من أوائل استثمارات أيمن عباس في البرنامج، بصفقة قيمتها 12.5 مليون جنيه مقابل 27%."
+      "en": "Duaya is a B2B health-tech marketplace, founded in 2021 by Dr. Ahmed Fazara, that connects more than 500 medical suppliers with over 12,000 pharmacies, clinics, hospitals and labs, helping companies in the sector use technology to fix problems in Egypt's healthcare supply market. It became one of Ayman Abbas's first investments on the show, closing at EGP 12.5 million for 27%. In September 2025 it acquired pharmacy-software provider EXMGO and relaunched it as Duaya Go, giving pharmacies their own branded apps and online stores, and it plans to enter GCC markets in 2026.",
+      "ar": "دواية منصة تكنولوجيا صحية بين الشركات أسسها الدكتور أحمد فزارة عام 2021، تربط أكثر من 500 مورد للمستلزمات الطبية بأكثر من 12 ألف صيدلية وعيادة ومستشفى ومعمل، وتساعد شركات القطاع على تبنّي التكنولوجيا لحل مشكلات سوق الإمداد الصحي في مصر. وكانت من أوائل استثمارات أيمن عباس في البرنامج، بصفقة قيمتها 12.5 مليون جنيه مقابل 27%. وفي سبتمبر 2025 استحوذت على شركة برمجيات الصيدليات EXMGO وأعادت إطلاقها باسم دواية جو لتمنح الصيدليات تطبيقات ومتاجر إلكترونية خاصة بها، وتخطط لدخول أسواق الخليج في 2026."
     },
     "category": "Health",
     "founders": [
@@ -7515,9 +7515,9 @@
     },
     "updates": [
       {
-        "date": "2025-09-16",
-        "en": "Bought EXMGO, a maker of software for pharmacies, in a deal Wamda described as six figures, and relaunched it as Duaya Go, which gives pharmacies their own branded apps and online stores. Duaya said it was aiming for 25,000 clients by the end of the year and planned to enter Gulf markets in 2026.",
-        "ar": "استحوذت على EXMGO، وهي شركة برمجيات للصيدليات، في صفقة وصفها موقع ومضة بأنها من ستة أرقام، وأعادت إطلاقها باسم «دواية جو» لتمنح الصيدليات تطبيقات ومتاجر إلكترونية تحمل أسماءها. وقالت دواية إنها تستهدف 25 ألف عميل بنهاية العام، وتخطط لدخول أسواق الخليج في 2026.",
+        "date": "2025-09",
+        "en": "Duaya bought EXMGO, a software provider for pharmacies, in a six-figure deal of undisclosed size and relaunched it as Duaya Go, Wamda reported.",
+        "ar": "استحوذت دواية على EXMGO، المتخصصة في برمجيات الصيدليات، في صفقة من ست خانات لم تُعلن قيمتها، وأعادت إطلاقها باسم Duaya Go، بحسب ومضة.",
         "source": "https://www.wamda.com/en/2025/09/duaya-acquires-exmgo-figure-deal-relaunches-duaya"
       }
     ]
@@ -9086,8 +9086,8 @@
       "ar": "رينايل"
     },
     "description": {
-      "en": "ReNile is an agritech company offering end-to-end smart-farming systems that use IoT sensors to monitor water, air and soil quality around the clock, send instant alerts about problems and suggest fixes, with remote control and data analytics. Its clients span greenhouses, hydroponics, aquaponics, fish and poultry farms and traditional farms. Founder Hazem El Tawab asked for EGP 15 million for 10% but left without a deal.",
-      "ar": "رينايل شركة تكنولوجيا زراعية تقدم أنظمة زراعة ذكية متكاملة تعتمد على حساسات إنترنت الأشياء لمراقبة جودة المياه والهواء والتربة على مدار الساعة، وترسل تنبيهات فورية بأي مشكلة وتقترح حلولها، مع تحكم عن بُعد وتحليل للبيانات. ويشمل عملاؤها الصوب والزراعة المائية ومزارع الأسماك والدواجن والمزارع التقليدية. طلب مؤسسها حازم الطواب 15 مليون جنيه مقابل 10% وخرج دون صفقة."
+      "en": "ReNile is an agritech company offering end-to-end smart-farming systems that use IoT sensors to monitor water, air and soil quality around the clock, send instant alerts about problems and suggest fixes, with remote control and data analytics. Its clients span greenhouses, hydroponics, aquaponics, fish and poultry farms and traditional farms. Founder Hazem El Tawab asked for EGP 15 million for 10% but left without a deal; in 2025 ReNile raised $450,000 and announced plans for a Saudi subsidiary.",
+      "ar": "رينايل شركة تكنولوجيا زراعية تقدم أنظمة زراعة ذكية متكاملة تعتمد على حساسات إنترنت الأشياء لمراقبة جودة المياه والهواء والتربة على مدار الساعة، وترسل تنبيهات فورية بأي مشكلة وتقترح حلولها، مع تحكم عن بُعد وتحليل للبيانات. ويشمل عملاؤها الصوب والزراعة المائية ومزارع الأسماك والدواجن والمزارع التقليدية. طلب مؤسسها حازم الطواب 15 مليون جنيه مقابل 10% وخرج دون صفقة، ثم جمعت الشركة 450 ألف دولار عام 2025 وأعلنت خطة لتأسيس شركة تابعة في السعودية."
     },
     "category": "Agriculture",
     "founders": [
@@ -9119,7 +9119,8 @@
       "https://dabafinance.com/fr/nouvelles/egypts-renile-secures-450-000-for-expansion-into-saudi-arabia",
       "https://www.wamda.com/index.php/ar/2025/01/egypt-renile-secures-450000-investment-arabic",
       "https://sharktank-egypt.com/en/deals/services",
-      "https://renile.net/"
+      "https://renile.net/",
+      "https://www.wamda.com/en/2025/01/egypt-renile-secures-450000-investment"
     ],
     "checked": "2026-12-03",
     "links": {
@@ -9152,10 +9153,10 @@
     "video": "wtip1-fxApA",
     "updates": [
       {
-        "date": "2025-01-02",
-        "en": "Raised $450,000, a few weeks after the episode aired. Wamda reported that a $150,000 commitment the company had before the show grew to $450,000 afterwards. ReNile said it would set up a Saudi subsidiary to manufacture its systems, had signed a strategic partnership in Kuwait, and was aiming for EGP 40 million in contracts in the first quarter of 2025.",
-        "ar": "جمعت 450 ألف دولار بعد أسابيع من عرض الحلقة. وذكر موقع ومضة أن التزامًا بـ150 ألف دولار حصلت عليه الشركة قبل البرنامج ارتفع إلى 450 ألفًا بعده. وأعلنت رينايل أنها ستؤسس شركة تابعة في السعودية لتصنيع أنظمتها، وأنها وقّعت شراكة استراتيجية في الكويت، وتستهدف عقودًا بقيمة 40 مليون جنيه في الربع الأول من 2025.",
-        "source": "https://www.wamda.com/2025/01/egypt-renile-secures-450000-investment"
+        "date": "2025-01",
+        "en": "ReNile closed a $450,000 round, Wamda reported. A $150,000 commitment it had before its Shark Tank appearance grew to $450,000 afterwards, though it left the tank without a deal.",
+        "ar": "أغلقت ReNile جولة تمويلية بقيمة 450 ألف دولار، بحسب ومضة. وكان لديها التزام تمويلي بقيمة 150 ألف دولار قبل ظهورها في شارك تانك، ارتفع إلى 450 ألفًا بعده، رغم أنها خرجت من التانك دون صفقة.",
+        "source": "https://www.wamda.com/en/2025/01/egypt-renile-secures-450000-investment"
       }
     ]
   },
@@ -9898,7 +9899,7 @@
       "https://www.youtube.com/watch?v=pScwobM9jYk",
       "https://sharktankarabi.com/1810/"
     ],
-    "checked": "2026-10-11",
+    "checked": "2026-12-03",
     "video": "Zozntdgiv5A",
     "links": {
       "x": "https://x.com/dentolize",
@@ -9977,7 +9978,15 @@
           "desc": "فواتير وخطط دفع تناسب علاجات كل عيادة وأسعارها."
         }
       ]
-    }
+    },
+    "updates": [
+      {
+        "date": "2025-10",
+        "en": "By October 2025, about 1,350 clinics were using Dentolize and it had expanded into Saudi Arabia, CairoScene reported. The founders told the site that doctors who saw their Shark Tank episode referred clinics in Somalia, Cyprus and Iraq.",
+        "ar": "بحلول أكتوبر 2025، كانت نحو 1,350 عيادة تستخدم Dentolize، وتوسعت الشركة في السعودية، بحسب CairoScene. وقال المؤسسون للموقع إن أطباء شاهدوا حلقتهم في شارك تانك أحالوا إليها عيادات في الصومال وقبرص والعراق.",
+        "source": "https://cairoscene.com/Business/How-Egypt-s-Dentolize-is-Quietly-Reshaping-Healthcare-SaaS-Worldwide"
+      }
+    ]
   },
   {
     "id": "hawy",
@@ -16561,8 +16570,8 @@
     ],
     "checked": "2026-12-03",
     "pitch": {
-      "en": "In Season 5, Episode 2, Mahmoud Ammar asked for EGP 10 million for 5%, implying a EGP 200 million valuation. A post-air report says Ayman Abbas agreed to EGP 10 million for 10%, split into EGP 7 million in 2026 and EGP 3 million in 2027. That implies a EGP 100 million valuation on the reported terms. In October 2026 Wamda reported that the investment had gone ahead on those headline terms.",
-      "ar": "في الحلقة الثانية من الموسم الخامس، طلب محمود عمار 10 ملايين جنيه مقابل 5%، بما يعني تقييمًا قدره 200 مليون جنيه. وذكر تقرير نُشر بعد الحلقة أن أيمن عباس وافق على استثمار 10 ملايين جنيه مقابل 10%، تُدفع منها 7 ملايين في 2026 و3 ملايين في 2027. ويعني ذلك تقييمًا قدره 100 مليون جنيه وفق الشروط المذكورة. وفي أكتوبر 2026 ذكر موقع ومضة أن الاستثمار تم بهذه الشروط الأساسية."
+      "en": "In Season 5, Episode 2, Mahmoud Ammar asked for EGP 10 million for 5%, implying a EGP 200 million valuation. A post-air report says Ayman Abbas agreed to EGP 10 million for 10%, split into EGP 7 million in 2026 and EGP 3 million in 2027. That implies a EGP 100 million valuation on the reported terms. The report describes an on-air agreement; completion of the investment has not been independently confirmed.",
+      "ar": "في الحلقة الثانية من الموسم الخامس، طلب محمود عمار 10 ملايين جنيه مقابل 5%، بما يعني تقييمًا قدره 200 مليون جنيه. وذكر تقرير نُشر بعد الحلقة أن أيمن عباس وافق على استثمار 10 ملايين جنيه مقابل 10%، تُدفع منها 7 ملايين في 2026 و3 ملايين في 2027. ويعني ذلك تقييمًا قدره 100 مليون جنيه وفق الشروط المذكورة. التقرير يصف اتفاقًا على الهواء؛ ولم يُؤكد إتمام الاستثمار بعد العرض من مصدر مستقل."
     },
     "links": {
       "whatsapp": "https://wa.me/201018595959",
@@ -16571,9 +16580,9 @@
     },
     "updates": [
       {
-        "date": "2026-10-19",
-        "en": "Wamda reported the investment from Ayman Abbas: EGP 10 million, about $200,000, for 10%, which values Aqar Exit at EGP 100 million after the money. The same report says the company plans to raise about $5 million in 2027.",
-        "ar": "نشر موقع ومضة خبر استثمار أيمن عباس في الشركة: 10 ملايين جنيه، أي نحو 200 ألف دولار، مقابل 10%، بما يقيّم عقار إكزت بـ100 مليون جنيه بعد الاستثمار. وبحسب التقرير نفسه، تخطط الشركة لجمع نحو 5 ملايين دولار في 2027.",
+        "date": "2026-10",
+        "en": "Aqar Exit received EGP 10 million for 10% from Ayman Mamdouh Abbas, executive chairman of Intro Holding, after its Season 5 appearance, Wamda reported. The terms match the deal agreed on air, and value the company at EGP 100 million.",
+        "ar": "حصلت عقار إكزيت على 10 ملايين جنيه مقابل 10% من أيمن ممدوح عباس، رئيس مجلس الإدارة التنفيذي لمجموعة إنترو القابضة، بعد مشاركتها في الموسم الخامس، بحسب ومضة. وتطابق الشروط الصفقة التي اتُّفق عليها على الهواء، وتقيّم الشركة بـ100 مليون جنيه.",
         "source": "https://www.wamda.com/2026/10/egyptian-proptech-aqar-exit-attracts-investment-2-million-valuation"
       }
     ]
