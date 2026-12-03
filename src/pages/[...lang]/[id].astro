@@ -145,7 +145,7 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
 
     <div class="cols">
       <div class="main">
-        {!scheduled && <p class="answer"><strong>{ar ? 'باختصار:' : 'In short:'}</strong> {autoPitch}</p>}
+        {!scheduled && !pitchText?.[lang] && <p class="answer"><strong>{ar ? 'باختصار:' : 'In short:'}</strong> {autoPitch}</p>}
 
         <section id="overview" class="sec">
           <h2>{s.secOverview}</h2>
@@ -189,13 +189,11 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
           ) : <p class="ask-help">{ar ? 'لا نعرف أسماء المؤسسين بعد.' : "We don't know the founders yet."} <a href={helpUrl} target="_blank" rel="noopener">{ar ? 'تعرفهم؟ أضفهم مع مصدر.' : 'Know them? Add them with a source.'}</a></p>}
         </section>
 
-        {!scheduled && <section class="sec" aria-labelledby="updates">
+        {!scheduled && (x as any).updates?.length > 0 && <section class="sec" aria-labelledby="updates">
           <h2 id="updates">{ar ? 'بعد البرنامج' : 'After the show'}</h2>
-          {(x as any).updates?.length > 0 ? (
-            <ol class="timeline">{[...(x as any).updates].sort((p: any, q: any) => q.date.localeCompare(p.date)).map((u: any) => (
-              <li><time datetime={u.date}>{u.date}</time> <span>{u[lang]}</span> <a href={u.source} target="_blank" rel="noopener nofollow">{ar ? 'المصدر' : 'Source'}</a></li>
-            ))}</ol>
-          ) : <p class="upd">{ar ? 'لا توجد أخبار موثقة بعد الحلقة.' : 'No sourced news since the episode.'} <a href={helpUrl} target="_blank" rel="noopener">{ar ? 'تعرف خبرًا؟ أضفه مع مصدره.' : 'Know something? Add it with a source.'}</a></p>}
+          <ol class="timeline">{[...(x as any).updates].sort((p: any, q: any) => q.date.localeCompare(p.date)).map((u: any) => (
+            <li><time datetime={u.date}>{u.date}</time> <span>{u[lang]}</span> <a href={u.source} target="_blank" rel="noopener nofollow">{ar ? 'المصدر' : 'Source'}</a></li>
+          ))}</ol>
         </section>}
       </div>
 
@@ -228,12 +226,20 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
       <section id="comments" class="comments">
         <h2>{s.comments}</h2>
         <p class="hint">{s.rateHint}</p>
-        {/* One discussion per startup, shared by both languages. */}
-        <script src="https://giscus.app/client.js" data-repo={giscus.repo} data-repo-id={giscus.repoId}
+        {/* One discussion per startup, shared by both languages. Loads only when asked for, so the page carries no empty frame. */}
+        <button type="button" class="btn btn-ghost load-comments" data-repo={giscus.repo} data-repo-id={giscus.repoId}
           data-category={giscus.category} data-category-id={giscus.categoryId}
           data-mapping="specific" data-term={x.id} data-strict="1" data-reactions-enabled="1"
           data-emit-metadata="0" data-input-position="top" data-theme={`${ROOT}giscus.css`}
-          data-lang={lang} data-loading="lazy" crossorigin="anonymous" async></script>
+          data-lang={lang}>{ar ? 'اعرض التعليقات والتقييم' : 'Show comments and rating'}</button>
+        <script is:inline>
+          document.querySelectorAll('.load-comments').forEach((b) => b.addEventListener('click', () => {
+            const g = document.createElement('script');
+            g.src = 'https://giscus.app/client.js'; g.async = true; g.crossOrigin = 'anonymous';
+            for (const [k, v] of Object.entries(b.dataset)) g.dataset[k] = v;
+            b.replaceWith(g);
+          }, { once: true }));
+        </script>
       </section>
     )}
 
@@ -276,24 +282,24 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
   .crumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: .85rem; color: var(--on-dark-muted); margin-bottom: 56px; }
   .crumbs a { color: var(--on-dark-muted); text-decoration: none; } .crumbs a:hover { color: var(--on-dark); }
   .crumbs [aria-current] { color: var(--on-dark); }
-  .ep { margin: 0; color: var(--gold-light); font-weight: 700; font-size: .85rem; }
+  .ep { margin: 0; color: var(--gold-light); font-weight: 600; font-size: .85rem; }
   .stage h1 { color: var(--on-dark); font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.2; }
   .lead { margin: 8px 0 0; max-width: 62ch; color: var(--on-dark-muted); font-size: 1.05rem; }
   .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 0; }
   .tags > * { font-size: .8rem; padding: 1px 10px; border-radius: 3px; background: var(--dark-surface); color: var(--on-dark); text-decoration: none; }
-  .watch { margin-top: 16px; background: var(--crimson); color: var(--on-dark); padding: 10px 18px 10px 16px; border-radius: 30px; font-weight: 700; font-size: .92rem; text-decoration: none; }
+  .watch { margin-top: 16px; background: var(--crimson); color: var(--on-dark); padding: 10px 18px 10px 16px; border-radius: 30px; font-weight: 600; font-size: .92rem; text-decoration: none; }
   @media (max-width: 760px) { .stage { min-height: 360px; } .crumbs { margin-bottom: 48px; } .stage-in { padding-bottom: 64px; } }
 
   /* Score card: asked → outcome → final, overlapping the hero. */
   .score { position: relative; z-index: 2; margin-top: -46px; display: grid; grid-template-columns: 1fr auto minmax(180px, .8fr) auto 1fr; align-items: center; gap: 18px; padding: 20px 24px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
   .score p { margin: 0; }
   .k { font-size: .8rem; color: var(--ink-2); font-weight: 600; }
-  .v { font-family: var(--serif); font-size: 1.85rem; font-weight: 700; line-height: 1.25; }
+  .v { font-family: var(--serif); font-size: 1.85rem; font-weight: 600; line-height: 1.25; }
   .v.ok { color: var(--ok); } .v.muted { color: var(--ink-2); } .v.gold { color: var(--gold-ink); }
   .s { font-size: .85rem; color: var(--ink-2); }
   .arr { font-size: 1.5rem; color: var(--gold); }
   .verdict { border-radius: 10px; padding: 12px 14px; text-align: center; color: var(--on-dark); background: var(--ok); }
-  .verdict strong { display: block; font-size: 1.1rem; font-weight: 800; }
+  .verdict strong { display: block; font-size: 1.1rem; font-weight: 600; }
   .verdict small { font-size: .78rem; opacity: .9; }
   .no .verdict { background: var(--ink-2); }
   .unk .verdict { background: var(--gold); color: var(--ink); }
@@ -324,28 +330,29 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
   .people b { display: block; } .people small { color: var(--ink-2); font-size: .82rem; }
   .ask-help { padding: 12px 14px; border-radius: 10px; background: var(--sun-soft); border: 1px dashed var(--help-line); }
   .upd { padding: 4px 14px; border-inline-start: 3px dashed var(--on-dark-muted); color: var(--ink-2); }
-  .ask-help a, .upd a { color: var(--crimson); font-weight: 700; }
+  .ask-help a, .upd a { color: var(--crimson); font-weight: 600; }
   .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .timeline li { padding: 4px 14px; border-inline-start: 3px solid var(--crimson); }
   .timeline time { font-weight: 600; margin-inline-end: 8px; }
 
   .aside .wide { display: flex; width: 100%; margin-bottom: 10px; }
   .box { padding: 14px 16px; margin-bottom: 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
-  .box h3 { font-size: .85rem; font-weight: 800; margin-bottom: 6px; }
+  .box h3 { font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
   .box :global(.online) { margin: 0; }
-  .box :global(.online h2) { font-size: .85rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .box :global(.online h2) { font-size: .85rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
   .kv dl { margin: 0; }
   .kv dl div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--surface-2); font-size: .92rem; }
   .kv dl div:last-child { border: 0; }
   .kv dt { color: var(--ink-2); } .kv dd { margin: 0; font-weight: 600; text-align: end; }
   .kv dd a { color: inherit; }
-  .verify { margin: 0; font-weight: 700; font-size: .9rem; color: var(--gold-ink); }
+  .verify { margin: 0; font-weight: 600; font-size: .9rem; color: var(--gold-ink); }
   .verify.verified { color: var(--ok); }
   .small { margin: 4px 0 0; font-size: .8rem; color: var(--ink-2); }
   .small a { color: var(--crimson); }
 
   .comments { margin-top: var(--gap-sec); padding-top: 20px; border-top: 2px solid var(--ink); scroll-margin-top: 80px; }
   .comments h2 { font-size: 1.35rem; }
+  .main .sec > p, .main .sec > ul:not(.services):not(.people), .main .answer { max-width: 70ch; }
   .hint { color: var(--ink-2); margin: 8px 0 20px; }
   .related { margin-top: var(--gap-sec); }
   .relgrid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }

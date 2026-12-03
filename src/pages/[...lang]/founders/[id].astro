@@ -124,33 +124,33 @@ const jsonld = {
   .crumbs a { color: var(--on-dark-muted); text-decoration: none; } .crumbs [aria-current] { color: var(--on-dark); }
   .pic { margin: 0 0 10px; } .pic :global(.person-avatar) { border: 3px solid var(--gold); }
   .pic figcaption { margin-top: 4px; font-size: .7rem; } .pic figcaption a { color: var(--on-dark-muted); }
-  .ep { margin: 0; color: var(--gold-light); font-weight: 700; font-size: .85rem; }
+  .ep { margin: 0; color: var(--gold-light); font-weight: 600; font-size: .85rem; }
   .stage h1 { color: var(--on-dark); font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.2; }
   .lead { margin: 8px 0 0; max-width: 62ch; color: var(--on-dark-muted); font-size: 1.05rem; }
   .score { position: relative; z-index: 2; margin-top: -46px; display: grid; grid-template-columns: 1fr auto minmax(180px, .8fr) auto 1fr; align-items: center; gap: 18px; padding: 20px 24px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
   .score p { margin: 0; }
   .k { font-size: .8rem; color: var(--ink-2); font-weight: 600; }
-  .v { font-family: var(--serif); font-size: 1.85rem; font-weight: 700; line-height: 1.25; }
+  .v { font-family: var(--serif); font-size: 1.85rem; font-weight: 600; line-height: 1.25; }
   .v.ok { color: var(--ok); } .v.muted { color: var(--ink-2); } .v.gold { color: var(--gold-ink); }
   .s { font-size: .85rem; color: var(--ink-2); } .s a { color: var(--crimson); }
   .arr { font-size: 1.5rem; color: var(--gold); }
   .verdict { border-radius: 10px; padding: 12px 14px; text-align: center; color: var(--on-dark); background: var(--ok); }
-  .verdict strong { display: block; font-size: 1.1rem; font-weight: 800; } .verdict small { font-size: .78rem; opacity: .9; }
+  .verdict strong { display: block; font-size: 1.1rem; font-weight: 600; } .verdict small { font-size: .78rem; opacity: .9; }
   .no .verdict { background: var(--ink-2); } .unk .verdict { background: var(--gold); color: var(--ink); }
   .who { display: flex; align-items: center; gap: 8px; margin-top: 6px !important; } .who a { display: flex; } .who b { font-size: .92rem; }
   @media (max-width: 760px) { .stage { min-height: 360px; } .score { grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px; } .arr { display: none; } .verdict { grid-column: 1 / -1; order: -1; } .who { flex-wrap: wrap; } .who > span { flex-basis: 100%; } .v { font-size: 1.4rem; } }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 34px; margin-top: 30px; }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } .aside { order: -1; } }
   .sec { margin-bottom: 30px; } .sec > h2 { font-size: 1.45rem; margin-bottom: 10px; } .sec p { margin: 0 0 10px; max-width: 75ch; }
-  .ask-help { padding: 12px 14px; border-radius: 10px; background: var(--sun-soft); border: 1px dashed var(--help-line); } .ask-help a { color: var(--crimson); font-weight: 700; }
+  .ask-help { padding: 12px 14px; border-radius: 10px; background: var(--sun-soft); border: 1px dashed var(--help-line); } .ask-help a { color: var(--crimson); font-weight: 600; }
   .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
   .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px; }
   .people a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none; }
   .people a:hover { border-color: var(--crimson); } .people b { display: block; } .people small { color: var(--ink-2); font-size: .82rem; }
   .aside .wide { display: flex; width: 100%; margin-bottom: 10px; }
   .box { padding: 14px 16px; margin-bottom: 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
-  .box h3 { font-size: .85rem; font-weight: 800; margin-bottom: 6px; }
-  .box :global(.online) { margin: 0; } .box :global(.online h2) { font-size: .85rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .box h3 { font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
+  .box :global(.online) { margin: 0; } .box :global(.online h2) { font-size: .85rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
   .kv dl { margin: 0; } .kv dl div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--surface-2); font-size: .92rem; }
   .kv dl div:last-child { border: 0; } .kv dt { color: var(--ink-2); } .kv dd { margin: 0; font-weight: 600; text-align: end; } .kv dd a { color: inherit; }
 </style>

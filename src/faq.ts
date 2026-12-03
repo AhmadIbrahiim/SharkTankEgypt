@@ -124,7 +124,9 @@ export const insights = (x: Startup, lang: Lang): string[] => {
   const out: string[] = [], d = x.deal, cat = x.category ? category(x.category, lang) : '';
   const peers = x.category ? startups.filter((y) => y.category === x.category) : [];
   const asks = peers.map((y) => y.ask?.amountEGP).filter((v): v is number => v != null), med = median(asks);
-  if (x.ask?.amountEGP != null && med && asks.length >= 4) {
+  // Only what stands out for this pitch: a statistic that says "about average" is the same sentence on every page.
+  const r0 = x.ask?.amountEGP != null && med ? x.ask.amountEGP / med : 1;
+  if (x.ask?.amountEGP != null && med && asks.length >= 4 && (r0 >= 1.95 || r0 <= 0.5)) {
     const r = x.ask.amountEGP / med, k = Math.round(r), ask = money(x.ask.amountEGP, lang), m = money(med, lang);
     const size = r >= 1.95 ? L(lang, `about ${k} times`, k === 2 ? 'نحو ضعف' : k <= 10 ? `نحو ${num(k, lang)} أضعاف` : `نحو ${num(k, lang)} ضعفاً`)
       : r >= 1.1 ? L(lang, `${pct(Math.round((r - 1) * 100), lang)} above`, `أعلى بنسبة ${pct(Math.round((r - 1) * 100), lang)} من`)
@@ -135,14 +137,15 @@ export const insights = (x: Startup, lang: Lang): string[] => {
       `طلب التمويل (${ask}) ${size} وسيط طلبات قطاع ${cat} البالغ ${m}، محسوباً على ${pitchesAr(asks.length, 'معلن الطلب')}.`));
   }
   const askV = askValuation(x), dealV = dealValuation(x);
-  if (askV && allAskVals.length >= 4) {
+  const rank = askV ? allAskVals.filter((v) => v < askV).length / Math.max(1, allAskVals.length) : 0.5;
+  if (askV && allAskVals.length >= 4 && (rank >= 0.9 || rank <= 0.1)) {
     const total = allAskVals.length, below = allAskVals.filter((v) => v < askV).length, top = allAskVals.every((v) => v <= askV), v = money(askV, lang);
     out.push(top ? L(lang, `Its ${v} asking valuation is the highest of the ${total} pitches with a known one.`, `التقييم المطلوب (${v}) هو الأعلى بين ${pitchesAr(total, 'معلن التقييم')}.`)
       : below === 0 ? L(lang, `Its ${v} asking valuation is the lowest of the ${total} pitches with a known one.`, `التقييم المطلوب (${v}) هو الأدنى بين ${pitchesAr(total, 'معلن التقييم')}.`)
       : L(lang, `Its ${v} asking valuation is higher than ${below} of the ${total} pitches with a known one.`, `التقييم المطلوب (${v}) أعلى من ${num(below, lang)} من أصل ${pitchesAr(total, 'معلن التقييم')}.`));
   }
   const cut = cutOf(x), medCut = median(allCuts);
-  if (cut != null && askV && dealV && allCuts.length >= 4) {
+  if (cut != null && askV && dealV && allCuts.length >= 4 && (Math.abs(cut) < 0.5 || cut < 0 || Math.abs(cut - (medCut ?? cut)) >= 20)) {
     const held = allCuts.filter((c) => Math.abs(c) < 0.5).length;
     out.push(Math.abs(cut) < 0.5 ? L(lang, `The deal kept the founders' valuation, as ${held} of the ${allCuts.length} deals with known terms on both sides did.`, `أُبرمت الصفقة بالتقييم الذي طلبه المؤسسون، وهو ما حدث في ${num(held, lang)} من أصل ${dealsAr(allCuts.length)} معلنة الشروط.`)
       : cut < 0 ? L(lang, `The deal valued the company above the ask: ${money(dealV, lang)} against ${money(askV, lang)}.`, `قيّمت الصفقة الشركة بأعلى مما طلبه المؤسسون: ${money(dealV, lang)} مقابل ${money(askV, lang)}.`)
@@ -151,18 +154,19 @@ export const insights = (x: Startup, lang: Lang): string[] => {
   }
   if (d?.made && d.equityPct != null) for (const key of (d.sharks ?? []).slice(0, 2)) {
     const eqs = (sharkByKey.get(key)?.deals ?? []).filter((y) => y !== x).map((y) => y.deal?.equityPct).filter((v): v is number => v != null);
-    if (eqs.length < 3) continue;
-    const avg = pct(Math.round(eqs.reduce((a, b) => a + b, 0) / eqs.length), lang), who = sharkName(key, lang);
+    const mean = eqs.length ? eqs.reduce((a, b) => a + b, 0) / eqs.length : 0;
+    if (eqs.length < 3 || Math.abs(d.equityPct - mean) < 15) continue;
+    const avg = pct(Math.round(mean), lang), who = sharkName(key, lang);
     out.push(L(lang, `The ${pct(d.equityPct, lang)} stake compares with an average of ${avg} across ${who}'s ${eqs.length} other deals with disclosed equity.`,
       `حصة الصفقة ${pct(d.equityPct, lang)}، ومتوسط الحصص في ${dealsAr(eqs.length)} أخرى معلنة الحصة في محفظة ${who} هو ${avg}.`));
   }
   const sec = closed(peers), all = closed(startups);
-  if (sec.known >= 5 && all.known) {
+  if (sec.known >= 5 && all.known && Math.abs(sec.won / sec.known - all.won / all.known) >= 0.15) {
     const rate = (c: { won: number; known: number }) => pct(Math.round((c.won / c.known) * 100), lang);
     out.push(L(lang, `${sec.won} of the ${sec.known} ${cat} pitches with a recorded outcome got a deal (${rate(sec)}), against ${rate(all)} across all sectors.`,
       `حصل ${num(sec.won, lang)} من أصل ${pitchesAr(sec.known, 'مسجل النتيجة')} في قطاع ${cat} على صفقة (${rate(sec)})، مقابل ${rate(all)} في كل القطاعات.`));
   }
-  return out;
+  return out.slice(0, 2);
 };
 
 export const seasonFaq = (n: number, lang: Lang): QA[] => {
