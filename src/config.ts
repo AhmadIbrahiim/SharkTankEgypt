@@ -399,6 +399,12 @@ export const founderIndexable = (p: Person) => (p.bio?.en.split(/\s+/).length ??
 export const sharkByKey = new Map(sharks.map((s) => [s.key, s]));
 export const founderId = (name: string) => slug(name);
 
+/** English words a startup page says in its own text: description, pitch, highlights, services. */
+export const startupWords = (x: (typeof startups)[number]) => [x.description?.en, (x as any).pitch?.en, ...((x as any).about?.highlights?.en ?? []), ...((x as any).services?.en ?? []).map((s: any) => s.desc)]
+  .filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
+/** Startup pages under 100 words of own text are noindex (Google flagged thin content) until they are filled from sources. */
+export const startupIndexable = (x: (typeof startups)[number]) => startupWords(x) >= 100;
+
 export const catSlug = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 export const categories = [...new Set(startups.map((x) => x.category).filter(Boolean) as string[])].sort();
 /** Summary numbers for a set of startups. */

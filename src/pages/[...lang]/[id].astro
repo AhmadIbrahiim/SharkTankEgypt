@@ -6,7 +6,7 @@ import Avatar from '../../components/Avatar.astro';
 import Faq from '../../components/Faq.astro';
 import MiniCard from '../../components/MiniCard.astro';
 import { startupFaq, insights, summary } from '../../faq';
-import { scheduledAppearance, verification, langs, seg, pre, startups, giscus, t, num, money, pct, valuation, startupImage, thumb, category, suggestUrl, founderId, founders as allFounders, catSlug, seasonLabel, shark, sharkByKey, type Lang, type Startup, type Card, digits, dir } from '../../config';
+import { scheduledAppearance, verification, langs, seg, pre, startups, giscus, t, num, money, pct, valuation, startupImage, startupIndexable, thumb, category, suggestUrl, founderId, founders as allFounders, catSlug, seasonLabel, shark, sharkByKey, type Lang, type Startup, type Card, digits, dir } from '../../config';
 
 export const getStaticPaths = () =>
   langs.flatMap((lang) => startups.map((x, i) => ({ params: { lang: seg(lang), id: x.id }, props: { i } })));
@@ -88,7 +88,7 @@ const faqs = startupFaq(x, lang);
 const compare = insights(x, lang);
 const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '→' : '←');
 ---
-<Base lang={lang} title={pageTitle} description={x.description[lang]} card={card} jsonld={jsonld} altPath={`${pre(lang === 'ar' ? 'en' : 'ar')}/${x.id}/`}>
+<Base noindex={!startupIndexable(x)} lang={lang} title={pageTitle} description={x.description[lang]} card={card} jsonld={jsonld} altPath={`${pre(lang === 'ar' ? 'en' : 'ar')}/${x.id}/`}>
   <header class:list={['stage', !heroImg && 'noimg']}>
     {heroImg && <img class:list={['bg', localImage && !x.photo && 'site']} src={heroImg} alt="" width="1280" height="720" fetchpriority="high" onerror={heroFallback} />}
     <div class="container stage-in">
