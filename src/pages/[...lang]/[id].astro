@@ -193,7 +193,7 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
         {!scheduled && (x as any).updates?.length > 0 && <section class="sec" aria-labelledby="updates">
           <h2 id="updates">{ar ? 'بعد البرنامج' : 'After the show'}</h2>
           <ol class="timeline">{[...(x as any).updates].sort((p: any, q: any) => q.date.localeCompare(p.date)).map((u: any) => (
-            <li><time datetime={u.date}>{u.date}</time> <span>{u[lang]}</span> <a href={u.source} target="_blank" rel="noopener nofollow">{ar ? 'المصدر' : 'Source'}</a></li>
+            <li><time datetime={u.date}>{u.date}</time> <span>{digits(u[lang], lang)}</span> <a href={u.source} target="_blank" rel="noopener nofollow">{ar ? 'المصدر' : 'Source'}</a></li>
           ))}</ol>
         </section>}
       </div>

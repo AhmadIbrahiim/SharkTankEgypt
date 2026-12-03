@@ -60,6 +60,10 @@ const jsonld = {
       <div><b>{num(p.seasons.length, lang)}</b><span>{s.appearedIn}</span></div>
     </section>
     <p class="muted">{lang === 'ar' ? 'الأرقام تخص الاتفاقات المسجلة في البرنامج، ولا تؤكد اكتمال الاستثمار لاحقًا. الصفقات المشتركة تُحسب بقيمتها الكاملة، والمبالغ غير المعروفة لا تدخل في المجموع.' : 'These figures cover recorded on-air agreements and do not confirm completed investments. Joint deals count at their full value; unknown amounts are left out of the total.'} <a href={`${base}${pre(lang)}/deals/#method`}>{lang === 'ar' ? 'طريقة الحساب' : 'Calculation method'}</a>.</p>
+    {(p as any).profile && <section class="profile" aria-labelledby="profile">
+      <h2 class="h2" id="profile">{lang === 'ar' ? `مسيرة ${p.name.ar}` : `${p.name.en}'s career`}</h2>
+      {(p as any).profile[lang].map((para: string) => <p>{digits(para, lang)}</p>)}
+    </section>}
 
     {(sectors.length > 0 || partners.length > 0) && (
       <section class="insights">
@@ -130,6 +134,8 @@ const jsonld = {
   .stats div { padding: 14px 18px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
   .stats b { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; line-height: 1.15; color: var(--sun); }
   .stats span { color: var(--ink-2); font-size: .88rem; }
+  .profile { margin-top: 32px; }
+  .profile p { max-width: 70ch; font-size: 1.02rem; line-height: 1.7; margin: 0 0 14px; }
   .insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px 36px; margin-top: 28px; }
   .card { padding: 18px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
   .card h2, .h2 { font-size: 1.25rem; margin-bottom: 12px; }

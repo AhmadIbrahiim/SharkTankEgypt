@@ -94,6 +94,11 @@ for (const p of people) {
   assert.ok(!pids.has(`${p.kind}:${p.id}`), `${where}: duplicate`);
   pids.add(`${p.kind}:${p.id}`);
   for (const f of ['name', 'title', 'bio']) if (p[f]) for (const l of ['en', 'ar']) assert.ok(p[f][l]?.trim(), `${where}: ${f}.${l} is empty`);
+  // Long-form profile: the same number of non-empty paragraphs in each language.
+  if (p.profile) {
+    for (const l of ['en', 'ar']) assert.ok(Array.isArray(p.profile[l]) && p.profile[l].length && p.profile[l].every((x) => x?.trim()), `${where}: profile.${l} must be a list of non-empty paragraphs`);
+    assert.equal(p.profile.en.length, p.profile.ar.length, `${where}: profile needs the same number of paragraphs in en and ar`);
+  }
   assert.ok(p.name, `${where}: name required`);
   for (const [k, u] of Object.entries(p.links ?? {})) {
     assert.equal(new URL(u).protocol, 'https:', `${where}: links.${k} must be https`);
