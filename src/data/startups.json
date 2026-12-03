@@ -18500,7 +18500,12 @@
       "https://www.youm7.com/7641202",
       "https://play.google.com/store/apps/details?id=com.linkedGates.VoooManagment",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
-    ]
+    ],
+    "photo": {
+      "url": "/startups/vooo.jpg",
+      "credit": "CBC · Youm7",
+      "creditUrl": "https://www.youm7.com/7641202"
+    }
   },
   {
     "id": "shaghouf",
@@ -18516,7 +18521,7 @@
     },
     "category": "Education",
     "founders": [
-      "Shadi Souki"
+      "Shadi El Desouky"
     ],
     "ask": {
       "amountEGP": 6000000,
@@ -18525,19 +18530,19 @@
     "deal": null,
     "checked": "2026-12-02",
     "pitch": {
-      "en": "In Season 5, Episode 9, co-founder and CEO Shadi Souki asked for EGP 6 million for 15% of Shaghouf, valuing it at EGP 40 million. The idea, he said, came from his time as a parent and teacher: children could put a robot together but struggled to think creatively or solve problems. He said Shaghouf had worked with 400 institutions over three years and that 99% of its clients are schools and institutions. Sales, by his figures, were EGP 4 million in the first year, EGP 16 million in the second and EGP 21 million so far this year. The outcome of the pitch has not been confirmed.",
-      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب الشريك المؤسس والرئيس التنفيذي شادي سوقي 6 ملايين جنيه مقابل 15% من شغوف، أي بتقييم 40 مليون جنيه. وقال إن الفكرة جاءت من تجربته أبًا ومعلمًا، فالأطفال يركّبون الروبوت لكن ينقصهم التفكير الإبداعي والقدرة على حل المشكلات. وأضاف أن الشركة عملت مع 400 مؤسسة تعليمية في ثلاث سنوات، وأن المدارس والمؤسسات تمثل 99% من عملائها. أما المبيعات، بحسب أرقامه، فبلغت 4 ملايين جنيه في السنة الأولى و16 مليونًا في الثانية و21 مليونًا منذ بداية العام الحالي. ولم تتأكد نتيجة العرض بعد."
+      "en": "In Season 5, Episode 9, co-founder and CEO Shadi El Desouky asked for EGP 6 million for 15% of Shaghouf, valuing it at EGP 40 million. The idea, he said, came from his time as a parent and teacher: children could put a robot together but struggled to think creatively or solve problems. He said Shaghouf had worked with 400 institutions over three years and that 99% of its clients are schools and institutions. Sales, by his figures, were EGP 4 million in the first year, EGP 16 million in the second and EGP 21 million so far this year. The outcome of the pitch has not been confirmed.",
+      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب الشريك المؤسس والرئيس التنفيذي شادي الدسوقي 6 ملايين جنيه مقابل 15% من شغوف، أي بتقييم 40 مليون جنيه. وقال إن الفكرة جاءت من تجربته أبًا ومعلمًا، فالأطفال يركّبون الروبوت لكن ينقصهم التفكير الإبداعي والقدرة على حل المشكلات. وأضاف أن الشركة عملت مع 400 مؤسسة تعليمية في ثلاث سنوات، وأن المدارس والمؤسسات تمثل 99% من عملائها. أما المبيعات، بحسب أرقامه، فبلغت 4 ملايين جنيه في السنة الأولى و16 مليونًا في الثانية و21 مليونًا منذ بداية العام الحالي. ولم تتأكد نتيجة العرض بعد."
     },
     "about": {
       "highlights": {
         "en": [
           "With a new school, Shaghouf starts by setting the school's goals and the age groups it teaches, then picks the tools for each stage.",
-          "Souki said it had served 400 institutions in three years, and that schools and institutions make up 99% of its clients.",
+          "El Desouky said it had served 400 institutions in three years, and that schools and institutions make up 99% of its clients.",
           "Reported sales rose from EGP 4 million in its first year to EGP 16 million in its second."
         ],
         "ar": [
           "تبدأ شغوف مع كل مدرسة جديدة بتحديد أهدافها والفئات العمرية التي تدرّسها، ثم تختار الأدوات المناسبة لكل مرحلة.",
-          "قال سوقي إن الشركة خدمت 400 مؤسسة تعليمية خلال ثلاث سنوات، وإن المدارس والمؤسسات تمثل 99% من عملائها.",
+          "قال الدسوقي إن الشركة خدمت 400 مؤسسة تعليمية خلال ثلاث سنوات، وإن المدارس والمؤسسات تمثل 99% من عملائها.",
           "ارتفعت المبيعات المعلنة من 4 ملايين جنيه في السنة الأولى إلى 16 مليونًا في الثانية."
         ]
       }
@@ -18576,7 +18581,13 @@
       "https://www.youm7.com/7641228",
       "https://www.newsminimalist.com/articles/shaghouf-ceo-seeks-dollar6m-investment-to-expand-coding-and-robotics-education-in-egypt-9ceaf17d",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
-    ]
+    ],
+    "video": "ajeUw8LSRW8",
+    "photo": {
+      "url": "/startups/shaghouf.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.youtube.com/watch?v=ajeUw8LSRW8"
+    }
   },
   {
     "id": "willma",
@@ -18678,6 +18689,12 @@
       "https://play.google.com/store/apps/details?id=com.willma.business",
       "https://www.linkedin.com/company/willmahealth",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
-    ]
+    ],
+    "video": "nmOhndD6rTY",
+    "photo": {
+      "url": "/startups/willma.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.youtube.com/watch?v=nmOhndD6rTY"
+    }
   }
 ]
