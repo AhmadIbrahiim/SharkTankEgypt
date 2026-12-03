@@ -11885,19 +11885,55 @@
       "ar": "ترونستا علامة مصرية تصنع مكملات غذائية للأطفال، منها الفيتامينات والأوميجا 3، وتقدمها بأسلوب يناسب الصغار. دخلت التانك في الموسم الرابع بطلب تمويل قدره 3 ملايين جنيه."
     },
     "category": "Health",
-    "founders": [],
+    "founders": [
+      "Mohamed Sabry"
+    ],
     "website": null,
     "ask": {
       "amountEGP": 3000000,
       "equityPct": 10
     },
     "deal": null,
+    "services": {
+      "en": [
+        {
+          "name": "Gummy multivitamins",
+          "desc": "Children's multivitamins in chewable gummy form."
+        },
+        {
+          "name": "Omega-3 gummies",
+          "desc": "Omega-3 supplements for children, also as gummies."
+        },
+        {
+          "name": "Children's care products",
+          "desc": "A lotion, a tooth gel and a cough remedy made for children."
+        }
+      ],
+      "ar": [
+        {
+          "name": "ملتي فيتامين جاميز",
+          "desc": "فيتامينات متعددة للأطفال في صورة جاميز تُمضغ."
+        },
+        {
+          "name": "أوميجا 3 جاميز",
+          "desc": "مكمل أوميجا 3 للأطفال في صورة جاميز كذلك."
+        },
+        {
+          "name": "منتجات عناية للأطفال",
+          "desc": "لوشن وجل أسنان ودواء كحة مخصصة للأطفال."
+        }
+      ]
+    },
     "sources": [
       "https://www.youm7.com/7158606",
       "https://www.youtube.com/watch?v=r-8EQkD5JXI"
     ],
     "checked": "2026-10-10",
     "video": "r-8EQkD5JXI",
+    "pitch": {
+      "en": "In Season 4, Episode 2, founder Mohamed Sabry asked for EGP 3 million for 10%, valuing Tronsta at EGP 30 million, to start making children's supplements in gummy form. The company's multivitamin and omega-3 gummies were made for it by an outside manufacturer at the time, and its range also included a children's lotion, a tooth gel and a cough remedy. He said the business employed 15 people. No public source confirms the outcome yet.",
+      "ar": "في الحلقة الثانية من الموسم الرابع، طلب المؤسس محمد صبري 3 ملايين جنيه مقابل 10%، أي بتقييم 30 مليون جنيه، ليبدأ تصنيع مكملات الأطفال في صورة جاميز بنفسه. كانت جاميز الملتي فيتامين والأوميجا 3 تُصنَّع للشركة لدى مصنع آخر وقتها، وتضم منتجاتها أيضًا لوشن وجل أسنان ودواء كحة للأطفال. وقال إن الشركة يعمل بها 15 شخصًا. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
+    },
     "photo": {
       "url": "/startups/tronsta.jpg",
       "credit": "CBC · Shark Tank Egypt",
@@ -13630,12 +13666,17 @@
     },
     "sources": [
       "https://www.youm7.com/story/2025/12/3/%D8%A3%D8%B5%D8%AF%D9%82%D8%A7%D8%A1-%D9%83%D9%8A%D9%83-%D9%8A%D9%82%D9%86%D8%B9%D9%88%D9%86-%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%83%D8%B3-%D8%A8%D8%B3%D9%86%D8%A7%D9%83-%D8%B5%D8%AD%D9%8A-%D9%88%D9%8A%D8%AD%D8%B5%D9%84%D9%88%D9%86-%D8%B9%D9%84%D9%89-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-600/7221341",
-      "https://www.youtube.com/watch?v=MdQfe17r3jg"
+      "https://www.youtube.com/watch?v=MdQfe17r3jg",
+      "https://www.aldawlanews.com/1317303"
     ],
     "checked": "2026-10-10",
     "video": "MdQfe17r3jg",
     "links": {
       "instagram": "https://www.instagram.com/kicknutritionegypt/"
+    },
+    "pitch": {
+      "en": "In Season 4, Episode 9, three friends, Omar, Ahmed and Mostafa, pitched Kick, their healthy snack brand. Abdallah Sallam and Ayman Abbas first offered EGP 500,000 for 30%, and Dina Ghabbour offered EGP 500,000 for 25% before pulling out. She came back in, and the founders took a joint offer of EGP 600,000 for 30%, with each of the three sharks putting in EGP 200,000 for 10%.",
+      "ar": "في الحلقة التاسعة من الموسم الرابع، عرض ثلاثة أصدقاء، عمر وأحمد ومصطفى، علامتهم للسناكس الصحية «كيك». عرض عبد الله سلام وأيمن عباس في البداية 500 ألف جنيه مقابل 30%، وعرضت دينا غبور 500 ألف جنيه مقابل 25% ثم انسحبت. وعادت بعد ذلك، فقبل المؤسسون عرضًا مشتركًا بقيمة 600 ألف جنيه مقابل 30%، يدفع فيه كل مستثمر 200 ألف جنيه مقابل 10%."
     },
     "photo": {
       "url": "/startups/kick-snacks.jpg",
@@ -14513,10 +14554,16 @@
       "https://almalnews.com/2097274/",
       "https://www.elwatannews.com/news/details/8219208",
       "https://www.youtube.com/watch?v=StXT_l6WaEM",
-      "https://www.youtube.com/watch?v=UuAakh3uGjk"
+      "https://www.youtube.com/watch?v=UuAakh3uGjk",
+      "https://sharktankarabi.com/3878/",
+      "https://www.youtube.com/shorts/woATuRIEQsw"
     ],
     "checked": "2026-10-10",
     "video": "UuAakh3uGjk",
+    "pitch": {
+      "en": "In Season 4, Episode 17, Chug Up pitched a water bottle that flavours plain water through scent: a pod on the bottle releases an aroma as you drink, so the water itself stays free of sugar and additives. Hend Sabry, on the panel that episode, tried the bottles, and the sharks saw room for the flavour range to grow. Abdallah Sallam invested; the terms were not reported.",
+      "ar": "في الحلقة السابعة عشرة من الموسم الرابع، عرضت تشاج أب زجاجة تمنح الماء العادي طعمًا عن طريق الرائحة: كبسولة على الزجاجة تطلق رائحة أثناء الشرب، فيبقى الماء نفسه بلا سكر ولا إضافات. وجرّبت هند صبري، التي جلست بين المستثمرين في تلك الحلقة، الزجاجات، ورأى المستثمرون فرصة لتوسيع النكهات. واستثمر فيها عبد الله سلام، دون أن تُعلن شروط الصفقة."
+    },
     "photo": {
       "url": "/startups/chug-up.jpg",
       "credit": "CBC · Shark Tank Egypt",
@@ -16025,10 +16072,16 @@
       "https://sharktankarabi.com/3612/",
       "https://sharktankarabi.com/3634/",
       "https://www.youtube.com/watch?v=MTBclNRzQEY",
-      "https://www.youtube.com/watch?v=qXRV_FmNWQk"
+      "https://www.youtube.com/watch?v=qXRV_FmNWQk",
+      "https://sharktankarabi.com/3642/",
+      "https://www.youtube.com/watch?v=Sjl2M_SUfXI"
     ],
     "checked": "2026-10-11",
     "video": "qXRV_FmNWQk",
+    "pitch": {
+      "en": "In Season 4, Naydin pitched a children's toothpaste with fruit flavours and added vitamin B12, which it bills as the first in Egypt without artificial colours. Abdallah Sallam tested it by brushing his teeth on air. Ayman Abbas invested, and the show later named Naydin among his three strongest Season 4 investments; the terms were not reported.",
+      "ar": "في الموسم الرابع، عرضت نايدين معجون أسنان للأطفال بنكهات الفاكهة ومضاف إليه فيتامين B12، وتقدّمه على أنه أول معجون في مصر بلا ألوان صناعية. وجرّبه عبد الله سلام بغسل أسنانه على الهواء. واستثمر فيه أيمن عباس، ثم وضعه البرنامج ضمن أقوى ثلاثة استثمارات له في الموسم الرابع، دون أن تُعلن شروط الصفقة."
+    },
     "photo": {
       "url": "/startups/naydin.jpg",
       "credit": "CBC · Shark Tank Egypt",
