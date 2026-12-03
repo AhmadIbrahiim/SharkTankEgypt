@@ -4343,7 +4343,8 @@
       "https://enterpriseam.com/egypt-ar/?p=435327",
       "https://www.wamda.com/2025/01/simplex-secures-13-million-propel-saudi-expansion",
       "https://www.wamda.com/2026/07/simplex-inaugurates-second-factory-50-million-investment",
-      "https://enterpriseam.com/egypt-ar/2026/08/03/%D8%B3%D9%8A%D9%85%D8%A8%D9%84%D9%83%D8%B3-%D8%AA%D8%AC%D9%85%D8%B9-%D8%AC%D9%88%D9%84%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%84%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B2%D9%8A%D8%A7%D8%AF/"
+      "https://enterpriseam.com/egypt-ar/2026/08/03/%D8%B3%D9%8A%D9%85%D8%A8%D9%84%D9%83%D8%B3-%D8%AA%D8%AC%D9%85%D8%B9-%D8%AC%D9%88%D9%84%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%84%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B2%D9%8A%D8%A7%D8%AF/",
+      "https://en.sharikatmubasher.com/media-hub/news/21467654/simplex-raises-16mn-in-total-to-boost-cnc-machine-production-in-kingdom?lang=en"
     ],
     "checked": "2026-12-03",
     "video": "5V8xd4-2t84",
@@ -4388,6 +4389,12 @@
         "en": "Simplex secured $13 million and signed a memorandum with Saudi Arabia's National Industrial Development Centre to build a 20,000 m² CNC factory in Riyadh, Wamda reported.",
         "ar": "حصلت سيمبلكس على 13 مليون دولار، ووقعت مذكرة تفاهم مع المركز الوطني للتنمية الصناعية في السعودية لإنشاء مصنع لماكينات CNC على 20 ألف متر مربع في الرياض، بحسب ومضة.",
         "source": "https://www.wamda.com/2025/01/simplex-secures-13-million-propel-saudi-expansion"
+      },
+      {
+        "date": "2025-02-09",
+        "en": "Sharikat Mubasher put the total raised for the Saudi factory at $16 million. Simplex said about 15% of its machines already went to Saudi Arabia, where it has branches in Riyadh, Jeddah and Dammam, and that it wanted half its revenue there to come from machines made in the Kingdom.",
+        "ar": "قدّر موقع شركات مباشر إجمالي ما جمعته الشركة للمصنع السعودي بـ16 مليون دولار. وقالت سيمبلكس إن نحو 15% من ماكيناتها تذهب بالفعل إلى السعودية، حيث لها فروع في الرياض وجدة والدمام، وإنها تريد أن يأتي نصف إيراداتها هناك من ماكينات تُصنع داخل المملكة.",
+        "source": "https://en.sharikatmubasher.com/media-hub/news/21467654/simplex-raises-16mn-in-total-to-boost-cnc-machine-production-in-kingdom?lang=en"
       },
       {
         "date": "2026-07",
@@ -6672,8 +6679,8 @@
       "ar": "ذا ميكر"
     },
     "description": {
-      "en": "The Maker is a football talent academy founded by former Egypt striker Ahmed Hossam \"Mido\" that scouts young players from every governorate and gives those who qualify full scholarships. It is built on four free pillars: education, physique, mental health and decision-making, and football skills, delivered in a boarding-school-style programme with tutors, therapists and specialist coaches, with the aim of preparing players for European leagues. In 2024 UC Developments signed on as sponsor with plans for a branch in the New Administrative Capital, and OPPO partnered on The Maker OPPO Dream League, a talent search open to 600 aspiring players.",
-      "ar": "ذا ميكر أكاديمية لاكتشاف المواهب الكروية أسسها مهاجم منتخب مصر السابق أحمد حسام ميدو، تبحث عن اللاعبين الصغار في كل محافظات مصر وتمنح المؤهلين منهم منحاً كاملة. تقوم على أربع ركائز مجانية: التعليم، واللياقة البدنية، والصحة النفسية ومهارات اتخاذ القرار، والمهارات الكروية، ضمن برنامج إقامة يشبه المدارس الداخلية يشارك فيه معلمون ومعالجون ومدربون متخصصون، بهدف تأهيل اللاعبين للدوريات الأوروبية. وفي 2024 أصبحت شركة UC Developments راعياً للأكاديمية مع خطة لفرع في العاصمة الإدارية الجديدة، كما تعاونت أوبو معها في دوري ذا ميكر أوبو للأحلام لاكتشاف 600 موهبة."
+      "en": "The Maker is a football talent academy founded by former Egypt striker Ahmed Hossam \"Mido\" that scouts young players from every governorate and gives those who qualify full scholarships. It is built on four free pillars: education, physique, mental health and decision-making, and football skills, delivered in a boarding-school-style programme with tutors, therapists and specialist coaches, with the aim of preparing players for European leagues. OPPO partnered with the academy on The Maker OPPO Dream League, a talent search open to 600 aspiring players.",
+      "ar": "ذا ميكر أكاديمية لاكتشاف المواهب الكروية أسسها مهاجم منتخب مصر السابق أحمد حسام ميدو، تبحث عن اللاعبين الصغار في كل محافظات مصر وتمنح المؤهلين منهم منحاً كاملة. تقوم على أربع ركائز مجانية: التعليم، واللياقة البدنية، والصحة النفسية ومهارات اتخاذ القرار، والمهارات الكروية، ضمن برنامج إقامة يشبه المدارس الداخلية يشارك فيه معلمون ومعالجون ومدربون متخصصون، بهدف تأهيل اللاعبين للدوريات الأوروبية. وتعاونت أوبو مع الأكاديمية في دوري ذا ميكر أوبو للأحلام لاكتشاف 600 موهبة."
     },
     "category": "Sports",
     "founders": [
@@ -6703,7 +6710,7 @@
       "https://www.dailynewsegypt.com/2024/09/15/uc-developments-partners-with-mido-to-sponsor-the-maker-football-academy/",
       "https://oppo.com/eg-en/newsroom/stories/themakeroppodreamleague"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "qoWCky_RYfE",
     "links": {
       "facebook": "https://www.facebook.com/themaker.eg/"
@@ -6730,7 +6737,15 @@
       "url": "/startups/the-maker.jpg",
       "credit": "CBC · Shark Tank Egypt",
       "creditUrl": "https://www.youtube.com/watch?v=qoWCky_RYfE"
-    }
+    },
+    "updates": [
+      {
+        "date": "2024-09-15",
+        "en": "UC Developments signed on to sponsor the academy, with a branch planned at its Suli Golf Residence project in the New Administrative Capital. The value of the sponsorship was not disclosed.",
+        "ar": "وقّعت UC Developments اتفاقًا لرعاية الأكاديمية، مع خطة لفرع في مشروعها Suli Golf Residence بالعاصمة الإدارية الجديدة. ولم تُعلن قيمة الرعاية.",
+        "source": "https://www.dailynewsegypt.com/2024/09/15/uc-developments-partners-with-mido-to-sponsor-the-maker-football-academy/"
+      }
+    ]
   },
   {
     "id": "gelato-on-the-wheel",
