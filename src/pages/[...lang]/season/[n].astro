@@ -26,15 +26,15 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'TVSeason', '@id': I
 ---
 <Base lang={lang} title={title} description={intro} card={listCard(title, intro, items, lang, seasonLabel(n, lang))} jsonld={jsonld} altPath={`${pre(lang === 'ar' ? 'en' : 'ar')}/season/${n}/`}>
   <Listing lang={lang} title={title} intro={intro} items={items} byEpisode>
+    {info?.note && <p class="season-note">{info.note[lang]}</p>}
     <EpisodePreview lang={lang} season={n} />
   </Listing>
   <div class="container">
-    {info?.note && <p class="season-note">{info.note[lang]}</p>}
     <Chips title={lang === 'ar' ? `حلقات ${label}` : `${label} episodes`} links={episodes.filter(([k]) => k === n).map(([, e]) => ({ href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}${pre(lang)}/season/${n}/episode/${e}/`, label: lang === 'ar' ? `الحلقة ${num(e, lang)}` : `Episode ${e}` }))} />
     <Chips title={lang === 'ar' ? `قطاعات ${label}` : `${label} by sector`} links={sectorSeasons.filter((x) => x.n === n).map((x) => ({ href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}${pre(lang)}/category/${catSlug(x.c)}/season/${n}/`, label: category(x.c, lang) }))} />
     <Faq lang={lang} items={seasonFaq(n, lang)} />
   </div>
 </Base>
 <style>
-  .season-note { max-width: 75ch; font-size: 1.05rem; line-height: 1.7; margin-block: var(--gap-sec, 32px) 8px; }
+  .season-note { max-width: 75ch; font-size: 1.05rem; line-height: 1.7; margin: 0 auto var(--gap-sec, 32px); text-align: center; }
 </style>
