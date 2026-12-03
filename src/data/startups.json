@@ -228,7 +228,7 @@
       "https://yumbyapp.com/",
       "https://sharktankarabi.com/2866/"
     ],
-    "checked": "2026-10-11",
+    "checked": "2026-12-03",
     "links": {
       "facebook": "https://www.facebook.com/people/Yumby/61565138105372/",
       "instagram": "https://www.instagram.com/yumbyeats/",
@@ -236,7 +236,11 @@
       "googlePlay": "https://play.google.com/store/apps/details?id=com.yumbyapp.yumby",
       "linkedin": "https://www.linkedin.com/company/yumbyapp"
     },
-    "video": "wpJOB9HLbhI"
+    "video": "wpJOB9HLbhI",
+    "pitch": {
+      "en": "Yumby pitched in Shark Tank Egypt's second special episode, alongside Tern, Mothernaked and Y Studios. Al-Dostour described an app for discovering restaurants around the world that works like a social network: users post photos and videos of food and share their restaurant experiences with friends. Instead of open star ratings, which the founders see as biased, it asks diners short questions and works the score out from the answers. The sharks questioned an ask of USD 350,000 for an idea that had not yet proved itself, and the founders left without an investment.",
+      "ar": "عرضت يامبي في الحلقة المميزة الثانية من شارك تانك مصر، مع تيرن وماذرنيكد وواي ستوديوز. ووصفتها الدستور بأنها تطبيق لاكتشاف المطاعم حول العالم يعمل مثل شبكة اجتماعية: ينشر المستخدمون صور الأكل وفيديوهاته ويشاركون تجاربهم في المطاعم مع أصدقائهم. وبدلًا من التقييم المفتوح الذي يراه المؤسسون منحازًا، يطرح التطبيق أسئلة قصيرة على الزبون ويحسب التقييم من إجاباته. وتساءل الشاركس عن طلب 350 ألف دولار لفكرة لم تثبت نجاحها بعد، وخرج المؤسسون دون استثمار."
+    }
   },
   {
     "id": "countrys",
@@ -1493,7 +1497,7 @@
       "https://sharktank-egypt.com/en/deals/apps",
       "https://www.youtube.com/watch?v=xsI5BjnP5I8"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "links": {
       "googlePlay": "https://play.google.com/store/apps/details?id=tutoruu.com",
       "appStore": "https://apps.apple.com/eg/app/tutoruu/id6449737575",
@@ -1503,7 +1507,11 @@
       "tiktok": "https://www.tiktok.com/@tutoruu/",
       "whatsapp": "https://wa.me/201018353826"
     },
-    "video": "xsI5BjnP5I8"
+    "video": "xsI5BjnP5I8",
+    "pitch": {
+      "en": "In Season 1, Episode 5, the founders told the sharks they launched a website in 2021 that pairs a student who needs help with a classmate taking the same course with the same professor, for far less than private tutoring centres charge. They said it had helped 90 students academically and 50 financially. They then built a social app for universities that links students to their campus community, with peer help, course summaries and answers from other students, and planned to add discounts. They said the trial version had run for three months at three Egyptian universities and reached 2,000 users, growing 140% a month, and they targeted EGP 23 million in sales within three years. No public source confirms the outcome yet.",
+      "ar": "في الحلقة الخامسة من الموسم الأول، قال المؤسسون للشاركس إنهم أطلقوا في 2021 موقعًا يربط الطالب الذي يحتاج إلى مساعدة بزميل يدرس المادة نفسها مع الأستاذ نفسه، مقابل مبلغ أقل كثيرًا مما تتقاضاه السناتر والدروس الخصوصية. وقالوا إن المنصة ساعدت 90 طالبًا أكاديميًا و50 طالبًا ماديًا. ثم طوّروا تطبيقًا اجتماعيًا للجامعات يربط الطلاب بمجتمع جامعتهم، يقدم مساعدة من الزملاء وملخصات للمواد وإجابات من طلاب آخرين، مع خطة لإضافة خصومات. وأوضحوا أن النسخة التجريبية عملت 3 أشهر في 3 جامعات مصرية ووصلت إلى ألفي مستخدم بنمو شهري 140%، وأن خطتهم الوصول إلى 23 مليون جنيه مبيعات خلال 3 سنوات. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
+    }
   },
   {
     "id": "plus-gear",
@@ -6654,14 +6662,20 @@
       "https://gate.ahram.org.eg/News/4707405.aspx",
       "https://www.youtube.com/watch?v=fwFqszjI5q0",
       "https://sharktank-egypt.com/en/deals/services",
-      "https://www.becomisd.com/"
+      "https://www.becomisd.com/",
+      "https://www.youm7.com/6486350",
+      "https://www.dostor.org/4639580"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "links": {
       "linkedin": "https://eg.linkedin.com/company/becomisd",
       "facebook": "https://www.facebook.com/becom.isd/"
     },
-    "video": "fwFqszjI5q0"
+    "video": "fwFqszjI5q0",
+    "pitch": {
+      "en": "Youm7 and Al-Ahram's preview of Season 2, Episode 18 described BECOM as an Egyptian company started in 2023 that works across energy technology, recycling and agricultural development. Through its app, farmers put their crop waste up for sale, and the company turns what it collects into organic fertiliser, animal feed and wood boards. It shared the episode with The Maker and Gelato on the Wheel. The ask and the outcome were not published.",
+      "ar": "وصف اليوم السابع والأهرام في التمهيد للحلقة 18 من الموسم الثاني بيكوم بأنها شركة مصرية بدأت في 2023، وتعمل في تكنولوجيا الطاقة وإعادة التدوير والتنمية الزراعية. يعرض المزارعون مخلفات محاصيلهم للبيع عبر تطبيقها، وتعيد الشركة تدوير ما تجمعه في صورة سماد عضوي وأعلاف حيوانية وألواح خشب. وشاركها الحلقة مشروعا The Maker وGelato on the Wheel. ولم يُنشر مبلغ الطلب ولا نتيجة العرض."
+    }
   },
   {
     "id": "masafa",
@@ -7714,8 +7728,12 @@
       "https://www.tiktok.com/@sharktank.egypt/video/7433441987052719376",
       "https://www.aelmasry.com/"
     ],
-    "checked": "2026-10-11",
-    "video": "hnSq2m1MQac"
+    "checked": "2026-12-03",
+    "video": "hnSq2m1MQac",
+    "pitch": {
+      "en": "In Season 3, Episode 3, Youssef El-Masry told the sharks that his father refused to give up when the company stopped work between 2004 and 2012, and got it back on its feet. Youm7's episode preview said the company widened its range in 1973 to wheelchairs, crutches and rehabilitation equipment and became the main wheelchair supplier to Egyptian government bodies. Youssef said the company sells both to people who need the products and to dealers who stock them in their shops, offers after-sales service and a one-year warranty, and wanted to cut costs so it could sell its chairs cheaper. He left without an investment.",
+      "ar": "في الحلقة الثالثة من الموسم الثالث، حكى يوسف المصري للشاركس أن والده رفض الاستسلام حين توقف نشاط الشركة من 2004 إلى 2012، ونجح في إعادتها إلى العمل. وذكر اليوم السابع في التمهيد للحلقة أن الشركة وسّعت منتجاتها في 1973 لتشمل الكراسي المتحركة والعكازات ومعدات إعادة التأهيل، وأصبحت المورد الرئيسي للكراسي المتحركة للجهات الحكومية المصرية. وقال يوسف إن الشركة تبيع لمن يحتاجون المنتجات مباشرة وللتجار الذين يعرضونها في محلاتهم، وتقدم خدمة ما بعد البيع وضمان سنة، وإنه يريد خفض التكلفة ليبيع الكرسي بسعر أقل. وخرج دون استثمار."
+    }
   },
   {
     "id": "el-fares",
@@ -7829,7 +7847,9 @@
       "ar": "تطبيق للرعاية الصحية الأولية يُقدَّم بوصفه مركزاً طبياً متكاملاً على الهاتف، يجمع بين الاستشارات عن بُعد وزيارات الطبيب المنزلية، ويعمل في الولايات المتحدة وقطر والسعودية ومصر. وطلب مؤسسوه 15 مليوناً مقابل 30% من الشركة المصرية و2.5% من الشركة القابضة الأمريكية. وفي البرنامج أبرمت صفقة."
     },
     "category": "Health",
-    "founders": [],
+    "founders": [
+      "Hesham El Fishawy"
+    ],
     "website": null,
     "ask": {
       "amountEGP": 15000000,
@@ -7848,7 +7868,7 @@
       "https://www.youtube.com/watch?v=WxKKflnNxCE",
       "https://sharktankarabi.com/2744/"
     ],
-    "checked": "2026-10-11",
+    "checked": "2026-12-03",
     "video": "pScwobM9jYk",
     "links": {
       "facebook": "https://www.facebook.com/metadoc.eg"
@@ -7857,6 +7877,10 @@
       "url": "/startups/metadoc.jpg",
       "credit": "CBC · Shark Tank Egypt",
       "creditUrl": "https://www.youtube.com/watch?v=pScwobM9jYk"
+    },
+    "pitch": {
+      "en": "In Season 3, Episode 4, CEO and co-founder Hesham El Fishawy offered 30% of the Egyptian company and 2.5% of the US company for EGP 15 million. He said a typical patient needs to see a doctor two to four times a year, and that MetaDoc lets them do it from home through a doctor's house call, a remote consultation or a booking at one of its own clinics, avoiding waiting lists and insurance approvals. He put primary care at about 80% of people's health needs, from chronic-disease follow-up and colds to vaccinations and check-ups. By his figures the company had served 80,000 patients in three countries, starting in the Gulf, reported EGP 270 million and raised USD 3.5 million.",
+      "ar": "في الحلقة الرابعة من الموسم الثالث، عرض هشام الفيشاوي، الرئيس التنفيذي والشريك المؤسس، 30% من الشركة المصرية و2.5% من الشركة الأمريكية مقابل 15 مليون جنيه. وقال إن الشخص العادي يحتاج إلى متابعة الطبيب من مرتين إلى 4 مرات في السنة، وإن ميتادوك تتيح ذلك من البيت عبر زيارة طبيب منزلية أو استشارة عن بُعد أو حجز في إحدى عياداتها، بعيدًا عن قوائم الانتظار وموافقات التأمين. وقدّر الرعاية الأولية بنحو 80% من الاحتياجات الصحية، من متابعة الأمراض المزمنة ونزلات البرد إلى التطعيمات والكشف الدوري. وبحسب أرقامه، خدمت الشركة 80 ألف مريض في 3 دول بعد أن بدأت في الخليج، وسجلت 270 مليون جنيه، وجمعت 3.5 مليون دولار."
     }
   },
   {
@@ -14709,12 +14733,16 @@
       "https://www.youtube.com/shorts/XoOvpCYNG-k",
       "https://www.tiktok.com/@sharktank.egypt/video/7604465741903056146"
     ],
-    "checked": "2026-10-12",
+    "checked": "2026-12-03",
     "video": "6Iypwc-vS9s",
     "photo": {
       "url": "/startups/lil-kitchen.jpg",
       "credit": "CBC · Shark Tank Egypt",
       "creditUrl": "https://www.youtube.com/watch?v=6Iypwc-vS9s"
+    },
+    "pitch": {
+      "en": "In Season 4, Episode 17, co-founder Abdelrahman asked for EGP 7.5 million for 15%. He told the sharks that he and his partner Abdallah, friends for more than ten years, started with a cloud kitchen in Fayoum built from second-hand equipment, then opened in Cairo. At one point, he said, they had an offer to sell the brand for EGP 2 million and chose to keep going. Their recipe videos, which show viewers how to cook the dishes at home, reached 80 million views, and social media drives most of their sales. He said the money would also fund a content studio. Ayman Abbas and Hend Sabry agreed to invest.",
+      "ar": "في الحلقة 17 من الموسم الرابع، طلب الشريك المؤسس عبد الرحمن 7.5 مليون جنيه مقابل 15%. وحكى للشاركس أنه بدأ مع شريكه عبد الله، صديقه منذ أكثر من عشر سنوات، بمطبخ سحابي في الفيوم جهّزاه بمعدات مستعملة، ثم افتتحا فرعًا في القاهرة. وقال إنهما تلقيا في وقت ما عرضًا لبيع العلامة بمليوني جنيه وقررا الاستمرار. ووصلت فيديوهات الوصفات التي تعلّم المشاهدين تحضير الأطباق في البيت إلى 80 مليون مشاهدة، ومعظم مبيعاتهما تأتي من السوشيال ميديا. وقال إن جزءًا من المبلغ سيموّل استوديو لصناعة المحتوى. ووافق أيمن عباس وهند صبري على الاستثمار."
     }
   },
   {
