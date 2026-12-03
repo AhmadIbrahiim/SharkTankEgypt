@@ -1017,8 +1017,8 @@
       "ar": "مصروفي"
     },
     "description": {
-      "en": "Masroofi (\"my pocket money\") is an Egyptian fintech that gives children a prepaid card and a money-learning app, so kids aged roughly 6 to 15 can spend, save and pay electronically while their parents stay in control. Parents set up a profile, top up the wallet from their own bank card and order an NFC card for their child (priced at EGP 75 in January 2023 coverage). Launched in January 2022 and billed as Egypt's first e-wallet built for children, it issues its cards with Arab Bank and Visa and raised a $1.5 million seed round in 2023.",
-      "ar": "مصروفي شركة مصرية للتكنولوجيا المالية تقدّم للأطفال بطاقة مدفوعة مسبقًا وتطبيقًا لتعلّم إدارة المال، ليتمكن الأطفال من سن 6 إلى 15 عامًا تقريبًا من الإنفاق والادخار والدفع إلكترونيًا تحت إشراف والديهم. ينشئ الوالدان حسابًا في التطبيق ويشحنان المحفظة من بطاقتهما البنكية، ثم يطلبان لطفلهما بطاقة NFC مقابل 75 جنيهًا بحسب تغطية يناير 2023. انطلقت في يناير 2022، وقُدّمت على أنها أول محفظة إلكترونية للأطفال في مصر، وتُصدر بطاقاتها بالشراكة مع البنك العربي وفيزا، وجمعت جولة تمويل أولية بقيمة 1.5 مليون دولار عام 2023."
+      "en": "Masroofi (\"my pocket money\") is an Egyptian fintech that gives children a prepaid card and a money-learning app, so kids aged roughly 6 to 15 can spend, save and pay electronically while their parents stay in control. Parents set up a profile, top up the wallet from their own bank card and order an NFC card for their child (priced at EGP 75 in January 2023 coverage). Launched in January 2022 and billed as Egypt's first e-wallet built for children, it issues its cards with Arab Bank and Visa.",
+      "ar": "مصروفي شركة مصرية للتكنولوجيا المالية تقدّم للأطفال بطاقة مدفوعة مسبقًا وتطبيقًا لتعلّم إدارة المال، ليتمكن الأطفال من سن 6 إلى 15 عامًا تقريبًا من الإنفاق والادخار والدفع إلكترونيًا تحت إشراف والديهم. ينشئ الوالدان حسابًا في التطبيق ويشحنان المحفظة من بطاقتهما البنكية، ثم يطلبان لطفلهما بطاقة NFC مقابل 75 جنيهًا بحسب تغطية يناير 2023. انطلقت في يناير 2022، وقُدّمت على أنها أول محفظة إلكترونية للأطفال في مصر، وتُصدر بطاقاتها بالشراكة مع البنك العربي وفيزا."
     },
     "category": "Fintech",
     "founders": [
@@ -1049,7 +1049,7 @@
       "https://sharktank-egypt.com/en/deals/fintech",
       "https://www.youtube.com/watch?v=6ZCqzJ_IPEI"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "about": {
       "founded": 2022,
       "highlights": {
@@ -1118,7 +1118,15 @@
       "url": "/startups/masroufi.jpg",
       "credit": "CBC · Youm7",
       "creditUrl": "https://www.youm7.com/6056713"
-    }
+    },
+    "updates": [
+      {
+        "date": "2023-07-05",
+        "en": "About six months after turning down the sharks' EGP 16 million offer, Masroofi raised $1.5 million from investors it did not name. It told Wamda it was aiming for 2 million children within five years.",
+        "ar": "بعد نحو ستة أشهر من رفض عرض المستثمرين البالغ 16 مليون جنيه، جمعت مصروفي 1.5 مليون دولار من مستثمرين لم تكشف أسماءهم. وقالت لموقع ومضة إنها تستهدف الوصول إلى مليوني طفل خلال خمس سنوات.",
+        "source": "https://www.wamda.com/en/2023/07/egypt-masroofi-raises-1-5-million"
+      }
+    ]
   },
   {
     "id": "agrcology",
@@ -2540,8 +2548,8 @@
       "ar": "كارير 180"
     },
     "description": {
-      "en": "Career 180 is a career-development and hiring platform that prepares young Arab talent for the job market, combining online mentoring and career advice with offline events such as the Egypt Career Summit. It lists more than 1,500 jobs and has around 250,000 users. Backed by EdVentures, which invested in 2019 and 2021, it raised further funding in 2025 from Den VC to expand into Saudi Arabia, Oman and Malta. On the show, founders Mohamed Akmal and Shorouk Alaa asked for EGP 3 million for 5%; the sharks countered with EGP 7 million for 30%, and the founders turned it down.",
-      "ar": "كارير 180 منصة لتأهيل الشباب العربي لسوق العمل وتوظيفه، تجمع بين الإرشاد المهني والاستشارات عبر الإنترنت وفعاليات على الأرض مثل قمة مصر للتوظيف (Egypt Career Summit). تضم أكثر من 1500 وظيفة ونحو ربع مليون مستخدم. استثمرت فيها EdVentures عامي 2019 و2021، ثم حصلت في 2025 على تمويل من Den VC للتوسع في السعودية وعُمان ومالطا. في البرنامج طلب مؤسساها محمد أكمل وشروق علاء 3 ملايين جنيه مقابل 5%، فعرض عليهما المستثمرون 7 ملايين جنيه مقابل 30%، لكنهما رفضا العرض."
+      "en": "Career 180 is a career-development and hiring platform that prepares young Arab talent for the job market, combining online mentoring and career advice with offline events such as the Egypt Career Summit. It lists more than 1,500 jobs and has around 250,000 users. Backed by EdVentures, which invested in 2019 and 2021. On the show, founders Mohamed Akmal and Shorouk Alaa asked for EGP 3 million for 5%; the sharks countered with EGP 7 million for 30%, and the founders turned it down.",
+      "ar": "كارير 180 منصة لتأهيل الشباب العربي لسوق العمل وتوظيفه، تجمع بين الإرشاد المهني والاستشارات عبر الإنترنت وفعاليات على الأرض مثل قمة مصر للتوظيف (Egypt Career Summit). تضم أكثر من 1500 وظيفة ونحو ربع مليون مستخدم. استثمرت فيها EdVentures عامي 2019 و2021. في البرنامج طلب مؤسساها محمد أكمل وشروق علاء 3 ملايين جنيه مقابل 5%، فعرض عليهما المستثمرون 7 ملايين جنيه مقابل 30%، لكنهما رفضا العرض."
     },
     "category": "Services",
     "founders": [
@@ -2570,7 +2578,7 @@
       "https://career-180.com/ar/qualifying/experts/mohamed-akmal",
       "https://www.dostor.org/4328887"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "vn7Zh6mJjyo",
     "links": {
       "linkedin": "https://www.linkedin.com/company/career-180/",
@@ -2592,7 +2600,15 @@
           "توسعت إلى السعودية في 2025 بتمويل من Den VC"
         ]
       }
-    }
+    },
+    "updates": [
+      {
+        "date": "2025-05-07",
+        "en": "Took a six-figure investment from US-based Den VC and launched in Saudi Arabia with support from Value Makers Studio. Wamda reported that Oman and Malta were next, and that the company was aiming for more than a million learners and 50,000 job placements.",
+        "ar": "حصلت على استثمار من ستة أرقام من صندوق Den VC الأمريكي، وبدأت العمل في السعودية بدعم من Value Makers Studio. وذكر موقع ومضة أن عُمان ومالطا هما الوجهتان التاليتان، وأن الشركة تستهدف أكثر من مليون متعلم و50 ألف فرصة توظيف.",
+        "source": "https://www.wamda.com/en/2025/05/career-180-launches-saudi-operations-backed-vms-partnership-fresh-funding"
+      }
+    ]
   },
   {
     "id": "kids-kit",
@@ -3293,8 +3309,8 @@
       "ar": "سكولز"
     },
     "description": {
-      "en": "Schoolz is a Cairo-based platform for safe, affordable student transport to school. It uses qualified drivers, a supervisor in every vehicle, live cameras that let parents watch their children, and notifications from pick-up to drop-off. Founded in 2020 as a pandemic-era experiment, it was soon asked to serve schools, sports academies and clubs. It raised a six-figure pre-seed round from Saudi and Egyptian investors in 2021, and a six-figure investment from EdVentures in 2025.",
-      "ar": "سكولز منصة مقرها القاهرة لتوصيل الطلاب إلى المدارس بأمان وبتكلفة مناسبة. تعتمد على سائقين مؤهلين ومشرف في كل مركبة وكاميرات مباشرة تتيح للأهل متابعة أبنائهم، مع إشعارات من لحظة الركوب حتى الوصول. بدأت عام 2020 كتجربة خلال جائحة كورونا، ثم طلبت مدارس وأكاديميات رياضية وأندية خدماتها. وجمعت جولة ما قبل البذرة بقيمة ستة أرقام من مستثمرين سعوديين ومصريين عام 2021، ثم استثماراً من إدفنتشرز عام 2025."
+      "en": "Schoolz is a Cairo-based platform for safe, affordable student transport to school. It uses qualified drivers, a supervisor in every vehicle, live cameras that let parents watch their children, and notifications from pick-up to drop-off. Founded in 2020 as a pandemic-era experiment, it was soon asked to serve schools, sports academies and clubs. It raised a six-figure pre-seed round from Saudi and Egyptian investors in 2021.",
+      "ar": "سكولز منصة مقرها القاهرة لتوصيل الطلاب إلى المدارس بأمان وبتكلفة مناسبة. تعتمد على سائقين مؤهلين ومشرف في كل مركبة وكاميرات مباشرة تتيح للأهل متابعة أبنائهم، مع إشعارات من لحظة الركوب حتى الوصول. بدأت عام 2020 كتجربة خلال جائحة كورونا، ثم طلبت مدارس وأكاديميات رياضية وأندية خدماتها. وجمعت جولة ما قبل البذرة بقيمة ستة أرقام من مستثمرين سعوديين ومصريين عام 2021."
     },
     "category": "Services",
     "founders": [
@@ -3316,7 +3332,8 @@
       "https://www.cbinsights.com/company/schoolz-1",
       "https://www.elwatannews.com/news/details/6481720",
       "https://sharktank-egypt.com/en/deals/apps",
-      "https://www.youtube.com/watch?v=v8vebnfR98o"
+      "https://www.youtube.com/watch?v=v8vebnfR98o",
+      "https://www.wamda.com/en/2024/12/edventures-commits-figure-investment-schoolz-ibn-sina"
     ],
     "checked": "2026-12-03",
     "links": {
@@ -3351,7 +3368,15 @@
     "pitch": {
       "en": "In Season 1, Episode 11, CEO Hosny Ahmed asked for EGP 15 million for 10%. He showed how a parent enters the school, the pick-up and drop-off times and the home location, and sees the monthly cost of a bus or a private car, depending on how many pupils from the same area go to the same school. The app sends a message 15 minutes before the bus arrives and again on pick-up, lets parents follow the route and the bus's speed, and shows the driver's and supervisor's papers, including licences, criminal-record checks and drug tests. He said the company targets about 2 million private- and international-school pupils whose families spend EGP 16 billion a year getting them to school. No public source confirms the outcome yet.",
       "ar": "في الحلقة 11 من الموسم الأول، طلب الرئيس التنفيذي حسني أحمد 15 مليون جنيه مقابل 10%. وشرح كيف يُدخل ولي الأمر المدرسة ومواعيد الذهاب والعودة وموقع البيت، فتظهر له التكلفة الشهرية للباص أو السيارة الملاكي بحسب عدد التلاميذ من المنطقة نفسها في المدرسة نفسها. ويرسل التطبيق رسالة قبل وصول الباص بـ15 دقيقة وأخرى عند ركوب الطفل، ويتيح متابعة خط السير وسرعة الباص، ويعرض أوراق السائق والمشرفة ومنها الرخص والفيش والتشبيه وتحليل المخدرات. وقال إن الشركة تستهدف نحو مليوني تلميذ في المدارس الخاصة والدولية تنفق أسرهم 16 مليار جنيه سنويًا على توصيلهم. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
-    }
+    },
+    "updates": [
+      {
+        "date": "2024-12",
+        "en": "EdVentures made a six-figure investment in Schoolz, announced together with one in Ibn Sina Training Academy. The amount was not disclosed.",
+        "ar": "استثمرت EdVentures مبلغًا من ستة أرقام في سكولز، وأُعلن الاستثمار مع استثمار آخر في أكاديمية ابن سينا للتدريب. ولم تُكشف القيمة.",
+        "source": "https://www.wamda.com/en/2024/12/edventures-commits-figure-investment-schoolz-ibn-sina"
+      }
+    ]
   },
   {
     "id": "asfoura",
@@ -4266,8 +4291,8 @@
       "ar": "سيمبلكس"
     },
     "description": {
-      "en": "Simplex designs and manufactures computer-controlled (CNC) machines such as routers, plasma cutters, fiber lasers and milling machines. It began as Ahmed Shaaban's graduation project at Minya University and now serves more than 4,500 customers in over 30 countries across Africa, Europe and the Middle East. In 2025 it raised $13 million led by Saudi Arabia's National Industrial Development Centre, and in July 2026 it opened a 40,000 m² second factory in 10th of Ramadan City, lifting capacity to 1,500 machines a year. On Shark Tank, Shaaban asked for EGP 50 million for 6%, then the largest ask the show had seen. Ahmed Tarek, Mohamed Farouk and Ahmed El Sewedy made a joint offer, and the two sides agreed on EGP 50 million for 27.5%. Shaaban later told Enterprise that talks with El Sewedy after the show were not completed because they disagreed on the size of the stake.",
-      "ar": "تصمّم سيمبلكس وتصنّع ماكينات تعمل بالتحكم الرقمي بالكمبيوتر (CNC)، منها ماكينات الراوتر والبلازما والليزر الفايبر والتفريز. بدأت الشركة مشروعَ تخرج لمؤسسها أحمد شعبان في جامعة المنيا، وتخدم اليوم أكثر من 4500 عميل في أكثر من 30 دولة في أفريقيا وأوروبا والشرق الأوسط. جمعت 13 مليون دولار في 2025 بقيادة المركز الوطني للتنمية الصناعية السعودي، وافتتحت في يوليو 2026 مصنعها الثاني بمساحة 40 ألف متر مربع في العاشر من رمضان، لترتفع طاقتها إلى 1500 ماكينة سنوياً. وفي شارك تانك طلب شعبان 50 مليون جنيه مقابل 6%، وكان أكبر مبلغ يُطلب في البرنامج حينها. وقدّم أحمد طارق ومحمد فاروق وأحمد السويدي عرضاً مشتركاً، واتفق الطرفان على 50 مليون جنيه مقابل 27.5%. وقال شعبان لاحقاً لموقع Enterprise إن المفاوضات مع السويدي بعد البرنامج لم تكتمل بسبب الخلاف على حجم الحصة."
+      "en": "Simplex designs and manufactures computer-controlled (CNC) machines such as routers, plasma cutters, fiber lasers and milling machines. It began as Ahmed Shaaban's graduation project at Minya University and now serves more than 4,500 customers in over 30 countries across Africa, Europe and the Middle East. On Shark Tank, Shaaban asked for EGP 50 million for 6%, then the largest ask the show had seen. Ahmed Tarek, Mohamed Farouk and Ahmed El Sewedy made a joint offer, and the two sides agreed on EGP 50 million for 27.5%.",
+      "ar": "تصمّم سيمبلكس وتصنّع ماكينات تعمل بالتحكم الرقمي بالكمبيوتر (CNC)، منها ماكينات الراوتر والبلازما والليزر الفايبر والتفريز. بدأت الشركة مشروعَ تخرج لمؤسسها أحمد شعبان في جامعة المنيا، وتخدم اليوم أكثر من 4500 عميل في أكثر من 30 دولة في أفريقيا وأوروبا والشرق الأوسط. وفي شارك تانك طلب شعبان 50 مليون جنيه مقابل 6%، وكان أكبر مبلغ يُطلب في البرنامج حينها. وقدّم أحمد طارق ومحمد فاروق وأحمد السويدي عرضاً مشتركاً، واتفق الطرفان على 50 مليون جنيه مقابل 27.5%."
     },
     "category": "Manufacturing",
     "founders": [
@@ -4300,9 +4325,11 @@
       "https://egyptinnovate.com/en/news/an-egyptian-industrial-success-story-simplex-advances-to-the-africas-business-heroes-grand-finale",
       "https://followict.news/تعرف-على-simplex-التي-حصدت-عرضا-بقيمة-50-مليو/",
       "https://enterpriseam.com/egypt/2024/10/28/local-investor-snaps-up-minority-stake-in-simplex/",
-      "https://www.simplexarabia.com/en/about"
+      "https://www.simplexarabia.com/en/about",
+      "https://www.wamda.com/en/2025/01/simplex-secures-13-million-propel-saudi-expansion",
+      "https://en.sharikatmubasher.com/media-hub/news/21467654/simplex-raises-16mn-in-total-to-boost-cnc-machine-production-in-kingdom?lang=en"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "5V8xd4-2t84",
     "links": {
       "linkedin": "https://www.linkedin.com/company/simplex-cnc/",
@@ -4332,7 +4359,39 @@
           "وصلت لنهائيات أبطال الأعمال في أفريقيا"
         ]
       }
-    }
+    },
+    "updates": [
+      {
+        "date": "2024-10-28",
+        "en": "An Egyptian investor, not named, bought a minority stake in a deal Enterprise put in the eight figures in Egyptian pounds. Ahmed Shaaban said the money would finish a EGP 100 million factory and pay for expansion into Tunisia, Morocco and Algeria. He also said earlier talks to sell Elsewedy Electric a EGP 50 million stake did not go through because the two sides disagreed on its size.",
+        "ar": "اشترى مستثمر مصري لم يُكشف اسمه حصة أقلية في الشركة، في صفقة قال موقع Enterprise إن قيمتها من ثمانية أرقام بالجنيه. وقال أحمد شعبان إن الأموال ستذهب إلى استكمال مصنع تكلفته 100 مليون جنيه وإلى التوسع في تونس والمغرب والجزائر. وأضاف أن مفاوضات سابقة لبيع حصة بقيمة 50 مليون جنيه للسويدي إليكتريك لم تكتمل، لأن الطرفين اختلفا على حجمها.",
+        "source": "https://enterpriseam.com/egypt/2024/10/28/local-investor-snaps-up-minority-stake-in-simplex/"
+      },
+      {
+        "date": "2025-01-30",
+        "en": "Raised $13 million in a round led by Saudi Arabia's National Industrial Development Centre, to build a CNC factory on a 20,000 m² site in Riyadh. Wamda reported that production there was due to start in the first quarter of 2026.",
+        "ar": "جمعت 13 مليون دولار في جولة قادها المركز الوطني للتنمية الصناعية في السعودية، لبناء مصنع لماكينات CNC على أرض مساحتها 20 ألف متر مربع في الرياض. وذكر موقع ومضة أن الإنتاج فيه كان مقررًا أن يبدأ في الربع الأول من 2026.",
+        "source": "https://www.wamda.com/en/2025/01/simplex-secures-13-million-propel-saudi-expansion"
+      },
+      {
+        "date": "2025-02-09",
+        "en": "Sharikat Mubasher put the total raised for the Saudi factory at $16 million. Simplex said about 15% of its machines already went to Saudi Arabia, where it has branches in Riyadh, Jeddah and Dammam, and that it wanted half its revenue there to come from machines made in the Kingdom.",
+        "ar": "قدّر موقع شركات مباشر إجمالي ما جمعته الشركة للمصنع السعودي بـ16 مليون دولار. وقالت سيمبلكس إن نحو 15% من ماكيناتها تذهب بالفعل إلى السعودية، حيث لها فروع في الرياض وجدة والدمام، وإنها تريد أن يأتي نصف إيراداتها هناك من ماكينات تُصنع داخل المملكة.",
+        "source": "https://en.sharikatmubasher.com/media-hub/news/21467654/simplex-raises-16mn-in-total-to-boost-cnc-machine-production-in-kingdom?lang=en"
+      },
+      {
+        "date": "2026-07-28",
+        "en": "Opened its second factory, a 40,000 m² plant in 10th of Ramadan City, and laid the foundation stone for a third. Wamda put the investment in the factories at $50 million. The company reported more than 4,500 clients and exports to 34 countries, and signed agency agreements in Jordan and Kuwait.",
+        "ar": "افتتحت مصنعها الثاني على مساحة 40 ألف متر مربع في مدينة العاشر من رمضان، ووضعت حجر الأساس لمصنع ثالث. وقدّر موقع ومضة الاستثمارات في المصانع بـ50 مليون دولار. وأعلنت الشركة أن عملاءها تجاوزوا 4,500 عميل وأنها تصدّر إلى 34 دولة، ووقّعت اتفاقيات وكالة في الأردن والكويت.",
+        "source": "https://www.wamda.com/index.php/en/2026/07/simplex-inaugurates-second-factory-50-million-investment"
+      },
+      {
+        "date": "2026-08-03",
+        "en": "Ahmed Shaaban told Enterprise that a new funding round was open and that he hoped to close it by the end of the year, after an angel bridge round of about $1.5 million. Capacity had gone from 500 to 1,500 machines a year, and he expects 3,500 once the third plant is built.",
+        "ar": "قال أحمد شعبان لموقع Enterprise إن جولة تمويل جديدة مفتوحة ويأمل إغلاقها قبل نهاية العام، بعد جولة تمويل جسرية من مستثمرين أفراد بنحو 1.5 مليون دولار. وارتفعت الطاقة الإنتاجية من 500 إلى 1,500 ماكينة سنويًا، ويتوقع أن تصل إلى 3,500 بعد بناء المصنع الثالث.",
+        "source": "https://enterpriseam.com/egypt/2026/08/03/simplex-raises-new-funding-round-to-up-cnc-annual-production-capacity-to-3-5k-units/"
+      }
+    ]
   },
   {
     "id": "shelter",
@@ -4832,8 +4891,8 @@
       "ar": "أجري كاش"
     },
     "description": {
-      "en": "AgriCash is an Egyptian agri-fintech platform that gives farmers interest-free, buy-now-pay-later credit for farm and livestock inputs, with limits of up to EGP 3 million and repayment over up to 12 months. It also offers AI-based agronomic advice and crop insurance, and partnered with Alkheir Microfinance on a 0% seasonal financing product for small farmers. Founded in 2024 by Diaa Youssef and Mostafa El-Sehli, it had more than 1,500 active farmers, 60 suppliers and 750+ products by mid-2025, and raised a round led by Alex Angels. On the show, Diaa drew praise from the sharks, though Ahmed Tarek questioned its supply process and its high valuation. Mohamed Farouk and Ahmed Tarek offered EGP 15 million for 40%, and agreed to Diaa's condition that their stake drop to 30%.",
-      "ar": "أجري كاش منصة مصرية للتكنولوجيا المالية الزراعية تمنح المزارعين ائتماناً بدون فوائد بنظام اشترِ الآن وادفع لاحقاً لشراء مستلزمات الزراعة والثروة الحيوانية، بحد يصل إلى 3 ملايين جنيه وفترة سداد تصل إلى 12 شهراً. كما تقدم إرشاداً زراعياً بالذكاء الاصطناعي وتأميناً على المحاصيل، وتعاونت مع شركة الخير للتمويل متناهي الصغر في منتج تمويل موسمي بفائدة صفرية لصغار المزارعين. أسسها ضياء يوسف ومصطفى السهلي عام 2024، وضمت بحلول منتصف 2025 أكثر من 1500 مزارع نشط و60 مورداً وما يزيد على 750 منتجاً، وجمعت جولة تمويل بقيادة Alex Angels. وفي البرنامج نال ضياء إشادة المستثمرين، لكن أحمد طارق شكّك في آلية التوريد والتقييم المرتفع. وقدّم محمد فاروق وأحمد طارق عرضاً بـ15 مليون جنيه مقابل 40%، ووافقا على شرط ضياء بأن تنخفض حصتهما إلى 30%."
+      "en": "AgriCash is an Egyptian agri-fintech platform that gives farmers interest-free, buy-now-pay-later credit for farm and livestock inputs, with limits of up to EGP 3 million and repayment over up to 12 months. It also offers AI-based agronomic advice and crop insurance, and partnered with Alkheir Microfinance on a 0% seasonal financing product for small farmers. Founded in 2024 by Diaa Youssef and Mostafa El-Sehli. On the show, Diaa drew praise from the sharks, though Ahmed Tarek questioned its supply process and its high valuation. Mohamed Farouk and Ahmed Tarek offered EGP 15 million for 40%, and agreed to Diaa's condition that their stake drop to 30%.",
+      "ar": "أجري كاش منصة مصرية للتكنولوجيا المالية الزراعية تمنح المزارعين ائتماناً بدون فوائد بنظام اشترِ الآن وادفع لاحقاً لشراء مستلزمات الزراعة والثروة الحيوانية، بحد يصل إلى 3 ملايين جنيه وفترة سداد تصل إلى 12 شهراً. كما تقدم إرشاداً زراعياً بالذكاء الاصطناعي وتأميناً على المحاصيل، وتعاونت مع شركة الخير للتمويل متناهي الصغر في منتج تمويل موسمي بفائدة صفرية لصغار المزارعين. أسسها ضياء يوسف ومصطفى السهلي عام 2024. وفي البرنامج نال ضياء إشادة المستثمرين، لكن أحمد طارق شكّك في آلية التوريد والتقييم المرتفع. وقدّم محمد فاروق وأحمد طارق عرضاً بـ15 مليون جنيه مقابل 40%، ووافقا على شرط ضياء بأن تنخفض حصتهما إلى 30%."
     },
     "category": "Fintech",
     "founders": [
@@ -4861,9 +4920,10 @@
       "https://dabafinance.com/en/news/egypt-agrifintech-agricash-raises-seed-round",
       "https://egyptinnovate.com/en/news/agricash-continues-its-journey-to-digitize-agricultural-financing",
       "https://www.wamda.com/index.php/2025/06/agricash-raises-seed-round-drive-inclusive-agri-fintech-innovation-egypt",
-      "https://www.youm7.com/story/2023/12/13/%D8%B4%D8%A7%D8%B1%D9%83-%D8%AA%D8%A7%D9%86%D9%83-%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D9%88%D8%B7%D8%A7%D8%B1%D9%82-%D9%8A%D9%82%D8%AF%D9%85%D8%A7%D9%86-%D8%B9%D8%B1%D8%B6%D8%A7-%D8%A8%D9%8015-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87-%D9%85%D9%82%D8%A7%D8%A8%D9%84/6412984"
+      "https://www.youm7.com/story/2023/12/13/%D8%B4%D8%A7%D8%B1%D9%83-%D8%AA%D8%A7%D9%86%D9%83-%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D9%88%D8%B7%D8%A7%D8%B1%D9%82-%D9%8A%D9%82%D8%AF%D9%85%D8%A7%D9%86-%D8%B9%D8%B1%D8%B6%D8%A7-%D8%A8%D9%8015-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87-%D9%85%D9%82%D8%A7%D8%A8%D9%84/6412984",
+      "https://www.wamda.com/2025/06/agricash-raises-seed-round-drive-inclusive-agri-fintech-innovation-egypt"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "YOg83PFa2l0",
     "links": {
       "facebook": "https://www.facebook.com/AgriCashApp/",
@@ -4892,7 +4952,15 @@
           "جولة تمويل بقيادة Alex Angels"
         ]
       }
-    }
+    },
+    "updates": [
+      {
+        "date": "2025-06-27",
+        "en": "Raised an undisclosed round led by Alex Angels, with regional investors joining. Wamda called it a seed round and Sharikat Mubasher called it pre-seed. The company reported more than 1,500 active farmers, 60 suppliers and over 750 products, and set a target of EGP 500 million in business volume by the end of 2025, with livestock financing to follow in 2026.",
+        "ar": "جمعت جولة تمويل لم تُعلن قيمتها بقيادة Alex Angels وبمشاركة مستثمرين من المنطقة. وصفها موقع ومضة بجولة بذرية، ووصفها موقع شركات مباشر بجولة ما قبل البذرة. وأعلنت الشركة أن لديها أكثر من 1,500 مزارع نشط و60 موردًا وما يزيد على 750 منتجًا، وأنها تستهدف حجم أعمال قدره 500 مليون جنيه بنهاية 2025، على أن تبدأ تمويل الثروة الحيوانية في 2026.",
+        "source": "https://www.wamda.com/2025/06/agricash-raises-seed-round-drive-inclusive-agri-fintech-innovation-egypt"
+      }
+    ]
   },
   {
     "id": "creative-wrap",
@@ -5067,8 +5135,8 @@
       "ar": "ذا بوتكاست"
     },
     "description": {
-      "en": "The Potcast Productions is an Egyptian podcast company, founded in 2020 by Islam Adel, that creates original, high-quality audio shows. It has produced around 15 programmes for different audiences, spanning comedy, crime, mental health and news. Its pitch on Shark Tank Egypt sparked fierce competition among the sharks, and Dina Ghabbour invested EGP 6 million for a 20% stake. In 2024 it closed a pre-seed round with Innovative Media Productions, the company behind the show, and investor Ahmed Tarek Khalil, with plans to expand into Saudi Arabia and the UAE.",
-      "ar": "ذا بوتكاست برودكشنز شركة مصرية لإنتاج البودكاست أسسها إسلام عادل عام 2020، وتقدم محتوى صوتياً أصلياً عالي الجودة. وأنتجت نحو 15 برنامجاً لجماهير مختلفة، تتنوع بين الكوميديا والجريمة والصحة النفسية والأخبار. وأشعل عرضها في شارك تانك مصر منافسة شرسة بين المستثمرين، واستثمرت فيها دينا غبور 6 ملايين جنيه مقابل حصة 20%. وفي 2024 أغلقت جولة ما قبل البذرة باستثمار من شركة Innovative Media Productions المنتجة للبرنامج والمستثمر أحمد طارق خليل، مع خطط للتوسع في السعودية والإمارات."
+      "en": "The Potcast Productions is an Egyptian podcast company, founded in 2020 by Islam Adel, that creates original, high-quality audio shows. It has produced around 15 programmes for different audiences, spanning comedy, crime, mental health and news. Its pitch on Shark Tank Egypt sparked fierce competition among the sharks, and Dina Ghabbour invested EGP 6 million for a 20% stake.",
+      "ar": "ذا بوتكاست برودكشنز شركة مصرية لإنتاج البودكاست أسسها إسلام عادل عام 2020، وتقدم محتوى صوتياً أصلياً عالي الجودة. وأنتجت نحو 15 برنامجاً لجماهير مختلفة، تتنوع بين الكوميديا والجريمة والصحة النفسية والأخبار. وأشعل عرضها في شارك تانك مصر منافسة شرسة بين المستثمرين، واستثمرت فيها دينا غبور 6 ملايين جنيه مقابل حصة 20%."
     },
     "category": "Entertainment",
     "founders": [
@@ -5098,7 +5166,7 @@
       "https://dabafinance.com/en/news/the-potcast-productions-secures-follow-up-investment-from-imp",
       "https://launchbaseafrica.com/2024/06/11/egypts-potcast-productions-secures-pre-seed-funding-to-fuel-podcasting-revolution-in-mena"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "5exI8kMJvEo",
     "links": {
       "youtube": "https://www.youtube.com/channel/UCgh7hDxRUy44n2C0fpuweuA"
@@ -5126,7 +5194,21 @@
       "url": "/startups/the-potcast.jpg",
       "credit": "CBC · Youm7",
       "creditUrl": "https://www.youm7.com/6428980"
-    }
+    },
+    "updates": [
+      {
+        "date": "2024-04-18",
+        "en": "Enterprise reported that the company had closed an early funding round through its Season 2 deal, to pay for expansion into Saudi Arabia and the UAE. The final terms were not disclosed.",
+        "ar": "ذكر موقع Enterprise أن الشركة أغلقت جولة تمويل مبكرة عبر صفقتها في الموسم الثاني، لتمويل التوسع في السعودية والإمارات. ولم تُعلن الشروط النهائية.",
+        "source": "https://enterpriseam.com/egypt/2024/04/18/the-potcast-productions-company-secures-financing-round/"
+      },
+      {
+        "date": "2024-06-11",
+        "en": "Closed a pre-seed round with Innovative Media Productions, the company that produces Shark Tank Egypt, and shark Ahmed Tarek Khalil. The amount was not disclosed. The company reported 7 million listens and more than 600,000 viewing hours across its 15 shows.",
+        "ar": "أغلقت جولة ما قبل البذرة باستثمار من Innovative Media Productions، الشركة المنتجة لشارك تانك مصر، ومن المستثمر أحمد طارق خليل، دون إعلان المبلغ. وأعلنت الشركة أن برامجها الخمسة عشر حققت 7 ملايين استماع وأكثر من 600 ألف ساعة مشاهدة.",
+        "source": "https://launchbaseafrica.com/2024/06/11/egypts-potcast-productions-secures-pre-seed-funding-to-fuel-podcasting-revolution-in-mena"
+      }
+    ]
   },
   {
     "id": "gammbaz",
@@ -6578,8 +6660,8 @@
       "ar": "ذا ميكر"
     },
     "description": {
-      "en": "The Maker is a football talent academy founded by former Egypt striker Ahmed Hossam \"Mido\" that scouts young players from every governorate and gives those who qualify full scholarships. It is built on four free pillars: education, physique, mental health and decision-making, and football skills, delivered in a boarding-school-style programme with tutors, therapists and specialist coaches, with the aim of preparing players for European leagues. In 2024 UC Developments signed on as sponsor with plans for a branch in the New Administrative Capital, and OPPO partnered on The Maker OPPO Dream League, a talent search open to 600 aspiring players.",
-      "ar": "ذا ميكر أكاديمية لاكتشاف المواهب الكروية أسسها مهاجم منتخب مصر السابق أحمد حسام ميدو، تبحث عن اللاعبين الصغار في كل محافظات مصر وتمنح المؤهلين منهم منحاً كاملة. تقوم على أربع ركائز مجانية: التعليم، واللياقة البدنية، والصحة النفسية ومهارات اتخاذ القرار، والمهارات الكروية، ضمن برنامج إقامة يشبه المدارس الداخلية يشارك فيه معلمون ومعالجون ومدربون متخصصون، بهدف تأهيل اللاعبين للدوريات الأوروبية. وفي 2024 أصبحت شركة UC Developments راعياً للأكاديمية مع خطة لفرع في العاصمة الإدارية الجديدة، كما تعاونت أوبو معها في دوري ذا ميكر أوبو للأحلام لاكتشاف 600 موهبة."
+      "en": "The Maker is a football talent academy founded by former Egypt striker Ahmed Hossam \"Mido\" that scouts young players from every governorate and gives those who qualify full scholarships. It is built on four free pillars: education, physique, mental health and decision-making, and football skills, delivered in a boarding-school-style programme with tutors, therapists and specialist coaches, with the aim of preparing players for European leagues. OPPO partnered with the academy on The Maker OPPO Dream League, a talent search open to 600 aspiring players.",
+      "ar": "ذا ميكر أكاديمية لاكتشاف المواهب الكروية أسسها مهاجم منتخب مصر السابق أحمد حسام ميدو، تبحث عن اللاعبين الصغار في كل محافظات مصر وتمنح المؤهلين منهم منحاً كاملة. تقوم على أربع ركائز مجانية: التعليم، واللياقة البدنية، والصحة النفسية ومهارات اتخاذ القرار، والمهارات الكروية، ضمن برنامج إقامة يشبه المدارس الداخلية يشارك فيه معلمون ومعالجون ومدربون متخصصون، بهدف تأهيل اللاعبين للدوريات الأوروبية. وتعاونت أوبو مع الأكاديمية في دوري ذا ميكر أوبو للأحلام لاكتشاف 600 موهبة."
     },
     "category": "Sports",
     "founders": [
@@ -6609,7 +6691,7 @@
       "https://www.dailynewsegypt.com/2024/09/15/uc-developments-partners-with-mido-to-sponsor-the-maker-football-academy/",
       "https://oppo.com/eg-en/newsroom/stories/themakeroppodreamleague"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "qoWCky_RYfE",
     "links": {
       "facebook": "https://www.facebook.com/themaker.eg/"
@@ -6636,7 +6718,15 @@
       "url": "/startups/the-maker.jpg",
       "credit": "CBC · Shark Tank Egypt",
       "creditUrl": "https://www.youtube.com/watch?v=qoWCky_RYfE"
-    }
+    },
+    "updates": [
+      {
+        "date": "2024-09-15",
+        "en": "UC Developments signed on to sponsor the academy, with a branch planned at its Suli Golf Residence project in the New Administrative Capital. The value of the sponsorship was not disclosed.",
+        "ar": "وقّعت UC Developments اتفاقًا لرعاية الأكاديمية، مع خطة لفرع في مشروعها Suli Golf Residence بالعاصمة الإدارية الجديدة. ولم تُعلن قيمة الرعاية.",
+        "source": "https://www.dailynewsegypt.com/2024/09/15/uc-developments-partners-with-mido-to-sponsor-the-maker-football-academy/"
+      }
+    ]
   },
   {
     "id": "gelato-on-the-wheel",
@@ -7348,8 +7438,8 @@
       "ar": "دواية"
     },
     "description": {
-      "en": "Duaya is a B2B health-tech marketplace, founded in 2021 by Dr. Ahmed Fazara, that connects more than 500 medical suppliers with over 12,000 pharmacies, clinics, hospitals and labs, helping companies in the sector use technology to fix problems in Egypt's healthcare supply market. It became one of Ayman Abbas's first investments on the show, closing at EGP 12.5 million for 27%. In September 2025 it acquired pharmacy-software provider EXMGO and relaunched it as Duaya Go, giving pharmacies their own branded apps and online stores, and it plans to enter GCC markets in 2026.",
-      "ar": "دواية منصة تكنولوجيا صحية بين الشركات أسسها الدكتور أحمد فزارة عام 2021، تربط أكثر من 500 مورد للمستلزمات الطبية بأكثر من 12 ألف صيدلية وعيادة ومستشفى ومعمل، وتساعد شركات القطاع على تبنّي التكنولوجيا لحل مشكلات سوق الإمداد الصحي في مصر. وكانت من أوائل استثمارات أيمن عباس في البرنامج، بصفقة قيمتها 12.5 مليون جنيه مقابل 27%. وفي سبتمبر 2025 استحوذت على شركة برمجيات الصيدليات EXMGO وأعادت إطلاقها باسم دواية جو لتمنح الصيدليات تطبيقات ومتاجر إلكترونية خاصة بها، وتخطط لدخول أسواق الخليج في 2026."
+      "en": "Duaya is a B2B health-tech marketplace, founded in 2021 by Dr. Ahmed Fazara, that connects more than 500 medical suppliers with over 12,000 pharmacies, clinics, hospitals and labs, helping companies in the sector use technology to fix problems in Egypt's healthcare supply market. It became one of Ayman Abbas's first investments on the show, closing at EGP 12.5 million for 27%.",
+      "ar": "دواية منصة تكنولوجيا صحية بين الشركات أسسها الدكتور أحمد فزارة عام 2021، تربط أكثر من 500 مورد للمستلزمات الطبية بأكثر من 12 ألف صيدلية وعيادة ومستشفى ومعمل، وتساعد شركات القطاع على تبنّي التكنولوجيا لحل مشكلات سوق الإمداد الصحي في مصر. وكانت من أوائل استثمارات أيمن عباس في البرنامج، بصفقة قيمتها 12.5 مليون جنيه مقابل 27%."
     },
     "category": "Health",
     "founders": [
@@ -7377,7 +7467,7 @@
       "https://egyptinnovate.com/en/news/egypts-duaya-acquires-exmgo-to-expand-digital-healthcare-offerings",
       "https://techbuild.africa/duaya-pharmacy-saas-six-figure-exmgo-acquisition/"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "P7mX2IJJqIU",
     "links": {
       "facebook": "https://www.facebook.com/doctor.pharmaco1"
@@ -7403,7 +7493,15 @@
       "url": "/startups/duaya.jpg",
       "credit": "CBC · Shark Tank Egypt",
       "creditUrl": "https://www.youtube.com/watch?v=P7mX2IJJqIU"
-    }
+    },
+    "updates": [
+      {
+        "date": "2025-09-16",
+        "en": "Bought EXMGO, a maker of software for pharmacies, in a deal Wamda described as six figures, and relaunched it as Duaya Go, which gives pharmacies their own branded apps and online stores. Duaya said it was aiming for 25,000 clients by the end of the year and planned to enter Gulf markets in 2026.",
+        "ar": "استحوذت على EXMGO، وهي شركة برمجيات للصيدليات، في صفقة وصفها موقع ومضة بأنها من ستة أرقام، وأعادت إطلاقها باسم «دواية جو» لتمنح الصيدليات تطبيقات ومتاجر إلكترونية تحمل أسماءها. وقالت دواية إنها تستهدف 25 ألف عميل بنهاية العام، وتخطط لدخول أسواق الخليج في 2026.",
+        "source": "https://www.wamda.com/en/2025/09/duaya-acquires-exmgo-figure-deal-relaunches-duaya"
+      }
+    ]
   },
   {
     "id": "curlit",
@@ -8969,8 +9067,8 @@
       "ar": "رينايل"
     },
     "description": {
-      "en": "ReNile is an agritech company offering end-to-end smart-farming systems that use IoT sensors to monitor water, air and soil quality around the clock, send instant alerts about problems and suggest fixes, with remote control and data analytics. Its clients span greenhouses, hydroponics, aquaponics, fish and poultry farms and traditional farms. Founder Hazem El Tawab asked for EGP 15 million for 10% but left without a deal; in 2025 ReNile raised $450,000 and announced plans for a Saudi subsidiary.",
-      "ar": "رينايل شركة تكنولوجيا زراعية تقدم أنظمة زراعة ذكية متكاملة تعتمد على حساسات إنترنت الأشياء لمراقبة جودة المياه والهواء والتربة على مدار الساعة، وترسل تنبيهات فورية بأي مشكلة وتقترح حلولها، مع تحكم عن بُعد وتحليل للبيانات. ويشمل عملاؤها الصوب والزراعة المائية ومزارع الأسماك والدواجن والمزارع التقليدية. طلب مؤسسها حازم الطواب 15 مليون جنيه مقابل 10% وخرج دون صفقة، ثم جمعت الشركة 450 ألف دولار عام 2025 وأعلنت خطة لتأسيس شركة تابعة في السعودية."
+      "en": "ReNile is an agritech company offering end-to-end smart-farming systems that use IoT sensors to monitor water, air and soil quality around the clock, send instant alerts about problems and suggest fixes, with remote control and data analytics. Its clients span greenhouses, hydroponics, aquaponics, fish and poultry farms and traditional farms. Founder Hazem El Tawab asked for EGP 15 million for 10% but left without a deal.",
+      "ar": "رينايل شركة تكنولوجيا زراعية تقدم أنظمة زراعة ذكية متكاملة تعتمد على حساسات إنترنت الأشياء لمراقبة جودة المياه والهواء والتربة على مدار الساعة، وترسل تنبيهات فورية بأي مشكلة وتقترح حلولها، مع تحكم عن بُعد وتحليل للبيانات. ويشمل عملاؤها الصوب والزراعة المائية ومزارع الأسماك والدواجن والمزارع التقليدية. طلب مؤسسها حازم الطواب 15 مليون جنيه مقابل 10% وخرج دون صفقة."
     },
     "category": "Agriculture",
     "founders": [
@@ -9004,7 +9102,7 @@
       "https://sharktank-egypt.com/en/deals/services",
       "https://renile.net/"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "links": {
       "linkedin": "https://www.linkedin.com/company/renileeg",
       "facebook": "https://www.facebook.com/ReNileEg/",
@@ -9032,7 +9130,15 @@
         ]
       }
     },
-    "video": "wtip1-fxApA"
+    "video": "wtip1-fxApA",
+    "updates": [
+      {
+        "date": "2025-01-02",
+        "en": "Raised $450,000, a few weeks after the episode aired. Wamda reported that a $150,000 commitment the company had before the show grew to $450,000 afterwards. ReNile said it would set up a Saudi subsidiary to manufacture its systems, had signed a strategic partnership in Kuwait, and was aiming for EGP 40 million in contracts in the first quarter of 2025.",
+        "ar": "جمعت 450 ألف دولار بعد أسابيع من عرض الحلقة. وذكر موقع ومضة أن التزامًا بـ150 ألف دولار حصلت عليه الشركة قبل البرنامج ارتفع إلى 450 ألفًا بعده. وأعلنت رينايل أنها ستؤسس شركة تابعة في السعودية لتصنيع أنظمتها، وأنها وقّعت شراكة استراتيجية في الكويت، وتستهدف عقودًا بقيمة 40 مليون جنيه في الربع الأول من 2025.",
+        "source": "https://www.wamda.com/2025/01/egypt-renile-secures-450000-investment"
+      }
+    ]
   },
   {
     "id": "pavo",
@@ -16431,18 +16537,27 @@
       "https://thepropertystats.com/%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%83-%D8%A3%D9%8A%D9%85%D9%86-%D8%B9%D8%A8%D8%A7%D8%B3-%D9%8A%D9%82%D8%AA%D9%86%D8%B5-10-%D9%85%D9%86-%D8%B9%D9%82%D8%A7%D8%B1-%D8%A5%D9%83%D8%B2%D8%AA/",
       "https://aqarexit.com/",
       "https://play.google.com/store/apps/details?id=com.aqarexit.app",
-      "https://www.facebook.com/photo.php?fbid=1089498903845220"
+      "https://www.facebook.com/photo.php?fbid=1089498903845220",
+      "https://www.wamda.com/2026/10/egyptian-proptech-aqar-exit-attracts-investment-2-million-valuation"
     ],
-    "checked": "2026-10-19",
+    "checked": "2026-12-03",
     "pitch": {
-      "en": "In Season 5, Episode 2, Mahmoud Ammar asked for EGP 10 million for 5%, implying a EGP 200 million valuation. A post-air report says Ayman Abbas agreed to EGP 10 million for 10%, split into EGP 7 million in 2026 and EGP 3 million in 2027. That implies a EGP 100 million valuation on the reported terms. The report describes an on-air agreement; completion of the investment has not been independently confirmed.",
-      "ar": "في الحلقة الثانية من الموسم الخامس، طلب محمود عمار 10 ملايين جنيه مقابل 5%، بما يعني تقييمًا قدره 200 مليون جنيه. وذكر تقرير نُشر بعد الحلقة أن أيمن عباس وافق على استثمار 10 ملايين جنيه مقابل 10%، تُدفع منها 7 ملايين في 2026 و3 ملايين في 2027. ويعني ذلك تقييمًا قدره 100 مليون جنيه وفق الشروط المذكورة. التقرير يصف اتفاقًا على الهواء؛ ولم يُؤكد إتمام الاستثمار بعد العرض من مصدر مستقل."
+      "en": "In Season 5, Episode 2, Mahmoud Ammar asked for EGP 10 million for 5%, implying a EGP 200 million valuation. A post-air report says Ayman Abbas agreed to EGP 10 million for 10%, split into EGP 7 million in 2026 and EGP 3 million in 2027. That implies a EGP 100 million valuation on the reported terms. In October 2026 Wamda reported that the investment had gone ahead on those headline terms.",
+      "ar": "في الحلقة الثانية من الموسم الخامس، طلب محمود عمار 10 ملايين جنيه مقابل 5%، بما يعني تقييمًا قدره 200 مليون جنيه. وذكر تقرير نُشر بعد الحلقة أن أيمن عباس وافق على استثمار 10 ملايين جنيه مقابل 10%، تُدفع منها 7 ملايين في 2026 و3 ملايين في 2027. ويعني ذلك تقييمًا قدره 100 مليون جنيه وفق الشروط المذكورة. وفي أكتوبر 2026 ذكر موقع ومضة أن الاستثمار تم بهذه الشروط الأساسية."
     },
     "links": {
       "whatsapp": "https://wa.me/201018595959",
       "googlePlay": "https://play.google.com/store/apps/details?id=com.aqarexit.app",
       "appStore": "https://apps.apple.com/eg/app/id6799608948"
-    }
+    },
+    "updates": [
+      {
+        "date": "2026-10-19",
+        "en": "Wamda reported the investment from Ayman Abbas: EGP 10 million, about $200,000, for 10%, which values Aqar Exit at EGP 100 million after the money. The same report says the company plans to raise about $5 million in 2027.",
+        "ar": "نشر موقع ومضة خبر استثمار أيمن عباس في الشركة: 10 ملايين جنيه، أي نحو 200 ألف دولار، مقابل 10%، بما يقيّم عقار إكزت بـ100 مليون جنيه بعد الاستثمار. وبحسب التقرير نفسه، تخطط الشركة لجمع نحو 5 ملايين دولار في 2027.",
+        "source": "https://www.wamda.com/2026/10/egyptian-proptech-aqar-exit-attracts-investment-2-million-valuation"
+      }
+    ]
   },
   {
     "id": "solar-sector",
