@@ -22,7 +22,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'TVEpisode', '@id': 
   partOfSeason: seasonRef(n), partOfSeries: { '@id': ID.series }, actor: (seasons.find((x) => x.season === n)?.sharks ?? []).map(sharkRef), mentions: items.map(startupRef) };
 const other = episodes.filter(([k]) => k === n).map(([, x]) => ({ href: `${base}${pre(lang)}/season/${n}/episode/${x}/`, label: lang === 'ar' ? `الحلقة ${num(x, lang)}` : `Episode ${x}` })).filter((l) => !l.href.endsWith(`/episode/${e}/`));
 ---
-<Base lang={lang} title={title} description={intro} card={listCard(title, intro, items, lang, ep)} jsonld={jsonld} altPath={`${pre(lang === 'ar' ? 'en' : 'ar')}/season/${n}/episode/${e}/`}>
+<Base noindex lang={lang} title={title} description={intro} card={listCard(title, intro, items, lang, ep)} jsonld={jsonld} altPath={`${pre(lang === 'ar' ? 'en' : 'ar')}/season/${n}/episode/${e}/`}>
   <Listing lang={lang} title={title} intro={intro} items={items}>
     {!scheduled && <section class="pitch-results" aria-labelledby="results-title">
       <h2 id="results-title">{ar ? 'طلبات الاستثمار ونتائج العروض' : 'Investment asks and pitch results'}</h2>

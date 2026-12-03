@@ -105,18 +105,8 @@ export const sharkFaq = (p: Shark, lang: Lang): QA[] => {
   return qa.filter(Boolean) as QA[];
 };
 
-export const startupFaq = (x: Startup, lang: Lang): QA[] => {
-  const n = x.name[lang], scheduled = scheduledAppearance(x);
-  const same = x.category ? startups.filter((y) => y.category === x.category).length - 1 : 0;
-  const seasonInfo = seasons.find((s) => s.season === x.season);
-  const qa: (QA | false)[] = [
-    !scheduled && !!seasonInfo && { q: L(lang, `Which sharks did ${n} pitch to?`, `أمام أي مستثمرين عرضت ${n} مشروعها؟`),
-      a: L(lang, `The ${seasonLabel(x.season, lang)} panel: ${list(seasonInfo.sharks.map((k) => sharkName(k, lang)), lang)}.`, `لجنة ${seasonLabel(x.season, lang)}: ${list(seasonInfo.sharks.map((k) => sharkName(k, lang)), lang)}.`) },
-    !!x.category && { q: L(lang, `What sector is ${n} in?`, `في أي قطاع تعمل ${n}؟`),
-      a: L(lang, `${category(x.category, lang)}. ${same} other ${category(x.category, lang)} startup${same === 1 ? '' : 's'} in this directory.`, `${category(x.category, lang)}. ${same ? `يضم الدليل ${nAr(same, 'شركة', 'شركتين', 'شركات')} أخرى من القطاع نفسه.` : ''}`), href: `category/${x.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/` },
-  ];
-  return qa.filter(Boolean) as QA[];
-};
+/** No per-startup FAQ: the only questions it could answer (season panel, sector) repeat the season page and the facts table. */
+export const startupFaq = (_x: Startup, _lang: Lang): QA[] => [];
 
 // ---------- How one pitch compares with the rest of the data ----------
 const askValuation = (x: Startup) => valuation(x.ask?.amountEGP, x.ask?.equityPct);
@@ -179,24 +169,17 @@ export const seasonFaq = (n: number, lang: Lang): QA[] => {
   const xs = startups.filter((x) => x.season === n), st = stats(xs), info = seasons.find((s) => s.season === n);
   const label = seasonLabel(n, lang), big = biggest(xs);
   const sectors = count(xs.map((x) => x.category).filter(Boolean) as string[]);
-  const eps = episodes.filter(([k]) => k === n).map(([, e]) => e);
-  const noDeal = xs.filter((x) => x.deal?.made === false);
   const topV = byDealValuation(xs)[0];
   const qa: (QA | false)[] = [
     !!info && { q: L(lang, `When did ${ST.en} ${label} air?`, `متى عُرض ${label} من ${ST.ar}؟`),
       a: L(lang, `${label} aired in ${info.year} on ${info.channel}.`, `عُرض ${label} في ${info.year} على ${info.channel.replace('special episodes', 'حلقات خاصة')}.`) },
     !!info && { q: L(lang, `Who are the sharks in ${ST.en} ${label}?`, `من هم المستثمرون في ${label} من ${ST.ar}؟`), a: list(info.sharks.map((k) => sharkName(k, lang)), lang) + '.' },
-    { q: L(lang, `How many startups are listed for ${ST.en} ${label}?`, `كم شركة ناشئة في دليل ${label} من ${ST.ar}؟`),
-      a: L(lang, `${st.count} startups are listed for ${label}.`, `يضم الدليل ${nAr(st.count, 'شركة', 'شركتين', 'شركات')} من ${label}.`) },
     { q: L(lang, `How many deals were made in ${ST.en} ${label}?`, `كم صفقة أُبرمت في ${label} من ${ST.ar}؟`),
       a: L(lang, `${st.deals} recorded deals${st.invested ? `, worth ${money(st.invested, lang)} in disclosed investment` : ''}. ${NOTE.en}`, `${dealsAr(st.deals)} مسجلة${st.invested ? ` بقيمة استثمارات معلنة ${money(st.invested, lang)}` : ''}. ${NOTE.ar}`) },
     big && { q: L(lang, `What was the biggest deal in ${ST.en} ${label}?`, `ما أكبر صفقة في ${label} من ${ST.ar}؟`),
-      a: L(lang, `${big.name.en}, with ${list((big.deal!.sharks ?? []).map((k) => sharkName(k, lang)), lang)}: ${terms(big.deal!.amountEGP, big.deal!.equityPct, lang)}.`, `${big.name.ar} مع ${list((big.deal!.sharks ?? []).map((k) => sharkName(k, lang)), lang)}: ${terms(big.deal!.amountEGP, big.deal!.equityPct, lang)}.`), href: `${big.id}/` },
+      a: L(lang, `${big.name.en}${big.deal!.sharks?.length ? `, with ${list(big.deal!.sharks.map((k) => sharkName(k, lang)), lang)}` : ''}: ${terms(big.deal!.amountEGP, big.deal!.equityPct, lang)}.`, `${big.name.ar}${big.deal!.sharks?.length ? ` مع ${list(big.deal!.sharks.map((k) => sharkName(k, lang)), lang)}` : ''}: ${terms(big.deal!.amountEGP, big.deal!.equityPct, lang)}.`), href: `${big.id}/` },
     st.topSharks.length > 0 && { q: L(lang, `Which shark made the most deals in ${label}?`, `أي مستثمر أبرم أكثر الصفقات في ${label}؟`),
       a: list(st.topSharks.slice(0, 3).map(([k, c]) => `${sharkName(k, lang)} (${num(c, lang)})`), lang) + '.' },
-    eps.length > 0 && { q: L(lang, `How many episodes are in ${ST.en} ${label}?`, `كم حلقة في ${label} من ${ST.ar}؟`),
-      a: L(lang, `This directory covers ${eps.length} episodes of ${label} (episodes ${eps.join(', ')}).`, `يغطي الدليل ${num(eps.length, lang)} حلقة من ${label} (الحلقات ${eps.map((e) => num(e, lang)).join('، ')}).`), href: `season/${n}/episode/${eps[0]}/` },
-    noDeal.length > 0 && { q: L(lang, `Which startups got no deal in ${label}?`, `ما الشركات التي لم تحصل على صفقة في ${label}؟`), a: list(noDeal.map((x) => x.name[lang]), lang) + '.' },
     topV && { q: L(lang, `Which startup got the highest valuation in ${label}?`, `أي شركة حصلت على أعلى تقييم في ${label}؟`),
       a: L(lang, `${topV.name.en}, valued at ${money(valuation(topV.deal!.amountEGP, topV.deal!.equityPct), lang)} in the final deal.`, `${topV.name.ar}، بتقييم ${money(valuation(topV.deal!.amountEGP, topV.deal!.equityPct), lang)} في الصفقة النهائية.`), href: `${topV.id}/` },
     sectors.length > 0 && { q: L(lang, `What kinds of startups are listed for ${label}?`, `ما قطاعات الشركات المسجلة في ${label}؟`),
@@ -207,20 +190,15 @@ export const seasonFaq = (n: number, lang: Lang): QA[] => {
 
 export const categoryFaq = (c: string, lang: Lang): QA[] => {
   const xs = startups.filter((x) => x.category === c), st = stats(xs), cat = category(c, lang), big = biggest(xs);
-  const won = xs.filter((x) => x.deal?.made), lost = xs.filter((x) => x.deal?.made === false);
   const bySeason = count(xs.map((x) => x.season));
   const asks = xs.map((x) => x.ask?.amountEGP).filter((v): v is number => v != null), med = median(asks);
   const qa: (QA | false)[] = [
-    { q: L(lang, `Which ${cat} startups are listed for ${ST.en}?`, `ما شركات قطاع ${cat} في دليل ${ST.ar}؟`),
-      a: L(lang, `${xs.length}: ${list(xs.map((x) => x.name.en), lang)}.`, `${nAr(xs.length, 'شركة', 'شركتان', 'شركات')}: ${list(xs.map((x) => x.name.ar), lang)}.`) },
     { q: L(lang, `How many ${cat} startups got a deal on ${ST.en}?`, `كم شركة في قطاع ${cat} حصلت على صفقة في ${ST.ar}؟`),
       a: L(lang, `${st.deals} of ${st.count}${st.invested ? `, with ${money(st.invested, lang)} in disclosed investment` : ''}. ${NOTE.en}`, `${num(st.deals, lang)} من ${num(st.count, lang)}${st.invested ? `، باستثمارات معلنة ${money(st.invested, lang)}` : ''}. ${NOTE.ar}`) },
     st.topSharks.length > 0 && { q: L(lang, `Which sharks invest in ${cat} on ${ST.en}?`, `من المستثمرون في قطاع ${cat} في ${ST.ar}؟`),
       a: list(st.topSharks.map(([k, n]) => `${sharkName(k, lang)} (${num(n, lang)})`), lang) + '.' },
     big && { q: L(lang, `What is the biggest ${cat} deal on ${ST.en}?`, `ما أكبر صفقة في قطاع ${cat} في ${ST.ar}؟`),
       a: `${dealLine(big, lang)}.`, href: `${big.id}/` },
-    won.length > 0 && { q: L(lang, `Which ${cat} startups got a deal on ${ST.en}?`, `ما شركات قطاع ${cat} التي حصلت على صفقة في ${ST.ar}؟`), a: list(won.map((x) => dealLine(x, lang)), lang) + '.' },
-    lost.length > 0 && { q: L(lang, `Which ${cat} startups left without a deal?`, `ما شركات قطاع ${cat} التي خرجت بدون صفقة؟`), a: list(lost.map((x) => x.name[lang]), lang) + '.' },
     bySeason.length > 1 && { q: L(lang, `Which season had the most ${cat} startups?`, `أي موسم شهد أكبر عدد من شركات قطاع ${cat}؟`),
       a: list(bySeason.slice(0, 3).map(([k, c]) => `${seasonLabel(k, lang)} (${num(c, lang)})`), lang) + '.', href: `season/${bySeason[0][0]}/` },
     med != null && { q: L(lang, `How much do ${cat} startups ask for on ${ST.en}?`, `كم تطلب شركات قطاع ${cat} في ${ST.ar} عادةً؟`),
@@ -296,7 +274,7 @@ const totalOf = (xs: Startup[]) => xs.reduce((a, x) => a + (x.deal?.amountEGP ??
 const avgEq = (xs: Startup[]) => { const e = xs.map((x) => x.deal?.equityPct).filter((v): v is number => v != null); return e.length ? Math.round(e.reduce((a, b) => a + b, 0) / e.length) : null; };
 
 export const episodeFaq = (n: number, e: number, lang: Lang): QA[] => {
-  const xs = episodeItems(n, e), st = stats(xs), info = seasons.find((s) => s.season === n);
+  const xs = episodeItems(n, e), st = stats(xs);
   const scheduled = xs.length ? scheduledAppearance(xs[0]) : undefined;
   if (scheduled) return [
     { q: L(lang, 'Which startups are announced for this episode?', 'ما الشركات المُعلنة لهذه الحلقة؟'), a: list(xs.map((x) => x.name[lang]), lang) + '.' },
@@ -308,14 +286,10 @@ export const episodeFaq = (n: number, e: number, lang: Lang): QA[] => {
   const qa: (QA | false)[] = [
     { q: L(lang, `Which startups appeared in ${ST.en} ${label}?`, `ما الشركات التي ظهرت في ${ST.ar} ${label}؟`), a: list(xs.map((x) => `${x.name[lang]}${x.category ? ` (${category(x.category, lang)})` : ''}`), lang) + '.' },
     { q: L(lang, `What deals were made in ${ST.en} ${label}?`, `ما الصفقات التي أُبرمت في ${ST.ar} ${label}؟`),
-      a: won.length ? list(won.map((x) => `${x.name[lang]}${L(lang, ' with ', ' مع ')}${list((x.deal!.sharks ?? []).map((k) => sharkName(k, lang)), lang)}${terms(x.deal!.amountEGP, x.deal!.equityPct, lang) ? ` (${terms(x.deal!.amountEGP, x.deal!.equityPct, lang)})` : ''}`), lang) + '.'
+      a: won.length ? list(won.map((x) => `${x.name[lang]}${x.deal!.sharks?.length ? `${L(lang, ' with ', ' مع ')}${list(x.deal!.sharks.map((k) => sharkName(k, lang)), lang)}` : ''}${terms(x.deal!.amountEGP, x.deal!.equityPct, lang) ? ` (${terms(x.deal!.amountEGP, x.deal!.equityPct, lang)})` : ''}`), lang) + '.'
         : L(lang, `No deals are recorded for this episode.`, `لا توجد صفقات مسجلة في هذه الحلقة.`) },
     st.invested > 0 && { q: L(lang, `How much did the sharks invest in ${label}?`, `كم استثمر المستثمرون في ${label}؟`), a: L(lang, `${money(st.invested, lang)} in disclosed deals.`, `${money(st.invested, lang)} في صفقات معلنة القيمة.`) },
-    !!info && { q: L(lang, `Who were the sharks in ${ST.en} ${label}?`, `من هم المستثمرون في ${ST.ar} ${label}؟`),
-      a: L(lang, `The ${seasonLabel(n, lang)} panel: ${list(info.sharks.map((k) => sharkName(k, lang)), lang)}.`, `لجنة ${seasonLabel(n, lang)}: ${list(info.sharks.map((k) => sharkName(k, lang)), lang)}.`) },
     asks.length > 0 && { q: L(lang, `What was the biggest ask in ${label}?`, `ما أكبر طلب تمويل في ${label}؟`), a: `${asks[0].name[lang]}: ${terms(asks[0].ask!.amountEGP, asks[0].ask!.equityPct, lang)}.`, href: `${asks[0].id}/` },
-    { q: L(lang, `Where can I watch ${ST.en} ${label}?`, `أين أشاهد ${ST.ar} ${label}؟`),
-      a: L(lang, `On CBC and WATCH IT.${xs.some((x) => x.video) ? ` Pitches from this episode are also on YouTube, linked from each startup page.` : ''}`, `على CBC وWATCH IT.${xs.some((x) => x.video) ? ' وعروض هذه الحلقة متاحة أيضاً على يوتيوب وروابطها في صفحة كل شركة.' : ''}`) },
   ];
   return qa.filter(Boolean) as QA[];
 };
