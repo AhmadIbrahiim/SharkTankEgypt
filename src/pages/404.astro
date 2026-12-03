@@ -1,0 +1,47 @@
+---
+// GitHub Pages serves this for every missing address. Arabic is the site's default, so the page is Arabic with an English twin below.
+import Base from '../layouts/Base.astro';
+import { t } from '../config';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = (lang: 'ar' | 'en') => {
+  const p = lang === 'ar' ? '' : '/en';
+  const s = t[lang];
+  return [[`${base}${p}/`, s.home], [`${base}${p}/deals/`, s.navDeals], [`${base}${p}/sharks/`, s.navSharks], [`${base}${p}/founders/`, s.navFounders], [`${base}${p}/faq/`, s.navFaq]];
+};
+---
+<Base notFound lang="ar" title="الصفحة غير موجودة" description="لم نجد هذه الصفحة في دليل شارك تانك مصر." altPath="/en/">
+  <article class="container nf">
+    <section>
+      <h1>الصفحة غير موجودة</h1>
+      <p>ربما تغيّر الرابط أو حُذفت الصفحة. ابحث عن الشركة أو المستثمر بالاسم:</p>
+      <form action={`${base}/`} method="get" role="search">
+        <label for="q-ar">ابحث في الدليل</label>
+        <input id="q-ar" name="q" type="search" placeholder="مثال: أيمن عباس" />
+        <button type="submit">ابحث</button>
+      </form>
+      <ul>{links('ar').map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </section>
+    <section lang="en" dir="ltr">
+      <h2>Page not found</h2>
+      <p>The link may have changed, or the page was removed. Search the directory by startup or shark name:</p>
+      <form action={`${base}/en/`} method="get" role="search">
+        <label for="q-en">Search the directory</label>
+        <input id="q-en" name="q" type="search" placeholder="e.g. Ayman Abbas" />
+        <button type="submit">Search</button>
+      </form>
+      <ul>{links('en').map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .nf { display: grid; gap: 40px; padding-block: 48px; max-width: 70ch; }
+  .nf h1 { margin: 0 0 8px; }
+  .nf h2 { margin: 0 0 8px; }
+  .nf form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
+  .nf label { flex-basis: 100%; font-size: .9rem; color: var(--ink-2); }
+  .nf input { flex: 1 1 200px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+  .nf button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--ink); color: var(--on-dark); font: inherit; cursor: pointer; }
+  .nf ul { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; list-style: none; }
+</style>

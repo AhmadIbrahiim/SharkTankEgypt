@@ -16,7 +16,7 @@ export const ID = {
 /** Absolute URL for a site path ("/people/x.jpg") or a full URL. */
 export const absUrl = (u: string) => (u.startsWith('http') ? u : new URL(u.replace(/^\//, ''), ROOT).href);
 
-export const sharkRef = (key: string) => ({ '@type': 'Person', '@id': ID.shark(sharkByKey.get(key)?.id ?? founderId(key)), name: key });
+export const sharkRef = (key: string) => ({ '@type': 'Person', '@id': ID.shark(sharkByKey.get(key)?.id ?? founderId(key)), name: sharkByKey.get(key)?.name.en ?? key });
 export const founderRef = (name: string) => ({ '@type': 'Person', '@id': ID.founder(founderId(name)), name });
 export const startupRef = (x: Startup) => ({ '@type': 'Organization', '@id': ID.startup(x.id), name: x.name.en });
 const LICENSE = `${ROOT}en/image-usage/`;
@@ -40,6 +40,7 @@ export const siteNodes = () => [
     alternateName: [t.en.brandName, t.ar.title, t.ar.brandName, 'دليل شارك تانك مصر', new URL(ROOT).hostname],
     inLanguage: ['ar', 'en'], publisher: { '@id': ID.org } },
   { '@type': 'TVSeries', '@id': ID.series, name: 'Shark Tank Egypt', alternateName: 'شارك تانك مصر', inLanguage: 'ar', countryOfOrigin: { '@type': 'Country', name: 'Egypt' },
+    sameAs: ['https://www.imdb.com/title/tt27044979/', 'https://www.thetvdb.com/series/shark-tank-egypt'],
     numberOfSeasons: seasons.filter((s) => s.season > 0).length, containsSeason: seasons.map((s) => seasonRef(s.season)),
     actor: [...new Set(seasons.flatMap((s) => s.sharks))].map(sharkRef) },
 ];
