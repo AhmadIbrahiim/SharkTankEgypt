@@ -1050,7 +1050,8 @@
       "https://www.linkedin.com/company/masroofi22/",
       "https://play.google.com/store/apps/details?id=com.puzzle.masroofi",
       "https://sharktank-egypt.com/en/deals/fintech",
-      "https://www.youtube.com/watch?v=6ZCqzJ_IPEI"
+      "https://www.youtube.com/watch?v=6ZCqzJ_IPEI",
+      "https://www.wamda.com/2023/07/egypt-masroofi-raises-1-5-million"
     ],
     "checked": "2026-12-03",
     "about": {
@@ -1121,7 +1122,15 @@
       "url": "/startups/masroufi.jpg",
       "credit": "CBC · Youm7",
       "creditUrl": "https://www.youm7.com/6056713"
-    }
+    },
+    "updates": [
+      {
+        "date": "2023-07",
+        "en": "Masroofi closed a $1.5 million round from undisclosed investors, Wamda reported, after its founders turned down the EGP 16 million offer on the show.",
+        "ar": "أغلقت مصروفي جولة تمويلية بقيمة 1.5 مليون دولار من مستثمرين لم يُكشف عنهم، بحسب ومضة، بعد أن رفض مؤسساها عرض الـ16 مليون جنيه في البرنامج.",
+        "source": "https://www.wamda.com/2023/07/egypt-masroofi-raises-1-5-million"
+      }
+    ]
   },
   {
     "id": "agrcology",
@@ -2440,9 +2449,10 @@
       "https://www.youtube.com/watch?v=9s4HAK7_Taw",
       "https://exoskeletonreport.com/2023/03/exoskeleton-startup-cosmos-bionics-strikes-a-deal-on-shark-tank-egypt/",
       "https://exoskeletonreport.com/tag/cosmos-bionics",
-      "https://www.cosmos-bionics.com/"
+      "https://www.cosmos-bionics.com/",
+      "https://businessmonthlyeg.com/how-shark-tank-is-reshaping-egypts-startup-ecosystem-and-global-reach/"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "9s4HAK7_Taw",
     "links": {
       "facebook": "https://www.facebook.com/CosmosBionics/",
@@ -2472,7 +2482,15 @@
           "تناولها موقع Exoskeleton Report"
         ]
       }
-    }
+    },
+    "updates": [
+      {
+        "date": "2026-04",
+        "en": "Business Monthly reported that the deal agreed on air with Ayman Abbas did not go ahead. CTO Mina Ashraf told the magazine the team needed a partner for patents and medical approvals more than it needed the money.",
+        "ar": "ذكرت مجلة بيزنس مانثلي أن الصفقة التي اتُّفق عليها على الهواء مع أيمن عباس لم تكتمل، وقال المدير التقني مينا أشرف إن الفريق كان يحتاج إلى شريك في براءات الاختراع والاعتمادات الطبية أكثر من حاجته إلى المال.",
+        "source": "https://businessmonthlyeg.com/how-shark-tank-is-reshaping-egypts-startup-ecosystem-and-global-reach/"
+      }
+    ]
   },
   {
     "id": "peacock-designs",
@@ -2571,9 +2589,10 @@
       "https://www.wamda.com/en/2021/11/edventures-invests-200000-career-180-platform",
       "https://www.wamda.com/en/2025/05/career-180-launches-saudi-operations-backed-vms-partnership-fresh-funding",
       "https://career-180.com/ar/qualifying/experts/mohamed-akmal",
-      "https://www.dostor.org/4328887"
+      "https://www.dostor.org/4328887",
+      "https://www.wamda.com/2025/05/career-180-launches-saudi-operations-backed-vms-partnership-fresh-funding"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "vn7Zh6mJjyo",
     "links": {
       "linkedin": "https://www.linkedin.com/company/career-180/",
@@ -2595,7 +2614,15 @@
           "توسعت إلى السعودية في 2025 بتمويل من Den VC"
         ]
       }
-    }
+    },
+    "updates": [
+      {
+        "date": "2025-05",
+        "en": "Career 180 started operating in Saudi Arabia through a partnership with VMS and took a six-figure investment from the US firm Den VC, according to Wamda.",
+        "ar": "بدأت كارير 180 العمل في السعودية بشراكة مع VMS، وحصلت على استثمار من ست خانات من شركة Den VC الأمريكية، بحسب ومضة.",
+        "source": "https://www.wamda.com/2025/05/career-180-launches-saudi-operations-backed-vms-partnership-fresh-funding"
+      }
+    ]
   },
   {
     "id": "kids-kit",
@@ -3319,7 +3346,8 @@
       "https://www.cbinsights.com/company/schoolz-1",
       "https://www.elwatannews.com/news/details/6481720",
       "https://sharktank-egypt.com/en/deals/apps",
-      "https://www.youtube.com/watch?v=v8vebnfR98o"
+      "https://www.youtube.com/watch?v=v8vebnfR98o",
+      "https://www.wamda.com/2024/12/edventures-commits-figure-investment-schoolz-ibn-sina"
     ],
     "checked": "2026-12-03",
     "links": {
@@ -3354,7 +3382,15 @@
     "pitch": {
       "en": "In Season 1, Episode 11, CEO Hosny Ahmed asked for EGP 15 million for 10%. He showed how a parent enters the school, the pick-up and drop-off times and the home location, and sees the monthly cost of a bus or a private car, depending on how many pupils from the same area go to the same school. The app sends a message 15 minutes before the bus arrives and again on pick-up, lets parents follow the route and the bus's speed, and shows the driver's and supervisor's papers, including licences, criminal-record checks and drug tests. He said the company targets about 2 million private- and international-school pupils whose families spend EGP 16 billion a year getting them to school. No public source confirms the outcome yet.",
       "ar": "في الحلقة 11 من الموسم الأول، طلب الرئيس التنفيذي حسني أحمد 15 مليون جنيه مقابل 10%. وشرح كيف يُدخل ولي الأمر المدرسة ومواعيد الذهاب والعودة وموقع البيت، فتظهر له التكلفة الشهرية للباص أو السيارة الملاكي بحسب عدد التلاميذ من المنطقة نفسها في المدرسة نفسها. ويرسل التطبيق رسالة قبل وصول الباص بـ15 دقيقة وأخرى عند ركوب الطفل، ويتيح متابعة خط السير وسرعة الباص، ويعرض أوراق السائق والمشرفة ومنها الرخص والفيش والتشبيه وتحليل المخدرات. وقال إن الشركة تستهدف نحو مليوني تلميذ في المدارس الخاصة والدولية تنفق أسرهم 16 مليار جنيه سنويًا على توصيلهم. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
-    }
+    },
+    "updates": [
+      {
+        "date": "2024-12",
+        "en": "EdVentures, the investment arm of Nahdet Misr, committed a six-figure investment to Schoolz through its EdTech Ventures Studio programme, Wamda reported.",
+        "ar": "التزمت إدفنتشرز، ذراع الاستثمار في نهضة مصر، باستثمار من ست خانات في سكولز عبر برنامج EdTech Ventures Studio، بحسب ومضة.",
+        "source": "https://www.wamda.com/2024/12/edventures-commits-figure-investment-schoolz-ibn-sina"
+      }
+    ]
   },
   {
     "id": "asfoura",
@@ -4303,9 +4339,13 @@
       "https://egyptinnovate.com/en/news/an-egyptian-industrial-success-story-simplex-advances-to-the-africas-business-heroes-grand-finale",
       "https://followict.news/تعرف-على-simplex-التي-حصدت-عرضا-بقيمة-50-مليو/",
       "https://enterpriseam.com/egypt/2024/10/28/local-investor-snaps-up-minority-stake-in-simplex/",
-      "https://www.simplexarabia.com/en/about"
+      "https://www.simplexarabia.com/en/about",
+      "https://enterpriseam.com/egypt-ar/?p=435327",
+      "https://www.wamda.com/2025/01/simplex-secures-13-million-propel-saudi-expansion",
+      "https://www.wamda.com/2026/07/simplex-inaugurates-second-factory-50-million-investment",
+      "https://enterpriseam.com/egypt-ar/2026/08/03/%D8%B3%D9%8A%D9%85%D8%A8%D9%84%D9%83%D8%B3-%D8%AA%D8%AC%D9%85%D8%B9-%D8%AC%D9%88%D9%84%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%84%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B2%D9%8A%D8%A7%D8%AF/"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "5V8xd4-2t84",
     "links": {
       "linkedin": "https://www.linkedin.com/company/simplex-cnc/",
@@ -4335,7 +4375,33 @@
           "وصلت لنهائيات أبطال الأعمال في أفريقيا"
         ]
       }
-    }
+    },
+    "updates": [
+      {
+        "date": "2024-10",
+        "en": "Enterprise reported that an Egyptian businessman it did not name bought a minority stake in Simplex in an eight-figure deal in pounds. It added that earlier talks with Ahmed El Sewedy over a stake for EGP 50 million were not completed because the two sides could not agree on its size. The report does not mention Shark Tank.",
+        "ar": "ذكرت إنتربرايز أن رجل أعمال مصريًا لم تسمّه اشترى حصة أقلية في سيمبلكس في صفقة من 8 أرقام بالجنيه، وأن المفاوضات السابقة مع أحمد السويدي على حصة مقابل 50 مليون جنيه لم تُستكمل لعدم الاتفاق على حجمها. ولا يذكر التقرير شارك تانك.",
+        "source": "https://enterpriseam.com/egypt-ar/?p=435327"
+      },
+      {
+        "date": "2025-01",
+        "en": "Simplex secured $13 million and signed a memorandum with Saudi Arabia's National Industrial Development Centre to build a 20,000 m² CNC factory in Riyadh, Wamda reported.",
+        "ar": "حصلت سيمبلكس على 13 مليون دولار، ووقعت مذكرة تفاهم مع المركز الوطني للتنمية الصناعية في السعودية لإنشاء مصنع لماكينات CNC على 20 ألف متر مربع في الرياض، بحسب ومضة.",
+        "source": "https://www.wamda.com/2025/01/simplex-secures-13-million-propel-saudi-expansion"
+      },
+      {
+        "date": "2026-07",
+        "en": "Simplex opened a second factory, 40,000 m² in 10th of Ramadan City with a $50 million investment, and signed agency agreements in Jordan and Kuwait, according to Wamda.",
+        "ar": "افتتحت سيمبلكس مصنعها الثاني في مدينة العاشر من رمضان على 40 ألف متر مربع باستثمارات 50 مليون دولار، ووقعت اتفاقيات وكالة في الأردن والكويت، بحسب ومضة.",
+        "source": "https://www.wamda.com/2026/07/simplex-inaugurates-second-factory-50-million-investment"
+      },
+      {
+        "date": "2026-08",
+        "en": "Enterprise reported that Simplex was raising a new round it hoped to close by the end of 2026, and had about $1.5 million in short-term funding from angel investors.",
+        "ar": "ذكرت إنتربرايز أن سيمبلكس تجمع جولة تمويلية جديدة تستهدف إغلاقها بنهاية 2026، وأنها حصلت على تمويل قصير الأجل بنحو 1.5 مليون دولار من مستثمرين أفراد.",
+        "source": "https://enterpriseam.com/egypt-ar/2026/08/03/%D8%B3%D9%8A%D9%85%D8%A8%D9%84%D9%83%D8%B3-%D8%AA%D8%AC%D9%85%D8%B9-%D8%AC%D9%88%D9%84%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%84%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B2%D9%8A%D8%A7%D8%AF/"
+      }
+    ]
   },
   {
     "id": "shelter",
@@ -4864,9 +4930,10 @@
       "https://dabafinance.com/en/news/egypt-agrifintech-agricash-raises-seed-round",
       "https://egyptinnovate.com/en/news/agricash-continues-its-journey-to-digitize-agricultural-financing",
       "https://www.wamda.com/index.php/2025/06/agricash-raises-seed-round-drive-inclusive-agri-fintech-innovation-egypt",
-      "https://www.youm7.com/story/2023/12/13/%D8%B4%D8%A7%D8%B1%D9%83-%D8%AA%D8%A7%D9%86%D9%83-%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D9%88%D8%B7%D8%A7%D8%B1%D9%82-%D9%8A%D9%82%D8%AF%D9%85%D8%A7%D9%86-%D8%B9%D8%B1%D8%B6%D8%A7-%D8%A8%D9%8015-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87-%D9%85%D9%82%D8%A7%D8%A8%D9%84/6412984"
+      "https://www.youm7.com/story/2023/12/13/%D8%B4%D8%A7%D8%B1%D9%83-%D8%AA%D8%A7%D9%86%D9%83-%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D9%88%D8%B7%D8%A7%D8%B1%D9%82-%D9%8A%D9%82%D8%AF%D9%85%D8%A7%D9%86-%D8%B9%D8%B1%D8%B6%D8%A7-%D8%A8%D9%8015-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87-%D9%85%D9%82%D8%A7%D8%A8%D9%84/6412984",
+      "https://www.wamda.com/2025/06/agricash-raises-seed-round-drive-inclusive-agri-fintech-innovation-egypt"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "YOg83PFa2l0",
     "links": {
       "facebook": "https://www.facebook.com/AgriCashApp/",
@@ -4895,7 +4962,15 @@
           "جولة تمويل بقيادة Alex Angels"
         ]
       }
-    }
+    },
+    "updates": [
+      {
+        "date": "2025-06",
+        "en": "AgriCash raised a seed round of undisclosed size led by Alex Angels, with regional investors taking part, Wamda reported. The report does not mention Shark Tank.",
+        "ar": "جمعت أجري كاش جولة تمويل أولية بقيمة غير معلنة بقيادة Alex Angels وبمشاركة مستثمرين إقليميين، بحسب ومضة. ولا يذكر التقرير شارك تانك.",
+        "source": "https://www.wamda.com/2025/06/agricash-raises-seed-round-drive-inclusive-agri-fintech-innovation-egypt"
+      }
+    ]
   },
   {
     "id": "creative-wrap",
@@ -5099,9 +5174,11 @@
       "https://cairoscene.com/Business/The-Potcast-Productions-Company-Secures-Shark-Tank-Investment",
       "https://www.wamda.com/en/2024/04/egypts-potcast-raises-funding-round-shark-tank",
       "https://dabafinance.com/en/news/the-potcast-productions-secures-follow-up-investment-from-imp",
-      "https://launchbaseafrica.com/2024/06/11/egypts-potcast-productions-secures-pre-seed-funding-to-fuel-podcasting-revolution-in-mena"
+      "https://launchbaseafrica.com/2024/06/11/egypts-potcast-productions-secures-pre-seed-funding-to-fuel-podcasting-revolution-in-mena",
+      "https://www.wamda.com/2024/04/egypts-potcast-raises-funding-round-shark-tank",
+      "https://www.wamda.com/2024/06/potcast-productions-secures-follow-investment-imp"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "5exI8kMJvEo",
     "links": {
       "youtube": "https://www.youtube.com/channel/UCgh7hDxRUy44n2C0fpuweuA"
@@ -5129,7 +5206,21 @@
       "url": "/startups/the-potcast.jpg",
       "credit": "CBC · Youm7",
       "creditUrl": "https://www.youm7.com/6428980"
-    }
+    },
+    "updates": [
+      {
+        "date": "2024-04",
+        "en": "The Potcast Productions said it had completed an early funding round through Season 2 of Shark Tank with Dina Ghabbour, and planned to expand to Saudi Arabia and the UAE, Wamda reported. The amount was not disclosed.",
+        "ar": "أعلنت ذا بوتكاست برودكشنز أنها أتمت جولة تمويل مبكرة عبر الموسم الثاني من شارك تانك مع دينا غبور، وأنها تخطط للتوسع في السعودية والإمارات، بحسب ومضة. ولم يُعلن المبلغ.",
+        "source": "https://www.wamda.com/2024/04/egypts-potcast-raises-funding-round-shark-tank"
+      },
+      {
+        "date": "2024-06",
+        "en": "IMP, the producer of Shark Tank Egypt, and Ahmed Tarek Khalil made follow-on investments as the company closed its pre-seed round, according to Wamda. The amount was not disclosed.",
+        "ar": "استثمرت IMP، منتجة شارك تانك مصر، وأحمد طارق خليل في الشركة مع إغلاق جولتها قبل البذرية، بحسب ومضة. ولم يُعلن المبلغ.",
+        "source": "https://www.wamda.com/2024/06/potcast-productions-secures-follow-investment-imp"
+      }
+    ]
   },
   {
     "id": "gammbaz",
