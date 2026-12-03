@@ -990,8 +990,8 @@
       "ar": "مصروفي"
     },
     "description": {
-      "en": "Masroofi (\"my pocket money\") is an Egyptian fintech that gives children a prepaid card and a money-learning app, so kids aged roughly 6 to 15 can spend, save and pay electronically while their parents stay in control. Parents set up a profile, top up the wallet from their own bank card and order an NFC card for their child (priced at EGP 75 in January 2023 coverage). Launched in January 2022 as Egypt's first e-wallet built for children, it issues its cards with Arab Bank and Visa and raised a $1.5 million seed round in 2023.",
-      "ar": "مصروفي شركة مصرية للتكنولوجيا المالية تقدّم للأطفال بطاقة مدفوعة مسبقًا وتطبيقًا لتعلّم إدارة المال، ليتمكن الأطفال من سن 6 إلى 15 عامًا تقريبًا من الإنفاق والادخار والدفع إلكترونيًا تحت إشراف والديهم. ينشئ الوالدان حسابًا في التطبيق ويشحنان المحفظة من بطاقتهما البنكية، ثم يطلبان لطفلهما بطاقة NFC مقابل 75 جنيهًا بحسب تغطية يناير 2023. انطلقت في يناير 2022 بوصفها أول محفظة إلكترونية للأطفال في مصر، وتُصدر بطاقاتها بالشراكة مع البنك العربي وفيزا، وجمعت جولة تمويل أولية بقيمة 1.5 مليون دولار عام 2023."
+      "en": "Masroofi (\"my pocket money\") is an Egyptian fintech that gives children a prepaid card and a money-learning app, so kids aged roughly 6 to 15 can spend, save and pay electronically while their parents stay in control. Parents set up a profile, top up the wallet from their own bank card and order an NFC card for their child (priced at EGP 75 in January 2023 coverage). Launched in January 2022 and billed as Egypt's first e-wallet built for children, it issues its cards with Arab Bank and Visa and raised a $1.5 million seed round in 2023.",
+      "ar": "مصروفي شركة مصرية للتكنولوجيا المالية تقدّم للأطفال بطاقة مدفوعة مسبقًا وتطبيقًا لتعلّم إدارة المال، ليتمكن الأطفال من سن 6 إلى 15 عامًا تقريبًا من الإنفاق والادخار والدفع إلكترونيًا تحت إشراف والديهم. ينشئ الوالدان حسابًا في التطبيق ويشحنان المحفظة من بطاقتهما البنكية، ثم يطلبان لطفلهما بطاقة NFC مقابل 75 جنيهًا بحسب تغطية يناير 2023. انطلقت في يناير 2022، وقُدّمت على أنها أول محفظة إلكترونية للأطفال في مصر، وتُصدر بطاقاتها بالشراكة مع البنك العربي وفيزا، وجمعت جولة تمويل أولية بقيمة 1.5 مليون دولار عام 2023."
     },
     "category": "Fintech",
     "founders": [
@@ -1030,7 +1030,7 @@
           "Billed as Egypt's first e-wallet built for children",
           "Cards issued with Arab Bank, plus an agreement with Visa",
           "Raised a $1.5M seed round in 2023",
-          "Aims to reach 2 million children within five years"
+          "Targets 2 million children within five years"
         ],
         "ar": [
           "تُقدَّم بوصفها أول محفظة إلكترونية مخصصة للأطفال في مصر",
@@ -1731,7 +1731,7 @@
     },
     "description": {
       "en": "Relaxscent is an Egyptian home-fragrance brand founded by Nour Zanati that makes candles from natural ingredients. It is built for people who want scented candles that feel good in the home but don't come at a luxury price. Alongside familiar scents, the brand has playful local twists such as a sahlab-scented candle inspired by the classic Egyptian winter drink. After Shark Tank Egypt, Relaxscent grew with backing from investor Abdallah Sallam.",
-      "ar": "ريلاكسنت علامة مصرية للعطور المنزلية أسستها نور زناتي، تصنع شموعًا من مكونات طبيعية. تستهدف الأشخاص الذين يبحثون عن شموع معطرة تضفي أجواء دافئة على المنزل دون أسعار مرتفعة. وإلى جانب الروائح المألوفة، تقدم العلامة لمسات محلية مبتكرة مثل شمعة برائحة السحلب المستوحاة من المشروب الشتوي المصري الشهير. وبعد ظهورها في شارك تانك مصر، حصلت ريلاكسنت على دعم المستثمر عبدالله سلام."
+      "ar": "ريلاكسنت علامة مصرية للعطور المنزلية أسستها نور زناتي، تصنع شموعًا من مكونات طبيعية. تستهدف الأشخاص الذين يبحثون عن شموع معطرة تضفي أجواء دافئة على المنزل دون أسعار مرتفعة. وإلى جانب الروائح المألوفة، تقدم العلامة لمسات محلية مثل شمعة برائحة السحلب المستوحاة من المشروب الشتوي المصري الشهير. وبعد ظهورها في شارك تانك مصر، حصلت ريلاكسنت على دعم المستثمر عبدالله سلام."
     },
     "category": "Home",
     "founders": [
@@ -1817,7 +1817,7 @@
     },
     "description": {
       "en": "Choroida is an Egyptian health-tech venture building a medical device for examining and imaging the retina, the light-sensitive layer at the back of the eye. Retinal checks are central to catching eye disease early, and Choroida's goal is a device that lets clinicians both inspect and capture images of the retina. Founder Sameh Nabil brought the project to Season 1 of Shark Tank Egypt, where his pitch became one of the episode's most talked-about moments.",
-      "ar": "كورويدا مشروع مصري في مجال التكنولوجيا الطبية يعمل على تطوير جهاز لفحص شبكية العين وتصويرها، وهي الطبقة الحساسة للضوء في مؤخرة العين. ويُعد فحص الشبكية أساسيًا لاكتشاف أمراض العيون مبكرًا، ويسعى المشروع إلى تقديم جهاز يتيح للأطباء فحص الشبكية والتقاط صور لها. وقد عرض المؤسس سامح نبيل المشروع في الموسم الأول من برنامج شارك تانك مصر، وكان عرضه من أكثر لحظات الحلقة إثارة للنقاش."
+      "ar": "كورويدا مشروع مصري في مجال التكنولوجيا الطبية يعمل على تطوير جهاز لفحص شبكية العين وتصويرها، وهي الطبقة الحساسة للضوء في مؤخرة العين. وفحص الشبكية أساسي لاكتشاف أمراض العيون مبكرًا، ويعمل المشروع على جهاز يتيح للأطباء فحص الشبكية والتقاط صور لها. وقد عرض المؤسس سامح نبيل المشروع في الموسم الأول من برنامج شارك تانك مصر، وكان عرضه من أكثر لحظات الحلقة إثارة للنقاش."
     },
     "category": "Health",
     "founders": [
@@ -2568,8 +2568,8 @@
       "ar": "كيدز كيت"
     },
     "description": {
-      "en": "Kids Kit (Kidzkit) is billed as the first online marketplace in Egypt and the MENA region for renting baby and children's gear, letting families rent used items for less instead of buying them new. It also helps mothers earn a side income by renting out the gear their own children have outgrown. Founder Mariam El Shabakshy charmed the sharks from her opening and asked for EGP 5 million for 15%, leaving with a deal. She accepted Ayman Abbas's offer of EGP 5 million for 40%, paid over three years.",
-      "ar": "كيدز كيت أول سوق إلكتروني في مصر والشرق الأوسط وشمال أفريقيا لتأجير مستلزمات الأطفال المستعملة بتكلفة أقل بدلاً من شرائها جديدة. كما تتيح للأمهات تحقيق دخل إضافي من تأجير المستلزمات التي لم يعد أطفالهن بحاجة إليها لعائلات أخرى. نالت مؤسستها مريم الشبكشي إعجاب المستثمرين منذ بداية حديثها، وطلبت 5 ملايين جنيه مقابل 15%، وخرجت بصفقة. وقبلت عرض أيمن عباس بخمسة ملايين جنيه مقابل 40%، تُدفع على ثلاث سنوات."
+      "en": "Kids Kit (Kidzkit) is billed as the first online marketplace in Egypt and the MENA region for renting baby and children's gear, letting families rent used items for less instead of buying them new. It also helps mothers earn a side income by renting out the gear their own children have outgrown. Founder Mariam El Shabakshy asked for EGP 5 million for 15%, leaving with a deal. She accepted Ayman Abbas's offer of EGP 5 million for 40%, paid over three years.",
+      "ar": "تقدّم كيدز كيت نفسها على أنها أول سوق إلكتروني في مصر والشرق الأوسط وشمال أفريقيا لتأجير مستلزمات الأطفال المستعملة بتكلفة أقل بدلاً من شرائها جديدة. وتتيح للأمهات تحقيق دخل إضافي من تأجير المستلزمات التي لم يعد أطفالهن بحاجة إليها لعائلات أخرى. طلبت مؤسستها مريم الشبكشي 5 ملايين جنيه مقابل 15%، وخرجت بصفقة. وقبلت عرض أيمن عباس بخمسة ملايين جنيه مقابل 40%، تُدفع على ثلاث سنوات."
     },
     "category": "Services",
     "founders": [
@@ -2809,7 +2809,7 @@
       "ar": "كان بنك"
     },
     "description": {
-      "en": "CanBank is a smart reverse vending machine built by the Egyptian startup ZeroPrime Technologies. People drop in empty plastic bottles and aluminium cans, and the machine identifies and sorts them, then rewards the user with mobile credit, discounts on services or a donation to charity. Its machines are installed at universities and public spaces around Cairo, including the New Administrative Capital, and supermarkets are next. The business now funds itself and aims to have 20,000 machines across Egypt by 2030.",
+      "en": "CanBank is a smart reverse vending machine built by the Egyptian startup ZeroPrime Technologies. People drop in empty plastic bottles and aluminium cans, and the machine identifies and sorts them, then rewards the user with mobile credit, discounts on services or a donation to charity. Its machines are installed at universities and public spaces around Cairo, including the New Administrative Capital, and supermarkets are next. The business now funds itself and is targeting 20,000 machines across Egypt by 2030.",
       "ar": "كان بنك ماكينة بيع عكسي ذكية من تطوير الشركة المصرية الناشئة زيرو برايم تكنولوجيز. يضع المستخدم الزجاجات البلاستيكية وعلب الألومنيوم الفارغة فتتعرّف الماكينة عليها وتفرزها تلقائيًا، ثم تكافئه برصيد للهاتف المحمول أو خصومات على خدمات أو تبرع لجهة خيرية. الماكينات منتشرة في جامعات وأماكن عامة بالقاهرة والعاصمة الإدارية الجديدة، والخطوة التالية هي المتاجر الكبرى. أصبحت الشركة تموّل نفسها ذاتيًا، وتستهدف نشر 20 ألف ماكينة في أنحاء مصر بحلول 2030."
     },
     "category": "Other",
@@ -2854,7 +2854,7 @@
           "Award-winning Egyptian startup focused on smart-city infrastructure",
           "Machines at Cairo universities, public spaces and the New Administrative Capital",
           "Self-financing, with reported profit margins of 30% to 40%",
-          "Aims to have 20,000 machines across Egypt by 2030"
+          "Targets 20,000 machines across Egypt by 2030"
         ],
         "ar": [
           "تأسست زيرو برايم تكنولوجيز في يناير 2017، وكان بنك أول منتجاتها",
@@ -3323,8 +3323,8 @@
       "ar": "عصفورة"
     },
     "description": {
-      "en": "Asfoura is the first Egyptian publisher dedicated to children's books and stories written in Egyptian colloquial Arabic, founded in Cairo in 2021 to help children build their spoken Arabic in a familiar, unintimidating way. Many of its titles revolve around Egyptian food, such as Waraa Shagar, about two friends cooking molokhia, and Kahk El-Eid, about a boy baking kahk with his grandmother, and it pairs the books with hands-on cooking workshops. It sold about 3,200 books in its latest year. The sharks competed fiercely to win over founder Maram Khamis, and she accepted a joint offer of EGP 2.5 million for 30% from Abdallah Sallam, Ahmed El Sewedy and Mohamed Farouk.",
-      "ar": "عصفورة أول دار نشر مصرية متخصصة في كتب وقصص الأطفال بالعامية المصرية، تأسست في القاهرة عام 2021 لمساعدة الأطفال على تنمية لغتهم المحكية بأسلوب مألوف وبسيط. تدور كثير من إصداراتها حول الأكل المصري، مثل \"ورق شجر\" عن صديقين يطبخان الملوخية، و\"كحك العيد\" عن طفل يخبز الكحك مع جدته، وتصاحبها ورش طبخ عملية للأطفال. وباعت الدار نحو 3200 كتاب في عامها الأخير. تنافس المستثمرون بشدة لإقناع مؤسستها مرام خميس بعروضهم، وقبلت عرضاً مشتركاً من عبد الله سلام وأحمد السويدي ومحمد فاروق بمليونين ونصف المليون جنيه مقابل 30%."
+      "en": "Asfoura publishes children's books and stories in Egyptian colloquial Arabic and describes itself as the first Egyptian publisher to specialise in them. It was founded in Cairo in 2021 to help children build their spoken Arabic in words they already use at home. Many of its titles revolve around Egyptian food, such as Waraa Shagar, about two friends cooking molokhia, and Kahk El-Eid, about a boy baking kahk with his grandmother, and it pairs the books with hands-on cooking workshops. It sold about 3,200 books in its latest year. The sharks competed fiercely to win over founder Maram Khamis, and she accepted a joint offer of EGP 2.5 million for 30% from Abdallah Sallam, Ahmed El Sewedy and Mohamed Farouk.",
+      "ar": "عصفورة دار نشر لكتب وقصص الأطفال بالعامية المصرية، وتصف نفسها بأنها أول دار مصرية متخصصة فيها. تأسست في القاهرة عام 2021 لمساعدة الأطفال على تنمية لغتهم المحكية بكلمات يعرفونها من البيت. تدور كثير من إصداراتها حول الأكل المصري، مثل \"ورق شجر\" عن صديقين يطبخان الملوخية، و\"كحك العيد\" عن طفل يخبز الكحك مع جدته، وتصاحبها ورش طبخ عملية للأطفال. وباعت الدار نحو 3200 كتاب في عامها الأخير. تنافس المستثمرون بشدة لإقناع مؤسستها مرام خميس بعروضهم، وقبلت عرضاً مشتركاً من عبد الله سلام وأحمد السويدي ومحمد فاروق بمليونين ونصف المليون جنيه مقابل 30%."
     },
     "category": "Education",
     "founders": [
@@ -3396,8 +3396,8 @@
       "ar": "بلومز إيجيبت"
     },
     "description": {
-      "en": "Blooms Egypt is a performing-arts and youth-education company that has spent 13 years developing children's personality, culture and skills. It runs performing-arts activities, informal education, international camps abroad and events for young people aged roughly 5 to 18. Its programmes include a summer photography camp for children and teens, led by photographer Khaled Abul Dahab, with beginner and intermediate levels in Sheikh Zayed and the Fifth Settlement. Founder Seif Ramadan closed a deal with Ahmed El Sewedy and Abdallah Sallam on Shark Tank Egypt.",
-      "ar": "بلومز إيجيبت شركة للفنون الأدائية وتعليم النشء، تعمل منذ 13 عاماً على تنمية شخصية الأطفال وثقافتهم ومهاراتهم. وتقدم أنشطة الفنون الأدائية والتعليم غير الرسمي والمعسكرات الدولية في الخارج والفعاليات للشباب من نحو 5 إلى 18 عاماً. ومن برامجها معسكر صيفي للتصوير الفوتوغرافي للأطفال والمراهقين يقوده المصور خالد أبو الدهب، بمستويين للمبتدئين والمتوسطين في الشيخ زايد والتجمع الخامس. وأبرم مؤسسها سيف رمضان صفقة مع أحمد السويدي وعبد الله سلام في شارك تانك مصر."
+      "en": "Blooms Egypt is a performing-arts and youth-education company that has spent 13 years developing children's personality, culture and skills. It runs performing-arts activities, informal education, international camps abroad and events for young people aged roughly 5 to 18. Its programmes include a summer photography camp for children and teens, led by photographer Khaled Abul Dahab, with beginner and intermediate levels in Sheikh Zayed and New Cairo. Founder Seif Ramadan closed a deal with Ahmed El Sewedy and Abdallah Sallam on Shark Tank Egypt.",
+      "ar": "بلومز إيجيبت شركة للفنون الأدائية وتعليم النشء، تعمل منذ 13 عاماً على تنمية شخصية الأطفال وثقافتهم ومهاراتهم. وتقدم أنشطة الفنون الأدائية والتعليم غير الرسمي والمعسكرات الدولية في الخارج والفعاليات للشباب من نحو 5 إلى 18 عاماً. ومن برامجها معسكر صيفي للتصوير الفوتوغرافي للأطفال والمراهقين يقوده المصور خالد أبو الدهب، بمستويين للمبتدئين والمتوسطين في الشيخ زايد والقاهرة الجديدة. وأبرم مؤسسها سيف رمضان صفقة مع أحمد السويدي وعبد الله سلام في شارك تانك مصر."
     },
     "category": "Education",
     "founders": [
@@ -3440,14 +3440,14 @@
           "13 years in performing arts and informal education",
           "Programmes for young people aged about 5 to 18",
           "International camps abroad and youth events",
-          "Photography camp in Sheikh Zayed and the Fifth Settlement",
+          "Photography camp in Sheikh Zayed and New Cairo",
           "Closed a deal with Ahmed El Sewedy"
         ],
         "ar": [
           "13 عاماً في الفنون الأدائية والتعليم غير الرسمي",
           "برامج للنشء من نحو 5 إلى 18 عاماً",
           "معسكرات دولية في الخارج وفعاليات للشباب",
-          "معسكر تصوير في الشيخ زايد والتجمع الخامس",
+          "معسكر تصوير في الشيخ زايد والقاهرة الجديدة",
           "صفقة مع أحمد السويدي"
         ]
       }
@@ -3789,8 +3789,8 @@
       "ar": "سبلاي ليست"
     },
     "description": {
-      "en": "Supply List is an Egyptian retail startup that takes the stress out of back-to-school shopping. Each year parents receive long lists of required school supplies and have to hunt for every item themselves. Supply List lets them order the whole list in about 20 seconds through its website, thesupplylist.co. The company won a deal on Shark Tank Egypt, where Mohamed Farouk invested EGP 4 million for a 51% stake.",
-      "ar": "سبلاي ليست شركة ناشئة مصرية في مجال التجزئة تخفف عن الأسر عناء التسوق مع بداية العام الدراسي. ففي كل عام يتسلم أولياء الأمور قوائم طويلة من الأدوات المدرسية المطلوبة، ويضطرون إلى البحث عن كل غرض منها بأنفسهم. وتتيح لهم سبلاي ليست طلب القائمة كاملة في نحو عشرين ثانية عبر موقعها الإلكتروني thesupplylist.co. وقد حصلت الشركة على صفقة في برنامج شارك تانك مصر، إذ استثمر محمد فاروق فيها 4 ملايين جنيه مقابل حصة 51%."
+      "en": "Supply List is an Egyptian retail startup built around back-to-school shopping. Each year parents receive long lists of required school supplies and have to hunt for every item themselves. Through its website, thesupplylist.co, they can order the whole list at once, which the company says takes about 20 seconds. The company won a deal on Shark Tank Egypt, where Mohamed Farouk invested EGP 4 million for a 51% stake.",
+      "ar": "سبلاي ليست شركة ناشئة مصرية في مجال التجزئة تخفف عن الأسر عناء التسوق مع بداية العام الدراسي. ففي كل عام يتسلم أولياء الأمور قوائم طويلة من الأدوات المدرسية المطلوبة، ويضطرون إلى البحث عن كل غرض منها بأنفسهم. ومن خلال موقعها الإلكتروني thesupplylist.co يطلبون القائمة كاملة مرة واحدة، في نحو عشرين ثانية كما تقول الشركة. وقد حصلت الشركة على صفقة في برنامج شارك تانك مصر، إذ استثمر محمد فاروق فيها 4 ملايين جنيه مقابل حصة 51%."
     },
     "category": "Retail",
     "founders": [],
@@ -3818,7 +3818,7 @@
       "instagram": "https://www.instagram.com/thesupplylisteg/"
     },
     "pitch": {
-      "en": "Supply List pitched on Season 2 of Shark Tank Egypt with a simple promise: parents can order their children's school supplies in about 20 seconds. Mohamed Farouk invested EGP 4 million for a 51% stake, which gave him majority control of the company.",
+      "en": "In Season 2 of Shark Tank Egypt, Supply List made parents a simple promise: they could order their children's school supplies in about 20 seconds. Mohamed Farouk invested EGP 4 million for a 51% stake, which gave him majority control of the company.",
       "ar": "قدّمت سبلاي ليست فكرتها في الموسم الثاني من برنامج شارك تانك مصر بوعد بسيط: أن يطلب أولياء الأمور الأدوات المدرسية لأبنائهم في نحو عشرين ثانية. واستثمر محمد فاروق في الشركة 4 ملايين جنيه مقابل حصة 51%، ليصبح صاحب الحصة الأكبر فيها."
     },
     "video": "_KPV43ZNriY",
@@ -3958,7 +3958,7 @@
           "مفهوم فطار مصري قائم على الفول",
           "بدأ مطبخاً للتوصيل فقط",
           "سندوتشات فول على ثلاثة أنواع من الخبز",
-          "نكهات مبتكرة مثل فول الباربكيو والفاهيتا"
+          "نكهات غير معتادة مثل فول الباربكيو والفاهيتا"
         ]
       }
     },
@@ -5738,7 +5738,7 @@
       "founded": 2022,
       "highlights": {
         "en": [
-          "FRA-licensed fintech dedicated to education",
+          "FRA-licensed fintech for education",
           "Instalment plans for any school or university",
           "Separate loans for each child",
           "Finances postgraduate study and professional courses",
@@ -5833,7 +5833,7 @@
     },
     "description": {
       "en": "Salhly (Sal7lyy) is described as the first home-maintenance company in Upper Egypt, based in Asyut. Its app connects households, as well as businesses such as hotels, clinics and schools, with a network of about 100 vetted technicians for electrical, plumbing, carpentry, air-conditioning and satellite-receiver work. Customers get a free inspection, a fixed price agreed upfront, original spare parts from an in-app store, online payment and a 30-day guarantee. It serves Asyut, Sohag and New Valley, and the Athar Foundation named it the best startup in Upper Egypt.",
-      "ar": "صلحلي هي أول شركة للصيانة المنزلية في صعيد مصر، ومقرها أسيوط. يربط تطبيقها المنازل والمنشآت، مثل الفنادق والعيادات والمدارس، بشبكة تضم نحو مئة فني موثوق في أعمال الكهرباء والسباكة والنجارة والتكييف وتركيب الرسيفرات. يحصل العميل على معاينة مجانية وسعر ثابت يُحدَّد مسبقًا، إلى جانب قطع غيار أصلية من متجر داخل التطبيق، ودفع إلكتروني، وضمان لمدة 30 يومًا. تغطي الشركة محافظات أسيوط وسوهاج والوادي الجديد، وقد فازت بجائزة أفضل شركة ناشئة في الصعيد من مؤسسة أثر."
+      "ar": "تُقدَّم صلحلي على أنها أول شركة للصيانة المنزلية في صعيد مصر، ومقرها أسيوط. يربط تطبيقها المنازل والمنشآت، مثل الفنادق والعيادات والمدارس، بشبكة تضم نحو مئة فني موثوق في أعمال الكهرباء والسباكة والنجارة والتكييف وتركيب الرسيفرات. يحصل العميل على معاينة مجانية وسعر ثابت يُحدَّد مسبقًا، إلى جانب قطع غيار أصلية من متجر داخل التطبيق، ودفع إلكتروني، وضمان لمدة 30 يومًا. تغطي الشركة محافظات أسيوط وسوهاج والوادي الجديد، وقد فازت بجائزة أفضل شركة ناشئة في الصعيد من مؤسسة أثر."
     },
     "category": "Services",
     "founders": [
@@ -6039,8 +6039,8 @@
       "ar": "أجري كيميت"
     },
     "description": {
-      "en": "AgriKemet is an Egyptian agri-tech startup founded by Nourhan Massoud that turns agricultural waste into alternatives to chemical fertilisers. It tackles two problems at once: the huge volume of crop residue that is burned or dumped every season, and farmers' heavy reliance on costly chemical inputs. Massoud presents the idea as an answer to a global waste problem, and on Shark Tank Egypt's second season it won offers from every shark in the tank. Mohamed Farouk later called it \"one of the best companies we invested in\".",
-      "ar": "أجري كيميت شركة مصرية ناشئة في مجال التكنولوجيا الزراعية أسستها نورهان مسعود، وتحوّل المخلفات الزراعية إلى بدائل للأسمدة الكيماوية. وتعالج الشركة مشكلتين معاً: الكميات الهائلة من المخلفات الزراعية التي تُحرق أو تُلقى كل موسم، واعتماد المزارعين الكبير على المدخلات الكيماوية المكلفة. وتقدّم مسعود فكرتها حلاً لأزمة عالمية في التعامل مع المخلفات، وقد حصلت في الموسم الثاني من شارك تانك مصر على عروض من جميع المستثمرين. ووصفها محمد فاروق لاحقاً بأنها «من أحسن الشركات اللي دخلنا فيها»."
+      "en": "AgriKemet is an Egyptian agri-tech startup founded by Nourhan Massoud that turns agricultural waste into alternatives to chemical fertilisers. It tackles two problems at once: the crop residue that is burned or dumped every season, and farmers' heavy reliance on costly chemical inputs. Massoud presents the idea as an answer to a global waste problem, and on Shark Tank Egypt's second season it won offers from every shark in the tank. Mohamed Farouk later called it \"one of the best companies we invested in\".",
+      "ar": "أجري كيميت شركة مصرية ناشئة في مجال التكنولوجيا الزراعية أسستها نورهان مسعود، وتحوّل المخلفات الزراعية إلى بدائل للأسمدة الكيماوية. وتعالج الشركة مشكلتين معاً: المخلفات الزراعية التي تُحرق أو تُلقى كل موسم، واعتماد المزارعين الكبير على المدخلات الكيماوية المكلفة. وتقدّم مسعود فكرتها حلاً لأزمة عالمية في التعامل مع المخلفات، وقد حصلت في الموسم الثاني من شارك تانك مصر على عروض من جميع المستثمرين. ووصفها محمد فاروق لاحقاً بأنها «من أحسن الشركات اللي دخلنا فيها»."
     },
     "category": "Agriculture",
     "founders": [
@@ -6089,8 +6089,8 @@
       "ar": "إيرا كير"
     },
     "description": {
-      "en": "Era Care is an Egyptian skincare and cosmetics brand built around products with a therapeutic effect on the skin. It was founded by Erada Fattah, an entrepreneur from Upper Egypt, who started the business with less than EGP 200 to fulfil a dream she had held since childhood. The brand aims to give Egyptian customers beauty products that care for and treat the skin rather than only cover it.",
-      "ar": "إيرا كير علامة مصرية للعناية بالبشرة ومستحضرات التجميل، تقدّم منتجات ذات تأثير علاجي على البشرة. أسستها رائدة الأعمال إرادة فتاح القادمة من صعيد مصر، وبدأت مشروعها بأقل من مئتي جنيه لتحقيق حلم راودها منذ الطفولة. وتسعى العلامة إلى تقديم منتجات تجميل للعملاء في مصر تعتني بالبشرة وتعالجها، لا أن تكتفي بتجميلها."
+      "en": "Era Care is an Egyptian skincare and cosmetics brand built around products with a therapeutic effect on the skin. It was founded by Erada Fattah, an entrepreneur from Upper Egypt, who started the business with less than EGP 200 to fulfil a dream she had held since childhood. Its products are meant to care for and treat the skin rather than just cover it.",
+      "ar": "إيرا كير علامة مصرية للعناية بالبشرة ومستحضرات التجميل، تقدّم منتجات ذات تأثير علاجي على البشرة. أسستها رائدة الأعمال إرادة فتاح القادمة من صعيد مصر، وبدأت مشروعها بأقل من مئتي جنيه لتحقيق حلم راودها منذ الطفولة. ومنتجاتها مصممة لتعتني بالبشرة وتعالجها، لا لتغطيها فقط."
     },
     "category": "Beauty",
     "founders": [
@@ -6145,8 +6145,8 @@
       "ar": "بيكأب"
     },
     "description": {
-      "en": "Piccup is an Egyptian app that offers families an alternative to the traditional school bus: safe, door-to-door transport for students, paid as a monthly subscription. It aims to make the daily school run easier and more affordable for parents, at more than 30% less than typical school bus fees. Parents can follow their children's ride in real time from pickup to drop-off. Founder Khaled Bakr pitched it on Shark Tank Egypt in season 2. On the show it closed a deal.",
-      "ar": "بيكأب تطبيق مصري يقدّم للأسر بديلاً عن باص المدرسة التقليدي، إذ يوفّر توصيلاً آمناً للطلاب من باب المنزل إلى باب المدرسة باشتراك شهري. ويهدف إلى تخفيف عبء المشوار اليومي إلى المدرسة على أولياء الأمور بتكلفة تقل بأكثر من 30% عن رسوم باصات المدارس المعتادة. ويستطيع الأهل متابعة رحلة أبنائهم لحظة بلحظة من الاستلام حتى الوصول. وقد عرض المؤسس خالد بكر المشروع على المستثمرين في الموسم الثاني من برنامج شارك تانك مصر. وفي البرنامج أبرمت صفقة."
+      "en": "Piccup is an Egyptian app that offers families an alternative to the traditional school bus: safe, door-to-door transport for students, paid as a monthly subscription. For parents it means an easier school run that costs more than 30% less than typical school bus fees. Parents can follow their children's ride in real time from pickup to drop-off. Founder Khaled Bakr pitched it on Shark Tank Egypt in season 2. On the show it closed a deal.",
+      "ar": "بيكأب تطبيق مصري يقدّم للأسر بديلاً عن باص المدرسة التقليدي، إذ يوفّر توصيلاً آمناً للطلاب من باب المنزل إلى باب المدرسة باشتراك شهري. ويخفف على أولياء الأمور مشوار المدرسة اليومي بتكلفة تقل بأكثر من 30% عن رسوم باصات المدارس المعتادة. ويستطيع الأهل متابعة رحلة أبنائهم لحظة بلحظة من الاستلام حتى الوصول. وقد عرض المؤسس خالد بكر المشروع على المستثمرين في الموسم الثاني من برنامج شارك تانك مصر. وفي البرنامج أبرمت صفقة."
     },
     "category": "Services",
     "founders": [
@@ -6885,8 +6885,8 @@
       "ar": "حرة"
     },
     "description": {
-      "en": "Horra is an Egyptian women's handbag brand that handcrafts bags and purses as wearable art, made for women by women. Launched in 2020, its name comes from the Arabic word for 'free', reflecting its aim to support women financially. It also aims to grow local manufacturing and reach export markets. Founder Laila Hazem asked for EGP 500,000 for 10%.",
-      "ar": "حرة علامة مصرية للحقائب النسائية تصنع الحقائب والمحافظ يدوياً كقطع فنية تُرتدى، من النساء وإلى النساء. انطلقت عام 2020، واسمها مستمد من معنى الحرية، تعبيراً عن هدفها في دعم النساء مادياً وتوفير دخل لهن. كما تسعى إلى تنمية التصنيع المحلي والوصول إلى أسواق التصدير. طلبت مؤسستها ليلى حازم 500 ألف جنيه مقابل 10% من الشركة."
+      "en": "Horra is an Egyptian women's handbag brand that handcrafts bags and purses as wearable art, made for women by women. Launched in 2020, its name comes from the Arabic word for 'free', reflecting its aim to support women financially. It also wants to grow local manufacturing and start exporting. Founder Laila Hazem asked for EGP 500,000 for 10%.",
+      "ar": "حرة علامة مصرية للحقائب النسائية تصنع الحقائب والمحافظ يدوياً كقطع فنية تُرتدى، من النساء وإلى النساء. انطلقت عام 2020، واسمها مستمد من معنى الحرية، تعبيراً عن هدفها في دعم النساء مادياً وتوفير دخل لهن. وتريد كذلك توسيع التصنيع المحلي والبدء في التصدير. طلبت مؤسستها ليلى حازم 500 ألف جنيه مقابل 10% من الشركة."
     },
     "category": "Fashion",
     "founders": [
@@ -6924,13 +6924,13 @@
         "en": [
           "Handcrafted handbags and purses",
           "Made by women, for women",
-          "Aims to support women's income and export",
+          "Wants to raise women's income and start exporting",
           "Featured by SceneNoise"
         ],
         "ar": [
           "حقائب ومحافظ مصنوعة يدوياً",
           "من صنع النساء وللنساء",
-          "تسعى لدعم دخل المرأة والتصدير",
+          "تريد زيادة دخل المرأة والبدء في التصدير",
           "تناولتها سين نويز"
         ]
       }
@@ -7687,8 +7687,8 @@
       "ar": "عبد العزيز المصري"
     },
     "description": {
-      "en": "Founded in 1936 as the region's first prosthetics maker, the company makes artificial limbs, wheelchairs, walkers, mobility aids and diabetic shoes. Owner Youssef El-Masry said it halted operations between 2004 and 2012, and asked for EGP 5 million for 20% to buy modern machinery, market and hire. Youssef left the tank without a deal.",
-      "ar": "تأسست الشركة عام 1936 كأول مصنع للأطراف الصناعية في المنطقة، وتنتج الأطراف الصناعية والكراسي المتحركة والمشايات وأدوات الحركة وأحذية مرضى السكري. وأوضح مالكها يوسف المصري أن نشاطها توقف بين 2004 و2012، وطلب 5 ملايين جنيه مقابل 20% لشراء آلات حديثة والتسويق والتوظيف. وخرج يوسف من التانك دون صفقة."
+      "en": "Founded in 1936, the company describes itself as the region's first prosthetics maker. It makes artificial limbs, wheelchairs, walkers, mobility aids and diabetic shoes. Owner Youssef El-Masry said it halted operations between 2004 and 2012, and asked for EGP 5 million for 20% to buy modern machinery, market and hire. Youssef left the tank without a deal.",
+      "ar": "تأسست الشركة عام 1936، وتقول إنها أول مصنع للأطراف الصناعية في المنطقة. وتنتج الأطراف الصناعية والكراسي المتحركة والمشايات وأدوات الحركة وأحذية مرضى السكري. وأوضح مالكها يوسف المصري أن نشاطها توقف بين 2004 و2012، وطلب 5 ملايين جنيه مقابل 20% لشراء آلات حديثة والتسويق والتوظيف. وخرج يوسف من التانك دون صفقة."
     },
     "category": "Health",
     "founders": [
@@ -7726,7 +7726,7 @@
       "ar": "الفارس"
     },
     "description": {
-      "en": "El Fares for Agricultural Development is an Egyptian agri-biotech business that produces plant seedlings through tissue culture, a lab cloning technique. Farmers often plant stock that carries disease, which cuts yields. El Fares grows plantlets from clean mother plants under sterile conditions and multiplies them in large numbers, so growers get uniform, disease-free seedlings. It also sells to farmers online through a storefront on the Agrikoshk agricultural marketplace.",
+      "en": "El Fares for Agricultural Development is an Egyptian agri-biotech business that produces plant seedlings through tissue culture, a lab cloning technique. Farmers often plant stock that carries disease, which cuts yields. It grows plantlets from clean mother plants under sterile conditions and multiplies them in large numbers, so growers get uniform, disease-free seedlings. It also sells to farmers online through a storefront on the Agrikoshk agricultural marketplace.",
       "ar": "الفارس للتنمية الزراعية مشروع مصري في التكنولوجيا الحيوية الزراعية، يُنتج شتلات النباتات بتقنية زراعة الأنسجة، وهي طريقة للإكثار داخل المعمل. كثيرًا ما يزرع المزارعون شتلات تحمل الأمراض فتنخفض إنتاجيتهم. يُكثِّر الفارس النباتات من أمهات سليمة في ظروف معقمة وبأعداد كبيرة، ليحصل المزارع على شتلات متجانسة خالية من الأمراض. كما يبيع منتجاته للمزارعين إلكترونيًا عبر متجر على منصة أجري كشك الزراعية."
     },
     "category": "Agriculture",
@@ -9864,8 +9864,8 @@
       "ar": "سبير مارت"
     },
     "description": {
-      "en": "Spare Mart is a Cairo-based online marketplace for car spare parts that delivers orders to the customer's location. Founded in 2023, it aims to spare drivers the hunt through parts shops by letting them order what they need online. During the pitch, shark Ahmed Tarek challenged the founder on how he would manage all of it in practice. It left the tank without a deal.",
-      "ar": "سبير مارت سوق إلكتروني لقطع غيار السيارات مقره القاهرة، يوصّل الطلبات إلى مكان العميل. تأسس عام 2023 بهدف إعفاء أصحاب السيارات من عناء البحث في محلات قطع الغيار عبر طلب ما يحتاجونه أونلاين. وخلال العرض تحدّى الشارك أحمد طارق المؤسس متسائلاً عن كيفية تنفيذ كل ذلك على أرض الواقع. وخرجت من التانك دون صفقة."
+      "en": "Spare Mart is a Cairo-based online marketplace for car spare parts that delivers orders to the customer's location. Founded in 2023, it lets drivers order parts online instead of going from shop to shop looking for them. During the pitch, shark Ahmed Tarek challenged the founder on how he would manage all of it in practice. It left the tank without a deal.",
+      "ar": "سبير مارت سوق إلكتروني لقطع غيار السيارات مقره القاهرة، يوصّل الطلبات إلى مكان العميل. تأسس عام 2023، ويتيح لأصحاب السيارات طلب قطع الغيار أونلاين بدلًا من اللف على المحلات بحثًا عنها. وخلال العرض تحدّى الشارك أحمد طارق المؤسس متسائلاً عن كيفية تنفيذ كل ذلك على أرض الواقع. وخرجت من التانك دون صفقة."
     },
     "category": "Other",
     "founders": [],
@@ -12207,7 +12207,7 @@
         },
         {
           "name": "قطع خاصة للمناسبات",
-          "desc": "تصاميم فريدة للمناسبات الخاصة، مثل نجفة «الكردان» المصنوعة من عملات «البدرة» التقليدية في الأفراح."
+          "desc": "قطع تُصمم للمناسبات الخاصة، مثل نجفة «الكردان» المصنوعة من عملات «البدرة» التقليدية في الأفراح."
         }
       ]
     },
@@ -12309,8 +12309,8 @@
       ]
     },
     "pitch": {
-      "en": "In Season 4, Episode 3, founder Gamal Badr pitched CarVizita as a way to bring car maintenance to the customer's doorstep through an app. He asked for EGP 3 million in exchange for 10% of the company, which valued it at EGP 30 million. No public source confirms the outcome yet.",
-      "ar": "في الحلقة الثالثة من الموسم الرابع، عرض المؤسس جمال بدر مشروع كار فيزيتا باعتباره وسيلة لتوصيل صيانة السيارات إلى باب العميل عبر تطبيق. وطلب 3 ملايين جنيه مقابل 10% من الشركة، أي بتقييم 30 مليون جنيه. ولا يوجد مصدر علني يؤكد نتيجة العرض حتى الآن."
+      "en": "In Season 4, Episode 3, founder Gamal Badr pitched CarVizita as a way to bring car maintenance to the customer's doorstep through an app. He asked for EGP 3 million in exchange for 10% of the company, which valued it at EGP 30 million. The outcome of the pitch has not been confirmed.",
+      "ar": "في الحلقة الثالثة من الموسم الرابع، عرض المؤسس جمال بدر مشروع كار فيزيتا باعتباره وسيلة لتوصيل صيانة السيارات إلى باب العميل عبر تطبيق. وطلب 3 ملايين جنيه مقابل 10% من الشركة، أي بتقييم 30 مليون جنيه. ولم تتأكد نتيجة العرض بعد."
     },
     "links": {
       "facebook": "https://www.facebook.com/Carviseta/"
@@ -12844,7 +12844,7 @@
         },
         {
           "name": "هدايا الشركات",
-          "desc": "قطع هدايا مستدامة وفريدة تُنتج خصيصًا للشركات."
+          "desc": "قطع هدايا مستدامة تُصنع خصيصًا لكل شركة."
         }
       ]
     },
@@ -12930,8 +12930,8 @@
       "ar": "هاكسل"
     },
     "description": {
-      "en": "Haxel is an Egyptian sportswear brand that bills itself as the first running shoe manufactured entirely in Egypt. It was created for local runners who usually have to rely on imported international brands, offering a home-grown alternative built to compete with global sportswear giants on comfort and quality. By designing and producing its shoes locally, Haxel aims to prove that Egyptian manufacturing can deliver performance footwear, and it brought that ambition to Shark Tank Egypt in Season 4.",
-      "ar": "هاكسل علامة رياضية مصرية تقدّم نفسها بوصفها أول حذاء جري مصنوع بالكامل في مصر. نشأت لتمنح العدّائين المحليين بديلاً وطنياً عن الماركات العالمية المستوردة، بحذاء صُمّم لينافس كبرى شركات الملابس الرياضية في الراحة والجودة. ومن خلال التصميم والتصنيع محلياً، تسعى هاكسل إلى إثبات أن الصناعة المصرية قادرة على إنتاج أحذية رياضية عالية الأداء، وقد حملت هذا الطموح إلى برنامج شارك تانك مصر في موسمه الرابع."
+      "en": "Haxel is an Egyptian sportswear brand that bills itself as the first running shoe manufactured entirely in Egypt. It was created for local runners who usually have to rely on imported international brands, offering a home-grown alternative built to compete with global sportswear giants on comfort and quality. Haxel designs and makes its shoes in Egypt to show that local factories can produce performance footwear, and that was the case it made on Shark Tank Egypt in Season 4.",
+      "ar": "هاكسل علامة رياضية مصرية تقدّم نفسها بوصفها أول حذاء جري مصنوع بالكامل في مصر. نشأت لتمنح العدّائين المحليين بديلاً وطنياً عن الماركات العالمية المستوردة، بحذاء صُمّم لينافس كبرى شركات الملابس الرياضية في الراحة والجودة. وتصمم هاكسل أحذيتها وتصنعها في مصر لتثبت أن المصانع المحلية قادرة على إنتاج أحذية رياضية عالية الأداء، وهذا ما عرضته في الموسم الرابع من شارك تانك مصر."
     },
     "category": "Sports",
     "founders": [
@@ -13116,7 +13116,7 @@
     },
     "pitch": {
       "en": "Yalla Hagz’s five founders asked for EGP 1 million for 10% to grow their sports-booking app. The sharks questioned how the team divided its management responsibilities. The founders accepted EGP 1 million for 20% at the end of the pitch; the investor’s name remains unconfirmed in this record.",
-      "ar": "طلب مؤسسو يلا حجز الخمسة مليون جنيه مقابل 10% لتوسيع تطبيق حجز الملاعب. وناقشهم المستثمرون في توزيع مسؤوليات الإدارة بين أعضاء الفريق. وفي ختام العرض وافق المؤسسون على مليون جنيه مقابل 20%، ولم يتأكد اسم المستثمر في هذا السجل بعد."
+      "ar": "طلب مؤسسو يلا حجز، وهم خمسة، مليون جنيه مقابل 10% لتوسيع تطبيق حجز الملاعب. وناقشهم المستثمرون في توزيع مسؤوليات الإدارة بين أعضاء الفريق. وفي ختام العرض وافق المؤسسون على مليون جنيه مقابل 20%، ولم يتأكد اسم المستثمر في هذا السجل بعد."
     },
     "photo": {
       "url": "/startups/yalla-hagz.jpg",
@@ -13315,7 +13315,7 @@
       ]
     },
     "pitch": {
-      "en": "Ketolicious pitched its keto food brand in Season 4, presenting itself as the region's first company dedicated to keto products. The sharks were divided over the idea. No public source confirms the outcome yet.",
+      "en": "Ketolicious pitched its keto food brand in Season 4, presenting itself as the region's first keto-only food company. The sharks were divided over the idea. No public source confirms the outcome yet.",
       "ar": "قدّمت كيتوليشس علامتها لأغذية الكيتو في الموسم الرابع، بوصفها أول شركة في المنطقة متخصصة في منتجات الكيتو. وانقسمت آراء المستثمرين حول الفكرة. ولا يوجد مصدر علني يؤكد نتيجة العرض حتى الآن."
     },
     "video": "FRbX_n8LpdM",
@@ -14532,8 +14532,8 @@
       "ar": "بلوم"
     },
     "description": {
-      "en": "Plume is an Egyptian sleep brand that brings the five-star hotel bedroom home. It began as a small family workshop and grew into a supplier of bedding to some of Egypt's biggest hotels. It now sells the same hotel-grade mattresses and sleep products straight to households through its online store. Its materials are imported from Germany, from Hanseatic Bedding, a leading hospitality bedding maker, so families can get the hotel experience every night. Its tagline is 'Rest Assured'. The founders held their ground in negotiations and closed a deal.",
-      "ar": "بلوم علامة مصرية متخصصة في منتجات النوم، تنقل تجربة غرف فنادق الخمس نجوم إلى المنازل. بدأت كورشة عائلية صغيرة، ثم أصبحت موردًا لمفروشات النوم لعدد من أكبر الفنادق في مصر. وتبيع اليوم المراتب ومنتجات النوم نفسها بالجودة الفندقية مباشرة إلى الأسر عبر متجرها الإلكتروني. وتستورد خاماتها من ألمانيا من شركة Hanseatic Bedding، إحدى أبرز الشركات العالمية في مفروشات الفنادق، لتمنح العملاء تجربة الفندق كل ليلة تحت شعار «Rest Assured». وتمسّك المؤسسون بموقفهم في التفاوض حتى أبرموا صفقة."
+      "en": "Plume is an Egyptian sleep brand that brings the five-star hotel bedroom home. It began as a small family workshop and grew into a supplier of bedding to some of Egypt's biggest hotels. It now sells the same hotel-grade mattresses and sleep products straight to households through its online store. It imports its materials from Hanseatic Bedding, a German maker of hotel bedding. Its tagline is 'Rest Assured'. The founders held their ground in negotiations and closed a deal.",
+      "ar": "بلوم علامة مصرية متخصصة في منتجات النوم، تنقل تجربة غرف فنادق الخمس نجوم إلى المنازل. بدأت كورشة عائلية صغيرة، ثم أصبحت موردًا لمفروشات النوم لعدد من أكبر الفنادق في مصر. وتبيع اليوم المراتب ومنتجات النوم نفسها بالجودة الفندقية مباشرة إلى الأسر عبر متجرها الإلكتروني. وتستورد خاماتها من ألمانيا من شركة Hanseatic Bedding المتخصصة في مفروشات الفنادق، وتبيع تحت شعار «Rest Assured». وتمسّك المؤسسون بموقفهم في التفاوض حتى أبرموا صفقة."
     },
     "category": "Home",
     "founders": [],
@@ -14755,8 +14755,8 @@
       "ar": "جوريلا فيتس"
     },
     "description": {
-      "en": "Gorilla Fits is an Egyptian sportswear brand founded by Mohamed Hamad. It was built to compete in a local market where about 85% of sportswear is imported, giving Egyptian athletes and gym-goers a homegrown alternative to foreign labels. The brand has shown real traction, reporting EGP 23 million in sales in a single year. After appearing on Shark Tank Egypt, it brought shark Bishoy Azmy on board as an investor to support its next stage of growth.",
-      "ar": "جوريلا فيتس علامة تجارية مصرية للملابس الرياضية أسسها محمد حمد. انطلقت العلامة لتنافس في سوق محلية يُستورد فيها نحو 85% من الملابس الرياضية، فتقدّم للرياضيين وروّاد الصالات الرياضية في مصر بديلاً محلياً للعلامات الأجنبية. وقد حققت العلامة نتائج ملموسة، إذ أعلنت عن مبيعات بلغت 23 مليون جنيه مصري خلال عام واحد. وبعد ظهورها في برنامج شارك تانك مصر، انضم إليها المستثمر بيشوي عزمي لدعم مرحلتها التالية من النمو."
+      "en": "Gorilla Fits is an Egyptian sportswear brand founded by Mohamed Hamad. It was built to compete in a local market where about 85% of sportswear is imported, giving Egyptian athletes and gym-goers a homegrown alternative to foreign labels. It reported EGP 23 million in sales in a single year. After appearing on Shark Tank Egypt, it brought shark Bishoy Azmy on board as an investor to support its next stage of growth.",
+      "ar": "جوريلا فيتس علامة تجارية مصرية للملابس الرياضية أسسها محمد حمد. انطلقت العلامة لتنافس في سوق محلية يُستورد فيها نحو 85% من الملابس الرياضية، فتقدّم للرياضيين وروّاد الصالات الرياضية في مصر بديلاً محلياً للعلامات الأجنبية. وأعلنت العلامة مبيعات بلغت 23 مليون جنيه خلال عام واحد. وبعد ظهورها في برنامج شارك تانك مصر، انضم إليها المستثمر بيشوي عزمي لدعم مرحلتها التالية من النمو."
     },
     "category": "Sports",
     "founders": [
@@ -15304,8 +15304,8 @@
       "ar": "جذور"
     },
     "description": {
-      "en": "Jouzoor is a contemporary Egyptian craft brand that gives date-palm waste a second life as sustainable bags and home décor. Its designs draw on traditional Egyptian handicrafts, keeping old weaving skills alive while turning an agricultural by-product into modern, everyday pieces. Beyond the products, Jouzoor sets out to empower rural communities economically, and it has already created work for 120 Egyptian women artisans.",
-      "ar": "جذور علامة مصرية معاصرة للحرف اليدوية تمنح مخلفات نخيل البلح حياة جديدة في صورة حقائب وقطع ديكور منزلي مستدامة. تستلهم تصاميمها من الحرف المصرية التقليدية، فتحافظ على مهارات النسج المتوارثة وتحوّل ناتجًا زراعيًا ثانويًا إلى قطع عصرية للاستخدام اليومي. وإلى جانب منتجاتها، تسعى جذور إلى التمكين الاقتصادي للمجتمعات الريفية، وقد وفّرت فرص عمل لـ120 سيدة مصرية من الحرفيات."
+      "en": "Jouzoor is a contemporary Egyptian craft brand that gives date-palm waste a second life as sustainable bags and home décor. Its designs draw on traditional Egyptian handicrafts, keeping old weaving skills alive while turning an agricultural by-product into modern, everyday pieces. Jouzoor also brings paid work to rural communities, and has employed 120 Egyptian women artisans.",
+      "ar": "جذور علامة مصرية معاصرة للحرف اليدوية تمنح مخلفات نخيل البلح حياة جديدة في صورة حقائب وقطع ديكور منزلي مستدامة. تستلهم تصاميمها من الحرف المصرية التقليدية، فتحافظ على مهارات النسج المتوارثة وتحوّل ناتجًا زراعيًا ثانويًا إلى قطع عصرية للاستخدام اليومي. وتوفّر جذور كذلك عملًا بأجر في المجتمعات الريفية، وقد شغّلت 120 سيدة مصرية من الحرفيات."
     },
     "category": "Home",
     "founders": [],
@@ -16515,7 +16515,7 @@
     "video": "cXPw8IH4yGw",
     "pitch": {
       "en": "In Season 5, Episode 3, Mohamed El-Boraie and Ahmed Ashraf asked for EGP 6 million for 10%, which values Gutty at EGP 60 million. Mohamed said he started the business in 2021, during the pandemic, after changing his own diet, and that Ahmed was one of the first customers before joining him. They put sales at EGP 25 million over the first four years and another EGP 25 million in the first nine months of 2026, with a target of EGP 40 million for the year, and said net profit runs at about 30% of sales. The company has around 40 staff, a factory in an industrial zone and a branch in Sheikh Zayed, with a second branch planned in New Cairo. Mohamed Farouk doubted that burgers and fries could be sold as healthy food; the founders answered that they compete with fast food rather than with salads. None of the sharks invested, and the founders left without a deal.",
-      "ar": "في الحلقة الثالثة من الموسم الخامس، طلب محمد البرعي وأحمد أشرف 6 ملايين جنيه مقابل 10%، أي بتقييم 60 مليون جنيه لجاتي. قال محمد إنه بدأ المشروع في 2021 أثناء الجائحة بعد أن غيّر نظام أكله، وإن أحمد كان من أوائل العملاء قبل أن ينضم إليه. ذكرا مبيعات بقيمة 25 مليون جنيه في السنوات الأربع الأولى، و25 مليونًا أخرى في أول تسعة أشهر من 2026، مع هدف 40 مليونًا للعام كله، وقالا إن صافي الربح نحو 30% من المبيعات. تضم الشركة نحو 40 موظفًا ومصنعًا في منطقة صناعية وفرعًا في الشيخ زايد، ويخططان لفرع ثانٍ في التجمع. شكك محمد فاروق في تسويق البرجر والبطاطس كأكل صحي، فرد المؤسسان بأنهما ينافسان الأكل السريع لا السلطات. لم يستثمر أي من الشاركس، وخرج المؤسسان دون صفقة."
+      "ar": "في الحلقة الثالثة من الموسم الخامس، طلب محمد البرعي وأحمد أشرف 6 ملايين جنيه مقابل 10%، أي بتقييم 60 مليون جنيه لجاتي. قال محمد إنه بدأ المشروع في 2021 أثناء الجائحة بعد أن غيّر نظام أكله، وإن أحمد كان من أوائل العملاء قبل أن ينضم إليه. ذكرا مبيعات بقيمة 25 مليون جنيه في السنوات الأربع الأولى، و25 مليونًا أخرى في أول تسعة أشهر من 2026، مع هدف 40 مليونًا للعام كله، وقالا إن صافي الربح نحو 30% من المبيعات. تضم الشركة نحو 40 موظفًا ومصنعًا في منطقة صناعية وفرعًا في الشيخ زايد، ويخططان لفرع ثانٍ في القاهرة الجديدة. شكك محمد فاروق في تسويق البرجر والبطاطس كأكل صحي، فرد المؤسسان بأنهما ينافسان الأكل السريع لا السلطات. لم يستثمر أي من الشاركس، وخرج المؤسسان دون صفقة."
     }
   },
   {
@@ -17914,7 +17914,7 @@
     "checked": "2026-11-19",
     "pitch": {
       "en": "In Season 5, Episode 7, Youssef Adel asked for EGP 1 million for 10% of Pickles, valuing it at EGP 10 million. A mechanical engineering graduate of Coventry University, he said pickle quality in Egypt swings from good to far too salty, and he used research and reverse engineering to make it consistent. In five months the brand had reached more than 1,000 homes and sold about EGP 1 million, with 30% of customers ordering again every 60 days. Sales grew 75% in the last month after it entered five new channels, including online platforms and supermarkets in New Cairo and 6th of October, and he was talking to about 20 more supermarkets. Production runs two days a month in rented space at the family factory in Sadat City. The sharks loved the food at the tasting. He forecast at least EGP 5 million in sales next year and aimed for EGP 12 million. He accepted Mohamed Farouk's revised offer of EGP 1.6 million for 25%, which valued Pickles at EGP 6.4 million.",
-      "ar": "في الحلقة السابعة من الموسم الخامس، طلب يوسف عادل مليون جنيه مقابل 10% من بيكلز، أي بتقييم 10 ملايين جنيه. يوسف خريج هندسة ميكانيكية من جامعة كوفنتري، وقال إن جودة المخلل في مصر متقلبة، فقد يكون طعمه جيدًا وقد يكون مالحًا جدًا، فاعتمد على البحث والهندسة العكسية ليصل إلى جودة ثابتة. وفي خمسة أشهر وصلت منتجاته إلى أكثر من ألف بيت، وبلغت المبيعات نحو مليون جنيه، ويعود 30% من العملاء للشراء كل 60 يومًا. ونمت المبيعات 75% في الشهر الأخير بعد دخول خمس قنوات بيع جديدة، منها منصات إلكترونية وسوبر ماركت في التجمع وأكتوبر، وقال إنه يتفاوض مع نحو 20 سوبر ماركت آخر. يتم الإنتاج يومين في الشهر في مساحة مستأجرة داخل مصنع العائلة بمدينة السادات. وأشاد المستثمرون بالطعم في التذوق. وتوقع مبيعات لا تقل عن 5 ملايين جنيه العام المقبل، وطموحه 12 مليونًا. وقبل يوسف العرض المعدّل من محمد فاروق: مليون و600 ألف جنيه مقابل 25%، أي بتقييم 6.4 مليون جنيه."
+      "ar": "في الحلقة السابعة من الموسم الخامس، طلب يوسف عادل مليون جنيه مقابل 10% من بيكلز، أي بتقييم 10 ملايين جنيه. يوسف خريج هندسة ميكانيكية من جامعة كوفنتري، وقال إن جودة المخلل في مصر متقلبة، فقد يكون طعمه جيدًا وقد يكون مالحًا جدًا، فاعتمد على البحث والهندسة العكسية ليصل إلى جودة ثابتة. وفي خمسة أشهر وصلت منتجاته إلى أكثر من ألف بيت، وبلغت المبيعات نحو مليون جنيه، ويعود 30% من العملاء للشراء كل 60 يومًا. ونمت المبيعات 75% في الشهر الأخير بعد دخول خمس قنوات بيع جديدة، منها منصات إلكترونية وسوبر ماركت في القاهرة الجديدة وأكتوبر، وقال إنه يتفاوض مع نحو 20 سوبر ماركت آخر. يتم الإنتاج يومين في الشهر في مساحة مستأجرة داخل مصنع العائلة بمدينة السادات. وأشاد المستثمرون بالطعم في التذوق. وتوقع مبيعات لا تقل عن 5 ملايين جنيه العام المقبل، وطموحه 12 مليونًا. وقبل يوسف العرض المعدّل من محمد فاروق: مليون و600 ألف جنيه مقابل 25%، أي بتقييم 6.4 مليون جنيه."
     },
     "about": {
       "founded": 1995,
