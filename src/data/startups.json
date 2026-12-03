@@ -32,7 +32,7 @@
       "https://sharktank-egypt.com/en/deals/food-and-beverage",
       "https://www.youtube.com/watch?v=0nScplMc0lg"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "links": {
       "linkedin": "https://www.linkedin.com/company/scrunch-eg/",
       "facebook": "https://www.facebook.com/lifesnacks.co/",
@@ -62,7 +62,11 @@
         ]
       }
     },
-    "video": "0nScplMc0lg"
+    "video": "0nScplMc0lg",
+    "pitch": {
+      "en": "Marwan Naim told SceneEats that the idea sat for about two years until Hany El-Tamamy brought it to life, and that it began with snacks Hany's wife made at home and shared with friends. Scrunch launched with the slogan \"Here to Fill the Gap\", meaning both the gap between imported and local snack bars and the hungry hours between meals. Its products are gluten-free, and some are vegan. In Shark Tank Egypt's first special episode, the company asked for EGP 30 million for 15%. No public source confirms the outcome yet.",
+      "ar": "قال مروان نعيم لموقع SceneEats إن الفكرة ظلت قائمة نحو عامين حتى نفّذها هاني التمامي، وإنها بدأت بسناكس كانت زوجة هاني تصنعها في البيت وتوزعها على المقربين. وانطلقت سكرانش بشعار «Here to Fill the Gap»، أي سد الفجوة بين ألواح السناكس المستوردة والمحلية، وكذلك ساعات الجوع بين الوجبات. ومنتجاتها خالية من الجلوتين، وبعضها نباتي. وفي الحلقة المميزة الأولى من شارك تانك مصر، طلبت الشركة 30 مليون جنيه مقابل 15%. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
+    }
   },
   {
     "id": "tern-icecream",
@@ -77,7 +81,9 @@
       "ar": "تيرن تصنع أداة يدوية لتحضير الآيس كريم باستخدام وعاء يُجمّد مسبقًا ومضرب للتقليب. يجهز المستخدم خليطه، ثم يقلبه ويكشطه داخل الوعاء البارد ويضيف النكهات والإضافات لتحضير كميات صغيرة في المنزل. وتوفر الشركة وصفات وتعليمات لتخصيص المكونات والنكهات."
     },
     "category": "Food",
-    "founders": [],
+    "founders": [
+      "Josh David"
+    ],
     "website": "https://www.ternicecream.com/",
     "ask": {
       "amountEGP": 2500000,
@@ -90,13 +96,17 @@
       "https://sharktank-egypt.com/en/deals/food-and-beverage",
       "https://www.youtube.com/watch?v=xMlqGmiAmc4"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "links": {
       "facebook": "https://www.facebook.com/ternicecream/",
       "instagram": "https://www.instagram.com/terncrafticecream/",
       "youtube": "https://www.youtube.com/channel/UCm8E-Zscs_GKeK_5yrYmJtw"
     },
-    "video": "xMlqGmiAmc4"
+    "video": "xMlqGmiAmc4",
+    "pitch": {
+      "en": "Tern was founded in 2023 by Josh David, an American who had lived in Egypt for five years, and grew out of his love of ice cream. In the second special episode, with Robert Herjavec on the panel, he asked for EGP 2.5 million for 10%. He said he wanted an easy, quick way to make good ice cream at home, and that the Tern maker turns a mixture into ice cream in about five minutes. Youm7 reported that he received an offer on the terms he asked for, but no source confirms whether it was finalised.",
+      "ar": "أسس جوش ديفيد، الأمريكي المقيم في مصر منذ خمس سنوات، شركة تيرن في 2023 انطلاقًا من حبه للآيس كريم. وفي الحلقة المميزة الثانية، بحضور روبرت هيرجافيك، طلب 2.5 مليون جنيه مقابل 10%. وقال إنه أراد طريقة سهلة وسريعة لصنع آيس كريم جيد في البيت، وإن أداة تيرن تحوّل الخليط إلى آيس كريم في نحو خمس دقائق. وذكر اليوم السابع أنه تلقى عرضًا بالشروط التي طلبها، لكن لم يؤكد أي مصدر إتمامه."
+    }
   },
   {
     "id": "mothernaked",
@@ -3291,7 +3301,7 @@
       "https://sharktank-egypt.com/en/deals/apps",
       "https://www.youtube.com/watch?v=v8vebnfR98o"
     ],
-    "checked": "2026-10-11",
+    "checked": "2026-12-03",
     "links": {
       "facebook": "https://www.facebook.com/schoolz.io/",
       "linkedin": "https://www.linkedin.com/company/schoolzio",
@@ -3320,7 +3330,11 @@
         ]
       }
     },
-    "video": "v8vebnfR98o"
+    "video": "v8vebnfR98o",
+    "pitch": {
+      "en": "In Season 1, Episode 11, CEO Hosny Ahmed asked for EGP 15 million for 10%. He showed how a parent enters the school, the pick-up and drop-off times and the home location, and sees the monthly cost of a bus or a private car, depending on how many pupils from the same area go to the same school. The app sends a message 15 minutes before the bus arrives and again on pick-up, lets parents follow the route and the bus's speed, and shows the driver's and supervisor's papers, including licences, criminal-record checks and drug tests. He said the company targets about 2 million private- and international-school pupils whose families spend EGP 16 billion a year getting them to school. No public source confirms the outcome yet.",
+      "ar": "في الحلقة 11 من الموسم الأول، طلب الرئيس التنفيذي حسني أحمد 15 مليون جنيه مقابل 10%. وشرح كيف يُدخل ولي الأمر المدرسة ومواعيد الذهاب والعودة وموقع البيت، فتظهر له التكلفة الشهرية للباص أو السيارة الملاكي بحسب عدد التلاميذ من المنطقة نفسها في المدرسة نفسها. ويرسل التطبيق رسالة قبل وصول الباص بـ15 دقيقة وأخرى عند ركوب الطفل، ويتيح متابعة خط السير وسرعة الباص، ويعرض أوراق السائق والمشرفة ومنها الرخص والفيش والتشبيه وتحليل المخدرات. وقال إن الشركة تستهدف نحو مليوني تلميذ في المدارس الخاصة والدولية تنفق أسرهم 16 مليار جنيه سنويًا على توصيلهم. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
+    }
   },
   {
     "id": "asfoura",
@@ -4938,7 +4952,7 @@
       "https://www.youtube.com/watch?v=JFQGtHuGGPU",
       "https://sceneeats.com/Fresh/Egyptian-Brand-Wants-to-Start-a-Beef-Jerky-Revolution"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "Fz42c7hc5rE",
     "links": {
       "facebook": "https://www.facebook.com/TheLeanJerkyCompany/"
@@ -4967,6 +4981,10 @@
       "url": "/startups/the-lean-jerky.jpg",
       "credit": "SceneEats",
       "creditUrl": "https://sceneeats.com/Fresh/Egyptian-Brand-Wants-to-Start-a-Beef-Jerky-Revolution"
+    },
+    "pitch": {
+      "en": "In Season 2, Episode 8, the founders told the sharks that jerky earns them a gross margin of about 50%. In the first year they sold only through their website and made EGP 1 million, they said; the next year they began distributing to shops themselves, and in 2022 they moved to a distributor that placed the product in major chains across Egypt, with sales of EGP 1.6 million. Founder Khaled Abdel Ghaffar had told SceneEats that a vegan-friendly product was on the way. The ask and the outcome were not published.",
+      "ar": "في الحلقة الثامنة من الموسم الثاني، قال المؤسسون للشاركس إن هامش الربح الإجمالي من الجيركي يبلغ نحو 50%. وأوضحوا أنهم باعوا في السنة الأولى عبر موقعهم فقط بمليون جنيه، ثم بدأوا في السنة التالية التوزيع على المحلات بأنفسهم، وفي 2022 انتقلوا إلى موزع أدخل المنتج إلى السلاسل الكبرى في أنحاء مصر، وبلغت المبيعات 1.6 مليون جنيه. وكان المؤسس خالد عبد الغفار قد قال لموقع SceneEats إن منتجًا نباتيًا في الطريق. ولم يُنشر مبلغ الطلب ولا نتيجة العرض."
     }
   },
   {
@@ -4982,7 +5000,9 @@
       "ar": "مايكو بيكس شركة خدمات مصرية ناشئة ظهرت في الحلقة التاسعة من الموسم الثاني من برنامج شارك تانك مصر. تركّز الشركة على حل مشكلات تسريب المياه في الوحدات السكنية، وهي مشكلة شائعة ومكلفة يعاني منها ملاك الشقق والمستأجرون في مصر. ولا تتوفر حتى الآن تفاصيل علنية كافية عن أساليب عملها أو أسعارها أو حجم نشاطها."
     },
     "category": "Services",
-    "founders": [],
+    "founders": [
+      "Michael Nassif"
+    ],
     "website": null,
     "ask": {
       "amountEGP": 3000000,
@@ -4995,10 +5015,10 @@
       "https://sharktank-egypt.com/en/deals/services",
       "https://www.youtube.com/watch?v=Hmy334-lFG4"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "pitch": {
-      "en": "Mico Pex appeared in Season 2, Episode 9 to present its solution for water leaks in homes. The size of its ask and the outcome of the pitch are not recorded in available sources.",
-      "ar": "ظهرت مايكو بيكس في الحلقة التاسعة من الموسم الثاني لتعرض حلها لمشكلة تسريب المياه في المنازل. ولا تذكر المصادر المتاحة قيمة الطلب أو نتيجة العرض أمام المستثمرين."
+      "en": "In Season 2, Episode 9, founder Michael Nassif, an engineer, asked for EGP 3 million for 25%. He told the sharks that most Egyptians struggle with water leaks at home, and that fixing leaks in building facades costs a lot because the common green plastic pipe depends on welded joints, which sometimes leak. He said his company installs some of the newest water-supply systems in the world to solve the problem at its root. No public source confirms the outcome yet.",
+      "ar": "في الحلقة التاسعة من الموسم الثاني، طلب المؤسس المهندس مايكل نصيف 3 ملايين جنيه مقابل 25%. وقال للشاركس إن معظم المصريين يعانون من تسريب المياه في بيوتهم، وإن إصلاح التسريب في واجهات المباني مكلف لأن الماسورة الخضراء الشائعة تعتمد على اللحام، واللحام يسرّب أحيانًا. وأوضح أن شركته تركّب أحدث أنظمة تغذية المياه في العالم لحل المشكلة من جذورها. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
     },
     "video": "Hmy334-lFG4",
     "photo": {
@@ -5673,7 +5693,7 @@
       "https://zoominfo.com/pic/weddngo/1318755063",
       "https://www.tiktok.com/@sharktank.egypt/video/7322564779367763205"
     ],
-    "checked": "2026-10-12",
+    "checked": "2026-12-03",
     "video": "dj17yYZHoXA",
     "links": {
       "facebook": "https://www.facebook.com/WeddngoEgypt/",
@@ -5705,6 +5725,10 @@
           "فريق من 11 إلى 50 موظفاً"
         ]
       }
+    },
+    "pitch": {
+      "en": "In Season 2, Episode 12, the co-founders opened with the cost of getting married. They said Egypt has about 947,000 weddings a year and that more than 40% of young people cannot afford one. They described two stages: first a marketplace for the venue, dress, make-up artist, photographer and honeymoon, then more than 16 ways to pay, including instalments and what they called the first financing programme for weddings, up to EGP 1 million, through financial institutions. They said the app had more than 380 merchants offering over 7,000 services and 10,000 downloads, with sales of up to EGP 7 million in 2023, and they aimed for 200,000 users within five years. One shark offered EGP 2 million in cash plus EGP 8 million in hosting and IT support, before Ayman Abbas put EGP 12 million on the table for 40%.",
+      "ar": "في الحلقة 12 من الموسم الثاني، بدأ الشريكان المؤسسان بتكلفة الزواج. وقالا إن مصر تشهد نحو 947 ألف فرح سنويًا، وإن أكثر من 40% من الشباب لا يقدرون على تكاليفه. ووصفا مرحلتين: الأولى سوق للقاعة والفستان وفنان المكياج والمصور وشهر العسل، والثانية أكثر من 16 طريقة للدفع منها التقسيط، وما وصفاه بأول برنامج تمويلي مخصص للأفراح يصل إلى مليون جنيه من خلال مؤسسات مالية. وقالا إن التطبيق يضم أكثر من 380 تاجرًا يقدمون أكثر من 7000 خدمة، ووصل إلى 10 آلاف تحميل ومبيعات تصل إلى 7 ملايين جنيه في 2023، وهدفهما الوصول إلى 200 ألف مستخدم خلال خمس سنوات. وعرض أحد الشاركس مليوني جنيه نقدًا و8 ملايين جنيه في صورة استضافة ودعم تقني، قبل أن يقدم أيمن عباس 12 مليون جنيه مقابل 40%."
     }
   },
   {
@@ -6925,7 +6949,7 @@
       "https://dev.scenenoise.com/Styled/Egyptian-Bag-Label-Horra-Crafts-Functional-Art-for-Women-by-Women",
       "https://www.tiktok.com/@sharktank.egypt/video/7344357896588692742"
     ],
-    "checked": "2026-10-11",
+    "checked": "2026-12-03",
     "video": "pcm9UoYzkI4",
     "links": {
       "facebook": "https://www.facebook.com/p/Horra-100071051085845/",
@@ -6948,6 +6972,10 @@
           "تناولتها سين نويز"
         ]
       }
+    },
+    "pitch": {
+      "en": "In Season 2's final episode, Laila Hazem told the sharks she started Horra during the COVID-19 lockdowns and ran it alone for three years, doing the design, branding and marketing herself. She said a bag sells for about EGP 2,000 and takes two to four days to make, that 20 women work with her, many of them from home, and that the brand sold EGP 420,000 worth in 2023, up 250% on the year before. One of her makers, she said, went back to finish her schooling with what she earned. She wanted the investment to hire a team and grow towards exporting, while keeping every bag made in Egypt.",
+      "ar": "في الحلقة الأخيرة من الموسم الثاني، قالت ليلى حازم للشاركس إنها بدأت حرة خلال فترة الإغلاق بسبب كوفيد-19، وأدارتها وحدها ثلاث سنوات تتولى فيها التصميم والهوية والتسويق بنفسها. وقالت إن سعر الشنطة نحو 2000 جنيه، ويستغرق صنعها من يومين إلى 4 أيام، وإن 20 سيدة يعملن معها، كثير منهن من بيوتهن، وإن مبيعات العلامة بلغت 420 ألف جنيه في 2023 بزيادة 250% عن العام السابق. وحكت أن إحدى العاملات عادت لاستكمال تعليمها بما كسبته. وأرادت الاستثمار لتعيين فريق والتوسع نحو التصدير، مع بقاء كل شنطة صناعة مصرية خالصة."
     }
   },
   {
@@ -8365,15 +8393,15 @@
       "https://www.youtube.com/watch?v=kLFlZ3Bhu6Q",
       "https://www.youtube.com/watch?v=8roJhnnLl6g"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "8roJhnnLl6g",
     "links": {
       "instagram": "https://www.instagram.com/nuitfragrances/",
       "facebook": "https://www.facebook.com/bynuit/"
     },
     "pitch": {
-      "en": "The Nuit Fragrances founders asked the sharks for EGP 5 million in exchange for 10% of the company. In a playful touch, they chose a perfume for each shark to match their personality. No public source confirms the outcome yet.",
-      "ar": "طلب مؤسسو نوي فراجرانسز من القروش 5 ملايين جنيه مقابل 10% من الشركة. وفي لمسة طريفة، اختاروا لكل قرش عطرًا يناسب شخصيته. ولا يوجد مصدر علني يؤكد نتيجة العرض حتى الآن."
+      "en": "Nuit was founded in February 2024. In Season 3, Episode 6, its co-founders asked for EGP 5 million for 10%. They said the brand went viral on TikTok within two months of launch, through videos that describe each scent and the mood it is meant to create, and that it made EGP 10 million in sales in its first seven months, at first doing production, packing and shipping themselves. In the tank they picked a perfume for each shark to match their personality. They pointed out that Egypt had imported USD 440 million of perfume over the past ten years, and said imported scents had become scarce and expensive. Youm7 added that the brand also sells personal-care products and helps customers pick a perfume to suit their personality and lifestyle.",
+      "ar": "تأسست نوي في فبراير 2024. وفي الحلقة السادسة من الموسم الثالث، طلب مؤسسوها 5 ملايين جنيه مقابل 10%. وقالوا إن العلامة انتشرت على تيك توك خلال شهرين من إطلاقها، عبر فيديوهات تصف كل رائحة والحالة التي تصنعها، وإنها حققت مبيعات 10 ملايين جنيه في أول سبعة أشهر، بعد أن كانوا يتولون الإنتاج والتغليف والشحن بأنفسهم في البداية. واختاروا داخل التانك عطرًا لكل شارك يناسب شخصيته. وأشاروا إلى أن مصر استوردت عطورًا بـ440 مليون دولار خلال السنوات العشر الأخيرة، وقالوا إن العطور المستوردة أصبحت نادرة وغالية. وأضاف اليوم السابع أن العلامة تبيع أيضًا منتجات عناية شخصية، وتساعد العميل على اختيار العطر المناسب لشخصيته وأسلوب حياته."
     },
     "photo": {
       "url": "/startups/nuit-fragrances.jpg",
@@ -9633,7 +9661,7 @@
       "https://sharktankarabi.com/1806/",
       "https://www.youtube.com/watch?v=5vGKRADzBB0"
     ],
-    "checked": "2026-10-11",
+    "checked": "2026-12-03",
     "links": {
       "instagram": "https://www.instagram.com/gabriswear/",
       "facebook": "https://www.facebook.com/p/Gabris-Wear-61560579770841/",
@@ -9656,7 +9684,11 @@
         ]
       }
     },
-    "video": "5vGKRADzBB0"
+    "video": "5vGKRADzBB0",
+    "pitch": {
+      "en": "In Season 3, Episode 12, Lilian Ghobrial told the sharks that she and her two sisters started Gabri's Wear after struggling to find affordable formal clothes for women, and built the range by studying what customers disliked about the options on the market. She said the brand sold more than 1,790 orders within a few months, began exporting to the Gulf and reached EGP 5 million in sales. It designs its trousers to its own specifications, tracks sales daily, and has a team that visits the factories and checks every piece.",
+      "ar": "في الحلقة 12 من الموسم الثالث، قالت ليليان غبريال للشاركس إنها بدأت Gabri's Wear مع شقيقتيها بعد أن عانين في العثور على ملابس رسمية للسيدات بأسعار معقولة، وبنين التشكيلة بدراسة ما لا يعجب العملاء في المعروض بالسوق. وقالت إن العلامة باعت أكثر من 1790 طلبية خلال شهور قليلة، وبدأت التصدير إلى الخليج، ووصلت مبيعاتها إلى 5 ملايين جنيه. وتصمم بناطيلها بمواصفات خاصة، وتتابع المبيعات يوميًا، ولديها فريق يزور المصانع ويفحص كل قطعة."
+    }
   },
   {
     "id": "dentolize",
@@ -9911,7 +9943,7 @@
       "https://www.premieralts.com/companies/sparemart",
       "https://sharktankarabi.com/1793/"
     ],
-    "checked": "2026-10-11",
+    "checked": "2026-12-03",
     "video": "y-46S-TbODw",
     "links": {
       "facebook": "https://www.facebook.com/SpareMart.online"
@@ -9934,6 +9966,10 @@
           "تأسس في القاهرة عام 2023"
         ]
       }
+    },
+    "pitch": {
+      "en": "Youm7's preview of Season 3, Episode 12 said SpareMart lists car spare parts on its app and website, where customers choose what they need and have it delivered to their door in Egypt or abroad through 11 shipping companies. It also offers instalment plans through consumer-finance companies such as Aman and Forsa. The company asked for EGP 7 million for 10%.",
+      "ar": "ذكر اليوم السابع في التمهيد للحلقة 12 من الموسم الثالث أن سبير مارت تعرض قطع غيار السيارات على تطبيقها وموقعها، فيختار العميل ما يحتاجه ويصله الطلب إلى باب بيته داخل مصر أو خارجها عن طريق 11 شركة شحن. وتتيح كذلك التقسيط مع شركات تمويل استهلاكي مثل أمان وفرصة. وطلبت الشركة 7 ملايين جنيه مقابل 10%."
     }
   },
   {
@@ -13522,10 +13558,10 @@
       "https://www.youm7.com/story/2025/11/26/%D8%AA%D8%B4%D9%88%D8%B1%D9%8A%D8%AA%D9%88-%D8%AA%D8%B7%D9%84%D8%A8-3-%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86-%D8%AC%D9%86%D9%8A%D9%87-%D9%85%D9%86-%D8%B4%D8%A7%D8%B1%D9%83-%D8%AA%D8%A7%D9%86%D9%83-%D9%84%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A/7212967",
       "https://www.talabat.com/egypt/churrito"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "pitch": {
-      "en": "Founder Nourhan Hany pitched Churrito, her Spanish churros dessert brand, in Season 4, Episode 8 of Shark Tank Egypt. She asked the sharks for EGP 3 million to fund the brand's expansion. No public source confirms the outcome yet.",
-      "ar": "قدّمت المؤسِّسة نورهان هاني علامتها تشوريتو المتخصصة في حلوى التشوروز الإسبانية في الحلقة الثامنة من الموسم الرابع لبرنامج شارك تانك مصر. وطلبت من المستثمرين 3 ملايين جنيه مصري لتمويل توسّع العلامة. ولا يوجد مصدر علني يؤكد نتيجة العرض حتى الآن."
+      "en": "In Season 4, Episode 8, Nourhan Hany asked for EGP 3 million for 20%. She said the idea came from a trip to Spain in 2016; after two years of testing, the brand opened on the North Coast in 2023. Churrito makes its own churro dough in Egypt instead of importing it, fries it fresh, and serves it hot with sugar and cinnamon and sauces such as Belgian chocolate and caramel, alongside specialty coffee and ice cream. By her figures the brand made EGP 8.5 million in sales in two years at a 40% net margin, from two permanent branches in Cairo and two seasonal ones on the North Coast. She planned a frozen line for supermarkets, starting with an exclusive contract with Gourmet in early 2026, along with kiosks and a main branch in New Cairo. No public source confirms the outcome yet.",
+      "ar": "في الحلقة الثامنة من الموسم الرابع، طلبت نورهان هاني 3 ملايين جنيه مقابل 20%. وقالت إن الفكرة جاءت من رحلة إلى إسبانيا في 2016، وبعد عامين من التجارب افتتحت العلامة في الساحل الشمالي عام 2023. تصنع تشوريتو عجينة التشوروز في مصر بدلًا من استيرادها، وتقليها طازجة وتقدمها ساخنة مع السكر والقرفة وصوصات مثل الشوكولاتة البلجيكية والكراميل، إلى جانب القهوة المختصة والآيس كريم. وبحسب أرقامها، حققت العلامة مبيعات 8.5 مليون جنيه في عامين بهامش ربح صافٍ 40%، من فرعين دائمين في القاهرة وفرعين موسميين في الساحل الشمالي. وتخطط لخط منتجات مجمدة في السوبر ماركت يبدأ بتعاقد حصري مع جورميه مطلع 2026، إلى جانب أكشاك صغيرة وفرع رئيسي في القاهرة الجديدة. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
     },
     "links": {
       "other": [
