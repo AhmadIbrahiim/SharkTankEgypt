@@ -81,11 +81,21 @@ def lint_record(rec):
     for l, ts in by.items():
         for o in openers(ts):
             out.append(f'{l}: three or more sentences start with "{o}"')
-    for f in ('description', 'pitch', 'bio'):
-        if rec.get(f) and rec[f].get('en') and rec[f].get('ar'):
-            a, b = numbers(rec[f]['en']), numbers(rec[f]['ar'])
+    pairs = [(f, rec[f]['en'], rec[f]['ar']) for f in ('description', 'pitch', 'bio') if rec.get(f) and rec[f].get('en') and rec[f].get('ar')]
+    hl = (rec.get('about') or {}).get('highlights') or {}
+    pairs += [(f'highlights[{i}]', e, a) for i, (e, a) in enumerate(zip(hl.get('en', []), hl.get('ar', [])))]
+    sv = rec.get('services') or {}
+    pairs += [(f'services[{i}]', e['desc'], a['desc']) for i, (e, a) in enumerate(zip(sv.get('en', []), sv.get('ar', [])))]
+    for f, en, ar in pairs:
+        if True:
+            a, b = numbers(en), numbers(ar)
             if a ^ b:
                 out.append(f'{f}: check figures match across languages (en only {sorted(a - b)}, ar only {sorted(b - a)}); a figure may be spelled out, or missing')
+    desc = (rec.get('description') or {}).get('en', '')
+    for sent in re.split(r'(?<=[.!?])\s+', desc):
+        claim = re.search(r'\d|\b(first|best|largest|biggest|only|almost all|most|fastest|leading)\b', sent, re.I)
+        if claim and not re.search(r'\b(said|says|told|reports?|reported|describes?|according|claims?|calls itself|pitched)\b', sent, re.I) and not re.search(r'\b(ages?d?|aged|\d+ to \d+)\b', sent):
+            out.append(f'description.en: "{sent[:70]}…" states a claim ({claim.group(0)}) without saying who made it')
     if 'season' in rec:
         words = len(' '.join(by.get('en', [])).split())
         if words < MIN_WORDS:
@@ -101,6 +111,16 @@ def main(argv):
     for p in json.load(open('src/data/people.json')):
         recs.setdefault(p['id'], p)
     bad = 0
+    # Identical pitch endings within the same episode read as a template.
+    ends = {}
+    for i in argv:
+        r = recs.get(i) or {}
+        if r.get('pitch') and 'season' in r:
+            last = re.split(r'(?<=[.!?])\s+', r['pitch']['en'].strip())[-1]
+            ends.setdefault((r['season'], r.get('episode'), last), []).append(i)
+    for (s, e, last), ids in ends.items():
+        if len(ids) > 1:
+            print(f'S{s}E{e}: {", ".join(ids)} all end their pitch with "{last}"'); bad = 1
     for i in argv:
         if i not in recs:
             print(f'{i}: not found'); bad = 1; continue
