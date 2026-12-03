@@ -1026,7 +1026,10 @@
       "Sayed Hosni"
     ],
     "website": null,
-    "ask": null,
+    "ask": {
+      "amountEGP": 16000000,
+      "equityPct": 10
+    },
     "deal": {
       "made": false,
       "sharks": [],
@@ -1049,7 +1052,7 @@
       "https://sharktank-egypt.com/en/deals/fintech",
       "https://www.youtube.com/watch?v=6ZCqzJ_IPEI"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "about": {
       "founded": 2022,
       "highlights": {
@@ -1106,8 +1109,8 @@
       ]
     },
     "pitch": {
-      "en": "Co-founders Mostafa Abdel-Khabeer and Sayed Hosni pitched Masroofi in Season 1, and turned down a EGP 16 million offer from the sharks. They presented their prepaid card and app as a way to bring children into cashless payments safely under parental supervision. The founders left the tank without a deal.",
-      "ar": "عرض الشريكان المؤسسان مصطفى عبد الخبير وسيد حسني مشروع مصروفي في الموسم الأول، ورفضا عرضًا من المستثمرين بقيمة 16 مليون جنيه. قدّما البطاقة المدفوعة مسبقًا والتطبيق كوسيلة آمنة لإدخال الأطفال إلى عالم الدفع غير النقدي تحت إشراف الوالدين. وغادر المؤسسان البرنامج دون التوصل إلى صفقة."
+      "en": "Co-founders Mostafa Abdel-Khabeer and Sayed Hosni pitched Masroofi in Season 1, asking for EGP 16 million for 10%, a valuation of EGP 160 million. They presented a prepaid card and app for children aged 5 to 15 to pay electronically under their parents' full control, and said they were aiming for 50,000 cards and a Masroofi bank in the first quarter of 2023. Ayman Abbas and Ahmed El Sewedy offered the full EGP 16 million, but for 40%. The founders turned it down and left the tank without a deal.",
+      "ar": "عرض الشريكان المؤسسان مصطفى عبدالخبير وسيد حسني مصروفي في الموسم الأول، وطلبا 16 مليون جنيه مقابل 10%، أي بتقييم 160 مليون جنيه. وقدّما كارتًا مدفوع مسبقًا وتطبيقًا يتيحان للأطفال من 5 إلى 15 سنة الدفع الإلكتروني تحت تحكم كامل من الآباء، وقالا إنهما يستهدفان الوصول إلى 50 ألف كارت وإطلاق «بنك مصروفي» في الربع الأول من 2023. عرض أيمن عباس وأحمد السويدي المبلغ كاملًا، 16 مليون جنيه، لكن مقابل 40%. رفض المؤسسان العرض وخرجا من التانك دون صفقة."
     },
     "links": {
       "linkedin": "https://www.linkedin.com/company/masroofi22/",
@@ -18448,13 +18451,13 @@
     },
     "ask": {
       "amountEGP": 14000000,
-      "equityPct": null
+      "equityPct": 10
     },
     "deal": null,
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "pitch": {
-      "en": "In Season 5, Episode 9, Amr Abdallah asked for EGP 14 million. Youm7's report gives the stake as 10% in one place and 25% in another, so no equity is recorded here. He said the idea came from a small shop in Nasr City that handled 5,000 orders a month and heard a steady stream of complaints from customers about delivery. By his account, the app has 1,500 shops and 9,000 couriers, and sales had reached EGP 120 million by September. No public source confirms the outcome yet.",
-      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب عمرو عبد الله 14 مليون جنيه. ويذكر تقرير اليوم السابع النسبة 10% في موضع و25% في موضع آخر، لذلك لم تُسجَّل النسبة هنا. وقال إن الفكرة جاءت من محل صغير في مدينة نصر كان يستقبل 5 آلاف أوردر شهريًا، وتصله شكاوى كثيرة من العملاء بسبب التوصيل. وبحسب كلامه، يضم التطبيق 1,500 محل و9 آلاف مندوب، وبلغت المبيعات 120 مليون جنيه حتى سبتمبر. ولم يؤكد أي مصدر منشور نتيجة العرض بعد."
+      "en": "In Season 5, Episode 9, Amr Abdallah asked for EGP 14 million for 10%, valuing Vooo at EGP 140 million. He said the idea came from a small shop in Nasr City that handled 5,000 orders a month and drew just as many complaints about delivery. A shop owner taps the app and a courier, on a bicycle or a motorbike depending on the trade, arrives within three minutes, so the shop hires no delivery staff of its own. By his account, 1,500 shops and 9,000 couriers use it, the average order is EGP 40 to 120, and sales had reached EGP 120 million by September. He wants to grow from 2 million orders to 10 million. Youm7 reported an offer of EGP 14 million for 25%, the same money for two and a half times the stake. Whether he took it has not been confirmed.",
+      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب عمرو عبد الله 14 مليون جنيه مقابل 10%، أي بتقييم 140 مليون جنيه لفووو. وقال إن الفكرة جاءت من محل صغير في مدينة نصر كان يستقبل 5 آلاف أوردر شهريًا، وتصله شكاوى بالقدر نفسه بسبب التوصيل. يطلب صاحب المحل مندوبًا من التطبيق، بعجلة أو موتوسيكل حسب نوع النشاط، فيصل خلال 3 دقائق، ولا يحتاج المحل إلى تعيين مندوبين. وبحسب كلامه، يستخدم التطبيق 1,500 محل و9 آلاف مندوب، ومتوسط الأوردر بين 40 و120 جنيهًا، وبلغت المبيعات 120 مليون جنيه حتى سبتمبر، ويستهدف الانتقال من 2 مليون أوردر إلى 10 ملايين. وذكر اليوم السابع أنه تلقى عرضًا بـ14 مليون جنيه مقابل 25%، أي المبلغ نفسه مقابل حصة تزيد مرتين ونصفًا. ولم يتأكد بعد هل قبله."
     },
     "about": {
       "city": {
