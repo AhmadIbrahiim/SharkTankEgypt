@@ -3,7 +3,12 @@ name: Fetch pitch captions
 # unknown (automation/sources/caption-targets.json), so the decision can be read from the transcript.
 # YouTube blocks anonymous requests from GitHub's servers, so this needs a YOUTUBE_COOKIES secret:
 # a Netscape-format cookies.txt exported from a browser signed in to YouTube.
-on: workflow_dispatch
+# Also runs when the target list changes, so a commit to that file is enough to start it.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [automation/sources/caption-targets.json]
 permissions:
   contents: write
 jobs:
