@@ -5,6 +5,7 @@ import seasons from './data/seasons.json';
 import peopleData from './data/people.json';
 import namesAr from './data/names.json';
 import previews from './data/episode-previews.json';
+import siteStatus from './data/website-status.json';
 
 export type Lang = 'ar' | 'en';
 export const langs: Lang[] = ['ar', 'en'];
@@ -431,4 +432,11 @@ export const listCard = (title: string, sub: string, items: Startup[], lang: Lan
     // Website screenshots first: they read better in a small stack than video frames.
     thumbs: [...items.map((x) => startupImage(x.id)), ...items.map((x) => (x.video ? thumb(x.video) : null))].filter((u): u is string => !!u).slice(0, 4),
     stats: [[num(st.count, lang), t[lang].statStartups], [num(st.deals, lang), t[lang].statDeals], ...(st.invested ? [[money(st.invested, lang)!, t[lang].statInvested] as [string, string]] : [])] };
+};
+
+// Result of the twice-monthly website check (scripts/check-websites.mjs); null until a check has run.
+export type SiteStatus = { url: string; live: boolean; lastLive: string | null; checked: string };
+export const websiteStatus = (x: { id: string; website?: string | null }): SiteStatus | null => {
+  const st = (siteStatus as Record<string, SiteStatus>)[x.id];
+  return st && x.website && st.url === x.website ? st : null;
 };

@@ -170,8 +170,10 @@ const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pat
             <a href={`${base}${pre(lang)}/sharks/`}>{s.navSharks}</a>
             <a href={`${base}${pre(lang)}/founders/`}>{s.navFounders}</a>
             <a href={`${base}${pre(lang)}/deals/`}>{lang === 'ar' ? 'كل الصفقات' : 'All deals'}</a>
+            <a href={`${base}${pre(lang)}/analysis/valuation-cuts/`}>{lang === 'ar' ? 'تحليل: تخفيض التقييم' : 'Analysis: valuation cuts'}</a>
             <a href={`${base}${pre(lang)}/compare/`}>{lang === 'ar' ? 'قارن الشركات' : 'Compare'}</a>
             <a href={`${base}${pre(lang)}/faq/`}>{s.navFaq}</a>
+            <a href={`${base}${pre(lang)}/for-founders/`}>{lang === 'ar' ? 'للمؤسسين' : 'For founders'}</a>
             <a href={`${base}${pre(lang)}/image-usage/`}>{lang === 'ar' ? 'استخدام الصور' : 'Image usage'}</a>
             <a href={`${base}${altPath}`} hreflang={other} lang={other}>{s.switchLang}</a>
           </nav>

@@ -1,0 +1,73 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { langs, seg, pre, startups, type Lang } from '../../../config';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const home = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const title = ar ? 'للمؤسسين: شارة شارك تانك مصر' : 'For founders: the Shark Tank Egypt badge';
+const description = ar
+  ? 'شارة صغيرة يضعها المؤسس على موقع شركته وتربط بصفحتها في الدليل، مع طريقة تصحيح بيانات الصفحة.'
+  : "A small badge founders can put on their company website, linking to its page in the directory, and how to correct that page.";
+const options = [...startups].sort((a, b) => a.name.en.localeCompare(b.name.en)).map((x) => ({ id: x.id, name: x.name[lang] }));
+const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new';
+---
+<Base noindex lang={lang} title={title} description={description} altPath={`${pre(ar ? 'en' : 'ar')}/for-founders/`}>
+  <article class="container founders-kit">
+    <h1>{title}</h1>
+    <p>{ar
+      ? 'إذا عرضت شركتك في شارك تانك مصر، فلها صفحة في هذا الدليل فيها العرض والصفقة والفريق. يمكنك وضع الشارة على موقعك لتربط زوارك بهذه الصفحة.'
+      : 'If your company pitched on Shark Tank Egypt, it has a page in this directory with the pitch, the deal and the team. Put the badge on your website to send visitors to that page.'}</p>
+
+    <div class="preview">
+      <img src={`${base}/badge.svg`} width="232" height="56" alt="As seen on Shark Tank Egypt" />
+      <img src={`${base}/badge-ar.svg`} width="232" height="56" alt="ظهرنا في شارك تانك مصر" />
+    </div>
+
+    <h2>{ar ? 'انسخ الكود' : 'Copy the code'}</h2>
+    <div class="pick">
+      <label for="kit-startup">{ar ? 'شركتك' : 'Your company'}</label>
+      <select id="kit-startup">{options.map((o) => <option value={o.id}>{o.name}</option>)}</select>
+      <label for="kit-lang">{ar ? 'لغة الشارة' : 'Badge language'}</label>
+      <select id="kit-lang"><option value="ar" selected={ar}>العربية</option><option value="en" selected={!ar}>English</option></select>
+    </div>
+    <label class="code-label" for="kit-code">{ar ? 'الكود (HTML)' : 'Code (HTML)'}</label>
+    <textarea id="kit-code" readonly rows="4" dir="ltr"></textarea>
+    <p><button type="button" class="btn btn-primary" id="kit-copy">{ar ? 'انسخ الكود' : 'Copy code'}</button> <span id="kit-done" class="done" aria-live="polite"></span></p>
+
+    <h2>{ar ? 'صحّح صفحة شركتك' : "Correct your company's page"}</h2>
+    <p>{ar
+      ? 'إذا كان في الصفحة خطأ، أو أغلقت الصفقة بعد البرنامج، أو جمعتم تمويلًا جديدًا، افتح طلبًا على GitHub وأرفق رابطًا منشورًا يثبت المعلومة. نضيف إلى الدليل ما له مصدر فقط.'
+      : 'If something on the page is wrong, the deal closed after the show, or you have raised new funding, open a GitHub issue with a published link that backs it up. The directory only adds what has a source.'}</p>
+    <p><a class="btn btn-ghost" href={`${issue}?title=${encodeURIComponent(ar ? 'تصحيح من مؤسس' : 'Founder correction')}`}>{ar ? 'افتح طلب تصحيح' : 'Open a correction'}</a></p>
+  </article>
+</Base>
+<script is:inline define:vars={{ home, ar }}>
+  const pick = document.getElementById('kit-startup'), bl = document.getElementById('kit-lang'), code = document.getElementById('kit-code');
+  const render = () => {
+    const en = bl.value === 'en', url = `${home}${en ? 'en/' : ''}${pick.value}/`;
+    const alt = en ? 'As seen on Shark Tank Egypt' : 'ظهرنا في شارك تانك مصر';
+    code.value = `<a href="${url}"><img src="${home}${en ? 'badge.svg' : 'badge-ar.svg'}" width="232" height="56" alt="${alt}"></a>`;
+  };
+  pick.addEventListener('change', render); bl.addEventListener('change', render); render();
+  document.getElementById('kit-copy').addEventListener('click', async () => {
+    code.select();
+    try { await navigator.clipboard.writeText(code.value); } catch { document.execCommand('copy'); }
+    document.getElementById('kit-done').textContent = ar ? 'تم النسخ' : 'Copied';
+  });
+</script>
+<style>
+  .founders-kit { max-width: 760px; padding-block: 36px; }
+  h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+  h2 { margin-top: 32px; font-size: 1.4rem; }
+  p { margin-top: 12px; max-width: 70ch; }
+  .preview { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+  .pick { display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; align-items: center; margin-top: 16px; }
+  .pick select { min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; color: var(--ink); max-width: 100%; }
+  .code-label { display: block; margin-top: 20px; font-weight: 500; }
+  textarea { width: 100%; margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: .85rem/1.5 ui-monospace, monospace; color: var(--ink); resize: vertical; }
+  .done { color: var(--ok); margin-inline-start: 8px; }
+  @media (max-width: 520px) { .pick { grid-template-columns: 1fr; gap: 6px; } }
+</style>

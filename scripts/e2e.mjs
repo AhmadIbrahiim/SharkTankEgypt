@@ -48,8 +48,8 @@ await test('episode comparisons separate asks, agreements, missing terms and no-
     assert.ok(await p.locator('body').evaluate((el) => el.scrollWidth <= innerWidth), 'episode fits the phone');
     await p.goto(`${U}/${prefix}season/0/episode/1/`);
     assert.equal(await row('life-snacks').locator('td').nth(1).innerText(), ar ? 'النتيجة غير مؤكدة' : 'Outcome unconfirmed');
-    await p.goto(`${U}/${prefix}season/1/episode/3/`);
-    assert.match(await row('masroufi').locator('td').nth(0).innerText(), ar ? /المبلغ غير مؤكد/ : /Amount unconfirmed/);
+    await p.goto(`${U}/${prefix}season/2/episode/5/`);
+    assert.match(await row('shelter').locator('td').nth(0).innerText(), ar ? /المبلغ غير مؤكد/ : /Amount unconfirmed/);
     await p.goto(`${U}/${prefix}season/1/episode/10/`);
     const partial = await row('portal').locator('td').nth(1).innerText();
     assert.match(partial, ar ? /الحصة غير مؤكدة/ : /Equity unconfirmed/);
