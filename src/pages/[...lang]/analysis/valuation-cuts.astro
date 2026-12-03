@@ -1,0 +1,150 @@
+---
+// Data story: how far the sharks pull founders' valuations down. Every figure is computed from the directory's
+// own records at build time and states how many deals it covers; unknown values are left out, never estimated.
+import Base from '../../../layouts/Base.astro';
+import { ROOT, ID } from '../../../schema';
+import { langs, seg, pre, startups, sharks, money, pct, num, seasonLabel, valuation, dataModified, type Lang, type Startup } from '../../../config';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const L = (en: string, a: string) => (ar ? a : en);
+const median = (xs: number[]) => { const a = [...xs].sort((p, q) => p - q), m = a.length >> 1; return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : 0; };
+const r = (n: number) => Math.round(n);
+
+const deals = startups.filter((x) => x.deal?.made);
+type Row = { x: Startup; ask: number; got: number; cut: number; sharks: string[] };
+const rows: Row[] = deals.flatMap((x) => {
+  const ask = valuation(x.ask?.amountEGP, x.ask?.equityPct), got = valuation(x.deal!.amountEGP, x.deal!.equityPct);
+  return ask && got ? [{ x, ask, got, cut: (1 - got / ask) * 100, sharks: x.deal!.sharks ?? [] }] : [];
+});
+const held = rows.filter((w) => w.cut <= 0.5);
+const medCut = median(rows.map((w) => w.cut));
+const eqRows = deals.filter((x) => x.ask?.equityPct != null && x.deal!.equityPct != null);
+const eqAsk = median(eqRows.map((x) => x.ask!.equityPct!)), eqGot = median(eqRows.map((x) => x.deal!.equityPct!));
+const nearAsk = rows.filter((w) => { const q = w.x.deal!.amountEGP! / w.x.ask!.amountEGP!; return q >= 0.9 && q <= 1.1; }).length;
+const doubled = eqRows.filter((x) => x.deal!.equityPct! >= 2 * x.ask!.equityPct!).length;
+
+const MIN = 5;
+const bySharks = sharks.map((p) => {
+  const ws = rows.filter((w) => w.sharks.includes(p.key));
+  return { p, n: ws.length, cut: median(ws.map((w) => w.cut)), held: ws.filter((w) => w.cut <= 0.5).length };
+}).filter((s) => s.n >= MIN).sort((a, b) => b.cut - a.cut);
+const hardest = bySharks[0], softest = bySharks[bySharks.length - 1];
+
+const seasonNs = [...new Set(rows.map((w) => w.x.season))].sort((a, b) => (a || 3.5) - (b || 3.5));
+const bySeason = seasonNs.map((n) => { const ws = rows.filter((w) => w.x.season === n); return { n, count: ws.length, cut: median(ws.map((w) => w.cut)) }; }).filter((s) => s.count >= 3);
+
+const solo = rows.filter((w) => w.sharks.length === 1), joint = rows.filter((w) => w.sharks.length > 1);
+const jointShare = deals.filter((x) => (x.deal!.sharks ?? []).length > 1).length;
+const deepest = [...rows].sort((a, b) => b.cut - a.cut).slice(0, 5);
+const above = rows.filter((w) => w.cut < -0.5).sort((a, b) => a.cut - b.cut);
+const sharkName = (k: string) => sharks.find((p) => p.key === k)?.name[lang] ?? k;
+const link = (x: Startup) => `${base}${pre(lang)}/${x.id}/`;
+
+const title = L('How much do the sharks cut valuations? Five seasons of Shark Tank Egypt deals', 'كم يخفّض المستثمرون تقييم الشركات؟ صفقات شارك تانك مصر في خمسة مواسم');
+const description = L(
+  `Across ${rows.length} Shark Tank Egypt deals with known terms, the sharks valued the company a median ${r(medCut)}% below what the founders asked. Only ${held.length} kept the founders' valuation.`,
+  `في ${num(rows.length, lang)} صفقة معلنة الشروط من شارك تانك مصر، قيّم المستثمرون الشركة بأقل مما طلبه المؤسسون بنسبة وسيطة ${pct(r(medCut), lang)}، ولم يحافظ على تقييم المؤسسين سوى ${num(held.length, lang)} صفقة.`);
+const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: lang, dateModified: dataModified,
+  author: { '@id': ID.org }, publisher: { '@id': ID.org }, about: { '@id': ID.series }, mainEntityOfPage: new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}analysis/valuation-cuts/`, ROOT).href };
+---
+<Base lang={lang} title={title} description={description} jsonld={jsonld} altPath={`${pre(ar ? 'en' : 'ar')}/analysis/valuation-cuts/`}>
+  <article class="container story">
+    <p class="kicker">{L('Analysis', 'تحليل')}</p>
+    <h1>{title}</h1>
+    <p class="lede">{L(
+      `A founder on Shark Tank Egypt names a price: an amount for a share of the company, which sets a valuation. The sharks rarely accept it. In the ${rows.length} deals where both the ask and the agreed terms are public, the agreed valuation was a median ${r(medCut)}% lower than the one the founders walked in with. ${held.length} of them kept the founders' valuation or beat it.`,
+      `يدخل المؤسس إلى شارك تانك مصر بسعر محدد: مبلغ مقابل حصة من الشركة، وهو ما يحدد تقييمها. ونادرًا ما يقبل المستثمرون هذا السعر. ففي ${num(rows.length, lang)} صفقة نعرف فيها الطلب والشروط المتفق عليها معًا، جاء التقييم المتفق عليه أقل من تقييم المؤسسين بنسبة وسيطة ${pct(r(medCut), lang)}. وحافظت ${num(held.length, lang)} صفقة فقط على تقييم المؤسسين أو تجاوزته.`)}</p>
+
+    <dl class="kpis">
+      <div><dt>{L('Median valuation cut', 'وسيط تخفيض التقييم')}</dt><dd>{pct(r(medCut), lang)}</dd><small>{L(`${rows.length} deals`, `${num(rows.length, lang)} صفقة`)}</small></div>
+      <div><dt>{L('Equity asked → agreed', 'الحصة المطلوبة ← المتفق عليها')}</dt><dd>{pct(eqAsk, lang)} {ar ? '←' : '→'} {pct(eqGot, lang)}</dd><small>{L(`median, ${eqRows.length} deals`, `الوسيط، ${num(eqRows.length, lang)} صفقة`)}</small></div>
+      <div><dt>{L('Gave up twice the equity or more', 'تنازلوا عن ضعف الحصة أو أكثر')}</dt><dd>{num(doubled, lang)}</dd><small>{L(`of ${eqRows.length} deals`, `من ${num(eqRows.length, lang)} صفقة`)}</small></div>
+      <div><dt>{L('Deals with two or more sharks', 'صفقات بأكثر من مستثمر')}</dt><dd>{num(jointShare, lang)}</dd><small>{L(`of ${deals.length} deals`, `من ${num(deals.length, lang)} صفقة`)}</small></div>
+    </dl>
+
+    <h2>{L('Most of the cut comes through equity', 'التخفيض يأتي غالبًا من الحصة')}</h2>
+    <p>{L(
+      `The sharks usually pay roughly what was asked and take a bigger slice for it: in ${nearAsk} of ${rows.length} deals the agreed amount was within 10% of the ask. The median founder offered ${pct(eqAsk, lang)} and gave up ${pct(eqGot, lang)}. In ${doubled} of ${eqRows.length} deals with both figures public, the founders parted with at least double the share they had put on the table.`,
+      `يدفع المستثمرون في الغالب قريبًا من المبلغ المطلوب، لكنهم يأخذون مقابله حصة أكبر، ففي ${num(nearAsk, lang)} من أصل ${num(rows.length, lang)} صفقة جاء المبلغ المتفق عليه في حدود ${pct(10, lang)} من المطلوب. عرض المؤسس الوسيط ${pct(eqAsk, lang)} من شركته وتنازل في النهاية عن ${pct(eqGot, lang)}. وفي ${num(doubled, lang)} من أصل ${num(eqRows.length, lang)} صفقة نعرف فيها الرقمين، خرج المؤسسون بعد التنازل عن ضعف الحصة التي عرضوها على الأقل.`)}</p>
+
+    <h2>{L('Shark by shark', 'كل مستثمر على حدة')}</h2>
+    {hardest && softest && hardest !== softest && <p>{L(
+      `${hardest.p.name.en} pulls valuations down the furthest, a median ${r(hardest.cut)}% across ${hardest.n} deals. ${softest.p.name.en} cuts the least, ${r(softest.cut)}% across ${softest.n}. A deal with two sharks counts for both.`,
+      `${hardest.p.name.ar} هو الأكثر خفضًا للتقييم، بنسبة وسيطة ${pct(r(hardest.cut), lang)} في ${num(hardest.n, lang)} صفقة، و${softest.p.name.ar} الأقل بنسبة ${pct(r(softest.cut), lang)} في ${num(softest.n, lang)} صفقة. والصفقة المشتركة تُحسب لكل مستثمر فيها.`)}</p>}
+    <div class="scroll"><table>
+      <thead><tr><th>{L('Shark', 'المستثمر')}</th><th>{L('Deals with known terms', 'صفقات معلنة الشروط')}</th><th>{L('Median cut', 'وسيط التخفيض')}</th><th>{L("Kept founders' valuation", 'حافظت على تقييم المؤسسين')}</th></tr></thead>
+      <tbody>{bySharks.map((s) => <tr><td><a href={`${base}${pre(lang)}/sharks/${s.p.id}/`}>{s.p.name[lang]}</a></td><td>{num(s.n, lang)}</td><td>{pct(r(s.cut), lang)}</td><td>{num(s.held, lang)}</td></tr>)}</tbody>
+    </table></div>
+    <p class="note">{L(`Sharks with at least ${MIN} deals where both valuations are known.`, `المستثمرون الذين لهم ${num(MIN, lang)} صفقات على الأقل نعرف فيها التقييمين.`)}</p>
+
+    <h2>{L('Season by season', 'موسمًا بعد موسم')}</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>{L('Season', 'الموسم')}</th><th>{L('Deals with known terms', 'صفقات معلنة الشروط')}</th><th>{L('Median cut', 'وسيط التخفيض')}</th></tr></thead>
+      <tbody>{bySeason.map((s) => <tr><td><a href={`${base}${pre(lang)}/season/${s.n}/`}>{seasonLabel(s.n, lang)}</a></td><td>{num(s.count, lang)}</td><td>{pct(r(s.cut), lang)}</td></tr>)}</tbody>
+    </table></div>
+
+    {solo.length >= MIN && joint.length >= MIN && <>
+      <h2>{L('Alone or together', 'منفردين أو معًا')}</h2>
+      <p>{L(
+        `When one shark invests alone, the median cut is ${r(median(solo.map((w) => w.cut)))}% (${solo.length} deals). When two or more go in together, it is ${r(median(joint.map((w) => w.cut)))}% (${joint.length} deals).`,
+        `حين يستثمر مستثمر واحد بمفرده يكون وسيط التخفيض ${pct(r(median(solo.map((w) => w.cut))), lang)} (${num(solo.length, lang)} صفقة)، وحين يدخل اثنان أو أكثر معًا يصبح ${pct(r(median(joint.map((w) => w.cut))), lang)} (${num(joint.length, lang)} صفقة).`)}</p>
+    </>}
+
+    <h2>{L('The deepest cuts', 'أكبر التخفيضات')}</h2>
+    <ol class="cases">{deepest.map((w) => <li><a href={link(w.x)}>{w.x.name[lang]}</a> <span>{L(
+      `asked for a ${money(w.ask, lang)} valuation and agreed to ${money(w.got, lang)}, a ${r(w.cut)}% cut`,
+      `طلبت تقييمًا قدره ${money(w.ask, lang)} واتفقت على ${money(w.got, lang)}، بتخفيض ${pct(r(w.cut), lang)}`)}{w.sharks.length ? L(`, with ${w.sharks.map(sharkName).join(' and ')}`, `، مع ${w.sharks.map(sharkName).join(' و')}`) : ''}.</span></li>)}</ol>
+
+    {above.length > 0 && <>
+      <h2>{L("Deals above the founders' price", 'صفقات بأعلى من سعر المؤسسين')}</h2>
+      <ul class="cases">{above.map((w) => <li><a href={link(w.x)}>{w.x.name[lang]}</a> <span>{L(
+        `asked for ${money(w.ask, lang)} and was valued at ${money(w.got, lang)}`,
+        `طلبت ${money(w.ask, lang)} وقُيّمت بـ${money(w.got, lang)}`)}{w.sharks.length ? L(` by ${w.sharks.map(sharkName).join(' and ')}`, ` من ${w.sharks.map(sharkName).join(' و')}`) : ''}.</span></li>)}</ul>
+    </>}
+
+    <h2>{L('How this was worked out', 'طريقة الحساب')}</h2>
+    <ul class="method">{(ar ? [
+      'التقييم = المبلغ ÷ (الحصة ÷ 100)، للطلب وللصفقة كلٌّ على حدة.',
+      'التخفيض = 1 − (تقييم الصفقة ÷ تقييم الطلب). الرقم السالب يعني أن الصفقة جاءت بتقييم أعلى من الطلب.',
+      'تدخل الصفقة في الحساب فقط إذا كان المبلغ والحصة معروفين في الطلب وفي الصفقة معًا، والقيم غير المعروفة لا تُقدَّر.',
+      'الصفقة هي اتفاق أُعلن على الهواء، ولا يتتبع الدليل ما إذا اكتمل الاستثمار بعد البرنامج.',
+      'تُعاد الأرقام مع كل تحديث لبيانات الدليل.',
+    ] : [
+      'Valuation = amount ÷ (equity ÷ 100), worked out separately for the ask and for the deal.',
+      'Cut = 1 − (deal valuation ÷ asking valuation). A negative cut means the deal valued the company above the ask.',
+      'A deal counts only when the amount and the equity are both known for the ask and for the deal. Unknown values are left out, never estimated.',
+      'A deal is an agreement announced on air. The directory does not track whether the investment closed after the show.',
+      'The figures are recalculated every time the directory data changes.',
+    ]).map((li) => <li>{li}</li>)}</ul>
+    <p>{L('Every deal, with its terms: ', 'كل الصفقات بشروطها: ')}<a href={`${base}${pre(lang)}/deals/`}>{L('the full deals table', 'جدول الصفقات الكامل')}</a>.</p>
+  </article>
+</Base>
+<style>
+  .story { max-width: 800px; padding-block: 36px; }
+  .kicker { margin: 0 0 8px; color: var(--crimson); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+  h1 { font-size: clamp(1.8rem, 4.2vw, 2.7rem); }
+  h2 { margin-top: 40px; font-size: 1.4rem; }
+  p, .cases, .method { max-width: 70ch; }
+  p { margin-top: 12px; }
+  .lede { font-size: 1.1rem; line-height: 1.7; margin-top: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; margin: 28px 0 0; border-block: 2px solid var(--ink); background: var(--line); }
+  .kpis div { padding: 14px 16px; background: var(--bg); }
+  .kpis dt { color: var(--ink-2); font-size: .85rem; }
+  .kpis dd { margin: 6px 0 0; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .kpis small { color: var(--ink-2); font-size: .8rem; }
+  .scroll { overflow-x: auto; margin-top: 16px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  th, td { padding: 9px 12px; border-top: 1px solid var(--line); text-align: start; white-space: nowrap; }
+  thead th { border-top: 0; color: var(--ink-2); font-weight: 500; font-size: .85rem; }
+  :is(th, td):not(:first-child) { text-align: end; }
+  td:not(:first-child) { font-family: var(--serif); font-size: 1rem; }
+  .note { color: var(--ink-2); font-size: .85rem; }
+  .cases { margin-top: 12px; padding-inline-start: 1.2em; }
+  .cases li { margin-top: 8px; }
+  .cases a { font-weight: 600; }
+  .method { margin-top: 12px; padding-inline-start: 1.2em; color: var(--ink-2); }
+  .method li { margin-top: 6px; }
+</style>
