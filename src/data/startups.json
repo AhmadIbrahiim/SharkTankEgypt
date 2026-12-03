@@ -7471,7 +7471,7 @@
       "https://egyptinnovate.com/en/news/egypts-duaya-acquires-exmgo-to-expand-digital-healthcare-offerings",
       "https://techbuild.africa/duaya-pharmacy-saas-six-figure-exmgo-acquisition/"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "video": "P7mX2IJJqIU",
     "links": {
       "facebook": "https://www.facebook.com/doctor.pharmaco1"
@@ -7497,7 +7497,15 @@
       "url": "/startups/duaya.jpg",
       "credit": "CBC · Shark Tank Egypt",
       "creditUrl": "https://www.youtube.com/watch?v=P7mX2IJJqIU"
-    }
+    },
+    "updates": [
+      {
+        "date": "2025-09",
+        "en": "Duaya bought EXMGO, a software provider for pharmacies, in a six-figure deal of undisclosed size and relaunched it as Duaya Go, Wamda reported.",
+        "ar": "استحوذت دواية على EXMGO، المتخصصة في برمجيات الصيدليات، في صفقة من ست خانات لم تُعلن قيمتها، وأعادت إطلاقها باسم Duaya Go، بحسب ومضة.",
+        "source": "https://www.wamda.com/en/2025/09/duaya-acquires-exmgo-figure-deal-relaunches-duaya"
+      }
+    ]
   },
   {
     "id": "curlit",
@@ -9096,9 +9104,10 @@
       "https://dabafinance.com/fr/nouvelles/egypts-renile-secures-450-000-for-expansion-into-saudi-arabia",
       "https://www.wamda.com/index.php/ar/2025/01/egypt-renile-secures-450000-investment-arabic",
       "https://sharktank-egypt.com/en/deals/services",
-      "https://renile.net/"
+      "https://renile.net/",
+      "https://www.wamda.com/en/2025/01/egypt-renile-secures-450000-investment"
     ],
-    "checked": "2026-10-10",
+    "checked": "2026-12-03",
     "links": {
       "linkedin": "https://www.linkedin.com/company/renileeg",
       "facebook": "https://www.facebook.com/ReNileEg/",
@@ -9126,7 +9135,15 @@
         ]
       }
     },
-    "video": "wtip1-fxApA"
+    "video": "wtip1-fxApA",
+    "updates": [
+      {
+        "date": "2025-01",
+        "en": "ReNile closed a $450,000 round, Wamda reported. A $150,000 commitment it had before its Shark Tank appearance grew to $450,000 afterwards, though it left the tank without a deal.",
+        "ar": "أغلقت ReNile جولة تمويلية بقيمة 450 ألف دولار، بحسب ومضة. وكان لديها التزام تمويلي بقيمة 150 ألف دولار قبل ظهورها في شارك تانك، ارتفع إلى 450 ألفًا بعده، رغم أنها خرجت من التانك دون صفقة.",
+        "source": "https://www.wamda.com/en/2025/01/egypt-renile-secures-450000-investment"
+      }
+    ]
   },
   {
     "id": "pavo",
@@ -9867,7 +9884,7 @@
       "https://www.youtube.com/watch?v=pScwobM9jYk",
       "https://sharktankarabi.com/1810/"
     ],
-    "checked": "2026-10-11",
+    "checked": "2026-12-03",
     "video": "Zozntdgiv5A",
     "links": {
       "x": "https://x.com/dentolize",
@@ -9946,7 +9963,15 @@
           "desc": "فواتير وخطط دفع تناسب علاجات كل عيادة وأسعارها."
         }
       ]
-    }
+    },
+    "updates": [
+      {
+        "date": "2025-10",
+        "en": "By October 2025, about 1,350 clinics were using Dentolize and it had expanded into Saudi Arabia, CairoScene reported. The founders told the site that doctors who saw their Shark Tank episode referred clinics in Somalia, Cyprus and Iraq.",
+        "ar": "بحلول أكتوبر 2025، كانت نحو 1,350 عيادة تستخدم Dentolize، وتوسعت الشركة في السعودية، بحسب CairoScene. وقال المؤسسون للموقع إن أطباء شاهدوا حلقتهم في شارك تانك أحالوا إليها عيادات في الصومال وقبرص والعراق.",
+        "source": "https://cairoscene.com/Business/How-Egypt-s-Dentolize-is-Quietly-Reshaping-Healthcare-SaaS-Worldwide"
+      }
+    ]
   },
   {
     "id": "hawy",
@@ -16525,9 +16550,10 @@
       "https://thepropertystats.com/%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%83-%D8%A3%D9%8A%D9%85%D9%86-%D8%B9%D8%A8%D8%A7%D8%B3-%D9%8A%D9%82%D8%AA%D9%86%D8%B5-10-%D9%85%D9%86-%D8%B9%D9%82%D8%A7%D8%B1-%D8%A5%D9%83%D8%B2%D8%AA/",
       "https://aqarexit.com/",
       "https://play.google.com/store/apps/details?id=com.aqarexit.app",
-      "https://www.facebook.com/photo.php?fbid=1089498903845220"
+      "https://www.facebook.com/photo.php?fbid=1089498903845220",
+      "https://www.wamda.com/2026/10/egyptian-proptech-aqar-exit-attracts-investment-2-million-valuation"
     ],
-    "checked": "2026-10-19",
+    "checked": "2026-12-03",
     "pitch": {
       "en": "In Season 5, Episode 2, Mahmoud Ammar asked for EGP 10 million for 5%, implying a EGP 200 million valuation. A post-air report says Ayman Abbas agreed to EGP 10 million for 10%, split into EGP 7 million in 2026 and EGP 3 million in 2027. That implies a EGP 100 million valuation on the reported terms. The report describes an on-air agreement; completion of the investment has not been independently confirmed.",
       "ar": "في الحلقة الثانية من الموسم الخامس، طلب محمود عمار 10 ملايين جنيه مقابل 5%، بما يعني تقييمًا قدره 200 مليون جنيه. وذكر تقرير نُشر بعد الحلقة أن أيمن عباس وافق على استثمار 10 ملايين جنيه مقابل 10%، تُدفع منها 7 ملايين في 2026 و3 ملايين في 2027. ويعني ذلك تقييمًا قدره 100 مليون جنيه وفق الشروط المذكورة. التقرير يصف اتفاقًا على الهواء؛ ولم يُؤكد إتمام الاستثمار بعد العرض من مصدر مستقل."
@@ -16536,7 +16562,15 @@
       "whatsapp": "https://wa.me/201018595959",
       "googlePlay": "https://play.google.com/store/apps/details?id=com.aqarexit.app",
       "appStore": "https://apps.apple.com/eg/app/id6799608948"
-    }
+    },
+    "updates": [
+      {
+        "date": "2026-10",
+        "en": "Aqar Exit received EGP 10 million for 10% from Ayman Mamdouh Abbas, executive chairman of Intro Holding, after its Season 5 appearance, Wamda reported. The terms match the deal agreed on air, and value the company at EGP 100 million.",
+        "ar": "حصلت عقار إكزيت على 10 ملايين جنيه مقابل 10% من أيمن ممدوح عباس، رئيس مجلس الإدارة التنفيذي لمجموعة إنترو القابضة، بعد مشاركتها في الموسم الخامس، بحسب ومضة. وتطابق الشروط الصفقة التي اتُّفق عليها على الهواء، وتقيّم الشركة بـ100 مليون جنيه.",
+        "source": "https://www.wamda.com/2026/10/egyptian-proptech-aqar-exit-attracts-investment-2-million-valuation"
+      }
+    ]
   },
   {
     "id": "solar-sector",
