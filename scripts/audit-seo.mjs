@@ -36,10 +36,12 @@ for (const f of pages) {
   const title = decode(pick(html, /<title>([^<]*)<\/title>/)), desc = decode(pick(html, /<meta name="description" content="([^"]*)"/));
   const canon = pick(html, /<link rel="canonical" href="([^"]*)"/);
   const alt = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
-  if (!title) errors.push(`${url}: no <title>`); else { (titles.get(title) ?? titles.set(title, []).get(title)).push(url); if (title.length > 70) warns.push(`${url}: title ${title.length} chars (>70): "${title}"`); }
-  if (!desc) errors.push(`${url}: no meta description`); else { (descs.get(desc) ?? descs.set(desc, []).get(desc)).push(url); if (desc.length < 50 || desc.length > 170) warns.push(`${url}: description ${desc.length} chars`); }
+  // Snippet checks (length, duplicates) only matter on pages that can appear in search results.
+  const indexable = !/<meta name="robots" content="[^"]*noindex/.test(html);
+  if (!indexable) noindex.add(url);
+  if (!title) errors.push(`${url}: no <title>`); else if (indexable) { (titles.get(title) ?? titles.set(title, []).get(title)).push(url); if (title.length > 70) warns.push(`${url}: title ${title.length} chars (>70): "${title}"`); }
+  if (!desc) errors.push(`${url}: no meta description`); else if (indexable) { (descs.get(desc) ?? descs.set(desc, []).get(desc)).push(url); if (desc.length < 50 || desc.length > 170) warns.push(`${url}: description ${desc.length} chars`); }
   if (canon !== url) errors.push(`${url}: canonical is ${canon}`);
-  if (/<meta name="robots" content="[^"]*noindex/.test(html)) noindex.add(url);
   for (const l of ['ar', 'en', 'x-default']) if (!alt[l]) errors.push(`${url}: missing hreflang ${l}`);
   for (const [l, u] of Object.entries(alt)) {
     const t = fileFor(u);
@@ -48,6 +50,8 @@ for (const f of pages) {
     if (!back.some((b) => b.includes(`href="${url}"`))) errors.push(`${url}: hreflang ${l} page ${u} doesn't link back`);
   }
   for (const k of ['og:title', 'og:description', 'og:image', 'og:url']) if (!html.includes(`property="${k}"`)) errors.push(`${url}: missing ${k}`);
+  // Social previews use the page's own share card, not a bare photo of unknown size.
+  if (!decode(pick(html, /<meta property="og:image" content="([^"]*)"/))?.startsWith(`${home.href}og/`)) errors.push(`${url}: og:image is not the page's share card`);
   let hasWebsite = false;
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try {
     const graph = JSON.parse(m[1])['@graph'] ?? [];
@@ -75,7 +79,6 @@ for (const f of pages) {
     const person = graph.find((n) => n['@type'] === 'Person' && n['@id'] === profile?.mainEntity?.['@id']);
     if (person?.image) {
       if (profile.primaryImageOfPage?.url !== person.image.url) errors.push(`${url}: profile primary image is not the person's portrait`);
-      if (decode(pick(html, /<meta property="og:image" content="([^"]*)"/)) !== person.image.url) errors.push(`${url}: profile og:image is not the person's portrait`);
       const file = fileFor(person.image.url);
       if (file !== undefined && (!file || !existsSync(file))) errors.push(`${url}: profile portrait file is missing`);
       const portrait = [...html.matchAll(/<img\s[^>]*>/g)].find(([tag]) => {

@@ -52,7 +52,7 @@ const { '@context': _ctx, ...entity } = (jsonld ?? {}) as Record<string, any>;
 const pageTypes = ['FAQPage', 'CollectionPage', 'ProfilePage', 'WebPage'];
 const isPage = pageTypes.includes(entity['@type']);
 const isPerson = entity['@type'] === 'Person';
-// Keep Google's image signals aligned; text-heavy share cards remain available to Twitter.
+// A person's page names their photo as its primary image in structured data; every other page names its share card.
 const primaryImage = isPerson && entity.image ? entity.image : { ...ownImage, '@type': 'ImageObject', url: abs(ogPath), contentUrl: abs(ogPath), width: 1200, height: 630 };
 // A dataset-wide update does not establish when this page changed.
 const page = {
@@ -99,9 +99,10 @@ const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pat
     <meta property="og:url" content={url} />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_EG'} />
-    <meta property="og:image" content={primaryImage.url} />
-    {primaryImage.width && <meta property="og:image:width" content={primaryImage.width} />}
-    {primaryImage.height && <meta property="og:image:height" content={primaryImage.height} />}
+    {/* Social previews always use the page's own 1200×630 share card (the same one Twitter gets), not a bare photo of unknown size. */}
+    <meta property="og:image" content={abs(ogPath)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={abs(ogPath)} />
