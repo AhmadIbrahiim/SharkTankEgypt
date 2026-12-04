@@ -18670,11 +18670,16 @@
       "amountEGP": 6000000,
       "equityPct": 15
     },
-    "deal": null,
-    "checked": "2026-12-02",
+    "deal": {
+      "made": false,
+      "sharks": [],
+      "amountEGP": null,
+      "equityPct": null
+    },
+    "checked": "2026-12-04",
     "pitch": {
-      "en": "In Season 5, Episode 9, co-founder and CEO Shadi El Desouky asked for EGP 6 million for 15% of Shaghouf, valuing it at EGP 40 million. The idea, he said, came from his time as a parent and teacher: children could put a robot together but struggled to think creatively or solve problems. He said Shaghouf had worked with 400 institutions over three years and that 99% of its clients are schools and institutions. Sales, by his figures, were EGP 4 million in the first year, EGP 16 million in the second and EGP 21 million so far this year. The outcome of the pitch has not been confirmed.",
-      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب الشريك المؤسس والرئيس التنفيذي شادي الدسوقي 6 ملايين جنيه مقابل 15% من شغوف، أي بتقييم 40 مليون جنيه. وقال إن الفكرة جاءت من تجربته أبًا ومعلمًا، فالأطفال يركّبون الروبوت لكن ينقصهم التفكير الإبداعي والقدرة على حل المشكلات. وأضاف أن الشركة عملت مع 400 مؤسسة تعليمية في ثلاث سنوات، وأن المدارس والمؤسسات تمثل 99% من عملائها. أما المبيعات، بحسب أرقامه، فبلغت 4 ملايين جنيه في السنة الأولى و16 مليونًا في الثانية و21 مليونًا منذ بداية العام الحالي. ولم تتأكد نتيجة العرض بعد."
+      "en": "In Season 5, Episode 9, co-founder and CEO Shadi El Desouky asked for EGP 6 million for 15% of Shaghouf, valuing it at EGP 40 million. The idea, he said, came from his time as a parent and teacher: children could put a robot together but struggled to think creatively or solve problems. He said Shaghouf had worked with 400 institutions over three years and that 99% of its clients are schools and institutions. Sales, by his figures, were EGP 4 million in the first year, EGP 16 million in the second and EGP 21 million so far this year. Questions turned to whether Shaghouf is a supplier or a manufacturer; El Desouky said it is signing contracts to make educational robotics kits in Egypt. One shark said the plan now looked more about manufacturing and doubted the market was big enough for it. None of the sharks invested, and El Desouky left without a deal.",
+      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب الشريك المؤسس والرئيس التنفيذي شادي الدسوقي 6 ملايين جنيه مقابل 15% من شغوف، أي بتقييم 40 مليون جنيه. وقال إن الفكرة جاءت من تجربته أبًا ومعلمًا، فالأطفال يركّبون الروبوت لكن ينقصهم التفكير الإبداعي والقدرة على حل المشكلات. وأضاف أن الشركة عملت مع 400 مؤسسة تعليمية في ثلاث سنوات، وأن المدارس والمؤسسات تمثل 99% من عملائها. أما المبيعات، بحسب أرقامه، فبلغت 4 ملايين جنيه في السنة الأولى و16 مليونًا في الثانية و21 مليونًا منذ بداية العام الحالي. ودار النقاش حول ما إذا كانت شغوف مورّدًا أم مصنّعًا، فقال الدسوقي إن الشركة توقّع عقودًا لتصنيع أطقم الروبوتكس التعليمية في مصر. وقال أحد الشاركس إنه بعدما اتضح أن الهدف تصنيعي أكثر، لا يعرف إن كان السوق يتحمل ذلك. لم يستثمر أي من الشاركس، وخرج الدسوقي دون صفقة."
     },
     "about": {
       "highlights": {
@@ -18721,6 +18726,7 @@
       ]
     },
     "sources": [
+      "https://www.youtube.com/watch?v=ajeUw8LSRW8",
       "https://www.youm7.com/7641228",
       "https://www.newsminimalist.com/articles/shaghouf-ceo-seeks-dollar6m-investment-to-expand-coding-and-robotics-education-in-egypt-9ceaf17d",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-9-2026-12-02.md"
@@ -18759,11 +18765,16 @@
       "amountEGP": 1000000,
       "equityPct": 5
     },
-    "deal": null,
-    "checked": "2026-12-02",
+    "deal": {
+      "made": true,
+      "sharks": [],
+      "amountEGP": 1000000,
+      "equityPct": 10
+    },
+    "checked": "2026-12-04",
     "pitch": {
-      "en": "In Season 5, Episode 9, founder and CEO Abdelrahman Ayoub and co-founder Mohamed Samy asked for EGP 1 million for 5% of WILLMA, valuing it at EGP 20 million. Their app logs meals with AI and focuses on Egyptian dishes, for people who want to follow their nutrition without cutting out food they like. The coverage reviewed for this page does not say how the pitch ended.",
-      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب المؤسس والرئيس التنفيذي عبد الرحمن أيوب والشريك المؤسس محمد سامي مليون جنيه مقابل 5% من ويلما، أي بتقييم 20 مليون جنيه. وتطبيقهما يسجّل الوجبات بالذكاء الاصطناعي ويركّز على الأكلات المصرية، لمن يريد متابعة تغذيته من غير أن يمتنع عن الأكل الذي يحبه. ولا تذكر التغطية التي راجعناها كيف انتهى العرض."
+      "en": "In Season 5, Episode 9, founder and CEO Abdelrahman Ayoub and co-founder Mohamed Samy asked for EGP 1 million for 5% of WILLMA, valuing it at EGP 20 million. Their app logs meals with AI and focuses on Egyptian dishes, for people who want to follow their nutrition without cutting out food they like. On air they said the app had more than 200,000 users and EGP 2 million in sales over the last six months, with premium at EGP 250 a month. More than one shark dropped out, one of them advising the founders to turn WILLMA into a platform linking users with trainers and nutritionists. One shark then offered EGP 1 million for 10%, double the equity they had put up, and the founders took it. The clip does not make clear which shark made it.",
+      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب المؤسس والرئيس التنفيذي عبد الرحمن أيوب والشريك المؤسس محمد سامي مليون جنيه مقابل 5% من ويلما، أي بتقييم 20 مليون جنيه. وتطبيقهما يسجّل الوجبات بالذكاء الاصطناعي ويركّز على الأكلات المصرية، لمن يريد متابعة تغذيته من غير أن يمتنع عن الأكل الذي يحبه. وقالا في البرنامج إن للتطبيق أكثر من 200 ألف مستخدم، وإن مبيعات آخر ستة أشهر بلغت مليوني جنيه، وإن الاشتراك المدفوع بـ250 جنيهًا في الشهر. انسحب أكثر من شارك، ونصحهما أحدهم بأن يتحول ويلما إلى منصة تربط المستخدمين بالمدربين وأخصائيي التغذية. ثم جاء عرض بمليون جنيه مقابل 10% من الشركة، أي ضعف النسبة التي عرضاها، فقبله المؤسسان. ولا يتضح من المقطع اسم الشارك صاحب العرض."
     },
     "about": {
       "highlights": {
@@ -18824,6 +18835,7 @@
       ]
     },
     "sources": [
+      "https://www.youtube.com/watch?v=nmOhndD6rTY",
       "https://www.youm7.com/7641236",
       "https://www.willma.life/",
       "https://apps.apple.com/eg/app/willma/id6740177488",
