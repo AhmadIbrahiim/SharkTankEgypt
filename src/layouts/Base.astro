@@ -9,8 +9,8 @@ import fontAr from '@fontsource-variable/readex-pro/files/readex-pro-arabic-wght
 import fontLatin from '@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2?url';
 import serifAr from '@fontsource-variable/noto-naskh-arabic/files/noto-naskh-arabic-arabic-wght-normal.woff2?url';
 import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
-interface Props { lang: Lang; title?: string; description?: string; altPath: string; image?: string; jsonld?: object; card?: Card; noindex?: boolean }
-const { lang, title, description, altPath, image, jsonld, card, noindex } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; altPath: string; image?: string; jsonld?: object; card?: Card; noindex?: boolean; notFound?: boolean }
+const { lang, title, description, altPath, image, jsonld, card, noindex, notFound } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const s = t[lang];
 const other: Lang = lang === 'ar' ? 'en' : 'ar';
@@ -18,7 +18,10 @@ const abs = (path: string) => new URL(`${base}${path}`, Astro.site).href;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const altUrl = abs(altPath);
 const [arUrl, enUrl] = lang === 'ar' ? [url, altUrl] : [altUrl, url];
-const fullTitle = title ? `${title} | ${s.short}` : `${s.title} | ${t[other].title}`;
+// The suffix names the site. It is left off when the title already names the show, or when it would push the
+// title past the ~70 characters a search result shows (the result names the site above the title anyway).
+const suffixed = title && `${title} | ${s.short}`;
+const fullTitle = !title ? `${s.title} | ${t[other].title}` : /Shark Tank Egypt|شارك تانك/.test(title) || suffixed!.length > 70 ? title : suffixed!;
 const desc = description ?? s.tagline;
 // Search results show ~155 characters: cut at a word boundary (structured data keeps the full text).
 const metaDesc = desc.length <= 158 ? desc : `${desc.slice(0, 157).replace(/[\s,،.؛;:–-]+\S*$/, '')}…`;
@@ -78,12 +81,15 @@ const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pat
     <meta name="theme-color" content="#FBF8F2" media="(prefers-color-scheme: dark)" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDesc} />
-    <link rel="canonical" href={url} />
+    {/* The 404 page answers for every missing URL, so it names no address of its own. */}
+    {!notFound && <link rel="canonical" href={url} />}
     {/* Kept for visitors, out of search: the page re-lists records that have their own pages. */}
-    {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="alternate" hreflang="ar" href={arUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={arUrl} />
+    {(noindex || notFound) && <meta name="robots" content="noindex, follow" />}
+    {!notFound && <>
+      <link rel="alternate" hreflang="ar" href={arUrl} />
+      <link rel="alternate" hreflang="en" href={enUrl} />
+      <link rel="alternate" hreflang="x-default" href={arUrl} />
+    </>}
     <link rel="sitemap" href={`${base}/sitemap.xml`} />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     <meta property="og:type" content={title ? 'article' : 'website'} />
@@ -100,7 +106,7 @@ const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pat
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={abs(ogPath)} />
     <script type="application/json" id="og-card" set:html={JSON.stringify(og)} />
-    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    {!notFound && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <link rel="icon" href={`${base}/favicon-32.png`} sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />

@@ -30,7 +30,7 @@ const PAGE = 24;
       <h2>{s.topSharks}</h2>
       <ul>
         {st.topSharks.map(([n, c]) => { const q = sharkByKey.get(n); return (
-          <li><a href={q ? `${base}${pre(lang)}/sharks/${q.id}/` : undefined}><Avatar name={n} seed={q?.id ?? n} photo={q?.photo} size={44} /><span>{shark(n, lang)}</span><b>{num(c, lang)}</b></a></li>
+          <li><a href={q ? `${base}${pre(lang)}/sharks/${q.id}/` : undefined}><Avatar name={shark(n, lang)} seed={q?.id ?? n} photo={q?.photo} size={44} /><span>{shark(n, lang)}</span><b>{num(c, lang)}</b></a></li>
         ); })}
       </ul>
     </section>

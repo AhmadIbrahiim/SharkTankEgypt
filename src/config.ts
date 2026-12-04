@@ -181,7 +181,7 @@ export const t = {
   },
   en: {
     title: 'Shark Tank Egypt Directory',
-    short: 'Shark Tank Egypt',
+    short: 'Shark Tank Egypt Directory',
     tagline: 'Shark Tank Egypt startups and founders: investment asks, on-air agreements and public sources for each company.',
     heroKicker: 'The Shark Tank Egypt record',
     heroTitle: 'Shark Tank Egypt. Startups and deals.',
@@ -340,13 +340,13 @@ export const seasonLabel = (n: number, lang: Lang, short = false) =>
 const sharkAr: Record<string, string> = {
   'Ayman Abbas': 'أيمن عباس', 'Ahmed El Sewedy': 'أحمد السويدي', 'Abdallah Sallam': 'عبد الله سلام',
   'Ahmed Tarek Khalil': 'أحمد طارق خليل', 'Dina Ghabbour': 'دينا غبور', 'Mohamed Farouk': 'محمد فاروق',
-  'Hilda Louca': 'هيلدا لوقا', 'Mohamed Mansour': 'محمد منصور', 'Hend Sabry': 'هند صبري', 'Yassin Mansour': 'ياسين منصور',
+  'Hilda Louca': 'هيلدا لوقا', 'Mohamed Mansour': 'محمد إسماعيل منصور', 'Hend Sabry': 'هند صبري', 'Yassin Mansour': 'ياسين منصور',
   'Mona Ataya': 'منى عطايا', 'Bishoy Azmy': 'بيشوي عزمي', 'Robert Herjavec': 'روبرت هيرجافيك',
   'Aya Abdel Raouf': 'آية عبد الرؤوف', 'Mounaz Abdel Raouf': 'موناز عبد الرؤوف',
 };
-// Arabic name: the table above, else the shark's profile, so no shark shows in English on Arabic pages.
-// sharkByKey is keyed by the name the data uses, which can differ from the profile's display name (e.g. "Nour Swid").
-export const shark = (n: string, lang: Lang) => (lang === 'ar' ? sharkAr[n] ?? sharkByKey.get(n)?.name.ar ?? n : n);
+// sharkByKey is keyed by the name the data uses, which can differ from the profile's display name ("Nour Swid" is Noor Sweid).
+// Pages always show the profile's name, so each shark is spelled one way everywhere; the table covers sharks without a profile.
+export const shark = (n: string, lang: Lang) => sharkByKey.get(n)?.name[lang] ?? (lang === 'ar' ? sharkAr[n] ?? n : n);
 /** Arabic pages show Arabic-Indic digits in prose too (data text is stored with 0-9). */
 export const digits = (text: string, lang: Lang) => (lang === 'ar' ? text.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]) : text);
 
@@ -359,6 +359,8 @@ export type Person = {
   photo?: { url: string; credit?: string; creditUrl?: string };
   companies?: { name: string; role?: string; url?: string }[];
   links?: Record<string, string>; seasons?: number[]; sources?: string[];
+  /** Pages elsewhere about this same person (profiles, not passing mentions), for schema.org sameAs. */
+  sameAs?: string[];
 };
 const profiles = new Map((peopleData as Person[]).map((p) => [`${p.kind}:${p.id}`, p]));
 

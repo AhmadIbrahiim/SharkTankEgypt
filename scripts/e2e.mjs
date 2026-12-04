@@ -310,11 +310,15 @@ await test('financial figures use equal-width digits and aligned columns in both
     await p.close();
   }
 });
-await test('startup page shows summary and verification, no source list', async () => {
+await test('startup page shows summary, verification and a collapsed source list', async () => {
   const p = await page(); await p.goto(`${U}/en/bar-and-jar/`);
   assert.match(await p.textContent('.answer'), /deal with Ahmed El Sewedy/);
   assert.match(await p.textContent('.verify'), /Verified/);
-  assert.equal(await p.locator('details.sources').count(), 0);
+  assert.equal(await p.locator('details.sources').count(), 1);
+  assert.ok(!(await p.locator('details.sources ul').isVisible()), 'sources start collapsed');
+  await p.click('details.sources summary');
+  assert.ok(await p.locator('details.sources ul a[rel~="nofollow"]').first().isVisible());
+  assert.ok(await p.locator('body').evaluate((el) => el.scrollWidth <= innerWidth), 'source URLs fit the page');
   // The pitch video loads on click and must keep the thumbnail's size (it once fell back to 300×150).
   const size = (s) => p.$eval(s, (e) => Math.round(e.getBoundingClientRect().width));
   const w = await size('.player button'); await p.click('.player button');

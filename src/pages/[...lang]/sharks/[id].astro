@@ -30,7 +30,7 @@ const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', '@id': ID.shark(p.id), url: new URL(`${base}${pre(lang)}/sharks/${p.id}/`, Astro.site).href, name: p.name[lang], alternateName: p.name[lang === 'ar' ? 'en' : 'ar'],
   ...(p.title && { jobTitle: p.title[lang] }), ...(p.bio && { description: p.bio[lang] }), ...(p.photo && { image: photo(p.photo) }),
   ...(sectors.length && { knowsAbout: sectors.map(([c]) => c) }),
-  sameAs: Object.values(p.links ?? {}),
+  sameAs: [...new Set([...Object.values(p.links ?? {}), ...(p.sameAs ?? [])])],
 };
 ---
 <Base lang={lang} title={p.name[lang]} description={p.bio?.[lang] ?? `${p.name[lang]} – ${s.sharksTitle}`}
@@ -83,7 +83,7 @@ const jsonld = {
             <ul class="partners">
               {partners.map(([n, c]) => {
                 const q = sharkByKey.get(n);
-                return <li><a href={q ? `${base}${pre(lang)}/sharks/${q.id}/` : undefined}><Avatar name={n} seed={q?.id ?? n} photo={q?.photo} size={40} /><span>{q?.name[lang] ?? n}</span><b>×{num(c, lang)}</b></a></li>;
+                return <li><a href={q ? `${base}${pre(lang)}/sharks/${q.id}/` : undefined}><Avatar name={q?.name[lang] ?? n} seed={q?.id ?? n} photo={q?.photo} size={40} /><span>{q?.name[lang] ?? n}</span><b>×{num(c, lang)}</b></a></li>;
               })}
             </ul>
           </div>
