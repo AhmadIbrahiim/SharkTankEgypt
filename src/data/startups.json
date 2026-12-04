@@ -18767,14 +18767,16 @@
     },
     "deal": {
       "made": true,
-      "sharks": [],
+      "sharks": [
+        "Bishoy Azmy"
+      ],
       "amountEGP": 1000000,
       "equityPct": 10
     },
     "checked": "2026-12-04",
     "pitch": {
-      "en": "In Season 5, Episode 9, founder and CEO Abdelrahman Ayoub and co-founder Mohamed Samy asked for EGP 1 million for 5% of WILLMA, valuing it at EGP 20 million. Their app logs meals with AI and focuses on Egyptian dishes, for people who want to follow their nutrition without cutting out food they like. On air they said the app had more than 200,000 users and EGP 2 million in sales over the last six months, with premium at EGP 250 a month. More than one shark dropped out, one of them advising the founders to turn WILLMA into a platform linking users with trainers and nutritionists. One shark then offered EGP 1 million for 10%, double the equity they had put up, and the founders took it. The clip does not make clear which shark made it.",
-      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب المؤسس والرئيس التنفيذي عبد الرحمن أيوب والشريك المؤسس محمد سامي مليون جنيه مقابل 5% من ويلما، أي بتقييم 20 مليون جنيه. وتطبيقهما يسجّل الوجبات بالذكاء الاصطناعي ويركّز على الأكلات المصرية، لمن يريد متابعة تغذيته من غير أن يمتنع عن الأكل الذي يحبه. وقالا في البرنامج إن للتطبيق أكثر من 200 ألف مستخدم، وإن مبيعات آخر ستة أشهر بلغت مليوني جنيه، وإن الاشتراك المدفوع بـ250 جنيهًا في الشهر. انسحب أكثر من شارك، ونصحهما أحدهم بأن يتحول ويلما إلى منصة تربط المستخدمين بالمدربين وأخصائيي التغذية. ثم جاء عرض بمليون جنيه مقابل 10% من الشركة، أي ضعف النسبة التي عرضاها، فقبله المؤسسان. ولا يتضح من المقطع اسم الشارك صاحب العرض."
+      "en": "In Season 5, Episode 9, founder and CEO Abdelrahman Ayoub and co-founder Mohamed Samy asked for EGP 1 million for 5% of WILLMA, valuing it at EGP 20 million. Their app logs meals with AI and focuses on Egyptian dishes, for people who want to follow their nutrition without cutting out food they like. On air they said the app had more than 200,000 users and EGP 2 million in sales over the last six months, with premium at EGP 250 a month. More than one shark dropped out, one of them advising the founders to turn WILLMA into a platform linking users with trainers and nutritionists. Bishoy Azmy then offered EGP 1 million for 10%, double the equity they had put up, and the founders took it.",
+      "ar": "في الحلقة التاسعة من الموسم الخامس، طلب المؤسس والرئيس التنفيذي عبد الرحمن أيوب والشريك المؤسس محمد سامي مليون جنيه مقابل 5% من ويلما، أي بتقييم 20 مليون جنيه. وتطبيقهما يسجّل الوجبات بالذكاء الاصطناعي ويركّز على الأكلات المصرية، لمن يريد متابعة تغذيته من غير أن يمتنع عن الأكل الذي يحبه. وقالا في البرنامج إن للتطبيق أكثر من 200 ألف مستخدم، وإن مبيعات آخر ستة أشهر بلغت مليوني جنيه، وإن الاشتراك المدفوع بـ250 جنيهًا في الشهر. انسحب أكثر من شارك، ونصحهما أحدهم بأن يتحول ويلما إلى منصة تربط المستخدمين بالمدربين وأخصائيي التغذية. ثم عرض عليهما بيشوي عزمي مليون جنيه مقابل 10% من الشركة، أي ضعف النسبة التي عرضاها، فقبل المؤسسان عرضه."
     },
     "about": {
       "highlights": {
