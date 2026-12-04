@@ -109,6 +109,8 @@ const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pat
     {!notFound && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <link rel="icon" href={`${base}/favicon-32.png`} sizes="32x32" type="image/png" />
+    {/* Google Search shows a favicon only if it is a multiple of 48px square; 32px doesn't qualify, 192px does. */}
+    <link rel="icon" href={`${base}/icon-192.png`} sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}/site.webmanifest`} />
     {goatcounter && <script is:inline data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>}
