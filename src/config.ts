@@ -6,6 +6,7 @@ import peopleData from './data/people.json';
 import namesAr from './data/names.json';
 import previews from './data/episode-previews.json';
 import siteStatus from './data/website-status.json';
+import brandsData from './data/brands.json';
 
 export type Lang = 'ar' | 'en';
 export const langs: Lang[] = ['ar', 'en'];
@@ -426,7 +427,16 @@ export type Card = {
   photo?: string; shot?: string; play?: boolean; faces?: string[]; thumbs?: string[];
   stats?: [string, string][]; badge?: { text: string; tone: 'ok' | 'no' | 'ask' };
   vs?: { name: string; photo?: string; stats: string[] }[];
+  cover?: Cover;
 };
+/** Brand kit for a startup's cover poster (src/data/brands.json): its own logo, checked by hand, and colours taken from it. */
+export type Brand = { logo: string | null; logoKind: 'icon' | 'mark' | null; logoLight?: boolean; colors: string[]; source?: string; checked: string };
+export const brand = (id: string) => (brandsData as Record<string, Brand>)[id];
+/** What scripts/cover.mjs draws: every figure comes from startups.json, as the page shows it. */
+export type Cover = { id: string; category: string; name: string; eyebrow: string; sub?: string; ask?: string; outcome: 'deal' | 'no' | 'unk' | 'scheduled';
+  dealText?: string; sharks?: string; logo: string | null; logoKind: 'icon' | 'mark' | null; logoLight?: boolean; colors: string[]; photo?: string; alt: string; artAlt: string };
+/** Share-image paths for a page path: the poster, and the text-light cover art used for search. */
+export const coverArtPath = (ogPath: string) => ogPath.replace(/\.jpg$/, '-art.jpg');
 /** Share card for a page that lists startups (season, sector, episode, rankings…). */
 export const listCard = (title: string, sub: string, items: Startup[], lang: Lang, eyebrow?: string): Card => {
   const st = stats(items);

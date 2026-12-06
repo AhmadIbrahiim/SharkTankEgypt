@@ -1,5 +1,5 @@
 ---
-import { t, goatcounter, googleVerification, categories, catSlug, category, seasons, seasonLabel, startups, sharks, founders, num, dataUpdated, type Lang, type Card, pre } from '../config';
+import { coverArtPath, t, goatcounter, googleVerification, categories, catSlug, category, seasons, seasonLabel, startups, sharks, founders, num, dataUpdated, type Lang, type Card, pre } from '../config';
 import { siteNodes, ownImage, ID } from '../schema';
 // Self-hosted variable font (Arabic + Latin subsets load on demand): no render-blocking third-party CSS.
 import '@fontsource-variable/readex-pro/wght.css';
@@ -53,7 +53,12 @@ const pageTypes = ['FAQPage', 'CollectionPage', 'ProfilePage', 'WebPage'];
 const isPage = pageTypes.includes(entity['@type']);
 const isPerson = entity['@type'] === 'Person';
 // Keep Google's image signals aligned; text-heavy share cards remain available to Twitter.
-const primaryImage = isPerson && entity.image ? entity.image : { ...ownImage, '@type': 'ImageObject', url: abs(ogPath), contentUrl: abs(ogPath), width: 1200, height: 630 };
+// A startup with a cover poster: the poster (deal numbers) is the share image, and its text-light cover art is the
+// page's image for search, since Google avoids text-heavy pictures for thumbnails.
+const cover = card?.cover;
+const primaryImage = isPerson && entity.image ? entity.image
+  : cover ? { ...ownImage, '@type': 'ImageObject', url: abs(coverArtPath(ogPath)), contentUrl: abs(coverArtPath(ogPath)), width: 1200, height: 630, caption: cover.artAlt }
+  : { ...ownImage, '@type': 'ImageObject', url: abs(ogPath), contentUrl: abs(ogPath), width: 1200, height: 630 };
 // A dataset-wide update does not establish when this page changed.
 const page = {
   '@type': isPage ? entity['@type'] : isPerson ? 'ProfilePage' : !segs.length ? 'CollectionPage' : 'WebPage',
@@ -84,7 +89,7 @@ const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pat
     {/* The 404 page answers for every missing URL, so it names no address of its own. */}
     {!notFound && <link rel="canonical" href={url} />}
     {/* Kept for visitors, out of search: the page re-lists records that have their own pages. */}
-    {(noindex || notFound) && <meta name="robots" content="noindex, follow" />}
+    {(noindex || notFound) ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="max-image-preview:large" />}
     {!notFound && <>
       <link rel="alternate" hreflang="ar" href={arUrl} />
       <link rel="alternate" hreflang="en" href={enUrl} />
@@ -99,12 +104,13 @@ const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pat
     <meta property="og:url" content={url} />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_EG'} />
-    <meta property="og:image" content={primaryImage.url} />
-    {primaryImage.width && <meta property="og:image:width" content={primaryImage.width} />}
-    {primaryImage.height && <meta property="og:image:height" content={primaryImage.height} />}
-    <meta property="og:image:alt" content={fullTitle} />
+    <meta property="og:image" content={cover ? abs(ogPath) : primaryImage.url} />
+    {(cover || primaryImage.width) && <meta property="og:image:width" content={cover ? 1200 : primaryImage.width} />}
+    {(cover || primaryImage.height) && <meta property="og:image:height" content={cover ? 630 : primaryImage.height} />}
+    <meta property="og:image:alt" content={cover?.alt ?? fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={abs(ogPath)} />
+    {cover && <meta name="twitter:image:alt" content={cover.alt} />}
     <script type="application/json" id="og-card" set:html={JSON.stringify(og)} />
     {!notFound && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />

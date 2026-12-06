@@ -21,7 +21,7 @@ export const founderRef = (name: string) => ({ '@type': 'Person', '@id': ID.foun
 export const startupRef = (x: Startup) => ({ '@type': 'Organization', '@id': ID.startup(x.id), name: x.name.en });
 const LICENSE = `${ROOT}en/image-usage/`;
 /** Rights cover our original artwork; the usage page excludes photos included in share cards. */
-export const ownImage = { creator: { '@type': 'Organization', '@id': ID.org, name: 'Shark Tank Egypt Directory' }, copyrightNotice: 'Original artwork © Shark Tank Egypt Directory. Included photos belong to their owners.', license: LICENSE, acquireLicensePage: `${LICENSE}#request` };
+export const ownImage = { creator: { '@type': 'Organization', '@id': ID.org, name: 'Shark Tank Egypt Directory' }, copyrightNotice: 'Original artwork © Shark Tank Egypt Directory. Included photos and company logos belong to their owners.', license: LICENSE, acquireLicensePage: `${LICENSE}#request` };
 /** A third-party photo. The credit names the source, not the rights holder, so the notice says rights stay with the
  *  owner and the licence fields point at the usage page's section on images from other sources. */
 export const photo = (p?: { url: string; credit?: string; creditUrl?: string }) =>
