@@ -153,7 +153,7 @@ export function palette(colors = [], theme, category = 'Other') {
 export function coverHtml(cv, lang, { art = false, fonts = '/__fonts', logoSvg = '' } = {}) {
   const theme = THEME[cv.category] ?? 'tech', F = FONT[theme], pal = palette(cv.colors, theme, cv.category), l = L[lang], ar = lang === 'ar';
   const head = ar ? F.ar : F.head, body = ar ? (F.ar === 'Naskh' ? 'Readex' : F.ar) : F.body;
-  const len = [...cv.name].length, size = art ? (len <= 10 ? 120 : len <= 16 ? 96 : 76) : (len <= 9 ? 104 : len <= 14 ? 84 : len <= 20 ? 68 : 56);
+  const len = [...cv.name].length, size = art ? (len <= 10 ? 120 : len <= 16 ? 96 : 76) : (len <= 9 ? 104 : len <= 14 ? 84 : len <= 20 ? 68 : 60);
   const tile = cv.logo
     ? `<div class="logo ${cv.logoKind === 'icon' ? 'icon' : 'mark'} ${cv.logoLight ? 'onDark' : ''}"><img src="${esc(cv.logo)}"></div>`
     : `<div class="logo mono" style="background:${pal.a};color:${readable(pal.a, '#ffffff', '#111111')}">${esc([...cv.name.trim()][0])}</div>`;
