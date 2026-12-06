@@ -227,32 +227,15 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
             <li><time datetime={u.date}>{u.date}</time> <span>{digits(u[lang], lang)}</span> <a href={u.source} target="_blank" rel="noopener nofollow">{ar ? 'المصدر' : 'Source'}</a></li>
           ))}</ol>
         </section>}
-      </div>
 
-      <aside class="aside">
-        {x.video && <a class="btn btn-primary wide" href="#pitch">{s.watch}</a>}
-        {x.website && webStatus?.live !== false && <a class="btn btn-ghost wide" href={x.website} target="_blank" rel="noopener">{s.visit}</a>}
-        <div class="box kv">
-          <h3>{ar ? 'معلومات سريعة' : 'Quick facts'}</h3>
-          <dl>
-            <div><dt>{scheduled ? (ar ? 'المشاركة المُعلنة' : 'Announced appearance') : (ar ? 'الظهور' : 'Appeared')}</dt><dd>{where}</dd></div>
-            {about?.founded && <div><dt>{s.founded}</dt><dd>{num(about.founded, lang).replace(/[٬,]/g, '')}</dd></div>}
-            {about?.city && <div><dt>{s.basedIn}</dt><dd>{about.city[lang]}</dd></div>}
-            {x.category && <div><dt>{s.category}</dt><dd><a href={`${base}${pre(lang)}/category/${catSlug(x.category)}/`}>{category(x.category, lang)}</a></dd></div>}
-            {webStatus && <div><dt>{ar ? 'الموقع الإلكتروني' : 'Website'}</dt><dd>{webStatus.live
-              ? <>{ar ? 'يعمل' : 'Online'} <small>· <time datetime={webStatus.checked}>{webStatus.checked}</time></small></>
-              : <>{ar ? 'لا يفتح' : 'Not loading'} <small>· {webStatus.lastLive ? (ar ? 'آخر مرة فتح ' : 'last loaded ') : (ar ? 'بحسب فحص ' : 'as of ')}<time datetime={webStatus.lastLive ?? webStatus.checked}>{webStatus.lastLive ?? webStatus.checked}</time></small></>}</dd></div>}
-            {askVal && <div><dt>{ar ? 'تقييم الطلب' : 'Asking valuation'}</dt><dd>{money(askVal, lang)}</dd></div>}
-          </dl>
-        </div>
         {kit && (() => {
           const pageUrl = `${ROOT}${dir(lang)}${x.id}/`;
           const poster = `${base}/og/${dir(lang)}${x.id}.jpg`;
           const text = ar ? `${x.name.ar} في شارك تانك مصر` : `${x.name.en} on Shark Tank Egypt`;
           const u = encodeURIComponent(pageUrl), t = encodeURIComponent(text);
           return (
-            <div class="box share">
-              <h3>{ar ? 'شارك الصفحة' : 'Share this page'}</h3>
+            <section class="sec share" aria-labelledby="share">
+              <h2 id="share">{ar ? 'شارك الصفحة' : 'Share this page'}</h2>
               <a class="poster" href={poster} target="_blank" rel="noopener">
                 <img src={poster} alt={card.cover?.alt ?? ''} width="1200" height="630" loading="lazy" decoding="async" />
               </a>
@@ -281,9 +264,27 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
                   });
                 });
               </script>
-            </div>
+            </section>
           );
         })()}
+      </div>
+
+      <aside class="aside">
+        {x.video && <a class="btn btn-primary wide" href="#pitch">{s.watch}</a>}
+        {x.website && webStatus?.live !== false && <a class="btn btn-ghost wide" href={x.website} target="_blank" rel="noopener">{s.visit}</a>}
+        <div class="box kv">
+          <h3>{ar ? 'معلومات سريعة' : 'Quick facts'}</h3>
+          <dl>
+            <div><dt>{scheduled ? (ar ? 'المشاركة المُعلنة' : 'Announced appearance') : (ar ? 'الظهور' : 'Appeared')}</dt><dd>{where}</dd></div>
+            {about?.founded && <div><dt>{s.founded}</dt><dd>{num(about.founded, lang).replace(/[٬,]/g, '')}</dd></div>}
+            {about?.city && <div><dt>{s.basedIn}</dt><dd>{about.city[lang]}</dd></div>}
+            {x.category && <div><dt>{s.category}</dt><dd><a href={`${base}${pre(lang)}/category/${catSlug(x.category)}/`}>{category(x.category, lang)}</a></dd></div>}
+            {webStatus && <div><dt>{ar ? 'الموقع الإلكتروني' : 'Website'}</dt><dd>{webStatus.live
+              ? <>{ar ? 'يعمل' : 'Online'} <small>· <time datetime={webStatus.checked}>{webStatus.checked}</time></small></>
+              : <>{ar ? 'لا يفتح' : 'Not loading'} <small>· {webStatus.lastLive ? (ar ? 'آخر مرة فتح ' : 'last loaded ') : (ar ? 'بحسب فحص ' : 'as of ')}<time datetime={webStatus.lastLive ?? webStatus.checked}>{webStatus.lastLive ?? webStatus.checked}</time></small></>}</dd></div>}
+            {askVal && <div><dt>{ar ? 'تقييم الطلب' : 'Asking valuation'}</dt><dd>{money(askVal, lang)}</dd></div>}
+          </dl>
+        </div>
         {hasLinks && <div class="box"><Links website={x.website} links={x.links} lang={lang} label={ar ? 'أين تجدهم' : 'Where to find them'} /></div>}
         <div class="box">
           <h3>{ar ? 'التحقق' : 'Verification'}</h3>
@@ -424,9 +425,9 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
 
   .aside .wide { display: flex; width: 100%; margin-bottom: 10px; }
   .box { padding: 14px 16px; margin-bottom: 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
-  .share .poster { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+  .share .poster { display: block; max-width: 560px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
   .share .poster img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
-  .share-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; max-width: 560px; }
   .share-row a, .share-row button { font: inherit; font-size: .8rem; font-weight: 600; padding: 6px 10px; min-height: 32px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg, #fff); color: inherit; text-decoration: none; cursor: pointer; }
   .share-row a:hover, .share-row button:hover { border-color: currentColor; }
   .box h3 { font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
