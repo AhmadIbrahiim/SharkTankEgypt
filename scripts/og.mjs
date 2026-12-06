@@ -5,8 +5,9 @@ import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { dirname, join, extname } from 'node:path';
+import { coverHtml } from './cover.mjs';
 
-const DIST = 'dist', FONTS = 'node_modules/@fontsource-variable';
+const DIST = 'dist', FONTS = 'node_modules/@fontsource-variable', FONTS2 = 'node_modules/@fontsource';
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
 const logo = readFileSync('public/favicon.svg', 'utf8');
 const siteLabel = JSON.parse(readFileSync('package.json', 'utf8')).homepage.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -95,8 +96,9 @@ let current = '';
 const server = createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
   if (u === '/__card') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(current); }
-  const file = u.startsWith('/__fonts/') ? join(FONTS, u.slice(9)) : join(DIST, u);
-  if (!file.startsWith(DIST) && !file.startsWith(FONTS) || !existsSync(file) || statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  // Fonts: variable packages first, then static ones (the cover poster's Baloo Bhaijaan 2).
+  const file = u.startsWith('/__fonts/') ? [join(FONTS, u.slice(9)), join(FONTS2, u.slice(9))].find((f) => existsSync(f)) ?? join(FONTS, u.slice(9)) : join(DIST, u);
+  if (!file.startsWith(DIST) && !file.startsWith(FONTS) && !file.startsWith(FONTS2) || !existsSync(file) || statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }); res.end(readFileSync(file));
 }).listen(0);
 const origin = `http://127.0.0.1:${server.address().port}`;
@@ -107,7 +109,7 @@ walk(DIST);
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-proxy-server'] });
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-let done = 0, defaults = 0;
+let done = 0, defaults = 0, covers = 0;
 for (const file of pages) {
   const rel = dirname(file).slice(DIST.length).replace(/^\//, '') || 'index';
   if (only && !rel.startsWith(only)) continue;
@@ -116,7 +118,7 @@ for (const file of pages) {
   const lang = /<html lang="en"/.test(html) ? 'en' : 'ar', card = JSON.parse(m[1]);
   const out = join(DIST, 'og', `${rel}.jpg`);
   mkdirSync(dirname(out), { recursive: true });
-  current = page(card, lang);
+  current = card.cover ? coverHtml(card.cover, lang, { logoSvg: logo }) : page(card, lang);
   await tab.goto(`${origin}/__card`);
   // Images that fail (offline remote thumbnails) are hidden rather than left as broken icons.
   await tab.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0
@@ -126,10 +128,20 @@ for (const file of pages) {
     .map((i) => new Promise((r) => { i.onload = i.onerror = r; i.src = i.src.replace('maxresdefault', 'hqdefault'); setTimeout(r, 4000); }))));
   // Images that failed (offline thumbnails) are hidden; a startup without a picture keeps the flat dark background.
   const broken = await tab.evaluate(() => { const b = [...document.images].filter((i) => !i.naturalWidth); b.forEach((i) => (i.style.visibility = 'hidden')); return b.length; });
-  if (card.kind === 'startup' && (!card.shot || broken)) defaults++;
-  writeFileSync(out, await tab.screenshot({ type: 'jpeg', quality: 72 }));
+  if (card.kind === 'startup' && !card.cover && (!card.shot || broken)) defaults++;
+  writeFileSync(out, await tab.screenshot({ type: 'jpeg', quality: card.cover ? 84 : 72 }));
+  // Cover posters also get their text-light cover art (the page's image for search): same scene, logo and name only.
+  if (card.cover) {
+    current = coverHtml(card.cover, lang, { art: true, logoSvg: logo });
+    await tab.goto(`${origin}/__card`);
+    await tab.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 4000); }))]));
+    writeFileSync(out.replace(/\.jpg$/, '-art.jpg'), await tab.screenshot({ type: 'jpeg', quality: 84 }));
+    // Link previews (WhatsApp in particular) skip large images: keep each cover file under 300 KB.
+    for (const f of [out, out.replace(/\.jpg$/, '-art.jpg')]) if (statSync(f).size > 300_000) throw new Error(`${f} is over 300 KB`);
+    covers++;
+  }
   done++;
 }
 await browser.close(); server.close();
 if (!done) throw new Error('no share images rendered: run after `astro build`');
-console.log(`share images: ${done} (${defaults} startups without a picture)`);
+console.log(`share images: ${done} (${covers} cover posters, ${defaults} startups without a picture)`);

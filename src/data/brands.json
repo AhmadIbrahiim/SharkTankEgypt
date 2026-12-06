@@ -1,0 +1,14 @@
+{
+ "lolo-kids": {
+  "logo": "/logos/lolo-kids.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#9505f0",
+   "#fbc206",
+   "#6d1a06"
+  ],
+  "source": "https://apps.apple.com/app/id6446203522",
+  "checked": "2026-12-06"
+ }
+}
