@@ -91,6 +91,7 @@ for (const f of pages) {
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) warns.push(`${url}: ${(html.match(/<h1[\s>]/g) ?? []).length} <h1> elements`);
   // Internal links must resolve to a built file.
   for (const m of html.matchAll(/<a\s[^>]*href="([^"]+)"/g)) {
+    if (/\/og\/[\w/-]+\.jpg$/.test(m[1])) continue; // Share posters are rendered after this audit, by scripts/og.mjs.
     const t = fileFor(m[1]); if (t === undefined) continue; links++;
     if (t === null || !existsSync(t)) errors.push(`${url}: broken link ${m[1]}`);
   }
