@@ -240,10 +240,10 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
                 <img src={poster} alt={card.cover?.alt ?? ''} width="1200" height="630" loading="lazy" decoding="async" />
               </a>
               <div class="share-row">
-                <a href={`https://wa.me/?text=${t}%20${u}`} target="_blank" rel="noopener">WhatsApp</a>
-                <a href={`https://x.com/intent/post?text=${t}&url=${u}`} target="_blank" rel="noopener">X</a>
-                <a href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener">Facebook</a>
-                <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener">LinkedIn</a>
+                <a href={`https://wa.me/?text=${t}%20${u}`} target="_blank" rel="noopener nofollow">WhatsApp</a>
+                <a href={`https://x.com/intent/post?text=${t}&url=${u}`} target="_blank" rel="noopener nofollow">X</a>
+                <a href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener nofollow">Facebook</a>
+                <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener nofollow">LinkedIn</a>
                 <button type="button" class="copy-link" data-url={pageUrl} data-done={ar ? 'تم النسخ' : 'Copied'} data-fail={ar ? 'انسخه من شريط العنوان' : 'Copy it from the address bar'}>{ar ? 'انسخ الرابط' : 'Copy link'}</button>
                 <a href={poster} download={`${x.id}-shark-tank-egypt.jpg`}>{ar ? 'نزّل الصورة' : 'Download image'}</a>
               </div>
