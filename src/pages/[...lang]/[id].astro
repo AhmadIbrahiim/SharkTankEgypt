@@ -261,13 +261,25 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
                 <a href={`https://x.com/intent/post?text=${t}&url=${u}`} target="_blank" rel="noopener">X</a>
                 <a href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener">Facebook</a>
                 <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener">LinkedIn</a>
-                <button type="button" class="copy-link" data-url={pageUrl} data-done={ar ? 'تم النسخ' : 'Copied'}>{ar ? 'انسخ الرابط' : 'Copy link'}</button>
+                <button type="button" class="copy-link" data-url={pageUrl} data-done={ar ? 'تم النسخ' : 'Copied'} data-fail={ar ? 'انسخه من شريط العنوان' : 'Copy it from the address bar'}>{ar ? 'انسخ الرابط' : 'Copy link'}</button>
                 <a href={poster} download={`${x.id}-shark-tank-egypt.jpg`}>{ar ? 'نزّل الصورة' : 'Download image'}</a>
               </div>
               <script is:inline>
-                document.querySelectorAll('.copy-link').forEach((b) => b.addEventListener('click', async () => {
-                  try { await navigator.clipboard.writeText(b.dataset.url); const t = b.textContent; b.textContent = b.dataset.done; setTimeout(() => (b.textContent = t), 2000); } catch {}
-                }));
+                document.querySelectorAll('.copy-link').forEach((b) => {
+                  const label = b.textContent; let timer;
+                  const show = (msg) => { b.textContent = msg; clearTimeout(timer); timer = setTimeout(() => (b.textContent = label), 2500); };
+                  b.addEventListener('click', async () => {
+                    try { await navigator.clipboard.writeText(b.dataset.url); show(b.dataset.done); }
+                    catch {
+                      // Older browsers or blocked clipboard access: fall back to a hidden textarea.
+                      const ta = Object.assign(document.createElement('textarea'), { value: b.dataset.url });
+                      ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
+                      document.body.append(ta); ta.select();
+                      const ok = document.execCommand('copy'); ta.remove();
+                      show(ok ? b.dataset.done : b.dataset.fail);
+                    }
+                  });
+                });
               </script>
             </div>
           );
