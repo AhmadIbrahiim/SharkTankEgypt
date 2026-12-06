@@ -140,7 +140,7 @@ const SECTOR = { Food: ['#D9482B', '#2E7D32', '#F2B33D'], Agriculture: ['#3E8E41
   Travel: ['#0EA5E9', '#0C4A6E', '#FDBA74'], Other: ['#1F5F66', '#0F2F33', '#F2B33D'] };
 export function palette(colors = [], theme, category = 'Other') {
   const d = SECTOR[category] ?? SECTOR.Other;
-  const [a = d[0], b = colors.length ? mix(colors[0], '#000000', .35) : d[1], c = colors.length > 1 ? d[2] : d[2]] = colors;
+  const [a = d[0], b = colors.length ? mix(colors[0], '#000000', .35) : d[1], c = d[2]] = colors;
   const dark = DARK.has(theme);
   const bg = dark ? mix(a, '#0b1020', .55) : mix(a, '#ffffff', .86);
   return { a, b, c, bg, dark,

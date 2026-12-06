@@ -14,7 +14,7 @@ for (const [id, b] of Object.entries(brands)) {
   if (only && !only.includes(id)) continue;
   if (!b.logo) continue;
   const file = `${DIR}/${b.logo.split('/').pop()}`;
-  const data = `data:image/${file.endsWith('svg') ? 'svg+xml' : 'png'};base64,${readFileSync(file).toString('base64')}`;
+  const data = `data:image/${{ svg: 'svg+xml', jpg: 'jpeg', webp: 'webp' }[file.split('.').pop()] ?? 'png'};base64,${readFileSync(file).toString('base64')}`;
   const colors = await page.evaluate(async (src) => {
     const img = new Image(); img.src = src; await img.decode();
     const c = document.createElement('canvas'), s = 96; c.width = c.height = s;
