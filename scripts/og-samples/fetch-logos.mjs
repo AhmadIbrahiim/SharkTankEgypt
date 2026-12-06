@@ -2,7 +2,7 @@
 // Order: App Store icon (iTunes lookup API), Google Play icon, website apple-touch-icon,
 // website header/logo <img>, website og:image. Saves <out>/<id>.<ext> plus <out>/sources.json.
 // Usage: node fetch-logos.mjs [--out og-logos] [--only id1,id2] [--data src/data/startups.json]
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
@@ -40,16 +40,18 @@ async function candidates(s) {
   return out;
 }
 
-const sources = {};
+// Earlier results for startups outside --only are kept.
+const sources = existsSync(join(OUT, 'sources.json')) ? JSON.parse(readFileSync(join(OUT, 'sources.json'), 'utf8')) : {};
 for (const s of startups) {
   const cands = await candidates(s);
   sources[s.id] = { candidates: cands };
   for (const [kind, url] of cands) {
     try {
       const r = await get(url), type = (r.headers.get('content-type') ?? '').split(';')[0];
+      if (type && !type.startsWith('image/')) continue; // an HTML error page or redirect, not a logo
       const buf = Buffer.from(await r.arrayBuffer());
       if (buf.length < 300) continue;
-      const ext = EXT[type] ?? url.match(/\.(png|jpe?g|webp|svg|ico|gif)(\?|$)/i)?.[1]?.toLowerCase() ?? 'png';
+      const ext = EXT[type] ?? url.match(/\.(png|jpe?g|webp|svg|ico|gif)(\?|$)/i)?.[1]?.toLowerCase().replace('jpeg', 'jpg') ?? 'png';
       writeFileSync(join(OUT, `${s.id}.${ext}`), buf);
       sources[s.id].saved = { kind, url, file: `${s.id}.${ext}`, bytes: buf.length };
       console.log(`${s.id}: ${kind} -> ${s.id}.${ext}`);
