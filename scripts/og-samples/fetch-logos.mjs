@@ -51,7 +51,7 @@ for (const s of startups) {
       if (type && !type.startsWith('image/')) continue; // an HTML error page or redirect, not a logo
       const buf = Buffer.from(await r.arrayBuffer());
       if (buf.length < 300) continue;
-      const ext = EXT[type] ?? url.match(/\.(png|jpe?g|webp|svg|ico|gif)(\?|$)/i)?.[1]?.toLowerCase() ?? 'png';
+      const ext = EXT[type] ?? url.match(/\.(png|jpe?g|webp|svg|ico|gif)(\?|$)/i)?.[1]?.toLowerCase().replace('jpeg', 'jpg') ?? 'png';
       writeFileSync(join(OUT, `${s.id}.${ext}`), buf);
       sources[s.id].saved = { kind, url, file: `${s.id}.${ext}`, bytes: buf.length };
       console.log(`${s.id}: ${kind} -> ${s.id}.${ext}`);
