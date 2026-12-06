@@ -257,5 +257,1786 @@
   ],
   "source": "https://apps.apple.com/eg/app/willma/id6740177488",
   "checked": "2026-12-06"
+ },
+ "life-snacks": {
+  "logo": "/logos/life-snacks.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#4e8d40",
+   "#253331",
+   "#1b172f"
+  ],
+  "source": "https://www.lifesnacks.me/cdn/shop/files/LifeSnacks_Dark_-_small_size.png?v=1767015218&width=600",
+  "checked": "2026-12-06"
+ },
+ "tern-icecream": {
+  "logo": "/logos/tern-icecream.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://www.ternicecream.com/",
+  "checked": "2026-12-06"
+ },
+ "mothernaked": {
+  "logo": "/logos/mothernaked.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#eb178c"
+  ],
+  "source": "https://www.mother-naked.com/cdn/shop/files/MN-LOGO.png?v=1781694933&width=280",
+  "checked": "2026-12-06"
+ },
+ "y-studio": {
+  "logo": "/logos/y-studio.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://ystudios.net/cdn/shop/files/image_1.png?v=1779028601&width=600",
+  "checked": "2026-12-06"
+ },
+ "yumby": {
+  "logo": "/logos/yumby.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#ff503a"
+  ],
+  "source": "https://apps.apple.com/app/yumby/id6739981359",
+  "checked": "2026-12-06"
+ },
+ "countrys": {
+  "logo": "/logos/countrys.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#2f704b"
+  ],
+  "source": "https://www.instagram.com/countrys.eg/",
+  "checked": "2026-12-06"
+ },
+ "habu-arts": {
+  "logo": "/logos/habu-arts.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.facebook.com/habu.arts/",
+  "checked": "2026-12-06"
+ },
+ "stepinside": {
+  "logo": "/logos/stepinside.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#281a78",
+   "#03d9b3",
+   "#1c5188"
+  ],
+  "source": "https://www.facebook.com/stepinsidevcommerce/",
+  "checked": "2026-12-06"
+ },
+ "dajin": {
+  "logo": "/logos/dajin.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#003944",
+   "#d0a367"
+  ],
+  "source": "https://www.facebook.com/Dajin.Platform/",
+  "checked": "2026-12-06"
+ },
+ "cut-x": {
+  "logo": "/logos/cut-x.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/cutx_eg/",
+  "checked": "2026-12-06"
+ },
+ "mawared": {
+  "logo": "/logos/mawared.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#d7b38d"
+  ],
+  "source": "https://www.instagram.com/maward0/",
+  "checked": "2026-12-06"
+ },
+ "akoub": {
+  "logo": "/logos/akoub.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#72cc6b"
+  ],
+  "source": "https://www.linkedin.com/company/akoub-agritech-services/",
+  "checked": "2026-12-06"
+ },
+ "grif": {
+  "logo": "/logos/grif.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#ffcb73"
+  ],
+  "source": "https://grifcookware.com/cdn/shop/files/NEW_GRIF_Logo_Final-02_1000x1000.png?v=1728560381",
+  "checked": "2026-12-06"
+ },
+ "tilestic": {
+  "logo": "/logos/tilestic.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#ff3053"
+  ],
+  "source": "https://tilestic.com/assets/img/logo.png",
+  "checked": "2026-12-06"
+ },
+ "masroufi": {
+  "logo": "/logos/masroufi.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#06558e",
+   "#ffcd0c"
+  ],
+  "source": "https://play.google.com/store/apps/details?id=com.puzzle.masroofi",
+  "checked": "2026-12-06"
+ },
+ "agrcology": {
+  "logo": "/logos/agrcology.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#6cc068"
+  ],
+  "source": "https://www.linkedin.com/company/agrcology/",
+  "checked": "2026-12-06"
+ },
+ "fairclo": {
+  "logo": "/logos/fairclo.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://play.google.com/store/apps/details?id=com.codanyon.virclo",
+  "checked": "2026-12-06"
+ },
+ "scoopy-scooters": {
+  "logo": "/logos/scoopy-scooters.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#52c7eb"
+  ],
+  "source": "https://play.google.com/store/apps/dev?id=7721639574320715235",
+  "checked": "2026-12-06"
+ },
+ "mandoobak-smart": {
+  "logo": "/logos/mandoobak-smart.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://mandobaksmart.com/wp-content/uploads/2021/12/cropped-HorizLogo2.png",
+  "checked": "2026-12-06"
+ },
+ "tutoro": {
+  "logo": "/logos/tutoro.webp",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fede01",
+   "#09013e",
+   "#cc0602"
+  ],
+  "source": "https://play.google.com/store/apps/details?id=tutoruu.com",
+  "checked": "2026-12-06"
+ },
+ "jojos-ranch": {
+  "logo": "/logos/jojos-ranch.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#258c00",
+   "#e1592a"
+  ],
+  "source": "https://www.jojosranchbutchery.com/cdn/shop/files/Asset_6_223d545b-0cf8-4c44-a1ce-b860fab3eb47_300x300.svg?v=1731044747",
+  "checked": "2026-12-06"
+ },
+ "relaxant": {
+  "logo": "/logos/relaxant.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#ad9476",
+   "#6f714c"
+  ],
+  "source": "https://www.instagram.com/relaxscent_/",
+  "checked": "2026-12-06"
+ },
+ "choroida": {
+  "logo": "/logos/choroida.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#01accd",
+   "#a6ce39"
+  ],
+  "source": "https://choroida.com/wp-content/uploads/2018/10/choroida-2.png",
+  "checked": "2026-12-06"
+ },
+ "calmy": {
+  "logo": "/logos/calmy.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#8c0f73"
+  ],
+  "source": "https://calmybaby.com/wp-content/uploads/2023/06/Calmy-new-logo-QR.png",
+  "checked": "2026-12-06"
+ },
+ "creative-art": {
+  "logo": "/logos/creative-art.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f17825"
+  ],
+  "source": "https://www.instagram.com/creativeartegypt/",
+  "checked": "2026-12-06"
+ },
+ "sporty-pro": {
+  "logo": "/logos/sporty-pro.jpg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#cf0b13"
+  ],
+  "source": "https://www.sportypro.com/cdn/shop/files/SPORTY-logo-450x90.png?v=1716977290&width=300",
+  "checked": "2026-12-06"
+ },
+ "evica": {
+  "logo": "/logos/evica.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#17232d",
+   "#f0531b"
+  ],
+  "source": "https://efika.company/blacklogo.png",
+  "checked": "2026-12-06"
+ },
+ "cosmos-bionics": {
+  "logo": "/logos/cosmos-bionics.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#244daa",
+   "#fea43b"
+  ],
+  "source": "https://www.cosmos-bionics.com/assets/images/logo.png",
+  "checked": "2026-12-06"
+ },
+ "career-180": {
+  "logo": "/logos/career-180.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#1a2c64",
+   "#6f1175"
+  ],
+  "source": "https://career-180.com/images/logo-dark-small.webp",
+  "checked": "2026-12-06"
+ },
+ "skoolix": {
+  "logo": "/logos/skoolix.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#0557e7",
+   "#fb9731"
+  ],
+  "source": "https://apps.apple.com/us/app/skoolix/id1552652240",
+  "checked": "2026-12-06"
+ },
+ "chefs-house": {
+  "logo": "/logos/chefs-house.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f9a833"
+  ],
+  "source": "https://www.instagram.com/chefshousemena/",
+  "checked": "2026-12-06"
+ },
+ "can-bank": {
+  "logo": "/logos/can-bank.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#89c63b"
+  ],
+  "source": "https://www.facebook.com/zeroprime.tech/",
+  "checked": "2026-12-06"
+ },
+ "tomatiki": {
+  "logo": "/logos/tomatiki.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#c5272f"
+  ],
+  "source": "https://tomatiki.com/assets/images/logo/favicon-192.png",
+  "checked": "2026-12-06"
+ },
+ "labtronic": {
+  "logo": "/logos/labtronic.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#122e7c"
+  ],
+  "source": "https://lab-tronic.com/static/images/logo.png",
+  "checked": "2026-12-06"
+ },
+ "schoolz": {
+  "logo": "/logos/schoolz.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fcd713",
+   "#0af9c6",
+   "#fdb4ae"
+  ],
+  "source": "https://apps.apple.com/us/app/schoolz-parent/id1530728254",
+  "checked": "2026-12-06"
+ },
+ "asfoura": {
+  "logo": "/logos/asfoura.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fde214",
+   "#ec6c11"
+  ],
+  "source": "https://www.instagram.com/asfourabooks/",
+  "checked": "2026-12-06"
+ },
+ "blooms-egypt": {
+  "logo": "/logos/blooms-egypt.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#e61e28"
+  ],
+  "source": "https://www.facebook.com/bloomsegypt/",
+  "checked": "2026-12-06"
+ },
+ "crazy-tuna": {
+  "logo": "/logos/crazy-tuna.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#23384c"
+  ],
+  "source": "https://www.facebook.com/crazytunaegypt/",
+  "checked": "2026-12-06"
+ },
+ "simple": {
+  "logo": "/logos/simple.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#ff395a"
+  ],
+  "source": "https://sympl.ai/tute51gncouk/basic/uploads/2021/10/sympl-menu2.png",
+  "checked": "2026-12-06"
+ },
+ "shaghalny": {
+  "logo": "/logos/shaghalny.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [
+   "#f1912d"
+  ],
+  "source": "https://shaghalni.com/_nuxt/img/white-logo.b540287.png",
+  "checked": "2026-12-06"
+ },
+ "not-foods": {
+  "logo": "/logos/not-foods.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#1b491b"
+  ],
+  "source": "https://www.instagram.com/notfoodseg/",
+  "checked": "2026-12-06"
+ },
+ "supply-list": {
+  "logo": "/logos/supply-list.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#2e9bd2",
+   "#f6664c"
+  ],
+  "source": "https://www.instagram.com/thesupplylisteg/",
+  "checked": "2026-12-06"
+ },
+ "mobikya": {
+  "logo": "/logos/mobikya.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#86e7e9"
+  ],
+  "source": "https://www.facebook.com/Mobikya/",
+  "checked": "2026-12-06"
+ },
+ "fool-tank": {
+  "logo": "/logos/fool-tank.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#ec9228"
+  ],
+  "source": "https://www.instagram.com/foooltank/",
+  "checked": "2026-12-06"
+ },
+ "super-abla": {
+  "logo": "/logos/super-abla.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#b33435",
+   "#2d3476",
+   "#d5ab2f"
+  ],
+  "source": "https://www.facebook.com/Super2bla/",
+  "checked": "2026-12-06"
+ },
+ "lelu": {
+  "logo": "/logos/lelu.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/lelu_storee/",
+  "checked": "2026-12-06"
+ },
+ "country-house": {
+  "logo": "/logos/country-house.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#d493b3"
+  ],
+  "source": "https://www.instagram.com/countryhouse.sh/",
+  "checked": "2026-12-06"
+ },
+ "simplex": {
+  "logo": "/logos/simplex.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#92d1f0"
+  ],
+  "source": "https://www.facebook.com/SimplexCnc/",
+  "checked": "2026-12-06"
+ },
+ "shelter": {
+  "logo": "/logos/shelter.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#b18333"
+  ],
+  "source": "https://www.instagram.com/shelter.egypt/",
+  "checked": "2026-12-06"
+ },
+ "dr-joy": {
+  "logo": "/logos/dr-joy.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fd48b6",
+   "#d6db73",
+   "#a1c2e8"
+  ],
+  "source": "https://www.instagram.com/dr_joy_egy/",
+  "checked": "2026-12-06"
+ },
+ "pov": {
+  "logo": "/logos/pov.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://pov-worldwide.com/cdn/shop/files/WhatsApp_Image_2023-04-14_at_3.01.44_AM-removebg-preview_3_6ca5ae09-b6e1-4fb0-b024-38ee22fec432.png?v=1711651644&width=600",
+  "checked": "2026-12-06"
+ },
+ "bar-and-jar": {
+  "logo": "/logos/bar-and-jar.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#03583b"
+  ],
+  "source": "https://www.instagram.com/barnjar.eg/",
+  "checked": "2026-12-06"
+ },
+ "rawmart": {
+  "logo": "/logos/rawmart.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#4caf86",
+   "#1c5269"
+  ],
+  "source": "https://www.facebook.com/rawmart.eg/",
+  "checked": "2026-12-06"
+ },
+ "soccer-hub": {
+  "logo": "/logos/soccer-hub.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#222247",
+   "#d52a58",
+   "#2e1a3b"
+  ],
+  "source": "https://www.instagram.com/soccerhubeg/",
+  "checked": "2026-12-06"
+ },
+ "rnkl": {
+  "logo": "/logos/rnkl.jpg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.facebook.com/rnklstore/",
+  "checked": "2026-12-06"
+ },
+ "agricash": {
+  "logo": "/logos/agricash.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#006e3d",
+   "#c3a331"
+  ],
+  "source": "https://agricash.app/",
+  "checked": "2026-12-06"
+ },
+ "creative-wrap": {
+  "logo": "/logos/creative-wrap.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#77aeb5"
+  ],
+  "source": "https://www.facebook.com/CreativewrapEgypt/",
+  "checked": "2026-12-06"
+ },
+ "the-lean-jerky": {
+  "logo": "/logos/the-lean-jerky.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#ec2528"
+  ],
+  "source": "https://www.facebook.com/TheLeanJerkyCompany/",
+  "checked": "2026-12-06"
+ },
+ "gammbaz": {
+  "logo": "/logos/gammbaz.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fda382"
+  ],
+  "source": "https://www.instagram.com/gammbaz/",
+  "checked": "2026-12-06"
+ },
+ "loriental": {
+  "logo": "/logos/loriental.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://www.goloriental.com/Logo-V-W-Small.png",
+  "checked": "2026-12-06"
+ },
+ "zee-shoes": {
+  "logo": "/logos/zee-shoes.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#232a34",
+   "#b3946a"
+  ],
+  "source": "https://www.facebook.com/Zeeshoesofficial/",
+  "checked": "2026-12-06"
+ },
+ "interact": {
+  "logo": "/logos/interact.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#86cab6",
+   "#2f3b4c"
+  ],
+  "source": "https://www.instagram.com/interactlabs_/",
+  "checked": "2026-12-06"
+ },
+ "zat": {
+  "logo": "/logos/zat.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/zatcare/",
+  "checked": "2026-12-06"
+ },
+ "fatties": {
+  "logo": "/logos/fatties.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#e6286d",
+   "#f8c3ae",
+   "#6e8fb8"
+  ],
+  "source": "https://www.instagram.com/fatis.eg/",
+  "checked": "2026-12-06"
+ },
+ "weddngo": {
+  "logo": "/logos/weddngo.webp",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#028ef6",
+   "#f5094d",
+   "#361131"
+  ],
+  "source": "https://play.google.com/store/apps/details?id=com.weddngo.client",
+  "checked": "2026-12-06"
+ },
+ "abgad": {
+  "logo": "/logos/abgad.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#ee6727",
+   "#221c4b"
+  ],
+  "source": "https://www.linkedin.com/company/abgad-%D8%A3%D8%A8%D8%AC%D8%AF/",
+  "checked": "2026-12-06"
+ },
+ "dark-solution": {
+  "logo": "/logos/dark-solution.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/darksolutioncoffee/",
+  "checked": "2026-12-06"
+ },
+ "salhly": {
+  "logo": "/logos/salhly.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#efb70f"
+  ],
+  "source": "https://sal7lyy.net/",
+  "checked": "2026-12-06"
+ },
+ "agrikemet": {
+  "logo": "/logos/agrikemet.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#34b24c",
+   "#d1aa6d"
+  ],
+  "source": "https://www.facebook.com/agrikemetsammedha/",
+  "checked": "2026-12-06"
+ },
+ "era-care": {
+  "logo": "/logos/era-care.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fd908f"
+  ],
+  "source": "https://www.instagram.com/eracare21/",
+  "checked": "2026-12-06"
+ },
+ "piccup": {
+  "logo": "/logos/piccup.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#dab726"
+  ],
+  "source": "https://www.facebook.com/Piccup.me/",
+  "checked": "2026-12-06"
+ },
+ "abs-shipping": {
+  "logo": "/logos/abs-shipping.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#eb8305"
+  ],
+  "source": "https://absegy.com/_next/image?url=%2Fassets%2Flogo-light.png&w=256&q=90",
+  "checked": "2026-12-06"
+ },
+ "super-fanni": {
+  "logo": "/logos/super-fanni.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f39b22"
+  ],
+  "source": "https://www.facebook.com/superfny/",
+  "checked": "2026-12-06"
+ },
+ "zero-sugar": {
+  "logo": "/logos/zero-sugar.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f28ab3"
+  ],
+  "source": "https://www.instagram.com/zerosugar.eg/",
+  "checked": "2026-12-06"
+ },
+ "the-maker": {
+  "logo": "/logos/the-maker.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.facebook.com/themaker.eg/",
+  "checked": "2026-12-06"
+ },
+ "gelato-on-the-wheel": {
+  "logo": "/logos/gelato-on-the-wheel.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f05253"
+  ],
+  "source": "https://www.facebook.com/GelatoOnWheelz",
+  "checked": "2026-12-06"
+ },
+ "becom": {
+  "logo": "/logos/becom.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#082f36",
+   "#36e193"
+  ],
+  "source": "https://www.becomisd.com/images/logo.svg",
+  "checked": "2026-12-06"
+ },
+ "masafa": {
+  "logo": "/logos/masafa.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#e68d37"
+  ],
+  "source": "https://www.instagram.com/masafaegy/",
+  "checked": "2026-12-06"
+ },
+ "naseej": {
+  "logo": "/logos/naseej.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#b89634"
+  ],
+  "source": "https://www.instagram.com/naseejfabrics/",
+  "checked": "2026-12-06"
+ },
+ "the-box": {
+  "logo": "/logos/the-box.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f5e56c",
+   "#117391",
+   "#f54631"
+  ],
+  "source": "https://www.instagram.com/thebox_egypt/",
+  "checked": "2026-12-06"
+ },
+ "horra": {
+  "logo": "/logos/horra.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://horraofficial.com/cdn/shop/files/Horra_24_Logo_white_-01.png?v=1703185735&width=600",
+  "checked": "2026-12-06"
+ },
+ "bzour": {
+  "logo": "/logos/bzour.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#3298b1"
+  ],
+  "source": "https://www.instagram.com/bzour.eg/",
+  "checked": "2026-12-06"
+ },
+ "yaya": {
+  "logo": "/logos/yaya.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#1e726d",
+   "#eea795"
+  ],
+  "source": "https://www.facebook.com/yayashakesegypt/",
+  "checked": "2026-12-06"
+ },
+ "al-ahram-cookware": {
+  "logo": "/logos/al-ahram-cookware.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#c9243f"
+  ],
+  "source": "https://alahramcookware.com/media/alahram-logo-ar-red.webp",
+  "checked": "2026-12-06"
+ },
+ "curlit": {
+  "logo": "/logos/curlit.svg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#eda40e"
+  ],
+  "source": "https://curlit.shop/wp-content/uploads/2025/09/logo-1300x467-1-1-1.svg",
+  "checked": "2026-12-06"
+ },
+ "carpetivity": {
+  "logo": "/logos/carpetivity.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#b28a71"
+  ],
+  "source": "https://www.instagram.com/carpetivity/",
+  "checked": "2026-12-06"
+ },
+ "egike": {
+  "logo": "/logos/egike.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#cf0d2e"
+  ],
+  "source": "https://egike.com/wp-content/uploads/2026/11/cropped-WhatsApp-Image-2026-11-04-at-3.29.28-PM-180x180.jpeg",
+  "checked": "2026-12-06"
+ },
+ "fit-and-fresh": {
+  "logo": "/logos/fit-and-fresh.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#0d481c",
+   "#89f539"
+  ],
+  "source": "https://www.instagram.com/fitandfresh.eg/",
+  "checked": "2026-12-06"
+ },
+ "abdelaziz-elmasry": {
+  "logo": "/logos/abdelaziz-elmasry.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#74b6cc"
+  ],
+  "source": "https://www.aelmasry.com/_next/image?url=%2Flogo-symbol.png&w=128&q=75",
+  "checked": "2026-12-06"
+ },
+ "metadoc": {
+  "logo": "/logos/metadoc.jpg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#2e52b7"
+  ],
+  "source": "https://www.facebook.com/metadoc.eg",
+  "checked": "2026-12-06"
+ },
+ "ostrich-land": {
+  "logo": "/logos/ostrich-land.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/ostrichland.eg/",
+  "checked": "2026-12-06"
+ },
+ "minimelts": {
+  "logo": "/logos/minimelts.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#dc4a4c",
+   "#14737b",
+   "#a41466"
+  ],
+  "source": "https://www.facebook.com/minimelts.eg/",
+  "checked": "2026-12-06"
+ },
+ "halite-egypt": {
+  "logo": "/logos/halite-egypt.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#7271d6",
+   "#33b1f0"
+  ],
+  "source": "https://www.facebook.com/Halite.Egypt/",
+  "checked": "2026-12-06"
+ },
+ "nuit-fragrances": {
+  "logo": "/logos/nuit-fragrances.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/nuitfragrances/",
+  "checked": "2026-12-06"
+ },
+ "tekton": {
+  "logo": "/logos/tekton.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://tekton-house.com/cdn/shop/files/Tekton_logo1_474x150.png?v=1746530999",
+  "checked": "2026-12-06"
+ },
+ "target-egypt": {
+  "logo": "/logos/target-egypt.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://targetech.org/wp-content/uploads/2025/04/logo-new-22-apirl-1.png",
+  "checked": "2026-12-06"
+ },
+ "damj": {
+  "logo": "/logos/damj.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#e9b72e",
+   "#455964"
+  ],
+  "source": "https://dameg.net/images/Dameg_Horizontal.png",
+  "checked": "2026-12-06"
+ },
+ "sadu-designs": {
+  "logo": "/logos/sadu-designs.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#976c74"
+  ],
+  "source": "https://www.sadudesigns.com/web/image/website/1/logo/Sadu%20Designs?unique=2db2343",
+  "checked": "2026-12-06"
+ },
+ "zink": {
+  "logo": "/logos/zink.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#382167",
+   "#0ec59c",
+   "#183259"
+  ],
+  "source": "https://www.instagram.com/zinkprint.eg/",
+  "checked": "2026-12-06"
+ },
+ "cippo": {
+  "logo": "/logos/cippo.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#140f50",
+   "#e91d63",
+   "#ef8c14"
+  ],
+  "source": "https://cippo.care/cippo-logo-main.png",
+  "checked": "2026-12-06"
+ },
+ "dxwand": {
+  "logo": "/logos/dxwand.svg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#5095ff"
+  ],
+  "source": "https://dxwand.com/wp-content/uploads/2025/03/dxwand-new.svg",
+  "checked": "2026-12-06"
+ },
+ "renile": {
+  "logo": "/logos/renile.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://renile.net/_next/image?url=%2Fimages%2Fglobal%2Frenile-logo-whilte-1.png&w=3840&q=75",
+  "checked": "2026-12-06"
+ },
+ "pavo": {
+  "logo": "/logos/pavo.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#1b1e31"
+  ],
+  "source": "https://www.instagram.com/bypavo/",
+  "checked": "2026-12-06"
+ },
+ "whip-up": {
+  "logo": "/logos/whip-up.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#003266",
+   "#fac014"
+  ],
+  "source": "https://whipup.co/wp-content/uploads/2025/02/cropped-colored-without-slogan-01-1.png",
+  "checked": "2026-12-06"
+ },
+ "tab": {
+  "logo": "/logos/tab.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#140634"
+  ],
+  "source": "https://apps.apple.com/app/tap-digital-business-card/id1622918399",
+  "checked": "2026-12-06"
+ },
+ "euphoria-denims": {
+  "logo": "/logos/euphoria-denims.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#2d2b4b"
+  ],
+  "source": "https://www.instagram.com/euphoriadenims/",
+  "checked": "2026-12-06"
+ },
+ "the-baby-garage": {
+  "logo": "/logos/the-baby-garage.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://thebabygarage.com/images/logos/102/TBG_NEW_WEB_Logo.png",
+  "checked": "2026-12-06"
+ },
+ "irnova": {
+  "logo": "/logos/irnova.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#05c1fd",
+   "#6c2afb"
+  ],
+  "source": "https://lrnova.com/wp-content/uploads/2026/10/lrnova-mark-dark-300x100.png",
+  "checked": "2026-12-06"
+ },
+ "ooaps": {
+  "logo": "/logos/ooaps.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f93333",
+   "#37b5fd"
+  ],
+  "source": "https://www.facebook.com/ooaapssoftware/",
+  "checked": "2026-12-06"
+ },
+ "gabris-wear": {
+  "logo": "/logos/gabris-wear.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/gabriswear/",
+  "checked": "2026-12-06"
+ },
+ "dentolize": {
+  "logo": "/logos/dentolize.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#026da9"
+  ],
+  "source": "https://apps.apple.com/eg/app/dentolize/id1612892336",
+  "checked": "2026-12-06"
+ },
+ "hawy": {
+  "logo": "/logos/hawy.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#e185b6"
+  ],
+  "source": "https://hawy-eg.com/cdn/shop/files/fdg_c06442e7-dd14-4316-9a90-8f3d1910c483.png?v=1741648866&width=600",
+  "checked": "2026-12-06"
+ },
+ "sparemart": {
+  "logo": "/logos/sparemart.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#0270b3"
+  ],
+  "source": "https://tabexseriesmedia.s3.eu-north-1.amazonaws.com/storeinfo/652fc5e139643/65c377faea11c.png",
+  "checked": "2026-12-06"
+ },
+ "monsters-table": {
+  "logo": "/logos/monsters-table.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#ee556a",
+   "#167ec3"
+  ],
+  "source": "https://themonsterstable.com/cdn/shop/files/Group-1_png.webp?v=1744926584",
+  "checked": "2026-12-06"
+ },
+ "right-temp": {
+  "logo": "/logos/right-temp.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#044d55",
+   "#e88a30",
+   "#2e4733"
+  ],
+  "source": "https://www.instagram.com/rightemp_eg/",
+  "checked": "2026-12-06"
+ },
+ "lakanto": {
+  "logo": "/logos/lakanto.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#b51137"
+  ],
+  "source": "https://www.instagram.com/lakantoegypt/",
+  "checked": "2026-12-06"
+ },
+ "robo-desk": {
+  "logo": "/logos/robo-desk.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#ec95a8",
+   "#da9169"
+  ],
+  "source": "https://www.facebook.com/Robodeskai/",
+  "checked": "2026-12-06"
+ },
+ "zuri": {
+  "logo": "/logos/zuri.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/zuri.cairo/",
+  "checked": "2026-12-06"
+ },
+ "srv": {
+  "logo": "/logos/srv.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f8d949"
+  ],
+  "source": "https://www.srvspaces.com/web/image/website/1/logo/SRV?unique=5705f9b",
+  "checked": "2026-12-06"
+ },
+ "roufys": {
+  "logo": "/logos/roufys.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#ec4a24"
+  ],
+  "source": "https://www.roufys.com/_next/image?url=%2Flogo.webp&w=384&q=75",
+  "checked": "2026-12-06"
+ },
+ "hoods": {
+  "logo": "/logos/hoods.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#d31145"
+  ],
+  "source": "https://www.facebook.com/hoods.live/",
+  "checked": "2026-12-06"
+ },
+ "cleo-foods": {
+  "logo": "/logos/cleo-foods.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#b21719",
+   "#fdca05"
+  ],
+  "source": "https://bucket.zammit.shop/active-storage/mnn9unxl4u3oftz6lixt3uv57rse",
+  "checked": "2026-12-06"
+ },
+ "health-tag": {
+  "logo": "/logos/health-tag.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#00a29b"
+  ],
+  "source": "https://play.google.com/store/apps/details?id=com.healthtag",
+  "checked": "2026-12-06"
+ },
+ "cognify": {
+  "logo": "/logos/cognify.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#f76f49"
+  ],
+  "source": "https://iili.io/3vwoOf1.png",
+  "checked": "2026-12-06"
+ },
+ "mandisa": {
+  "logo": "/logos/mandisa.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/mandisa_eg/",
+  "checked": "2026-12-06"
+ },
+ "snugglez": {
+  "logo": "/logos/snugglez.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://snugglez.shop/cdn/shop/files/Logo-Horizontal-Light_567c2129-f94f-4846-8ed3-40608ad88072.png?v=1778522767&width=600",
+  "checked": "2026-12-06"
+ },
+ "upfuse": {
+  "logo": "/logos/upfuse.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.facebook.com/UpFuse/",
+  "checked": "2026-12-06"
+ },
+ "bubble-store": {
+  "logo": "/logos/bubble-store.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fee600",
+   "#5a2f6f",
+   "#6f4c32"
+  ],
+  "source": "https://www.instagram.com/bubble.eg/",
+  "checked": "2026-12-06"
+ },
+ "raseedi": {
+  "logo": "/logos/raseedi.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#2a62fe",
+   "#fdf23a"
+  ],
+  "source": "https://www.linkedin.com/company/raseedi-app/",
+  "checked": "2026-12-06"
+ },
+ "loop": {
+  "logo": "/logos/loop.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#d43132"
+  ],
+  "source": "https://apps.apple.com/app/id1619635091",
+  "checked": "2026-12-06"
+ },
+ "amanleek": {
+  "logo": "/logos/amanleek.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#eb4825"
+  ],
+  "source": "https://play.google.com/store/apps/details?id=com.Amanleek.Amanleek",
+  "checked": "2026-12-06"
+ },
+ "breathe": {
+  "logo": "/logos/breathe.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#e33826"
+  ],
+  "source": "https://www.facebook.com/Breatheeveryday.shop/",
+  "checked": "2026-12-06"
+ },
+ "basq": {
+  "logo": "/logos/basq.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#ffeea9"
+  ],
+  "source": "https://static.zyda.com/radctt0uf7hsz6akssxa77wu60r8",
+  "checked": "2026-12-06"
+ },
+ "waymoure": {
+  "logo": "/logos/waymoure.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://waymoure.com/cdn/shop/files/waymoure_resized_copy_2_1.webp?v=1784162417",
+  "checked": "2026-12-06"
+ },
+ "khayai": {
+  "logo": "/logos/khayai.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#cfb370"
+  ],
+  "source": "https://www.instagram.com/kha_y_all/",
+  "checked": "2026-12-06"
+ },
+ "helpoo": {
+  "logo": "/logos/helpoo.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#128b15"
+  ],
+  "source": "https://play.google.com/store/apps/details?id=com.helpoo.app",
+  "checked": "2026-12-06"
+ },
+ "mystery-bag": {
+  "logo": "/logos/mystery-bag.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fa720a",
+   "#75c5d1",
+   "#f4a9d9"
+  ],
+  "source": "https://apps.apple.com/app/id6740414751",
+  "checked": "2026-12-06"
+ },
+ "bayt-el-saad": {
+  "logo": "/logos/bayt-el-saad.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#0ecd95"
+  ],
+  "source": "https://www.instagram.com/beit.el.saad/",
+  "checked": "2026-12-06"
+ },
+ "carvizita": {
+  "logo": "/logos/carvizita.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#c39953"
+  ],
+  "source": "https://www.facebook.com/Carviseta/",
+  "checked": "2026-12-06"
+ },
+ "game-guru": {
+  "logo": "/logos/game-guru.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#23225d"
+  ],
+  "source": "https://www.instagram.com/gameguru.eg/",
+  "checked": "2026-12-06"
+ },
+ "kaynuna": {
+  "logo": "/logos/kaynuna.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f0686e"
+  ],
+  "source": "https://www.instagram.com/kaynuna.co/",
+  "checked": "2026-12-06"
+ },
+ "pure-butters": {
+  "logo": "/logos/pure-butters.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#fe8601"
+  ],
+  "source": "https://purebutters-eg.net/wp-content/uploads/2025/02/logo-scaled.webp",
+  "checked": "2026-12-06"
+ },
+ "goldabikia": {
+  "logo": "/logos/goldabikia.webp",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#0b3050",
+   "#f3b00c"
+  ],
+  "source": "https://www.facebook.com/GoldAbikia/",
+  "checked": "2026-12-06"
+ },
+ "mavericks": {
+  "logo": "/logos/mavericks.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#70b6b4"
+  ],
+  "source": "https://www.linkedin.com/company/mavericks-nr/",
+  "checked": "2026-12-06"
+ },
+ "baby-star": {
+  "logo": "/logos/baby-star.avif",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#ef91b7",
+   "#6ac3da",
+   "#f6c9a9"
+  ],
+  "source": "https://babystareg.com/Group_1_1.avif",
+  "checked": "2026-12-06"
+ },
+ "haxel": {
+  "logo": "/logos/haxel.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://haxel.me/cdn/shop/files/X_above_HAXEL-White.png?v=1742147446",
+  "checked": "2026-12-06"
+ },
+ "yalla-hagz": {
+  "logo": "/logos/yalla-hagz.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#5ae362"
+  ],
+  "source": "https://apps.apple.com/us/app/id6451365492",
+  "checked": "2026-12-06"
+ },
+ "ketolicious": {
+  "logo": "/logos/ketolicious.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#8fb851"
+  ],
+  "source": "https://www.instagram.com/ketoliciousegypt/",
+  "checked": "2026-12-06"
+ },
+ "somaia-aboelezz": {
+  "logo": "/logos/somaia-aboelezz.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#382706"
+  ],
+  "source": "https://www.instagram.com/somaiabolezz/",
+  "checked": "2026-12-06"
+ },
+ "churreto": {
+  "logo": "/logos/churreto.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#085b63"
+  ],
+  "source": "https://www.instagram.com/churritoeg/",
+  "checked": "2026-12-06"
+ },
+ "nile-naturals": {
+  "logo": "/logos/nile-naturals.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#283617"
+  ],
+  "source": "https://nile-naturals.com/cdn/shop/files/png-1_0001_Layer-3.png?v=1727609678&width=290",
+  "checked": "2026-12-06"
+ },
+ "kick-snacks": {
+  "logo": "/logos/kick-snacks.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#c02020"
+  ],
+  "source": "https://www.instagram.com/kicknutritionegypt/",
+  "checked": "2026-12-06"
+ },
+ "think-tree": {
+  "logo": "/logos/think-tree.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#038c48",
+   "#83c75c"
+  ],
+  "source": "https://www.instagram.com/thinktree_chess/",
+  "checked": "2026-12-06"
+ },
+ "runners-delivery": {
+  "logo": "/logos/runners-delivery.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#e8a247"
+  ],
+  "source": "https://www.facebook.com/Runnersegy/",
+  "checked": "2026-12-06"
+ },
+ "eisac-automation": {
+  "logo": "/logos/eisac-automation.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#11597a"
+  ],
+  "source": "https://www.instagram.com/eisacautomation/",
+  "checked": "2026-12-06"
+ },
+ "the-mat-homes": {
+  "logo": "/logos/the-mat-homes.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#942e28"
+  ],
+  "source": "https://themathomes.com/cdn/shop/files/the-mat-logo.png?v=1789311978&width=1023",
+  "checked": "2026-12-06"
+ },
+ "camli-beauty": {
+  "logo": "/logos/camli-beauty.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/camlibeauty/",
+  "checked": "2026-12-06"
+ },
+ "nutrifits": {
+  "logo": "/logos/nutrifits.webp",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [
+   "#f1aa72"
+  ],
+  "source": "https://www.nutrifits.com/web/image/website/10/logo/Nutrifits?unique=92a694b",
+  "checked": "2026-12-06"
+ },
+ "nno-home": {
+  "logo": "/logos/nno-home.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#9b7b67"
+  ],
+  "source": "https://www.instagram.com/nno.homedecor/",
+  "checked": "2026-12-06"
+ },
+ "re-blocks": {
+  "logo": "/logos/re-blocks.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#248c37"
+  ],
+  "source": "https://www.linkedin.com/company/reblox/",
+  "checked": "2026-12-06"
+ },
+ "pencilight": {
+  "logo": "/logos/pencilight.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.pencilight.com/cdn/shop/files/Untitled-23-01_caefa7c2-792d-4537-b91b-6fae89fc00b6.png?v=1741053992&width=5760",
+  "checked": "2026-12-06"
+ },
+ "plume": {
+  "logo": "/logos/plume.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://plume-eg.com/cdn/shop/files/Logo_plume_225x.png?v=1655230686",
+  "checked": "2026-12-06"
+ },
+ "lil-kitchen": {
+  "logo": "/logos/lil-kitchen.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#d05c32"
+  ],
+  "source": "https://www.instagram.com/lilkitchen.eg/",
+  "checked": "2026-12-06"
+ },
+ "the-nines": {
+  "logo": "/logos/the-nines.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.facebook.com/thenineseg/",
+  "checked": "2026-12-06"
+ },
+ "gorilla-fits": {
+  "logo": "/logos/gorilla-fits.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://gorillaoutfit.com/cdn/shop/files/logoooo.png?v=1773893682&width=240",
+  "checked": "2026-12-06"
+ },
+ "didos-snacks": {
+  "logo": "/logos/didos-snacks.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#ac5796"
+  ],
+  "source": "https://www.instagram.com/didos_snack/",
+  "checked": "2026-12-06"
+ },
+ "frupops": {
+  "logo": "/logos/frupops.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#c3152c"
+  ],
+  "source": "https://www.instagram.com/frupops.eg/",
+  "checked": "2026-12-06"
+ },
+ "sphinx-safety": {
+  "logo": "/logos/sphinx-safety.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fbba00"
+  ],
+  "source": "https://www.facebook.com/sphinxsafety/",
+  "checked": "2026-12-06"
+ },
+ "stunning": {
+  "logo": "/logos/stunning.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#9601fd"
+  ],
+  "source": "https://stunning.so/assets/images/brand-logos/stunning-animated-96.webp",
+  "checked": "2026-12-06"
+ },
+ "jouzoor": {
+  "logo": "/logos/jouzoor.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/jouzooor/",
+  "checked": "2026-12-06"
+ },
+ "havana-socks": {
+  "logo": "/logos/havana-socks.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#193c77"
+  ],
+  "source": "https://havanasocks.net/cdn/shop/files/Artboard_2_copy_2_4x__1_-removebg-preview.webp?v=1791016976&width=135",
+  "checked": "2026-12-06"
+ },
+ "kak-squad": {
+  "logo": "/logos/kak-squad.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#fea63e"
+  ],
+  "source": "https://kaksquad.com/media/brands/logos/kak_squad_en.png",
+  "checked": "2026-12-06"
+ },
+ "boka-home": {
+  "logo": "/logos/boka-home.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#fd0001"
+  ],
+  "source": "https://www.instagram.com/bokaahhome/",
+  "checked": "2026-12-06"
+ },
+ "og-bees": {
+  "logo": "/logos/og-bees.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#e9fe01",
+   "#084d36",
+   "#306c29"
+  ],
+  "source": "https://www.linkedin.com/showcase/og-bees/",
+  "checked": "2026-12-06"
+ },
+ "iron-mist": {
+  "logo": "/logos/iron-mist.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#3d2362"
+  ],
+  "source": "https://www.instagram.com/ironmist.eg/",
+  "checked": "2026-12-06"
+ },
+ "bohome": {
+  "logo": "/logos/bohome.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#352c25"
+  ],
+  "source": "https://www.facebook.com/Bohomeeg/",
+  "checked": "2026-12-06"
+ },
+ "drip-yourself": {
+  "logo": "/logos/drip-yourself.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.instagram.com/drip.yourself/",
+  "checked": "2026-12-06"
+ },
+ "amis-bakery": {
+  "logo": "/logos/amis-bakery.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f6981c",
+   "#f3abad",
+   "#83c4ae"
+  ],
+  "source": "https://www.instagram.com/amisbakery_/",
+  "checked": "2026-12-06"
  }
 }
