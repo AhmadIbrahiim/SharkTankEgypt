@@ -10,5 +10,252 @@
   ],
   "source": "https://apps.apple.com/app/id6446203522",
   "checked": "2026-12-06"
+ },
+ "aftah-topic": {
+  "logo": "/logos/aftah-topic.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#ebb52f"
+  ],
+  "source": "https://www.instagram.com/eftah.topic/",
+  "checked": "2026-12-06"
+ },
+ "connecto": {
+  "logo": "/logos/connecto.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.connecto-me.com/static/media/logo-optimized.922b809c90990d8de384.webp",
+  "checked": "2026-12-06"
+ },
+ "olympic-sports": {
+  "logo": "/logos/olympic-sports.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#072f47"
+  ],
+  "source": "https://www.instagram.com/olympic.sports.eg/",
+  "checked": "2026-12-06"
+ },
+ "aqar-exit": {
+  "logo": "/logos/aqar-exit.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://apps.apple.com/eg/app/id6799608948",
+  "checked": "2026-12-06"
+ },
+ "solar-sector": {
+  "logo": "/logos/solar-sector.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f7b731"
+  ],
+  "source": "https://apps.apple.com/eg/app/solar-sector/id6740525822",
+  "checked": "2026-12-06"
+ },
+ "godly-pride": {
+  "logo": "/logos/godly-pride.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://godlypride.com/cdn/shop/files/gp-logo_white.png?v=1782222482&width=600",
+  "checked": "2026-12-06"
+ },
+ "gutty": {
+  "logo": "/logos/gutty.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#f5aaa4"
+  ],
+  "source": "https://play.google.com/store/apps/details?id=com.gutty.app",
+  "checked": "2026-12-06"
+ },
+ "polygon-ev": {
+  "logo": "/logos/polygon-ev.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#008c51"
+  ],
+  "source": "https://apps.apple.com/eg/app/polygonev/id6504570284",
+  "checked": "2026-12-06"
+ },
+ "sahahly": {
+  "logo": "/logos/sahahly.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#34a5fa"
+  ],
+  "source": "https://sahahly.com/apple-touch-icon.png",
+  "checked": "2026-12-06"
+ },
+ "venduo": {
+  "logo": "/logos/venduo.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [
+   "#f92b10",
+   "#ed8fd5",
+   "#0c9a94"
+  ],
+  "source": "https://venduo.net/_next/image?url=%2Flogos%2Flogo_light.png&w=256&q=75",
+  "checked": "2026-12-06"
+ },
+ "scentora": {
+  "logo": "/logos/scentora.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://scentoraco.com/",
+  "checked": "2026-12-06"
+ },
+ "e-stebdal": {
+  "logo": "/logos/e-stebdal.svg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#8341ed"
+  ],
+  "source": "https://cdn.prod.website-files.com/677fe120f876e58ea237db1f/6781550adcba6e51da77f2dd_Asset%203.svg",
+  "checked": "2026-12-06"
+ },
+ "welltra": {
+  "logo": "/logos/welltra.svg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.welltra.ai/redesign/first-section/logo-welltra.svg",
+  "checked": "2026-12-06"
+ },
+ "bouga": {
+  "logo": "/logos/bouga.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#ff3eb3"
+  ],
+  "source": "https://www.getbouga.com/cdn/shop/files/Untitled-3.png?v=1765777550&width=400",
+  "checked": "2026-12-06"
+ },
+ "wady-le3b": {
+  "logo": "/logos/wady-le3b.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://wadyle3b.com/images/logo.png",
+  "checked": "2026-12-06"
+ },
+ "dtx": {
+  "logo": "/logos/dtx.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#e8722e",
+   "#8f438a",
+   "#ca2c6b"
+  ],
+  "source": "https://www.dtxprinting.com/assets/Logo-BUtqSHYO.png",
+  "checked": "2026-12-06"
+ },
+ "go-fresh": {
+  "logo": "/logos/go-fresh.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://gofresheg.com/cdn/shop/files/go_fresh_logo-02_05b39084-b53d-452b-b921-ef67799603f9.png?height=100&v=1779403546",
+  "checked": "2026-12-06"
+ },
+ "makkook-ai": {
+  "logo": "/logos/makkook-ai.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [
+   "#e35626"
+  ],
+  "source": "https://makkook.ai/_next/image?url=%2FMakkook_white.png&w=384&q=75",
+  "checked": "2026-12-06"
+ },
+ "hawk": {
+  "logo": "/logos/hawk.jpg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://hawk-pc.com/cdn/shop/files/Hawk-Logo.jpg?v=1775727234&width=320",
+  "checked": "2026-12-06"
+ },
+ "pickles": {
+  "logo": "/logos/pickles.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#2a7a12"
+  ],
+  "source": "https://pickleeg.com/cdn/shop/files/LOGO1-01.png?v=1765556216&width=400",
+  "checked": "2026-12-06"
+ },
+ "qmc": {
+  "logo": "/logos/qmc.svg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#ffff00"
+  ],
+  "source": "https://www.qmc.group/en-EG",
+  "checked": "2026-12-06"
+ },
+ "fit-crumble": {
+  "logo": "/logos/fit-crumble.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://fitcrumble.com/cdn/shop/files/logo2.jpg?crop=center&height=180&v=1795574113&width=180",
+  "checked": "2026-12-06"
+ },
+ "o2-volta": {
+  "logo": "/logos/o2-volta.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#e71e21"
+  ],
+  "source": "https://o2volta.com/wp-content/uploads/2025/12/ChatGPT_Image_Dec_28__2025__05_20_09_PM-removebg-preview-1.png",
+  "checked": "2026-12-06"
+ },
+ "vooo": {
+  "logo": "/logos/vooo.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#352e54",
+   "#5caac8"
+  ],
+  "source": "https://play.google.com/store/apps/details?id=com.linkedGates.VoooManagment",
+  "checked": "2026-12-06"
+ },
+ "shaghouf": {
+  "logo": "/logos/shaghouf.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#e8453a"
+  ],
+  "source": "https://eg.shagoof.com/storage/artboard-1-copy-4.png",
+  "checked": "2026-12-06"
+ },
+ "willma": {
+  "logo": "/logos/willma.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#d8f933"
+  ],
+  "source": "https://apps.apple.com/eg/app/willma/id6740177488",
+  "checked": "2026-12-06"
  }
 }

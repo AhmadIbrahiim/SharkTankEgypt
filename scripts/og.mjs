@@ -110,6 +110,12 @@ walk(DIST);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-proxy-server'] });
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 let done = 0, defaults = 0, covers = 0;
+// Cover names shrink (to 60px at least) until they sit on one line, so a short last word never wraps alone.
+const fitName = (tab) => tab.evaluate(() => {
+  const h = document.querySelector('h1'); if (!h) return;
+  let s = parseFloat(getComputedStyle(h).fontSize);
+  while (h.scrollHeight > parseFloat(getComputedStyle(h).lineHeight) * 1.5 && s > 60) { s -= 4; h.style.fontSize = `${s}px`; }
+});
 for (const file of pages) {
   const rel = dirname(file).slice(DIST.length).replace(/^\//, '') || 'index';
   if (only && !rel.startsWith(only)) continue;
@@ -129,12 +135,14 @@ for (const file of pages) {
   // Images that failed (offline thumbnails) are hidden; a startup without a picture keeps the flat dark background.
   const broken = await tab.evaluate(() => { const b = [...document.images].filter((i) => !i.naturalWidth); b.forEach((i) => (i.style.visibility = 'hidden')); return b.length; });
   if (card.kind === 'startup' && !card.cover && (!card.shot || broken)) defaults++;
+  if (card.cover) await fitName(tab);
   writeFileSync(out, await tab.screenshot({ type: 'jpeg', quality: card.cover ? 84 : 72 }));
   // Cover posters also get their text-light cover art (the page's image for search): same scene, logo and name only.
   if (card.cover) {
     current = coverHtml(card.cover, lang, { art: true, logoSvg: logo });
     await tab.goto(`${origin}/__card`);
     await tab.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 4000); }))]));
+    await fitName(tab);
     writeFileSync(out.replace(/\.jpg$/, '-art.jpg'), await tab.screenshot({ type: 'jpeg', quality: 84 }));
     // Link previews (WhatsApp in particular) skip large images: keep each cover file under 300 KB.
     for (const f of [out, out.replace(/\.jpg$/, '-art.jpg')]) if (statSync(f).size > 300_000) throw new Error(`${f} is over 300 KB`);

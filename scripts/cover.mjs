@@ -179,12 +179,12 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;background:${pa
 .logo{flex:none;height:${art ? 128 : 92}px;min-width:${art ? 128 : 92}px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgb(0 0 0 / .14);overflow:hidden;display:grid;place-items:center}
 .logo.onDark{background:#1d1d22}
 .logo.icon{width:${art ? 128 : 92}px}.logo.icon img{width:100%;height:100%;object-fit:cover;display:block}
-.logo.mark{padding:10px 18px;max-width:300px}.logo.mark img{height:${art ? 104 : 72}px;width:auto;max-width:264px;object-fit:contain;display:block}
+.logo.mark{padding:10px 18px;max-width:230px}.logo.mark img{height:${art ? 104 : 72}px;width:auto;max-width:194px;object-fit:contain;display:block}
 .logo.mono{width:${art ? 128 : 92}px;font:800 ${art ? 76 : 54}px ${head},sans-serif}
-.eb{display:inline-block;background:${pal.dark ? 'rgba(255,255,255,.14)' : pal.a};color:${pal.dark ? '#fff' : readable(pal.a, '#ffffff', '#111111')};font:600 ${ar ? 20 : 18}px/1.35 ${body},sans-serif;padding:6px 16px;border-radius:99px}
-h1{font:${F.weight} ${size}px/1.04 ${head},sans-serif;margin-top:${art ? 26 : 16}px;letter-spacing:${theme === 'tech' || theme === 'build' ? '-2px' : '0'};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eb{display:inline-block;background:${pal.dark ? 'rgba(255,255,255,.14)' : pal.a};color:${pal.dark ? '#fff' : readable(pal.a, '#ffffff', '#111111')};font:600 ${ar ? 20 : 18}px/1.35 ${body},sans-serif;padding:6px 16px;border-radius:99px;white-space:nowrap}
+h1{font:${F.weight} ${size}px/1.04 ${head},sans-serif;margin-top:${art ? 26 : 16}px;letter-spacing:${theme === 'tech' || theme === 'build' ? '-2px' : '0'};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
 [dir=rtl] h1{line-height:1.25;letter-spacing:0}
-.sub{font:500 ${ar ? 23 : 23}px/1.38 ${body},sans-serif;color:${pal.ink2};margin-top:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{font:500 ${(cv.sub ?? "").length > 90 ? 20 : 23}px/1.38 ${body},sans-serif;color:${pal.ink2};margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .deal{display:flex;gap:12px;margin-top:20px;align-items:stretch;max-width:540px}
 .deal>div{border-radius:${theme === 'chic' ? 4 : 20}px;padding:10px 20px;min-width:0}
 .deal span{display:block;font:600 16px ${body},sans-serif;opacity:.75}

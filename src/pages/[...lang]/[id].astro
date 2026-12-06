@@ -59,6 +59,14 @@ const jsonld = {
   subjectOf: x.episode != null ? { '@type': 'TVEpisode', '@id': ID.episode(x.season, x.episode), episodeNumber: x.episode, partOfSeason: seasonRef(x.season), partOfSeries: { '@id': ID.series } }
     : seasonRef(x.season),
 };
+// The poster line under the name: the description's first sentence, cut at its first comma when it is too long for two lines;
+// a short highlight only when a long sentence has no usable break.
+const coverSub = (first: string, highlights: string[]) => {
+  if (first.length <= 120) return first;
+  const cut = [...first.matchAll(/[,،] /g)].map((m) => m.index).find((i) => i >= 40 && i <= 120) ?? -1;
+  if (cut > 0) return `${first.slice(0, cut)}.`;
+  return first.length <= 150 ? first : highlights.find((h) => h.length <= 100) ?? first;
+};
 const card: Card = { kind: 'startup', title: x.name[lang], sub: x.description[lang].split(/(?<=[.!؟])\s/)[0],
   eyebrow: [where, x.category && category(x.category, lang)].filter(Boolean).join(' · '),
   shot: localImage ?? (x.video ? `https://i.ytimg.com/vi/${x.video}/maxresdefault.jpg` : undefined),
@@ -83,7 +91,7 @@ if (kit) card.cover = {
   id: x.id, category: x.category ?? 'Other', name: x.name[lang],
   eyebrow: [where, x.category && category(x.category, lang)].filter(Boolean).join(lang === 'ar' ? '  |  ' : ' · '),
   // Two poster lines hold ~100 characters: the first sentence if it fits, else a short sourced highlight.
-  sub: digits([card.sub, ...(about?.highlights?.[lang] ?? [])].find((h) => h && h.length <= 100) ?? card.sub ?? '', lang), ask: askText, outcome: coverOutcome, dealText, sharks: sharkNames || undefined,
+  sub: digits(coverSub(card.sub ?? '', about?.highlights?.[lang] ?? []), lang), ask: askText, outcome: coverOutcome, dealText, sharks: sharkNames || undefined,
   logo: kit.logo, logoKind: kit.logoKind, logoLight: kit.logoLight, colors: kit.colors, photo: x.photo?.url,
   alt: lang === 'ar' ? `${x.name.ar} في شارك تانك مصر (${where})${altResult ? `: ${altResult}` : ''}` : `${x.name.en} on Shark Tank Egypt (${where})${altResult ? `: ${altResult}` : ''}`,
   artAlt: lang === 'ar' ? `شعار ${x.name.ar} ورسم توضيحي لمجالها` : `${x.name.en} logo with an illustration of its sector`,
