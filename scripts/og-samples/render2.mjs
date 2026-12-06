@@ -39,9 +39,9 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:R,s
 .site{position:absolute;bottom:26px;display:flex;align-items:center;gap:8px;font:600 16px R,sans-serif;padding:7px 14px 7px 8px;border-radius:99px}
 .site svg{width:24px;height:24px}
 .top{display:flex;align-items:center;gap:16px}
-.logo{flex:none;width:92px;height:92px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgb(0 0 0 / .12);overflow:hidden;display:grid;place-items:center}
-.logo img{width:100%;height:100%;object-fit:cover}
-.logo.wide{width:auto;height:78px;padding:10px 20px;border-radius:20px}.logo.wide img{width:auto;height:100%;object-fit:contain}
+.logo{flex:none;height:92px;min-width:92px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgb(0 0 0 / .12);overflow:hidden;display:grid;place-items:center}
+.logo.icon{width:92px}.logo.icon img{width:92px;height:92px;object-fit:cover;display:block}
+.logo.mark{padding:10px 18px}.logo.mark img{height:72px;width:auto;max-width:230px;object-fit:contain;display:block}
 .logo.mono{color:#fff;font:800 54px Baloo,sans-serif}
 .photo{position:absolute;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}
 .polaroid{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 10px 24px rgb(0 0 0 / .18)}
@@ -56,8 +56,11 @@ const PUB = `file://${resolve('public')}`;
 const fileIf = (p) => (existsSync(p) ? `file://${p}` : null);
 const logoOf = (id) => ['png', 'jpg', 'webp', 'svg', 'ico', 'gif', 'avif'].map((e) => fileIf(join(LOGOS, `${id}.${e}`))).find(Boolean) ?? null;
 // Square icons get a rounded tile; wide wordmarks get a white pill. Fallback: a monogram in the brand colour.
-const badge = (s, l, color, wide = false) => { const src = logoOf(s.id);
-  return src ? `<div class="logo ${wide ? 'wide' : ''}"><img src="${src}"></div>`
+// App-store icons fill a rounded tile; website logos sit on a white tile, scaled to fit.
+const SRC = existsSync(join(LOGOS, 'sources.json')) ? JSON.parse(readFileSync(join(LOGOS, 'sources.json'), 'utf8')) : {};
+const isIcon = (id) => /appStore|googlePlay/.test(SRC[id]?.saved?.kind ?? '');
+const badge = (s, l, color) => { const src = logoOf(s.id);
+  return src ? `<div class="logo ${isIcon(s.id) ? 'icon' : 'mark'}"><img src="${src}"></div>`
     : `<div class="logo mono" style="background:${color}">${esc((l === 'ar' ? s.name.ar : s.name.en).trim()[0])}</div>`; };
 const still = (s) => (s.photo?.url && existsSync(join('public', s.photo.url)) ? `${PUB}${s.photo.url}` : null);
 const site = (l, style) => `<div class="site" style="${style}">${logo}<span>${l === 'ar' ? 'دليل شارك تانك مصر' : 'shark-tank-egypt.directory'}</span></div>`;
@@ -169,7 +172,7 @@ const monsters = () => { const c = MT, s = S['monsters-table'], d = s.deal;
   ${star(1150, 420, 16, c.orange, 10)}${star(660, 120, 14, c.blue, -10)}${sparkle(1060, 110, 14, c.red)}
 </svg>
 <div class="tx">
-  <div class="top">${badge(s, 'en', c.red, true)}<p class="eb">${ep(s, 'en')} · Food</p></div>
+  <div class="top">${badge(s, 'en', c.red)}<p class="eb">${ep(s, 'en')} · Food</p></div>
   <h1>${esc(s.name.en)}</h1>
   <p class="sub">Frozen meals for babies and toddlers, by ${esc(list(s.founders, 'en'))}</p>
   <div class="menu">
@@ -273,7 +276,7 @@ const simplex = () => { const c = SX, s = S.simplex, d = s.deal;
   <text x="910" y="596" text-anchor="middle" font-family="Grotesk" font-size="15" fill="#fff" fill-opacity=".7">4,500+ CUSTOMERS · 30+ COUNTRIES</text>
 </svg>
 <div class="tx">
-  <div class="top">${badge(s, 'en', c.blue, true)}<p class="eb">${ep(s, 'en').toUpperCase()}<br>MANUFACTURING</p></div>
+  <div class="top">${badge(s, 'en', c.blue)}<p class="eb">${ep(s, 'en').toUpperCase()}<br>MANUFACTURING</p></div>
   <h1>${esc(s.name.en)}</h1>
   <p class="sub">Egyptian-made CNC routers, plasma cutters, fibre lasers and milling machines</p>
   <table>
@@ -283,7 +286,7 @@ const simplex = () => { const c = SX, s = S.simplex, d = s.deal;
   <p class="sh">Sharks: ${esc(list(d.sharks.map((x) => sharkName(x, 'en')), 'en'))}</p>
 </div>${site('en', `left:60px;background:#fff;color:${c.night}`)}`, `
 .tx{position:absolute;top:56px;left:60px;width:560px;color:#fff}
-.eb{font:600 17px Grotesk,sans-serif;letter-spacing:2px;color:#bfe6fb}
+.eb{font:600 17px/1.5 Grotesk,sans-serif;letter-spacing:2px;color:#bfe6fb;white-space:nowrap}
 h1{font:700 88px/1 Grotesk,sans-serif;letter-spacing:-4px;margin-top:12px}
 .sub{font:400 23px/1.35 Grotesk,sans-serif;margin-top:10px;color:#dff2fd;max-width:500px}
 table{margin-top:22px;border-collapse:collapse;width:540px;font-family:Grotesk,sans-serif}

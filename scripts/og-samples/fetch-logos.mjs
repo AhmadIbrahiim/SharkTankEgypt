@@ -22,7 +22,16 @@ async function candidates(s) {
   if (s.website) try {
     const r = await get(s.website), base = r.url, h = await r.text(), abs = (u) => new URL(u.replace(/&amp;/g, '&'), base).href;
     const touch = [...h.matchAll(/<link[^>]+rel=["'][^"']*apple-touch-icon[^"']*["'][^>]*>/gi)].map((m) => attr(m[0], 'href')).filter(Boolean);
-    const logos = [...h.matchAll(/<img[^>]+>/gi)].map((m) => m[0]).filter((t) => /logo/i.test(t)).map((t) => attr(t, 'src') || attr(t, 'data-src')).filter(Boolean);
+    // Header logo first (the first <img> inside <header>, or inside a link to the home page), then images
+    // whose alt names the startup, then any 'logo' image. The last can be a stockist or partner logo.
+    const src = (t) => attr(t, 'src') || attr(t, 'data-src');
+    const imgs = [...h.matchAll(/<img[^>]+>/gi)].map((m) => m[0]);
+    const header = h.match(/<header[\s\S]*?<\/header>/i)?.[0] ?? '';
+    const home = [...h.matchAll(/<a[^>]+href=["'](?:\/|https?:\/\/[^"'\/]+\/?)["'][^>]*>\s*(<img[^>]+>)/gi)].map((m) => m[1]);
+    const words = s.name.en.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+    const named = imgs.filter((t) => words.some((w) => (attr(t, 'alt') ?? '').toLowerCase().includes(w)));
+    const logos = [...[...header.matchAll(/<img[^>]+>/gi)].map((m) => m[0]).slice(0, 1), ...home, ...named, ...imgs.filter((t) => /logo/i.test(t))]
+      .map(src).filter(Boolean).filter((u, i, a) => a.indexOf(u) === i);
     const og = h.match(/<meta[^>]+property=["']og:image["'][^>]*>/i);
     logos.forEach((u) => out.push(['websiteLogo', abs(u)]));
     touch.forEach((u) => out.push(['appleTouchIcon', abs(u)]));
