@@ -125,6 +125,11 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
         <span aria-current="page">{x.name[lang]}</span>
       </nav>
       <p class="ep">{where}</p>
+      {kit?.logo && (
+        <span class:list={['brandlogo', kit.logoKind ?? 'mark', kit.logoLight && 'onDark']}>
+          <img src={`${base}${kit.logo}`} alt={lang === 'ar' ? `شعار ${x.name.ar}` : `${x.name.en} logo`} height="56" loading="eager" decoding="async" />
+        </span>
+      )}
       <h1>{x.name[lang]}</h1>
       <p class="lead">{lead}</p>
       <p class="tags">
@@ -319,6 +324,12 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
   .crumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: .85rem; color: var(--on-dark-muted); margin-bottom: 56px; }
   .crumbs a { color: var(--on-dark-muted); text-decoration: none; } .crumbs a:hover { color: var(--on-dark); }
   .crumbs [aria-current] { color: var(--on-dark); }
+  .brandlogo { display: inline-flex; align-items: center; justify-content: center; width: max-content; box-sizing: border-box; margin-top: 14px; height: 72px; min-width: 72px; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgb(0 0 0 / .25); overflow: hidden; }
+  .brandlogo.onDark { background: #1d1d22; }
+  .brandlogo.icon { width: 72px; padding: 0; }
+  .brandlogo.icon img { width: 100%; height: 100%; object-fit: cover; }
+  .brandlogo.mark { padding: 8px 16px; max-width: 220px; }
+  .brandlogo.mark img { display: block; height: 56px; width: auto; max-width: 188px; object-fit: contain; }
   .ep { margin: 0; color: var(--gold-light); font-weight: 600; font-size: .85rem; }
   .stage h1 { color: var(--on-dark); font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.2; }
   .lead { margin: 8px 0 0; max-width: 62ch; color: var(--on-dark-muted); font-size: 1.05rem; }
