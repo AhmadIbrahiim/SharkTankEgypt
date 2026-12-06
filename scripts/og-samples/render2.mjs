@@ -1,7 +1,7 @@
 // Round 2 sample posters: one illustrated scene per startup, drawn in SVG in the startup's own brand colours.
 // Usage: FONTS=/path/to/node_modules node scripts/og-samples/render2.mjs <outDir>   (set CHROMIUM_PATH if needed)
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
 const OUT = resolve(process.argv[2] ?? 'og-samples-out');
@@ -38,7 +38,28 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:R,s
 .scene{position:absolute;inset:0}
 .site{position:absolute;bottom:26px;display:flex;align-items:center;gap:8px;font:600 16px R,sans-serif;padding:7px 14px 7px 8px;border-radius:99px}
 .site svg{width:24px;height:24px}
+.top{display:flex;align-items:center;gap:16px}
+.logo{flex:none;width:92px;height:92px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgb(0 0 0 / .12);overflow:hidden;display:grid;place-items:center}
+.logo img{width:100%;height:100%;object-fit:cover}
+.logo.wide{width:auto;height:78px;padding:10px 20px;border-radius:20px}.logo.wide img{width:auto;height:100%;object-fit:contain}
+.logo.mono{color:#fff;font:800 54px Baloo,sans-serif}
+.photo{position:absolute;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}
+.polaroid{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 10px 24px rgb(0 0 0 / .18)}
+.polaroid img{display:block;width:100%;height:100%;object-fit:cover}
+.polaroid span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 16px Fredoka,Baloo,sans-serif;color:#333}
+
 `;
+
+// Logos and pictures: LOGOS dir holds <id>.png (square app icons or wide wordmarks); pitch stills come from public/startups.
+const LOGOS = resolve(process.env.LOGOS ?? 'og-logos');
+const PUB = `file://${resolve('public')}`;
+const fileIf = (p) => (existsSync(p) ? `file://${p}` : null);
+const logoOf = (id) => ['png', 'jpg', 'webp', 'svg', 'ico', 'gif', 'avif'].map((e) => fileIf(join(LOGOS, `${id}.${e}`))).find(Boolean) ?? null;
+// Square icons get a rounded tile; wide wordmarks get a white pill. Fallback: a monogram in the brand colour.
+const badge = (s, l, color, wide = false) => { const src = logoOf(s.id);
+  return src ? `<div class="logo ${wide ? 'wide' : ''}"><img src="${src}"></div>`
+    : `<div class="logo mono" style="background:${color}">${esc((l === 'ar' ? s.name.ar : s.name.en).trim()[0])}</div>`; };
+const still = (s) => (s.photo?.url && existsSync(join('public', s.photo.url)) ? `${PUB}${s.photo.url}` : null);
 const site = (l, style) => `<div class="site" style="${style}">${logo}<span>${l === 'ar' ? 'دليل شارك تانك مصر' : 'shark-tank-egypt.directory'}</span></div>`;
 const doc = (l, body, css) => `<!doctype html><html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><style>${fonts}${css}</style></head><body>${body}</body></html>`;
 
@@ -87,8 +108,9 @@ const loloArt = (rtl) => { const c = LOLO; FLIP = rtl; return `<svg class="scene
 const lolo = (l) => {
   const s = S['lolo-kids'], d = s.deal, ar = l === 'ar', c = LOLO;
   return doc(l, `${loloArt(ar)}
+${still(s) ? `<div class="photo" style="left:${ar ? 124 : 744}px;top:174px;width:332px;height:222px;border-radius:16px;transform-origin:${ar ? 176 : 156}px 126px;transform:rotate(${ar ? 8 : -8}deg)"><img src="${still(s)}"><svg viewBox="0 0 332 222" style="position:absolute;inset:0"><circle cx="166" cy="111" r="44" fill="${c.yellow}" opacity=".95"/><path d="${ar ? 'M152 87L194 111L152 135Z' : 'M152 87L194 111L152 135Z'}" fill="${c.purple}"/></svg></div>` : ''}
 <div class="tx">
-  <p class="eb">${ep(s, l)}</p>
+  <div class="top">${badge(s, l, c.purple)}<p class="eb">${ep(s, l)}</p></div>
   <h1>${esc(ar ? 'لولو' : s.name.en)}</h1>
   <p class="sub">${ar ? 'كرتون وقصص وألعاب عربية للأطفال من ٣ إلى ٩ سنوات' : 'Arabic cartoons, stories and games for kids aged 3 to 9'}</p>
   <div class="deal">
@@ -99,8 +121,8 @@ const lolo = (l) => {
 </div>${site(l, `inset-inline-start:60px;background:#fff;color:${c.purple}`)}`, `
 .tx{position:absolute;top:50px;inset-inline-start:60px;width:560px;color:#fff}
 .eb{display:inline-block;background:#fff;color:${c.purple};font:600 20px Baloo,sans-serif;padding:4px 16px 0;border-radius:99px}
-h1{font:800 118px/1 Baloo,sans-serif;margin-top:16px;color:${c.yellow};text-shadow:0 7px 0 ${c.purple},4px 7px 0 ${c.purple},-4px 7px 0 ${c.purple};-webkit-text-stroke:4px ${c.purple};paint-order:stroke fill}
-[dir=rtl] h1{font-size:130px;line-height:1.1}
+h1{font:800 100px/1 Baloo,sans-serif;margin-top:14px;color:${c.yellow};text-shadow:0 7px 0 ${c.purple},4px 7px 0 ${c.purple},-4px 7px 0 ${c.purple};-webkit-text-stroke:4px ${c.purple};paint-order:stroke fill}
+[dir=rtl] h1{font-size:112px;line-height:1.1}
 .sub{font:600 26px/1.3 Baloo,sans-serif;margin-top:16px;text-shadow:0 2px 0 rgb(0 0 0 / .12);max-width:480px}
 .deal{display:flex;gap:14px;margin-top:24px;align-items:stretch}
 .deal>div{border-radius:22px;padding:10px 20px 8px;text-align:center}
@@ -147,7 +169,7 @@ const monsters = () => { const c = MT, s = S['monsters-table'], d = s.deal;
   ${star(1150, 420, 16, c.orange, 10)}${star(660, 120, 14, c.blue, -10)}${sparkle(1060, 110, 14, c.red)}
 </svg>
 <div class="tx">
-  <p class="eb">${ep(s, 'en')} · Food</p>
+  <div class="top">${badge(s, 'en', c.red, true)}<p class="eb">${ep(s, 'en')} · Food</p></div>
   <h1>${esc(s.name.en)}</h1>
   <p class="sub">Frozen meals for babies and toddlers, by ${esc(list(s.founders, 'en'))}</p>
   <div class="menu">
@@ -158,7 +180,7 @@ const monsters = () => { const c = MT, s = S['monsters-table'], d = s.deal;
 </div>${site('en', `left:60px;background:${c.red};color:#fff`)}`, `
 .tx{position:absolute;top:56px;left:60px;width:600px;color:#3a2326}
 .eb{display:inline-block;background:${c.blue};color:#fff;font:600 19px Baloo,sans-serif;padding:4px 16px 0;border-radius:99px}
-h1{font:400 84px/1 Lilita,sans-serif;color:${c.red};margin-top:14px;letter-spacing:.5px;white-space:nowrap}
+h1{font:400 76px/1 Lilita,sans-serif;color:${c.red};margin-top:14px;letter-spacing:.5px;white-space:nowrap}
 .sub{font:600 25px/1.3 Baloo,sans-serif;margin-top:12px;color:#5b4346}
 .menu{margin-top:22px;background:#fff;border:4px dashed ${c.soft};border-radius:24px;padding:14px 22px;width:470px}
 .menu div{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
@@ -195,8 +217,9 @@ const masroofi = () => { const c = MS, s = S.masroufi, up = s.updates[0];
   <path d="M880 186v-26M860 192l-12-18M900 192l12-18" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
   ${sparkle(700, 120, 18, '#fff')}${sparkle(1150, 260, 14, '#fff')}${sparkle(640, 380, 12, c.deep)}${star(720, 300, 14, c.coin, 12)}
 </svg>
+${still(s) ? `<div class="polaroid" style="left:650px;top:330px;width:250px;height:190px;transform:rotate(-7deg)"><img src="${still(s)}"><span>In the tank, Season 1</span></div>` : ''}
 <div class="tx">
-  <p class="eb">${ep(s, 'en')} · Fintech</p>
+  <div class="top">${badge(s, 'en', c.green)}<p class="eb">${ep(s, 'en')} · Fintech</p></div>
   <h1>${esc(s.name.en)}</h1>
   <p class="sub">A prepaid card and money app that lets kids spend and save while parents stay in control</p>
   <div class="row">
@@ -207,7 +230,7 @@ const masroofi = () => { const c = MS, s = S.masroufi, up = s.updates[0];
 </div>${site('en', `left:60px;background:${c.deep};color:#fff`)}`, `
 .tx{position:absolute;top:58px;left:60px;width:560px;color:${c.deep}}
 .eb{display:inline-block;background:${c.deep};color:${c.mint};font:600 19px Fredoka,sans-serif;padding:5px 16px;border-radius:99px}
-h1{font:700 100px/1 Fredoka,sans-serif;margin-top:14px;letter-spacing:-2px}
+h1{font:700 86px/1 Fredoka,sans-serif;margin-top:12px;letter-spacing:-2px}
 .sub{font:500 24px/1.35 Fredoka,sans-serif;margin-top:12px;max-width:520px}
 .row{display:flex;gap:12px;margin-top:22px}
 .pill{background:#fff;border-radius:20px;padding:10px 20px}.pill.no{background:${c.deep};color:#fff}
@@ -250,7 +273,7 @@ const simplex = () => { const c = SX, s = S.simplex, d = s.deal;
   <text x="910" y="596" text-anchor="middle" font-family="Grotesk" font-size="15" fill="#fff" fill-opacity=".7">4,500+ CUSTOMERS · 30+ COUNTRIES</text>
 </svg>
 <div class="tx">
-  <p class="eb">${ep(s, 'en').toUpperCase()} · MANUFACTURING</p>
+  <div class="top">${badge(s, 'en', c.blue, true)}<p class="eb">${ep(s, 'en').toUpperCase()}<br>MANUFACTURING</p></div>
   <h1>${esc(s.name.en)}</h1>
   <p class="sub">Egyptian-made CNC routers, plasma cutters, fibre lasers and milling machines</p>
   <table>
@@ -261,7 +284,7 @@ const simplex = () => { const c = SX, s = S.simplex, d = s.deal;
 </div>${site('en', `left:60px;background:#fff;color:${c.night}`)}`, `
 .tx{position:absolute;top:56px;left:60px;width:560px;color:#fff}
 .eb{font:600 17px Grotesk,sans-serif;letter-spacing:2px;color:#bfe6fb}
-h1{font:700 104px/1 Grotesk,sans-serif;letter-spacing:-4px;margin-top:12px}
+h1{font:700 88px/1 Grotesk,sans-serif;letter-spacing:-4px;margin-top:12px}
 .sub{font:400 23px/1.35 Grotesk,sans-serif;margin-top:10px;color:#dff2fd;max-width:500px}
 table{margin-top:22px;border-collapse:collapse;width:540px;font-family:Grotesk,sans-serif}
 th{font:600 15px Grotesk;letter-spacing:2px;text-align:left;color:#bfe6fb;padding:10px 0;width:80px}
