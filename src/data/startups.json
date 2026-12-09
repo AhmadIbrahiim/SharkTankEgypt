@@ -18870,6 +18870,10 @@
     "founders": [
       "Abdelrahman Abdel Moneim"
     ],
+    "website": "https://reviocard.com/",
+    "links": {
+      "facebook": "https://www.facebook.com/people/Revio/61575529587419/"
+    },
     "ask": {
       "amountEGP": 3000000,
       "equityPct": 15
@@ -18918,6 +18922,8 @@
     },
     "sources": [
       "https://www.youm7.com/7649681",
+      "https://reviocard.com/",
+      "https://www.facebook.com/people/Revio/61575529587419/",
       "https://www.facebook.com/SharkTankEgypt/posts/pfbid024Y7Av4MwfS6XiyBDyXKvzMW4RfRwH6i1mBhb3VGu8Tq3goohJfUst29xKcmozRw9l",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-10-2026-12-09.md"
     ],
@@ -18944,6 +18950,10 @@
       "Youssef Sabek",
       "Mohamed Elfeky"
     ],
+    "links": {
+      "appStore": "https://apps.apple.com/eg/app/autopulse/id6746081121",
+      "facebook": "https://www.facebook.com/people/AutoPulse/61579594141363/"
+    },
     "ask": {
       "amountEGP": 8000000,
       "equityPct": 5
@@ -19000,6 +19010,8 @@
     },
     "sources": [
       "https://www.youm7.com/7649715",
+      "https://apps.apple.com/eg/app/autopulse/id6746081121",
+      "https://www.facebook.com/people/AutoPulse/61579594141363/",
       "https://www.facebook.com/SharkTankEgypt/posts/pfbid024Y7Av4MwfS6XiyBDyXKvzMW4RfRwH6i1mBhb3VGu8Tq3goohJfUst29xKcmozRw9l",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-10-2026-12-09.md"
     ],
@@ -19025,7 +19037,10 @@
     "founders": [
       "Saif Bassim"
     ],
-    "website": "https://santipeccatori.com/",
+    "website": "https://santi-peccatori.com/",
+    "links": {
+      "instagram": "https://www.instagram.com/santi.peccatori/"
+    },
     "ask": {
       "amountEGP": 10000000,
       "equityPct": 20
@@ -19079,7 +19094,8 @@
     "sources": [
       "https://www.youm7.com/7649718",
       "https://www.parfumo.com/Perfumes/santi-peccatori",
-      "https://santipeccatori.com/",
+      "https://santi-peccatori.com/",
+      "https://www.instagram.com/santi.peccatori/",
       "https://www.facebook.com/SharkTankEgypt/posts/pfbid024Y7Av4MwfS6XiyBDyXKvzMW4RfRwH6i1mBhb3VGu8Tq3goohJfUst29xKcmozRw9l",
       "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-10-2026-12-09.md"
     ],
