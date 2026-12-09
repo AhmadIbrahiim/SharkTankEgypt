@@ -2038,5 +2038,32 @@
   ],
   "source": "https://www.instagram.com/amisbakery_/",
   "checked": "2026-12-06"
+ },
+ "revio": {
+  "logo": "/logos/revio.svg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#1d2e6a",
+   "#0298db"
+  ],
+  "source": "https://reviocard.com/",
+  "checked": "2026-12-09"
+ },
+ "autopulse": {
+  "logo": "/logos/autopulse.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://apps.apple.com/eg/app/autopulse/id6746081121",
+  "checked": "2026-12-09"
+ },
+ "santi-peccatori": {
+  "logo": "/logos/santi-peccatori.png",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://santi-peccatori.com/",
+  "checked": "2026-12-09"
  }
 }
