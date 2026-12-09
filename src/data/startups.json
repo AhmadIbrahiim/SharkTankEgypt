@@ -18853,5 +18853,240 @@
       "credit": "Shark Tank Egypt · CBC",
       "creditUrl": "https://www.youtube.com/watch?v=nmOhndD6rTY"
     }
+  },
+  {
+    "id": "revio",
+    "season": 5,
+    "episode": 10,
+    "name": {
+      "en": "Revio",
+      "ar": "ريفيو"
+    },
+    "description": {
+      "en": "Revio runs loyalty programmes for restaurants, cafés and other shops through a digital card that customers keep in Apple Wallet or Google Wallet. The business designs the card and uses it to send offers when a customer is most likely to come back.",
+      "ar": "ريفيو تدير برامج ولاء للمطاعم والكافيهات والمحلات عن طريق كارت رقمي يحتفظ به العميل في Apple Wallet أو Google Wallet. يصمّم صاحب النشاط الكارت ويرسل منه العروض في الوقت الذي يكون فيه العميل أقرب إلى الرجوع والشراء."
+    },
+    "category": "Tech",
+    "founders": [
+      "Abdelrahman Abdel Moneim"
+    ],
+    "ask": {
+      "amountEGP": 3000000,
+      "equityPct": 15
+    },
+    "deal": null,
+    "checked": "2026-12-09",
+    "pitch": {
+      "en": "In Season 5, Episode 10, Abdelrahman Abdel Moneim asked for EGP 3 million for 15% of Revio, valuing it at EGP 20 million. He described it as AI-driven loyalty software: a business designs a digital card, customers add it to Apple Wallet or Google Wallet, and the business sends them notifications when they are most ready to buy again. Setting up and designing a card takes no more than ten minutes, he said, and customers activate it from a stand at the counter. By his account Revio had issued more than 100,000 cards across Egypt, Saudi Arabia and Qatar. The sharks questioned how much customer data it collects. Youm7 reported an offer from Ayman Abbas of EGP 3 million for 25%. Whether he took it has not been confirmed.",
+      "ar": "في الحلقة العاشرة من الموسم الخامس، طلب عبد الرحمن عبد المنعم 3 ملايين جنيه مقابل 15% من ريفيو، أي بتقييم 20 مليون جنيه. وقدّمه على أنه برنامج لإدارة ولاء العملاء بالذكاء الاصطناعي: يصمّم صاحب النشاط كارتًا رقميًا، ويضيفه العميل إلى Apple Wallet أو Google Wallet، فيرسل له النشاط إشعارات في الأوقات التي يكون فيها أكثر استعدادًا للشراء. وقال إن تجهيز الكارت وتصميمه لا يستغرق أكثر من عشر دقائق، وإن العميل يفعّله من ستاند عند الكاشير. وبحسب كلامه أصدرت ريفيو أكثر من 100 ألف كارت في مصر والسعودية وقطر. وأبدى الشاركس قلقًا من حجم بيانات العملاء التي يجمعها البرنامج. وذكر اليوم السابع أن أيمن عباس عرض 3 ملايين جنيه مقابل 25%. ولم يتأكد بعد هل قبل العرض."
+    },
+    "about": {
+      "highlights": {
+        "en": [
+          "The founder said a business can set up and design its card in under ten minutes.",
+          "In the pitch he put the total at more than 100,000 cards issued in Egypt, Saudi Arabia and Qatar.",
+          "The show's own clip framed the sharks' main worry as Revio collecting data on its users."
+        ],
+        "ar": [
+          "قال المؤسس إن النشاط يستطيع تجهيز الكارت وتصميمه في أقل من عشر دقائق.",
+          "وقال في العرض إن ريفيو أصدرت أكثر من 100 ألف كارت في مصر والسعودية وقطر.",
+          "وقدّم مقطع البرنامج قلق الشاركس الأساسي على أنه جمع ريفيو لبيانات المستخدمين."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Wallet loyalty card",
+          "desc": "A branded card that lives in Apple Wallet or Google Wallet, so customers don't need another app."
+        },
+        {
+          "name": "Timed notifications",
+          "desc": "Offers pushed to the card when a customer is most likely to come back and buy."
+        }
+      ],
+      "ar": [
+        {
+          "name": "كارت ولاء في المحفظة",
+          "desc": "كارت باسم النشاط يُحفظ في Apple Wallet أو Google Wallet، فلا يحتاج العميل إلى تطبيق إضافي."
+        },
+        {
+          "name": "إشعارات في وقتها",
+          "desc": "عروض تصل إلى الكارت حين يكون العميل أقرب إلى الرجوع والشراء."
+        }
+      ]
+    },
+    "sources": [
+      "https://www.youm7.com/7649681",
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid024Y7Av4MwfS6XiyBDyXKvzMW4RfRwH6i1mBhb3VGu8Tq3goohJfUst29xKcmozRw9l",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-10-2026-12-09.md"
+    ],
+    "photo": {
+      "url": "/startups/revio.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.facebook.com/photo/?fbid=1143001381828305"
+    }
+  },
+  {
+    "id": "autopulse",
+    "season": 5,
+    "episode": 10,
+    "name": {
+      "en": "AutoPulse",
+      "ar": "أوتو بالس"
+    },
+    "description": {
+      "en": "AutoPulse makes a small device its founders call a smartwatch for cars. It reads a car's health, predicts faults and upcoming maintenance, and works out what each trip costs in Egyptian pounds.",
+      "ar": "أوتو بالس جهاز صغير يسمّيه مؤسساه ساعة ذكية للسيارة. يقرأ حالة السيارة، ويتوقع الأعطال والصيانة القادمة، ويحسب تكلفة كل مشوار بالجنيه المصري."
+    },
+    "category": "Tech",
+    "founders": [
+      "Youssef Sabek",
+      "Mohamed Elfeky"
+    ],
+    "ask": {
+      "amountEGP": 8000000,
+      "equityPct": 5
+    },
+    "deal": null,
+    "checked": "2026-12-09",
+    "pitch": {
+      "en": "In Season 5, Episode 10, Youssef Sabek and Mohamed Elfeky asked for EGP 8 million for 5% of AutoPulse, valuing it at EGP 160 million. They pitched it as the first smartwatch made for cars, \"a mechanic in your pocket\" that shows the car's health indicators, predicts faults and maintenance, and works out the cost of every trip in Egyptian pounds. They said it works with more than 95% of cars, including buses and trucks, tracks fuel use live and refreshes its data every minute on a single screen. The company was about 18 months old and had sold units for 100 cars; the founders said they were aiming for 60,000 cars and more than EGP 100 million in sales. No public source has confirmed the outcome yet.",
+      "ar": "في الحلقة العاشرة من الموسم الخامس، طلب يوسف سابق ومحمد الفقي 8 ملايين جنيه مقابل 5% من أوتو بالس، أي بتقييم 160 مليون جنيه. وقدّماه على أنه أول ساعة ذكية مخصصة للسيارات، «ميكانيكي في جيبك» يعرض مؤشرات صحة السيارة ويتوقع الأعطال والصيانة ويحسب تكلفة كل مشوار بالجنيه. وقالا إنه يعمل مع أكثر من 95% من السيارات، ومنها الأتوبيسات وسيارات النقل، ويتابع استهلاك البنزين لحظيًا ويحدّث بياناته كل دقيقة على شاشة واحدة. وكان عمر الشركة نحو 18 شهرًا، وباعت الجهاز لـ100 سيارة، ويستهدف المؤسسان الوصول إلى 60 ألف سيارة ومبيعات تتجاوز 100 مليون جنيه. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
+    },
+    "about": {
+      "highlights": {
+        "en": [
+          "The founders said the device works with more than 95% of cars, buses and trucks included.",
+          "Its data refreshes every minute, with live fuel tracking, according to the pitch.",
+          "After about 18 months the company had sold units for 100 cars, they said."
+        ],
+        "ar": [
+          "قال المؤسسان إن الجهاز يعمل مع أكثر من 95% من السيارات، ومنها الأتوبيسات وسيارات النقل.",
+          "وبحسب العرض تتحدث البيانات كل دقيقة، مع متابعة لحظية لاستهلاك البنزين.",
+          "وقالا إن الشركة باعت الجهاز لـ100 سيارة خلال نحو 18 شهرًا."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Car health readout",
+          "desc": "Health indicators and fault predictions for the car on one screen."
+        },
+        {
+          "name": "Trip cost and fuel",
+          "desc": "Live fuel use and the cost of each trip in Egyptian pounds."
+        },
+        {
+          "name": "Maintenance forecast",
+          "desc": "A heads-up on the maintenance the car will need next."
+        }
+      ],
+      "ar": [
+        {
+          "name": "قراءة حالة السيارة",
+          "desc": "مؤشرات صحة السيارة وتوقع الأعطال على شاشة واحدة."
+        },
+        {
+          "name": "تكلفة المشوار والبنزين",
+          "desc": "استهلاك البنزين لحظيًا وتكلفة كل مشوار بالجنيه."
+        },
+        {
+          "name": "توقع الصيانة",
+          "desc": "تنبيه مسبق بالصيانة التي ستحتاجها السيارة."
+        }
+      ]
+    },
+    "sources": [
+      "https://www.youm7.com/7649715",
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid024Y7Av4MwfS6XiyBDyXKvzMW4RfRwH6i1mBhb3VGu8Tq3goohJfUst29xKcmozRw9l",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-10-2026-12-09.md"
+    ],
+    "photo": {
+      "url": "/startups/autopulse.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.facebook.com/photo/?fbid=1143001371828306"
+    }
+  },
+  {
+    "id": "santi-peccatori",
+    "season": 5,
+    "episode": 10,
+    "name": {
+      "en": "Santi Peccatori",
+      "ar": "سانتي بيكاتوري"
+    },
+    "description": {
+      "en": "Santi Peccatori is a niche perfume house based in Ireland and founded by Egyptian Saif Bassim. Its name is Italian for \"saints and sinners\", and its first four scents play on the different sides one person shows at work and at home.",
+      "ar": "سانتي بيكاتوري دار عطور متخصصة مقرها أيرلندا، أسسها المصري سيف بسيم. اسمها بالإيطالية يعني «قديسون وخطاة»، وتلعب عطورها الأربعة الأولى على الوجوه المختلفة التي يظهر بها الشخص نفسه في العمل وفي البيت."
+    },
+    "category": "Beauty",
+    "founders": [
+      "Saif Bassim"
+    ],
+    "website": "https://santipeccatori.com/",
+    "ask": {
+      "amountEGP": 10000000,
+      "equityPct": 20
+    },
+    "deal": null,
+    "checked": "2026-12-09",
+    "pitch": {
+      "en": "In Season 5, Episode 10, Saif Bassim, founder and creative director, asked for EGP 10 million for 20% of Santi Peccatori, valuing it at EGP 50 million. He said the idea came during the pandemic, when he was operations manager at a Dubai hospitality and events company; after 11 years in the UAE he moved his family to Ireland, where his wife was expecting twins, and after 22 years as an employee decided to build a brand of his own rather than copy others. He sized the Irish perfume market at about EUR 170 million and Egypt's at about USD 500 million a year, and saw buyers moving towards niche houses. He said he worked with a Swiss design house and a London studio, tested 48 samples across more than ten focus groups, and got two French perfumers to sign the launch range of four scents. The sharks said the brand had no clear identity, Egyptian or Irish. No public source has confirmed the outcome yet.",
+      "ar": "في الحلقة العاشرة من الموسم الخامس، طلب سيف بسيم، المؤسس والمدير الإبداعي، 10 ملايين جنيه مقابل 20% من سانتي بيكاتوري، أي بتقييم 50 مليون جنيه. وقال إن الفكرة بدأت خلال جائحة كورونا، حين كان مدير عمليات في شركة ضيافة وتنظيم حفلات في دبي؛ وبعد 11 عامًا في الإمارات انتقل بأسرته إلى أيرلندا وزوجته حامل في توأم، وبعد 22 عامًا من العمل موظفًا قرر أن يبني علامة خاصة به لا تقلّد غيرها. وقدّر سوق العطور في أيرلندا بنحو 170 مليون يورو، واستهلاك مصر بنحو نصف مليار دولار سنويًا، ورأى أن المشترين يتجهون إلى الدور المتخصصة. وقال إنه تعاون مع بيت تصميم في سويسرا ومكتب في لندن، واختبر 48 عينة في أكثر من عشر مجموعات نقاش، وأقنع اثنين من صانعي العطور الفرنسيين بوضع اسميهما على المجموعة الأولى من أربعة عطور. وقال الشاركس إن العلامة ليست لها هوية واضحة، مصرية أم أيرلندية. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
+    },
+    "about": {
+      "city": {
+        "en": "Ireland",
+        "ar": "أيرلندا"
+      },
+      "highlights": {
+        "en": [
+          "Parfumo lists it as an Irish house founded in 2026, with four scents: Devoti Peccatori, Dominanti Santi, Immortali Santi and Amori Peccatori.",
+          "The perfumers credited on Parfumo are Maud Chabanis and Xavier Blaizot.",
+          "The SANTI line is meant for daytime and the PECCATORI line for after dark."
+        ],
+        "ar": [
+          "يذكرها موقع Parfumo دارًا أيرلندية تأسست في 2026، ولها أربعة عطور: Devoti Peccatori وDominanti Santi وImmortali Santi وAmori Peccatori.",
+          "وصانعا العطور المذكوران على Parfumo هما مود شابانيس وكزافييه بليزو.",
+          "خط SANTI مخصص للنهار، وخط PECCATORI لما بعد الغروب."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "SANTI",
+          "desc": "The daytime line, including Dominanti Santi and Immortali Santi."
+        },
+        {
+          "name": "PECCATORI",
+          "desc": "The evening line, including Devoti Peccatori and Amori Peccatori."
+        }
+      ],
+      "ar": [
+        {
+          "name": "SANTI",
+          "desc": "خط النهار، ومنه Dominanti Santi وImmortali Santi."
+        },
+        {
+          "name": "PECCATORI",
+          "desc": "خط المساء، ومنه Devoti Peccatori وAmori Peccatori."
+        }
+      ]
+    },
+    "sources": [
+      "https://www.youm7.com/7649718",
+      "https://www.parfumo.com/Perfumes/santi-peccatori",
+      "https://santipeccatori.com/",
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid024Y7Av4MwfS6XiyBDyXKvzMW4RfRwH6i1mBhb3VGu8Tq3goohJfUst29xKcmozRw9l",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-10-2026-12-09.md"
+    ],
+    "photo": {
+      "url": "/startups/santi-peccatori.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.facebook.com/photo/?fbid=1143001391828304"
+    }
   }
 ]
