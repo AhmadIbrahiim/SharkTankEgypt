@@ -18965,11 +18965,13 @@
       "amountEGP": 8000000,
       "equityPct": 5
     },
-    "deal": null,
+    "deal": {
+      "made": false
+    },
     "checked": "2026-12-09",
     "pitch": {
-      "en": "In Season 5, Episode 10, Youssef Sabek and Mohamed Elfeky asked for EGP 8 million for 5% of AutoPulse, valuing it at EGP 160 million. They pitched it as the first smartwatch made for cars, \"a mechanic in your pocket\" that shows the car's health indicators, predicts faults and maintenance, and works out the cost of every trip in Egyptian pounds. They said it works with more than 95% of cars, including buses and trucks, tracks fuel use live and refreshes its data every minute on a single screen. The company was about 18 months old and had sold units for 100 cars; the founders said they were aiming for 60,000 cars and more than EGP 100 million in sales. The coverage reviewed for this page does not say how the pitch ended.",
-      "ar": "في الحلقة العاشرة من الموسم الخامس، طلب يوسف سابق ومحمد الفقي 8 ملايين جنيه مقابل 5% من أوتو بالس، أي بتقييم 160 مليون جنيه. وقدّماه على أنه أول ساعة ذكية مخصصة للسيارات، «ميكانيكي في جيبك» يعرض مؤشرات صحة السيارة ويتوقع الأعطال والصيانة ويحسب تكلفة كل مشوار بالجنيه. وقالا إنه يعمل مع أكثر من 95% من السيارات، ومنها الأتوبيسات وسيارات النقل، ويتابع استهلاك البنزين لحظيًا ويحدّث بياناته كل دقيقة على شاشة واحدة. وكان عمر الشركة نحو 18 شهرًا، وباعت الجهاز لـ100 سيارة، ويستهدف المؤسسان الوصول إلى 60 ألف سيارة ومبيعات تتجاوز 100 مليون جنيه. ولم تتأكد نتيجة العرض بعد."
+      "en": "In Season 5, Episode 10, Youssef Sabek and Mohamed Elfeky asked for EGP 8 million for 5% of AutoPulse, valuing it at EGP 160 million. They pitched it as the first smartwatch made for cars, \"a mechanic in your pocket\" that shows the car's health indicators, predicts faults and maintenance, and works out the cost of every trip in Egyptian pounds. They said it works with more than 95% of cars, including buses and trucks, tracks fuel use live and refreshes its data every minute on a single screen. The company was about 18 months old and had sold units for 100 cars; the founders said they were aiming for 60,000 cars and more than EGP 100 million in sales. None of the sharks invested, and the founders left without a deal.",
+      "ar": "في الحلقة العاشرة من الموسم الخامس، طلب يوسف سابق ومحمد الفقي 8 ملايين جنيه مقابل 5% من أوتو بالس، أي بتقييم 160 مليون جنيه. وقدّماه على أنه أول ساعة ذكية مخصصة للسيارات، «ميكانيكي في جيبك» يعرض مؤشرات صحة السيارة ويتوقع الأعطال والصيانة ويحسب تكلفة كل مشوار بالجنيه. وقالا إنه يعمل مع أكثر من 95% من السيارات، ومنها الأتوبيسات وسيارات النقل، ويتابع استهلاك البنزين لحظيًا ويحدّث بياناته كل دقيقة على شاشة واحدة. وكان عمر الشركة نحو 18 شهرًا، وباعت الجهاز لـ100 سيارة، ويستهدف المؤسسان الوصول إلى 60 ألف سيارة ومبيعات تتجاوز 100 مليون جنيه. لم يستثمر أي من الشاركس، وخرج المؤسسان دون صفقة."
     },
     "about": {
       "highlights": {
