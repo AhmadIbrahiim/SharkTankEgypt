@@ -19054,11 +19054,19 @@
       "amountEGP": 10000000,
       "equityPct": 20
     },
-    "deal": null,
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Hala El-Kasem",
+        "Mohamed Farouk"
+      ],
+      "amountEGP": 10000000,
+      "equityPct": 40
+    },
     "checked": "2026-12-09",
     "pitch": {
-      "en": "In Season 5, Episode 10, Saif Bassim, founder and creative director, asked for EGP 10 million for 20% of Santi Peccatori, valuing it at EGP 50 million. He said the idea came during the pandemic, when he was operations manager at a Dubai hospitality and events company; after 11 years in the UAE he moved his family to Ireland, where his wife was expecting twins, and after 22 years as an employee decided to build a brand of his own rather than copy others. He sized the Irish perfume market at about EUR 170 million and Egypt's at about USD 500 million a year, and saw buyers moving towards niche houses. He said he worked with a Swiss design house and a London studio, tested 48 samples across more than ten focus groups, and got two French perfumers to sign the launch range of four scents. The sharks said the brand had no clear identity, Egyptian or Irish. No public source has confirmed the outcome yet.",
-      "ar": "في الحلقة العاشرة من الموسم الخامس، طلب سيف بسيم، المؤسس والمدير الإبداعي، 10 ملايين جنيه مقابل 20% من سانتي بيكاتوري، أي بتقييم 50 مليون جنيه. وقال إن الفكرة بدأت خلال جائحة كورونا، حين كان مدير عمليات في شركة ضيافة وتنظيم حفلات في دبي؛ وبعد 11 عامًا في الإمارات انتقل بأسرته إلى أيرلندا وزوجته حامل في توأم، وبعد 22 عامًا من العمل موظفًا قرر أن يبني علامة خاصة به لا تقلّد غيرها. وقدّر سوق العطور في أيرلندا بنحو 170 مليون يورو، واستهلاك مصر بنحو 500 مليون دولار سنويًا، ورأى أن المشترين يتجهون إلى الدور المتخصصة. وقال إنه تعاون مع بيت تصميم في سويسرا ومكتب في لندن، واختبر 48 عينة في أكثر من عشر مجموعات نقاش، وأقنع اثنين من صانعي العطور الفرنسيين بوضع اسميهما على المجموعة الأولى من أربعة عطور. وقال الشاركس إن العلامة ليست لها هوية واضحة، مصرية أم أيرلندية. لم يؤكد أي مصدر منشور نتيجة العرض بعد."
+      "en": "In Season 5, Episode 10, Saif Bassim, founder and creative director, asked for EGP 10 million for 20% of Santi Peccatori, valuing it at EGP 50 million. He said the idea came during the pandemic, when he was operations manager at a Dubai hospitality and events company; after 11 years in the UAE he moved his family to Ireland, where his wife was expecting twins, and after 22 years as an employee decided to build a brand of his own rather than copy others. He sized the Irish perfume market at about EUR 170 million and Egypt's at about USD 500 million a year, and saw buyers moving towards niche houses. He said he worked with a Swiss design house and a London studio, tested 48 samples across more than ten focus groups, and got two French perfumers to sign the launch range of four scents. The sharks said the brand had no clear identity, Egyptian or Irish. Hala El-Kasem and Mohamed Farouk then made a joint offer of EGP 10 million for 40%, paid over two years, with their stake falling to 35% if the company hits agreed KPIs, and Saif accepted. At 40%, the deal values Santi Peccatori at EGP 25 million.",
+      "ar": "في الحلقة العاشرة من الموسم الخامس، طلب سيف بسيم، المؤسس والمدير الإبداعي، 10 ملايين جنيه مقابل 20% من سانتي بيكاتوري، أي بتقييم 50 مليون جنيه. وقال إن الفكرة بدأت خلال جائحة كورونا، حين كان مدير عمليات في شركة ضيافة وتنظيم حفلات في دبي؛ وبعد 11 عامًا في الإمارات انتقل بأسرته إلى أيرلندا وزوجته حامل في توأم، وبعد 22 عامًا من العمل موظفًا قرر أن يبني علامة خاصة به لا تقلّد غيرها. وقدّر سوق العطور في أيرلندا بنحو 170 مليون يورو، واستهلاك مصر بنحو 500 مليون دولار سنويًا، ورأى أن المشترين يتجهون إلى الدور المتخصصة. وقال إنه تعاون مع بيت تصميم في سويسرا ومكتب في لندن، واختبر 48 عينة في أكثر من عشر مجموعات نقاش، وأقنع اثنين من صانعي العطور الفرنسيين بوضع اسميهما على المجموعة الأولى من أربعة عطور. وقال الشاركس إن العلامة ليست لها هوية واضحة، مصرية أم أيرلندية. ثم قدّمت هالة خالد القاسم ومحمد فاروق عرضًا مشتركًا بـ10 ملايين جنيه مقابل 40%، تُدفع على عامين، على أن تنخفض حصتهما إلى 35% إذا حققت الشركة مؤشرات أداء متفقًا عليها، فقبل سيف العرض. وبنسبة 40% يكون تقييم سانتي بيكاتوري 25 مليون جنيه."
     },
     "about": {
       "city": {
