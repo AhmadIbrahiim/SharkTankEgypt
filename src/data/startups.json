@@ -18878,11 +18878,18 @@
       "amountEGP": 3000000,
       "equityPct": 15
     },
-    "deal": null,
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Ayman Abbas"
+      ],
+      "amountEGP": 3000000,
+      "equityPct": 25
+    },
     "checked": "2026-12-09",
     "pitch": {
-      "en": "In Season 5, Episode 10, Abdelrahman Abdel Moneim asked for EGP 3 million for 15% of Revio, valuing it at EGP 20 million. He described it as AI-driven loyalty software: a business designs a digital card, customers add it to Apple Wallet or Google Wallet, and the business sends them notifications when they are most ready to buy again. Setting up and designing a card takes no more than ten minutes, he said, and customers activate it from a stand at the counter. By his account Revio had issued more than 100,000 cards across Egypt, Saudi Arabia and Qatar. The sharks questioned how much customer data it collects. Youm7 reported an offer from Ayman Abbas of EGP 3 million for 25%. Whether he took it has not been confirmed.",
-      "ar": "في الحلقة العاشرة من الموسم الخامس، طلب عبد الرحمن عبد المنعم 3 ملايين جنيه مقابل 15% من ريفيو، أي بتقييم 20 مليون جنيه. وقدّمه على أنه برنامج لإدارة ولاء العملاء بالذكاء الاصطناعي: يصمّم صاحب النشاط كارتًا رقميًا، ويضيفه العميل إلى Apple Wallet أو Google Wallet، فيرسل له النشاط إشعارات في الأوقات التي يكون فيها أكثر استعدادًا للشراء. وقال إن تجهيز الكارت وتصميمه لا يستغرق أكثر من عشر دقائق، وإن العميل يفعّله من ستاند عند الكاشير. وبحسب كلامه أصدرت ريفيو أكثر من 100 ألف كارت في مصر والسعودية وقطر. وأبدى الشاركس قلقًا من حجم بيانات العملاء التي يجمعها البرنامج. وذكر اليوم السابع أن أيمن عباس عرض 3 ملايين جنيه مقابل 25%. ولم يتأكد بعد هل قبل العرض."
+      "en": "In Season 5, Episode 10, Abdelrahman Abdel Moneim asked for EGP 3 million for 15% of Revio, valuing it at EGP 20 million. He described it as AI-driven loyalty software: a business designs a digital card, customers add it to Apple Wallet or Google Wallet, and the business sends them notifications when they are most ready to buy again. Setting up and designing a card takes no more than ten minutes, he said, and customers activate it from a stand at the counter. By his account Revio had issued more than 100,000 cards across Egypt, Saudi Arabia and Qatar. The sharks questioned how much customer data it collects. Ayman Abbas offered the full EGP 3 million for 25%, valuing Revio at EGP 12 million, and Abdelrahman accepted.",
+      "ar": "في الحلقة العاشرة من الموسم الخامس، طلب عبد الرحمن عبد المنعم 3 ملايين جنيه مقابل 15% من ريفيو، أي بتقييم 20 مليون جنيه. وقدّمه على أنه برنامج لإدارة ولاء العملاء بالذكاء الاصطناعي: يصمّم صاحب النشاط كارتًا رقميًا، ويضيفه العميل إلى Apple Wallet أو Google Wallet، فيرسل له النشاط إشعارات في الأوقات التي يكون فيها أكثر استعدادًا للشراء. وقال إن تجهيز الكارت وتصميمه لا يستغرق أكثر من عشر دقائق، وإن العميل يفعّله من ستاند عند الكاشير. وبحسب كلامه أصدرت ريفيو أكثر من 100 ألف كارت في مصر والسعودية وقطر. وأبدى الشاركس قلقًا من حجم بيانات العملاء التي يجمعها البرنامج. وعرض أيمن عباس المبلغ كاملًا، 3 ملايين جنيه، مقابل 25%، أي بتقييم 12 مليون جنيه، فقبل عبد الرحمن العرض."
     },
     "about": {
       "highlights": {
