@@ -11,7 +11,7 @@ const { title, links } = Astro.props;
 )}
 <style>
   .chips { margin-top: var(--gap-sec); }
-  .chips h2 { font-size: 1.25rem; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
+  .chips h2 { font-size: calc(1.25rem * var(--hx)); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
   .chips p { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
   .chips a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); text-decoration: none; font-size: .95rem; }
   .chips a:hover { color: var(--sun-ink); text-decoration: underline; }

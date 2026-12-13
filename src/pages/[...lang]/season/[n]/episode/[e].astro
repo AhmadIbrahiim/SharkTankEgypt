@@ -50,7 +50,7 @@ const other = episodes.filter(([k]) => k === n).map(([, x]) => ({ href: `${base}
 </Base>
 <style>
   .pitch-results { margin-block: 24px; }
-  .pitch-results h2 { font-size: 1.3rem; }
+  .pitch-results h2 { font-size: calc(1.3rem * var(--hx)); }
   .pitch-results p { color: var(--ink-2); max-width: 80ch; margin-block: 10px 16px; }
   .scroll { overflow-x: auto; border-block: 2px solid var(--ink); }
   table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .9rem; }

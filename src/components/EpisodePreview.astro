@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .note { margin-block: 16px 20px; max-width: 90ch; font-size: .92rem; }
   ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0; margin: 0; list-style: none; }
   li { border-top: 1px solid var(--line); padding-top: 14px; }
-  h3 { font-family: var(--serif); font-size: 1.2rem; }
+  h3 { font-family: var(--serif); font-size: calc(1.2rem * var(--hx)); }
   li p { font-size: .9rem; margin: 8px 0; }
   footer { font-size: .78rem; }
   footer { margin-top: 20px; }

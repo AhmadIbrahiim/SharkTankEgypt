@@ -131,14 +131,15 @@ const jsonld = {
   .bio { font-size: 1.05rem; margin: 16px 0 0; max-width: 70ch; }
   .muted { color: var(--ink-2); }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-  .stats div { padding: 14px 18px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
-  .stats b { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; line-height: 1.15; color: var(--sun); }
+  .stats div { padding: 14px 18px; border-radius: 20px; background: var(--surface); border: var(--edge); box-shadow: var(--shadow); display: flex; flex-direction: column; --surface: #fff; --surface-2: #eaf1ff; --bg: #eaf1ff; --line: #c6d2f0; --ink: var(--pop-ink); --ink-2: #44507a; --sun: var(--blue); --sun-ink: #0050c8; --crimson: #c4000f; --ok: #0b7a3e; --ok-soft: #d9f6ea; --gold: #b38600; --gold-ink: #7a5a00; --nile: #0b5f7a; --nile-soft: #d9f2fb; --sun-soft: #fff7b3; --focus: var(--blue); color: var(--ink); }
+  .stats b { font-family: var(--serif); font-size: 2.2rem; font-weight: 800; line-height: 1.15; color: var(--sun); }
+  :global([dir='rtl']) .stats b { font-size: clamp(1.25rem, 4.6vw, 1.8rem); line-height: 1.4; overflow-wrap: anywhere; }
   .stats span { color: var(--ink-2); font-size: .88rem; }
   .profile { margin-top: 32px; }
   .profile p { max-width: 70ch; font-size: 1.02rem; line-height: 1.7; margin: 0 0 14px; }
   .insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px 36px; margin-top: 28px; }
-  .card { padding: 18px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
-  .card h2, .h2 { font-size: 1.25rem; margin-bottom: 12px; }
+  .card { padding: 18px 20px; border-radius: 20px; background: var(--surface); border: var(--edge); box-shadow: var(--shadow); --surface: #fff; --surface-2: #eaf1ff; --bg: #eaf1ff; --line: #c6d2f0; --ink: var(--pop-ink); --ink-2: #44507a; --sun: var(--blue); --sun-ink: #0050c8; --crimson: #c4000f; --ok: #0b7a3e; --ok-soft: #d9f6ea; --gold: #b38600; --gold-ink: #7a5a00; --nile: #0b5f7a; --nile-soft: #d9f2fb; --sun-soft: #fff7b3; --focus: var(--blue); color: var(--ink); }
+  .card h2, .h2 { font-size: calc(1.4rem * var(--hx)); margin-bottom: 12px; }
   .h2 { margin-top: var(--gap-sec); }
   .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .bars li { display: grid; grid-template-columns: 9rem 1fr 2rem; align-items: center; gap: 10px; font-size: .9rem; }
@@ -157,7 +158,7 @@ const jsonld = {
   .ticker .th :global(.ph) { font-size: .8rem; }
   .ticker strong { display: block; font-size: 1.05rem; }
   .ticker .tx small { color: var(--ink-2); font-size: .85rem; }
-  .amt { text-align: end; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; white-space: nowrap; }
+  .amt { text-align: end; font-family: var(--serif); font-size: 1.35rem; font-weight: 800; white-space: nowrap; }
   .amt small { display: block; font-family: var(--font-body); font-size: .78rem; font-weight: 400; color: var(--ink-2); }
   @media (max-width: 560px) { .ticker a { grid-template-columns: 76px 1fr; } .amt { grid-column: 2; text-align: start; font-size: 1.1rem; } }
 </style>

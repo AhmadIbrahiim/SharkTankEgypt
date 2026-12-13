@@ -61,13 +61,13 @@ const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new';
 <style>
   .founders-kit { max-width: 760px; padding-block: 36px; }
   h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
-  h2 { margin-top: 32px; font-size: 1.4rem; }
+  h2 { margin-top: 32px; font-size: calc(1.4rem * var(--hx)); }
   p { margin-top: 12px; max-width: 70ch; }
   .preview { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
   .pick { display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; align-items: center; margin-top: 16px; }
-  .pick select { min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; color: var(--ink); max-width: 100%; }
+  .pick select { min-height: 44px; padding: 0 10px; border: var(--edge); border-radius: 14px; background: #fff; font: inherit; color: var(--pop-ink); max-width: 100%; color-scheme: light; }
   .code-label { display: block; margin-top: 20px; font-weight: 500; }
-  textarea { width: 100%; margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: .85rem/1.5 ui-monospace, monospace; color: var(--ink); resize: vertical; }
+  textarea { width: 100%; margin-top: 8px; padding: 12px; border: var(--edge); border-radius: 14px; background: #fff; font: .85rem/1.5 ui-monospace, monospace; color: var(--pop-ink); resize: vertical; color-scheme: light; }
   .done { color: var(--ok); margin-inline-start: 8px; }
   @media (max-width: 520px) { .pick { grid-template-columns: 1fr; gap: 6px; } }
 </style>

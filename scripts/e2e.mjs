@@ -65,7 +65,7 @@ await test('priority pages fit the phone and have current Arabic text-export lin
   for (const prefix of ['en/', '']) {
     const p = await page({ viewport: { width: 375, height: 812 } });
     await p.goto(`${U}/${prefix}`);
-    assert.match(await p.locator('h1').innerText(), prefix ? /Shark Tank Egypt/ : /شارك تانك مصر/);
+    assert.match(await p.locator('h1').textContent(), prefix ? /Shark Tank Egypt/ : /شارك تانك مصر/);
     await p.locator('.method a[href$="/deals/#method"]').click();
     assert.ok(await p.locator('#method').isVisible());
     await p.goto(`${U}/${prefix}sharks/hala-el-kasem/`);
