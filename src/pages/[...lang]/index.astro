@@ -374,7 +374,7 @@ const jsonld = {
   .feature-arrow { flex: none; color: var(--yellow); }
   :global([dir='rtl']) .feature-arrow { transform: scaleX(-1); }
   @media (hover: hover) { .feature-link:hover strong, .feature-source:hover { text-decoration: underline; text-underline-offset: 4px; } }
-  .feature-link:active { color: var(--gold-light); }
+  .feature-link:active { color: var(--yellow); }
   @media (max-width: 370px) {
     .hero-feature { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; }
     .hero-photo { width: 64px; height: 80px; }
@@ -393,7 +393,7 @@ const jsonld = {
   .search input::placeholder { color: #5b6690; }
   kbd { font: inherit; font-size: .78rem; padding: 0 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-2); margin-inline-end: 6px; }
   @media (hover: none) { kbd { display: none; } }
-  .suggest { position: absolute; z-index: 30; inset-inline: -3px; top: calc(100% + 10px); padding: 6px; border-radius: 20px; background: #fff; border: var(--edge); text-align: start; box-shadow: var(--shadow-lift); }
+  .suggest { position: absolute; z-index: 30; inset-inline: -3px; top: calc(100% + 10px); padding: 6px; border-radius: 20px; background: #fff; border: var(--edge); text-align: start; box-shadow: var(--shadow-lift); --surface-2: #eaf1ff; --sun-ink: #0050c8; --focus: var(--blue); }
   .suggest[hidden] { display: none; }
   .suggest :global(a) { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; }
   .suggest :global(a:hover), .suggest :global(a:focus) { background: var(--surface-2); }
@@ -422,7 +422,7 @@ const jsonld = {
   .records-section { margin-top: var(--gap-sec); }
   .records { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
   .records li { --ink: var(--pop-ink); --ink-2: #2b3560; --sun-ink: var(--pop-ink); }
-  .records li:nth-child(1) .rec { background: var(--yellow); } .records li:nth-child(2) .rec { background: var(--aqua); } .records li:nth-child(3) .rec { background: var(--red); --ink: #fff; --ink-2: #ffe3e5; --sun-ink: #fff; } .records li:nth-child(4) .rec { background: #fff; } .records li:nth-child(5) .rec { background: #b9f5d0; }
+  .records li:nth-child(1) .rec { background: var(--yellow); } .records li:nth-child(2) .rec { background: var(--aqua); } .records li:nth-child(3) .rec { background: var(--red); --ink: #fff; --ink-2: #fff; --sun-ink: #fff; } .records li:nth-child(4) .rec { background: #fff; } .records li:nth-child(5) .rec { background: #b9f5d0; }
   .rec { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 16px 16px; color: var(--ink); text-decoration: none; border: var(--edge); border-radius: 20px; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
   .rec:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lift); }
   .rk { font-size: .82rem; font-weight: 600; color: var(--ink-2); }
@@ -442,7 +442,7 @@ const jsonld = {
   @media (max-width: 640px) { .sechead { flex-direction: column; align-items: flex-start; gap: 8px; } }
 
   /* Who's buying: the panel of sharks, like the chairs on set. */
-  .panel { margin-top: var(--gap-sec); padding: 28px 26px 24px; border-radius: 28px; background: var(--red); border: var(--edge); box-shadow: 9px 9px 0 var(--yellow); color: #fff; --ink: #fff; --ink-2: #ffe3e5; --sun-ink: #fff; --focus: var(--yellow); }
+  .panel { margin-top: var(--gap-sec); padding: 28px 26px 24px; border-radius: 28px; background: var(--red); border: var(--edge); box-shadow: 9px 9px 0 var(--yellow); color: #fff; --ink: #fff; --ink-2: #fff; --sun-ink: #fff; --focus: var(--yellow); }
   .panel .sechead { margin-bottom: 2px; }
   .hint { margin: 0 0 18px; color: var(--ink-2); }
   .chairs { list-style: none; margin: 0; padding: 4px; display: grid; grid-template-columns: repeat(8, minmax(96px, 1fr)); gap: 14px; overflow-x: auto; scrollbar-width: none; }

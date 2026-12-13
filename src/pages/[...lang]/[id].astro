@@ -448,7 +448,8 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
   .sources ul { margin: 6px 0 0; padding-inline-start: 18px; }
   .sources a { overflow-wrap: anywhere; color: var(--nile); }
 
-  .comments { margin-top: var(--gap-sec); padding-top: 20px; border-top: 2px solid var(--ink); scroll-margin-top: 80px; }
+  .comments { margin-top: var(--gap-sec); padding-top: 20px; border-top: 2px solid var(--line); scroll-margin-top: 80px; }
+  .comments :global(.giscus) { margin-top: 14px; padding: 16px; background: #fff; border: var(--edge); border-radius: 20px; box-shadow: var(--shadow); }
   .comments h2 { font-size: 2rem; }
   .main .sec > p, .main .sec > ul:not(.services):not(.people), .main .answer { max-width: 70ch; }
   .hint { color: var(--ink-2); margin: 8px 0 20px; }

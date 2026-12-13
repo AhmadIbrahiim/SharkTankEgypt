@@ -126,7 +126,7 @@ await test('announced startups have searchable bilingual profiles without unveri
         const photo = exported.find((x) => x.id === startup.id)?.photo;
         assert.equal(await full.locator(`h3 a[href="${href}"]`).count(), 1);
         await p.goto(`${U}${href}`);
-        assert.equal(await p.locator('h1').innerText(), startup.name[prefix ? 'en' : 'ar']);
+        assert.equal(await p.locator('h1').textContent(), startup.name[prefix ? 'en' : 'ar']);
         assert.equal(await p.locator('.scheduled time').getAttribute('datetime'), preview.scheduledAt);
         assert.equal(await p.locator('.score').count(), 0);
         assert.ok(await p.locator('#services li').count() >= 2);
