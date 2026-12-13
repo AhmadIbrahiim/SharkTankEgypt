@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import { ROOT, ID } from '../../../schema';
 import { langs, seg, pre, digits, dataModified, type Lang } from '../../../config';
 import { articles, article, topics, readMinutes } from '../../../learn';
+import { arCount, AR } from '../../../analysis';
 
 export const getStaticPaths = () => langs.flatMap((lang) => articles.map((a) => ({ params: { lang: seg(lang), slug: a.slug } })));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
@@ -32,7 +33,7 @@ const related = a.related.map(article);
     <nav class="crumbs" aria-label={L('Breadcrumb', 'مسار التنقل')}>
       <a href={`${base}${pre(lang)}/learn/`}>{L('Learn', 'تعلّم')}</a>
       <span class="pill">{topics[a.topic][lang]}</span>
-      <span class="mins">{L(`${readMinutes(a, lang)} min read`, `${d(String(readMinutes(a, lang)))} دقائق قراءة`)}</span>
+      <span class="mins">{L(`${readMinutes(a, lang)} min read`, d(`قراءة في ${arCount(readMinutes(a, lang), AR.minute)}`))}</span>
     </nav>
 
     <div class="layout">

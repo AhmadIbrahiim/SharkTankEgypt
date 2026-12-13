@@ -6,6 +6,25 @@ export const median = (xs: number[]) => {
   const a = [...xs].sort((p, q) => p - q), m = a.length >> 1;
   return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : 0;
 };
+/** Arabic counted noun: forms for 1, 2, 3 to 10 (plural), 11 to 99 (accusative singular), and 100s (genitive singular). */
+export type ArForms = { one: string; two: string; few: string; many: string; hundred: string };
+export const arCount = (n: number, f: ArForms) => {
+  const m = n % 100;
+  if (n === 1) return f.one;
+  if (n === 2) return f.two;
+  if (m >= 3 && m <= 10) return `${n} ${f.few}`;
+  if (m >= 11) return `${n} ${f.many}`;
+  return `${n} ${f.hundred}`;
+};
+export const AR = {
+  startup: { one: 'شركة واحدة', two: 'شركتان', few: 'شركات', many: 'شركة', hundred: 'شركة' },
+  deal: { one: 'صفقة واحدة', two: 'صفقتان', few: 'صفقات', many: 'صفقة', hundred: 'صفقة' },
+  pitch: { one: 'عرض واحد', two: 'عرضان', few: 'عروض', many: 'عرضًا', hundred: 'عرض' },
+  shark: { one: 'مستثمر واحد', two: 'مستثمران', few: 'مستثمرين', many: 'مستثمرًا', hundred: 'مستثمر' },
+  minute: { one: 'دقيقة واحدة', two: 'دقيقتين', few: 'دقائق', many: 'دقيقة', hundred: 'دقيقة' },
+} satisfies Record<string, ArForms>;
+/** English count: "1 deal", "4 deals". */
+export const enCount = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const share = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
 
 /** Pitches whose on-air outcome is recorded either way (deal or no deal). */
@@ -53,7 +72,7 @@ export const rateByEquity = rateRows([
 ], (x) => x.ask?.equityPct != null);
 
 /** Per numbered season: median disclosed deal amount and median equity agreed. */
-export const bySeason = [1, 2, 3, 4, 5].map((n) => {
+export const bySeason = [...new Set(deals.map((x) => x.season))].filter((n) => n > 0).sort((a, b) => a - b).map((n) => {
   const ds = deals.filter((x) => x.season === n);
   const withAmt = ds.filter((x) => x.deal!.amountEGP != null), withEq = ds.filter((x) => x.deal!.equityPct != null);
   return { n, amountN: withAmt.length, amount: median(withAmt.map((x) => x.deal!.amountEGP!)), equityN: withEq.length, equity: median(withEq.map((x) => x.deal!.equityPct!)) };

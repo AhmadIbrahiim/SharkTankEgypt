@@ -3,10 +3,10 @@
 // on wide screens the branches sit around a central hub, on phones they stack.
 import Base from '../../../layouts/Base.astro';
 import { ROOT, ID } from '../../../schema';
-import { langs, seg, pre, num, startups, sharks, seasons, categories, category, catSlug, seasonLabel, type Lang } from '../../../config';
+import { langs, seg, pre, num, digits, startups, sharks, seasons, categories, category, catSlug, seasonLabel, type Lang } from '../../../config';
 import { rankings } from '../../../faq';
 import { articles } from '../../../learn';
-import { deals } from '../../../analysis';
+import { deals, arCount, enCount, AR } from '../../../analysis';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
@@ -17,21 +17,21 @@ const p = (path: string) => `${base}${pre(lang)}/${path}`;
 const n = (x: number) => num(x, lang);
 const title = L('Shark Tank Egypt at a glance: a map of the show', 'شارك تانك مصر في لمحة: خريطة البرنامج');
 const description = L(
-  `A one-page map of Shark Tank Egypt: ${startups.length} startups across every season, the sharks and their deals, ${categories.length} sectors, the rankings, the analysis and ten articles on the terms used on air.`,
-  `خريطة في صفحة واحدة لشارك تانك مصر: ${startups.length} شركة في كل المواسم، والمستثمرون وصفقاتهم، و${categories.length} قطاعًا، والقوائم والتحليلات وعشر مقالات عن المصطلحات المستخدمة على الهواء.`);
+  `A one-page map of Shark Tank Egypt: ${startups.length} startups across every season, the sharks and their deals, ${categories.length} sectors, the rankings, the analysis and articles on the terms used on air.`,
+  `خريطة في صفحة واحدة لشارك تانك مصر: ${arCount(startups.length, AR.startup)} في كل المواسم، والمستثمرون وصفقاتهم، و${categories.length} قطاعًا، والقوائم والتحليلات ومقالات عن المصطلحات المستخدمة على الهواء.`);
 const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, inLanguage: lang, isPartOf: { '@id': ID.site }, about: { '@id': ID.series } };
 const count = (s: number) => startups.filter((x) => x.season === s).length;
 const ordered = [...seasons].map((x) => x.season).sort((a, b) => (a || 99) - (b || 99));
 const bySector = categories.map((c) => ({ c, k: startups.filter((x) => x.category === c).length })).sort((a, b) => b.k - a.k);
 type Node = { href: string; label: string; meta?: string };
-type Branch = { key: string; title: string; href: string; tone: string; nodes: Node[] };
+type Branch = { key: string; title: string; href?: string; tone: string; nodes: Node[] };
 const branches: Branch[] = [
-  { key: 'seasons', title: L('Seasons', 'المواسم'), href: p(`season/${Math.max(...ordered)}/`), tone: 'yellow',
-    nodes: ordered.map((s) => ({ href: p(`season/${s}/`), label: seasonLabel(s, lang), meta: L(`${n(count(s))} startups`, `${n(count(s))} شركة`) })) },
+  { key: 'seasons', title: L('Seasons', 'المواسم'), tone: 'yellow',
+    nodes: ordered.map((s) => ({ href: p(`season/${s}/`), label: seasonLabel(s, lang), meta: ar ? digits(arCount(count(s), AR.startup), lang) : enCount(count(s), 'startup') })) },
   { key: 'sharks', title: L('Sharks', 'المستثمرون'), href: p('sharks/'), tone: 'red',
-    nodes: [...sharks.slice(0, 8).map((s) => ({ href: p(`sharks/${s.id}/`), label: s.name[lang], meta: L(`${n(s.deals.length)} deals`, `${n(s.deals.length)} صفقة`) })),
+    nodes: [...sharks.slice(0, 8).map((s) => ({ href: p(`sharks/${s.id}/`), label: s.name[lang], meta: ar ? digits(arCount(s.deals.length, AR.deal), lang) : enCount(s.deals.length, 'deal') })),
       { href: p('sharks/'), label: L(`All ${sharks.length} sharks`, `كل المستثمرين (${n(sharks.length)})`) }] },
-  { key: 'sectors', title: L('Sectors', 'القطاعات'), href: p('category/' + catSlug(bySector[0].c) + '/'), tone: 'aqua',
+  { key: 'sectors', title: L('Sectors', 'القطاعات'), tone: 'aqua',
     nodes: bySector.map(({ c, k }) => ({ href: p(`category/${catSlug(c)}/`), label: category(c, lang), meta: n(k) })) },
   { key: 'deals', title: L('Deals', 'الصفقات'), href: p('deals/'), tone: 'blue',
     nodes: [{ href: p('deals/'), label: L(`All ${deals.length} deals`, `كل الصفقات (${n(deals.length)})`) },
@@ -60,21 +60,21 @@ const left = branches.slice(0, 3), right = branches.slice(3);
       <div class="side l">
         {left.map((b) => (
           <section class={`branch ${b.tone}`} id={b.key}>
-            <h2><a href={b.href}>{b.title}</a></h2>
+            <h2>{b.href ? <a href={b.href}>{b.title}</a> : b.title}</h2>
             <ul>{b.nodes.map((x) => <li><a href={x.href}>{x.label}</a>{x.meta && <small>{x.meta}</small>}</li>)}</ul>
           </section>
         ))}
       </div>
       <a class="hub" href={p('')}>
         <b>{L('Shark Tank Egypt', 'شارك تانك مصر')}</b>
-        <span>{L(`${n(startups.length)} startups`, `${n(startups.length)} شركة`)}</span>
-        <span>{L(`${n(deals.length)} deals`, `${n(deals.length)} صفقة`)}</span>
-        <span>{L(`${n(sharks.length)} sharks`, `${n(sharks.length)} مستثمرًا`)}</span>
+        <span>{ar ? digits(arCount(startups.length, AR.startup), lang) : enCount(startups.length, 'startup')}</span>
+        <span>{ar ? digits(arCount(deals.length, AR.deal), lang) : enCount(deals.length, 'deal')}</span>
+        <span>{ar ? digits(arCount(sharks.length, AR.shark), lang) : enCount(sharks.length, 'shark')}</span>
       </a>
       <div class="side r">
         {right.map((b) => (
           <section class={`branch ${b.tone}`} id={b.key}>
-            <h2><a href={b.href}>{b.title}</a></h2>
+            <h2>{b.href ? <a href={b.href}>{b.title}</a> : b.title}</h2>
             <ul>{b.nodes.map((x) => <li><a href={x.href}>{x.label}</a>{x.meta && <small>{x.meta}</small>}</li>)}</ul>
           </section>
         ))}

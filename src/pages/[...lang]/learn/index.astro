@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import { ROOT, ID } from '../../../schema';
 import { langs, seg, pre, digits, type Lang } from '../../../config';
 import { articles, topics, readMinutes, type Topic } from '../../../learn';
+import { arCount, AR } from '../../../analysis';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
@@ -13,8 +14,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const href = (slug: string) => `${base}${pre(lang)}/learn/${slug}/`;
 const title = L('Learn the Shark Tank language', 'تعلّم لغة شارك تانك');
 const description = L(
-  'Ten short articles on the words the sharks use on air, from equity and valuation to royalty deals and due diligence, each explained with a real deal from Shark Tank Egypt and linked to its sources.',
-  'عشر مقالات قصيرة عن الكلمات التي يستخدمها المستثمرون على الهواء، من الحصة والتقييم إلى صفقات العائد والعناية الواجبة، يشرح كلٌّ منها مثالًا حقيقيًا من شارك تانك مصر ويذكر مصادره.');
+  'Ten short articles on the words the sharks use on air, from equity and valuation to royalty deals and due diligence, each explained in plain words with examples from Shark Tank Egypt and linked to its sources.',
+  'عشر مقالات قصيرة عن الكلمات التي يستخدمها المستثمرون على الهواء، من الحصة والتقييم إلى صفقات العائد والعناية الواجبة، يشرح كلٌّ منها المصطلح بأمثلة من شارك تانك مصر ويذكر مصادره.');
 const url = new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}learn/`, ROOT).href;
 const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, inLanguage: lang, isPartOf: { '@id': ID.site },
   mainEntity: { '@type': 'ItemList', itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${url}${a.slug}/`, name: a.title[lang] })) } };
@@ -26,7 +27,7 @@ const starters = ['equity', 'valuation', 'dilution'].map((s) => articles.find((a
     <header class="top">
       <div>
         <h1>{title}</h1>
-        <p class="lede">{L('Ten short articles on the words the sharks use on air. Each one explains the term in plain language, works through a real deal from the show and lists its sources.', 'عشر مقالات قصيرة عن الكلمات التي يستخدمها المستثمرون على الهواء. يشرح كلٌّ منها المصطلح بلغة بسيطة، ويطبّقه على صفقة حقيقية من البرنامج، ويذكر مصادره.')}</p>
+        <p class="lede">{L('Ten short articles on the words the sharks use on air. Each one explains the term in plain language, applies it to examples from the show and lists its sources.', 'عشر مقالات قصيرة عن الكلمات التي يستخدمها المستثمرون على الهواء. يشرح كلٌّ منها المصطلح بلغة بسيطة، ويطبّقه على أمثلة من البرنامج، ويذكر مصادره.')}</p>
       </div>
       <aside class="start">
         <h2>{L('New here? Start with these three', 'جديد هنا؟ ابدأ بهذه الثلاثة')}</h2>
@@ -48,7 +49,7 @@ const starters = ['equity', 'valuation', 'dilution'].map((s) => articles.find((a
               <strong>{a.sub[lang]}</strong>
               <span class="d">{digits(a.lede[lang], lang)}</span>
               <span class="ex"><b>{L('On the show:', 'من البرنامج:')}</b> {digits(a.example[lang], lang)}</span>
-              <small>{topics[a.topic][lang]} · {L(`${readMinutes(a, lang)} min read`, `${digits(String(readMinutes(a, lang)), lang)} دقائق قراءة`)}</small>
+              <small>{topics[a.topic][lang]} · {L(`${readMinutes(a, lang)} min read`, digits(`قراءة في ${arCount(readMinutes(a, lang), AR.minute)}`, lang))}</small>
             </span>
           </a>
         </li>

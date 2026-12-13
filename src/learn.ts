@@ -205,13 +205,13 @@ export const articles: Article[] = [
     title: { en: 'Royalty deal', ar: 'صفقة العائد (الرويالتي)' },
     sub: { en: 'Paid back from sales, not only shares', ar: 'سداد من المبيعات لا من الأسهم وحدها' },
     lede: {
-      en: 'In royalty financing, Inc. explains, "the investor receives a percentage of the company\'s future revenues over a certain period of time, up to a specific amount", in exchange for money up front.',
+      en: 'In royalty financing, Inc. explains, "the investor receives a percentage of the company\'s future revenues over a certain period of time", usually capped at a set amount, in exchange for money up front.',
       ar: 'في التمويل مقابل العائد، كما تشرح مجلة Inc.، يحصل المستثمر على نسبة من إيرادات الشركة المستقبلية لفترة محددة وحتى مبلغ محدد، مقابل مال يدفعه مقدمًا.',
     },
     sections: [
       { h: { en: 'Inc.\'s example', ar: 'مثال Inc.' }, p: [
         { en: 'A small business takes a $100,000 advance against future sales. The investors receive 3% of total sales for 10 years, up to a maximum of $300,000.', ar: 'تحصل شركة صغيرة على 100,000 دولار مقدمًا على حساب مبيعاتها المستقبلية، ويحصل المستثمرون على 3% من إجمالي المبيعات لمدة 10 سنوات، بحد أقصى 300,000 دولار.' },
-        { en: 'On the show a royalty usually comes on top of equity, as a way for a shark to get money back sooner.', ar: 'وفي البرنامج يأتي العائد عادةً إضافةً إلى الحصة، وسيلةً يسترد بها المستثمر أمواله أسرع.' },
+        { en: 'On the show, the few royalties in the directory\'s records were offered alongside equity, as a way for a shark to get money back sooner.', ar: 'وفي البرنامج جاءت حالات العائد القليلة المسجلة في الدليل إلى جانب الحصة، وسيلةً يسترد بها المستثمر أمواله أسرع.' },
       ] },
     ],
     example: {
@@ -286,7 +286,7 @@ export const articles: Article[] = [
     },
     sections: [
       { h: { en: 'A quick example', ar: 'مثال سريع' }, p: [
-        { en: 'A product that sells for EGP 100 and costs EGP 60 to make has a gross margin of EGP 40, or 40%. Rent, salaries and marketing come out later, which is why a net margin is always lower.', ar: 'منتج يُباع بـ100 جنيه وتكلفة صنعه 60 جنيهًا يحقق هامش ربح إجمالي قدره 40 جنيهًا، أي 40%. أما الإيجار والرواتب والتسويق فتُخصم لاحقًا، ولذلك يأتي صافي الهامش أقل دائمًا.' },
+        { en: 'A product that sells for EGP 100 and costs EGP 60 to make has a gross margin of EGP 40, or 40%. Rent, salaries and marketing come out later, which is why a net margin is normally lower.', ar: 'منتج يُباع بـ100 جنيه وتكلفة صنعه 60 جنيهًا يحقق هامش ربح إجمالي قدره 40 جنيهًا، أي 40%. أما الإيجار والرواتب والتسويق فتُخصم لاحقًا، ولذلك يأتي صافي الهامش أقل في العادة.' },
       ] },
     ],
     example: {
