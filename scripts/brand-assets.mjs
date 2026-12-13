@@ -43,7 +43,7 @@ await b.close();
 writeFileSync('public/site.webmanifest', JSON.stringify({
   name: 'Shark Tank Egypt Directory · دليل شارك تانك مصر', short_name: 'Shark Tank EG',
   start_url: './', scope: './', display: 'standalone',
-  background_color: '#F4EFE6', theme_color: '#8E1B1B',
+  background_color: '#0B0A2A', theme_color: '#0B0A2A',
   icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
     { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
 }, null, 2) + '\n');
