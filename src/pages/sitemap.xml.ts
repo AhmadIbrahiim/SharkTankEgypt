@@ -1,11 +1,12 @@
 import type { APIContext } from 'astro';
 import { startups, sharks, founders, founderIndexable, startupIndexable, categories, catSlug, seasons, dir, brand } from '../config';
 import { episodes, rankings } from '../faq';
+import { articles } from '../learn';
 
 // Each URL lists its Arabic/English twin so Google serves the right language.
 export function GET({ site }: APIContext) {
   const root = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), site).href;
-  const paths = ['', 'deals/', 'compare/', 'image-usage/', 'analysis/valuation-cuts/', ...startups.filter(startupIndexable).map((x) => `${x.id}/`), 'sharks/', ...sharks.map((p) => `sharks/${p.id}/`), 'founders/', 'faq/', ...founders.filter(founderIndexable).map((p) => `founders/${p.id}/`), ...categories.map((c) => `category/${catSlug(c)}/`), ...seasons.map((x) => `season/${x.season}/`),
+  const paths = ['', 'deals/', 'compare/', 'image-usage/', 'analysis/', 'analysis/valuation-cuts/', 'learn/', ...articles.map((a) => `learn/${a.slug}/`), 'map/', ...startups.filter(startupIndexable).map((x) => `${x.id}/`), 'sharks/', ...sharks.map((p) => `sharks/${p.id}/`), 'founders/', 'faq/', ...founders.filter(founderIndexable).map((p) => `founders/${p.id}/`), ...categories.map((c) => `category/${catSlug(c)}/`), ...seasons.map((x) => `season/${x.season}/`),
     ...rankings.map((r) => `top/${r.id}/`)];
   // Shark × season, shark × sector, sector × season, shark-vs-shark and episode pages, most founder pages and thin startup pages are noindex, so they stay out.
   // lastmod is optional; omit it until reliable per-page dates are available.

@@ -1,0 +1,161 @@
+---
+// Analysis hub: the featured valuation-cuts story plus four short reads computed from the directory's records.
+// Every bar is a table row in the server HTML and says how many pitches or deals it rests on.
+import Base from '../../../layouts/Base.astro';
+import { ROOT, ID } from '../../../schema';
+import { langs, seg, pre, digits, money, num, seasonLabel, type Lang } from '../../../config';
+import { decided, deals, cutRows, medianCut, keptValuation, equity, rateByAsk, rateByEquity, bySeason } from '../../../analysis';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+const d = (t: string) => digits(t, lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const p = (path: string) => `${base}${pre(lang)}/${path}`;
+const title = L('Shark Tank Egypt by the numbers: analysis', 'شارك تانك مصر بالأرقام: تحليلات');
+const description = L(
+  `What five seasons of Shark Tank Egypt pitches show: how deal rates change with the size of the ask and the share offered, how deal sizes moved by season, and how far the sharks cut valuations. Built from ${decided.length} pitches with a recorded outcome.`,
+  `ما تكشفه خمسة مواسم من عروض شارك تانك مصر: كيف تتغير نسبة الصفقات مع حجم المبلغ المطلوب والنسبة المعروضة، وكيف تحركت أحجام الصفقات من موسم لآخر، وكم يخفّض المستثمرون التقييمات. مبنية على ${decided.length} عرضًا معروفة النتيجة.`);
+const url = new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}analysis/`, ROOT).href;
+const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, inLanguage: lang, isPartOf: { '@id': ID.site },
+  mainEntity: { '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', position: 1, url: `${url}valuation-cuts/`, name: L('How much do the sharks cut valuations?', 'كم يخفّض المستثمرون تقييم الشركات؟') }] } };
+const maxAmt = Math.max(...bySeason.map((s) => s.amount));
+const best = (rows: typeof rateByAsk) => rows.reduce((a, b) => (b.rate > a.rate ? b : a));
+const worst = (rows: typeof rateByAsk) => rows.reduce((a, b) => (b.rate < a.rate ? b : a));
+const ba = best(rateByAsk), wa = worst(rateByAsk), be = best(rateByEquity), we = worst(rateByEquity);
+const askN = rateByAsk.reduce((s, r) => s + r.pitches, 0), eqN = rateByEquity.reduce((s, r) => s + r.pitches, 0);
+const lc = (t: string) => t[0].toLowerCase() + t.slice(1);
+const top = bySeason.reduce((a, b) => (b.amount > a.amount ? b : a));
+---
+<Base lang={lang} title={title} description={description} jsonld={jsonld} altPath={`${pre(ar ? 'en' : 'ar')}/analysis/`}>
+  <div class="container">
+    <header class="top">
+      <h1>{L('The show by the numbers', 'البرنامج بالأرقام')}</h1>
+      <p class="lede">{d(L(
+        `Short reads built from the directory's own records: ${decided.length} pitches with a recorded outcome, ${deals.length} of them deals. Each chart says how many pitches it covers, and values we don't know are left out rather than guessed.`,
+        `قراءات قصيرة من سجلات الدليل نفسه: ${decided.length} عرضًا نعرف نتيجتها، منها ${deals.length} صفقة. يذكر كل رسم عدد العروض التي يغطيها، وما لا نعرفه نتركه ولا نقدّره.`))}</p>
+    </header>
+
+    <a class="feature" href={p('analysis/valuation-cuts/')}>
+      <span class="big" aria-hidden="true">{d(`${medianCut}%`)}</span>
+      <span class="txt">
+        <small>{L('Featured analysis', 'التحليل الرئيسي')}</small>
+        <b>{L('How much do the sharks cut valuations?', 'كم يخفّض المستثمرون تقييم الشركات؟')}</b>
+        <span>{d(L(
+          `Across ${cutRows.length} deals where both valuations are known, the agreed valuation was a median ${medianCut}% below the founders' ask. Only ${keptValuation} kept their valuation.`,
+          `في ${cutRows.length} صفقة نعرف فيها التقييمين، جاء التقييم المتفق عليه أقل من تقييم المؤسسين بنسبة وسيطة ${medianCut}%. ولم يحتفظ بتقييمه سوى ${keptValuation}.`))}</span>
+        <em>{L('Read the full analysis', 'اقرأ التحليل كاملًا')}</em>
+      </span>
+    </a>
+
+    <div class="grid">
+      <section class="card" id="ask-size">
+        <h2>{L('Deal rate by ask size', 'نسبة الصفقات حسب المبلغ المطلوب')}</h2>
+        <p>{d(L(
+          `Deal rate by the amount founders asked for, over ${askN} pitches with a known ask and outcome. ${ba.rate}% of asks ${lc(ba.en)} closed, against ${wa.rate}% of asks ${lc(wa.en)}.`,
+          `نسبة الصفقات حسب المبلغ المطلوب، في ${askN} عرضًا نعرف مبلغه ونتيجته. انتهى ${ba.rate}% من الطلبات ${ba.ar.replace(' جنيه', '')} بصفقة، مقابل ${wa.rate}% للطلبات ${wa.ar.replace(' جنيه', '')}.`))}</p>
+        <table class="bars">
+          <caption class="sr">{L('Deal rate by ask size', 'نسبة الصفقات حسب المبلغ المطلوب')}</caption>
+          <thead><tr><th scope="col">{L('Ask', 'المبلغ المطلوب')}</th><th scope="col">{L('Deals / pitches', 'صفقات / عروض')}</th><th scope="col">{L('Deal rate', 'نسبة الصفقات')}</th></tr></thead>
+          <tbody>{rateByAsk.map((r) => (
+            <tr><th scope="row">{d(r[lang])}</th><td class="n">{d(`${r.deals} / ${r.pitches}`)}</td><td><span class="bar" style={`--w:${r.rate}%`}><b>{d(`${r.rate}%`)}</b></span></td></tr>
+          ))}</tbody>
+        </table>
+      </section>
+
+      <section class="card" id="equity-offered">
+        <h2>{L('Deal rate by share offered', 'نسبة الصفقات حسب النسبة المعروضة')}</h2>
+        <p>{d(L(
+          `Deal rate by the share of the company founders offered, over ${eqN} pitches. Offers of ${lc(be.en)} closed most often, ${be.rate}% of the time; offers of ${lc(we.en)} closed least, ${we.rate}%.`,
+          `نسبة الصفقات حسب النسبة التي عرضها المؤسسون من شركتهم، في ${eqN} عرضًا. وكانت العروض بنسبة ${be.ar} الأكثر انتهاءً بصفقة، في ${be.rate}% من الحالات، والعروض بنسبة ${we.ar} الأقل، في ${we.rate}%.`))}</p>
+        <table class="bars">
+          <caption class="sr">{L('Deal rate by equity offered', 'نسبة الصفقات حسب النسبة المعروضة')}</caption>
+          <thead><tr><th scope="col">{L('Share offered', 'النسبة المعروضة')}</th><th scope="col">{L('Deals / pitches', 'صفقات / عروض')}</th><th scope="col">{L('Deal rate', 'نسبة الصفقات')}</th></tr></thead>
+          <tbody>{rateByEquity.map((r) => (
+            <tr><th scope="row">{d(r[lang])}</th><td class="n">{d(`${r.deals} / ${r.pitches}`)}</td><td><span class="bar red" style={`--w:${r.rate}%`}><b>{d(`${r.rate}%`)}</b></span></td></tr>
+          ))}</tbody>
+        </table>
+      </section>
+
+      <section class="card" id="deal-size">
+        <h2>{L('Deal size by season', 'حجم الصفقة في كل موسم')}</h2>
+        <p>{d(L(
+          `Median disclosed deal amount in each season. ${seasonLabel(top.n, lang)} had the largest, at ${money(top.amount, lang)}.`,
+          `المبلغ الوسيط للصفقات المعلنة في كل موسم. كان الأكبر في ${seasonLabel(top.n, lang)}، عند ${money(top.amount, lang)}.`))}</p>
+        <table class="bars">
+          <caption class="sr">{L('Median deal amount by season', 'المبلغ الوسيط للصفقة حسب الموسم')}</caption>
+          <thead><tr><th scope="col">{L('Season', 'الموسم')}</th><th scope="col">{L('Deals counted', 'صفقات محسوبة')}</th><th scope="col">{L('Median amount', 'المبلغ الوسيط')}</th></tr></thead>
+          <tbody>{bySeason.map((s) => (
+            <tr><th scope="row"><a href={p(`season/${s.n}/`)}>{seasonLabel(s.n, lang)}</a></th><td class="n">{num(s.amountN, lang)}</td><td><span class="bar aqua" style={`--w:${Math.round((s.amount / maxAmt) * 100)}%`}><b>{money(s.amount, lang)}</b></span></td></tr>
+          ))}</tbody>
+        </table>
+      </section>
+
+      <section class="card" id="equity-season">
+        <h2>{L('Equity given up by season', 'النسبة المتنازل عنها في كل موسم')}</h2>
+        <p>{d(L(
+          `Median share of the company that founders gave up in each season's deals. Across all ${equity.n} deals where both figures are known, founders offered a median ${equity.offered}% and agreed to ${equity.agreed}%.`,
+          `النسبة الوسيطة من الشركة التي تنازل عنها المؤسسون في صفقات كل موسم. وفي ${equity.n} صفقة نعرف فيها الرقمين، عرض المؤسسون نسبة وسيطة ${equity.offered}% واتفقوا على ${equity.agreed}%.`))}</p>
+        <table class="bars">
+          <caption class="sr">{L('Median equity agreed by season', 'النسبة الوسيطة المتفق عليها حسب الموسم')}</caption>
+          <thead><tr><th scope="col">{L('Season', 'الموسم')}</th><th scope="col">{L('Deals counted', 'صفقات محسوبة')}</th><th scope="col">{L('Median equity', 'النسبة الوسيطة')}</th></tr></thead>
+          <tbody>{bySeason.map((s) => (
+            <tr><th scope="row"><a href={p(`season/${s.n}/`)}>{seasonLabel(s.n, lang)}</a></th><td class="n">{num(s.equityN, lang)}</td><td><span class="bar yellow" style={`--w:${s.equity}%`}><b>{d(`${s.equity}%`)}</b></span></td></tr>
+          ))}</tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="note">
+      <h2>{L('How these are counted', 'كيف نحسب هذه الأرقام')}</h2>
+      <p>{L(
+        'A pitch counts toward a deal rate only when the directory records how it ended on air, deal or no deal. Pitches whose outcome no source confirms are left out, and so are deals with an undisclosed amount or share. On-air deals can change or fall through afterwards. Medians, not averages, so one very large deal does not move the figure.',
+        'لا يدخل العرض في حساب نسبة الصفقات إلا إذا سجّل الدليل كيف انتهى على الهواء، بصفقة أو دونها. ونستبعد العروض التي لم يؤكد أي مصدر نتيجتها، والصفقات التي لم يُعلن مبلغها أو نسبتها. وقد تتغير الصفقة بعد التصوير أو لا تكتمل. ونستخدم الوسيط لا المتوسط، حتى لا تحرّك صفقة واحدة كبيرة الرقم كله.')}</p>
+      <p class="links">
+        <a class="btn btn-primary" href={p('deals/')}>{L('See every deal', 'كل الصفقات')}</a>
+        <a class="btn btn-ghost" href={p('deals/#method')}>{L('Method notes', 'طريقة الحساب')}</a>
+        <a class="btn btn-ghost" href={p('learn/')}>{L('Learn the terms', 'تعلّم المصطلحات')}</a>
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .top { padding-top: 32px; }
+  h1 { font-size: clamp(2.6rem, 9vw, 6.6rem); line-height: .95; }
+  :global([dir='rtl']) h1 { font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.25; }
+  .lede { max-width: 64ch; font-size: 1.15rem; margin: 16px 0 0; color: var(--ink-2); }
+  .feature { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 36px; padding: 24px 28px; background: var(--red); color: #fff; text-decoration: none; border: var(--edge); border-radius: 26px; box-shadow: 8px 8px 0 var(--yellow); transition: transform .15s, box-shadow .15s; }
+  .feature:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--yellow); }
+  .big { font-family: var(--display); font-weight: 900; font-size: clamp(4rem, 14vw, 9rem); line-height: .9; color: var(--yellow); }
+  .txt { display: flex; flex-direction: column; gap: 6px; }
+  .txt small { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+  .txt b { font-family: var(--display); font-weight: 900; font-size: calc(2rem * var(--hx)); line-height: 1.05; }
+  .txt em { font-style: normal; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 640px) { .feature { grid-template-columns: 1fr; gap: 8px; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; margin-top: 36px; }
+  .card { background: #fff; color: var(--pop-ink); border: var(--edge); border-radius: 22px; padding: 22px 24px; box-shadow: var(--shadow); --focus: var(--blue); }
+  .card h2 { font-size: calc(1.7rem * var(--hx)); line-height: 1.05; text-transform: uppercase; }
+  :global([dir='rtl']) .card h2 { text-transform: none; line-height: 1.4; }
+  .card p { margin: 10px 0 0; line-height: 1.6; color: #2b3560; }
+  .card a { color: #0050c8; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bars { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: .95rem; }
+  .bars th, .bars td { padding: 8px 6px; text-align: start; border-top: 1px solid #c6d2f0; vertical-align: middle; }
+  .bars thead th { border-top: 0; font-size: .8rem; color: #44507a; font-weight: 700; }
+  .bars tbody th { font-weight: 700; white-space: nowrap; }
+  .bars td:last-child { width: 48%; }
+  .n { font-family: var(--num); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .bar { display: flex; align-items: center; min-width: 5.6em; width: var(--w); height: 28px; padding-inline: 8px; background: var(--blue); color: #fff; border: 2px solid var(--pop-ink); border-radius: 8px; box-sizing: border-box; }
+  .bar b { font-family: var(--num); font-weight: 700; font-size: .85rem; white-space: nowrap; }
+  .bar.red { background: var(--red); }
+  .bar.aqua { background: var(--aqua); color: var(--pop-ink); }
+  .bar.yellow { background: var(--yellow); color: var(--pop-ink); }
+  .note { margin-top: var(--gap-sec); max-width: 72ch; }
+  .note h2 { font-size: calc(1.8rem * var(--hx)); color: var(--aqua); text-transform: uppercase; }
+  :global([dir='rtl']) .note h2 { text-transform: none; }
+  .note p { line-height: 1.7; margin: 10px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px !important; }
+  @media (max-width: 480px) { .bars tbody th { white-space: normal; } .bars td:last-child { width: 40%; } }
+</style>

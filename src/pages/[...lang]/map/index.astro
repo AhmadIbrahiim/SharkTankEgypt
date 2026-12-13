@@ -1,0 +1,117 @@
+---
+// The show at a glance: a mind map of the directory. Every node is a plain link in the server HTML;
+// on wide screens the branches sit around a central hub, on phones they stack.
+import Base from '../../../layouts/Base.astro';
+import { ROOT, ID } from '../../../schema';
+import { langs, seg, pre, num, startups, sharks, seasons, categories, category, catSlug, seasonLabel, type Lang } from '../../../config';
+import { rankings } from '../../../faq';
+import { articles } from '../../../learn';
+import { deals } from '../../../analysis';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const p = (path: string) => `${base}${pre(lang)}/${path}`;
+const n = (x: number) => num(x, lang);
+const title = L('Shark Tank Egypt at a glance: a map of the show', 'شارك تانك مصر في لمحة: خريطة البرنامج');
+const description = L(
+  `A one-page map of Shark Tank Egypt: ${startups.length} startups across every season, the sharks and their deals, ${categories.length} sectors, the rankings, the analysis and ten articles on the terms used on air.`,
+  `خريطة في صفحة واحدة لشارك تانك مصر: ${startups.length} شركة في كل المواسم، والمستثمرون وصفقاتهم، و${categories.length} قطاعًا، والقوائم والتحليلات وعشر مقالات عن المصطلحات المستخدمة على الهواء.`);
+const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, inLanguage: lang, isPartOf: { '@id': ID.site }, about: { '@id': ID.series } };
+const count = (s: number) => startups.filter((x) => x.season === s).length;
+const ordered = [...seasons].map((x) => x.season).sort((a, b) => (a || 99) - (b || 99));
+const bySector = categories.map((c) => ({ c, k: startups.filter((x) => x.category === c).length })).sort((a, b) => b.k - a.k);
+type Node = { href: string; label: string; meta?: string };
+type Branch = { key: string; title: string; href: string; tone: string; nodes: Node[] };
+const branches: Branch[] = [
+  { key: 'seasons', title: L('Seasons', 'المواسم'), href: p(`season/${Math.max(...ordered)}/`), tone: 'yellow',
+    nodes: ordered.map((s) => ({ href: p(`season/${s}/`), label: seasonLabel(s, lang), meta: L(`${n(count(s))} startups`, `${n(count(s))} شركة`) })) },
+  { key: 'sharks', title: L('Sharks', 'المستثمرون'), href: p('sharks/'), tone: 'red',
+    nodes: [...sharks.slice(0, 8).map((s) => ({ href: p(`sharks/${s.id}/`), label: s.name[lang], meta: L(`${n(s.deals.length)} deals`, `${n(s.deals.length)} صفقة`) })),
+      { href: p('sharks/'), label: L(`All ${sharks.length} sharks`, `كل المستثمرين (${n(sharks.length)})`) }] },
+  { key: 'sectors', title: L('Sectors', 'القطاعات'), href: p('category/' + catSlug(bySector[0].c) + '/'), tone: 'aqua',
+    nodes: bySector.map(({ c, k }) => ({ href: p(`category/${catSlug(c)}/`), label: category(c, lang), meta: n(k) })) },
+  { key: 'deals', title: L('Deals', 'الصفقات'), href: p('deals/'), tone: 'blue',
+    nodes: [{ href: p('deals/'), label: L(`All ${deals.length} deals`, `كل الصفقات (${n(deals.length)})`) },
+      ...rankings.map((r) => ({ href: p(`top/${r.id}/`), label: r.title[lang] })),
+      { href: p('compare/'), label: L('Compare startups', 'قارن الشركات') },
+      { href: `${base}/data/deals.csv`, label: L('Download the data (CSV)', 'حمّل البيانات (CSV)') }] },
+  { key: 'learn', title: L('Learn', 'تعلّم'), href: p('learn/'), tone: 'green',
+    nodes: articles.map((a) => ({ href: p(`learn/${a.slug}/`), label: a.title[lang] })) },
+  { key: 'analysis', title: L('Analysis and guides', 'تحليلات وأدلة'), href: p('analysis/'), tone: 'white',
+    nodes: [{ href: p('analysis/'), label: L('The show by the numbers', 'البرنامج بالأرقام') },
+      { href: p('analysis/valuation-cuts/'), label: L('How much do the sharks cut valuations?', 'كم يخفّض المستثمرون تقييم الشركات؟') },
+      { href: p('founders/'), label: L('Founders', 'المؤسسون') },
+      { href: p('faq/'), label: L('Questions people ask', 'أسئلة شائعة') },
+      { href: p('for-founders/'), label: L('For founders', 'للمؤسسين') }] },
+];
+const left = branches.slice(0, 3), right = branches.slice(3);
+---
+<Base lang={lang} title={title} description={description} jsonld={jsonld} altPath={`${pre(ar ? 'en' : 'ar')}/map/`}>
+  <div class="container">
+    <header class="top">
+      <h1>{L('The show at a glance', 'البرنامج في لمحة')}</h1>
+      <p class="lede">{L('Every part of the directory on one page. Start from the middle and follow a branch.', 'كل أقسام الدليل في صفحة واحدة. ابدأ من المنتصف واتبع أي فرع.')}</p>
+    </header>
+
+    <div class="map">
+      <div class="side l">
+        {left.map((b) => (
+          <section class={`branch ${b.tone}`} id={b.key}>
+            <h2><a href={b.href}>{b.title}</a></h2>
+            <ul>{b.nodes.map((x) => <li><a href={x.href}>{x.label}</a>{x.meta && <small>{x.meta}</small>}</li>)}</ul>
+          </section>
+        ))}
+      </div>
+      <a class="hub" href={p('')}>
+        <b>{L('Shark Tank Egypt', 'شارك تانك مصر')}</b>
+        <span>{L(`${n(startups.length)} startups`, `${n(startups.length)} شركة`)}</span>
+        <span>{L(`${n(deals.length)} deals`, `${n(deals.length)} صفقة`)}</span>
+        <span>{L(`${n(sharks.length)} sharks`, `${n(sharks.length)} مستثمرًا`)}</span>
+      </a>
+      <div class="side r">
+        {right.map((b) => (
+          <section class={`branch ${b.tone}`} id={b.key}>
+            <h2><a href={b.href}>{b.title}</a></h2>
+            <ul>{b.nodes.map((x) => <li><a href={x.href}>{x.label}</a>{x.meta && <small>{x.meta}</small>}</li>)}</ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .top { padding-top: 32px; }
+  h1 { font-size: clamp(2.6rem, 9vw, 6.6rem); line-height: .95; }
+  :global([dir='rtl']) h1 { font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.25; }
+  .lede { max-width: 60ch; font-size: 1.15rem; margin: 14px 0 0; color: var(--ink-2); }
+  .map { display: grid; grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1fr); gap: 0 56px; align-items: center; margin-top: 40px; position: relative; }
+  .side { display: grid; gap: 22px; }
+  .hub { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; aspect-ratio: 1; justify-content: center; border-radius: 50%; background: var(--yellow); color: var(--pop-ink); border: 4px solid var(--pop-ink); box-shadow: 8px 8px 0 var(--red); text-decoration: none; padding: 20px; --focus: var(--blue); }
+  .hub b { font-family: var(--display); font-weight: 900; font-size: 2rem; line-height: .95; text-transform: uppercase; margin-bottom: 6px; }
+  :global([dir='rtl']) .hub b { text-transform: none; font-size: 1.6rem; line-height: 1.3; }
+  .hub span { font-weight: 800; }
+  .branch { position: relative; background: #fff; color: var(--pop-ink); border: var(--edge); border-radius: 20px; padding: 14px 16px 16px; box-shadow: var(--shadow); --focus: var(--blue); }
+  /* Connectors: a line from each branch toward the hub. */
+  .branch::after { content: ''; position: absolute; top: 50%; width: 56px; height: 3px; background: var(--aqua); }
+  .l .branch::after { inset-inline-start: 100%; }
+  .r .branch::after { inset-inline-end: 100%; }
+  .branch h2 { margin: -14px -16px 12px; padding: 10px 16px; border-bottom: var(--edge); border-radius: 17px 17px 0 0; font-size: calc(1.5rem * var(--hx)); text-transform: uppercase; }
+  :global([dir='rtl']) .branch h2 { text-transform: none; }
+  .branch h2 a { color: inherit; text-decoration: none; }
+  .yellow h2 { background: var(--yellow); } .red h2 { background: var(--red); color: #fff; } .aqua h2 { background: var(--aqua); }
+  .blue h2 { background: var(--blue); color: #fff; } .green h2 { background: #5ee69a; } .white h2 { background: #eaf1ff; }
+  .branch ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .branch li { display: inline-flex; align-items: baseline; gap: 6px; background: #eaf1ff; border: 2px solid #c6d2f0; border-radius: 99px; padding: 4px 12px; font-size: .9rem; }
+  .branch li a { color: #0050c8; font-weight: 700; text-decoration: none; }
+  .branch li a:hover { text-decoration: underline; }
+  .branch small { color: #44507a; font-size: .78rem; font-weight: 600; }
+  @media (max-width: 980px) {
+    .map { grid-template-columns: 1fr; gap: 22px; }
+    .hub { order: -1; width: min(240px, 70vw); margin-inline: auto; }
+    .branch::after { display: none; }
+  }
+</style>

@@ -35,7 +35,7 @@ const ogPath = `/og/${Astro.url.pathname.slice(base.length).replace(/^\/|\/$/g, 
 // Path segments after the language prefix (Arabic has none).
 const segs = Astro.url.pathname.slice(base.length).split('/').filter(Boolean).slice(lang === 'ar' ? 0 : 1);
 const label = (k: string, prev?: string, prev2?: string): string | null => {
-  if (!prev) return ({ sharks: s.navSharks, founders: s.navFounders, faq: s.navFaq, deals: s.navDeals } as Record<string, string>)[k] ?? startups.find((x) => x.id === k)?.name[lang] ?? null;
+  if (!prev) return ({ sharks: s.navSharks, founders: s.navFounders, faq: s.navFaq, deals: s.navDeals, analysis: s.navAnalysis, learn: s.navLearn, map: s.navMap } as Record<string, string>)[k] ?? startups.find((x) => x.id === k)?.name[lang] ?? null;
   if (prev === 'season') return seasonLabel(Number(k), lang);
   if (prev === 'episode') return lang === 'ar' ? `الحلقة ${num(Number(k), lang)}` : `Episode ${k}`;
   if (prev === 'category' || prev === 'sector') { const c = categories.find((c) => catSlug(c) === k); return c ? category(c, lang) : null; }
@@ -75,7 +75,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [
   ...(crumbs.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) }] : []),
   ...(jsonld && !isPage ? [{ '@id': `${url}#main`, ...entity, mainEntityOfPage: { '@id': `${url}#webpage` } }] : []),
 ] };
-const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pathname)?.[1] ?? 'startups';
+const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map)\//.exec(Astro.url.pathname)?.[1] ?? 'startups';
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -136,6 +136,8 @@ const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pat
           <a href={`${base}${pre(lang)}/sharks/`} aria-current={section === 'sharks' ? 'page' : undefined}>{s.navSharks}</a>
           <a href={`${base}${pre(lang)}/founders/`} aria-current={section === 'founders' ? 'page' : undefined}>{s.navFounders}</a>
           <a href={`${base}${pre(lang)}/deals/`} aria-current={section === 'deals' ? 'page' : undefined}>{s.navDeals}</a>
+          <a href={`${base}${pre(lang)}/analysis/`} aria-current={section === 'analysis' ? 'page' : undefined}>{s.navAnalysis}</a>
+          <a href={`${base}${pre(lang)}/learn/`} aria-current={section === 'learn' ? 'page' : undefined}>{s.navLearn}</a>
           <a href={`${base}${pre(lang)}/faq/`} aria-current={section === 'faq' ? 'page' : undefined}>{s.navFaqTab}</a>
         </nav>
         <a class="search-btn" href={`${base}${pre(lang)}/#q`} aria-label={s.search} title={s.search}>
@@ -186,7 +188,10 @@ const section = /\/(sharks|founders|faq|deals|image-usage)\//.exec(Astro.url.pat
             <a href={`${base}${pre(lang)}/sharks/`}>{s.navSharks}</a>
             <a href={`${base}${pre(lang)}/founders/`}>{s.navFounders}</a>
             <a href={`${base}${pre(lang)}/deals/`}>{lang === 'ar' ? 'كل الصفقات' : 'All deals'}</a>
+            <a href={`${base}${pre(lang)}/analysis/`}>{s.navAnalysis}</a>
             <a href={`${base}${pre(lang)}/analysis/valuation-cuts/`}>{lang === 'ar' ? 'تحليل: تخفيض التقييم' : 'Analysis: valuation cuts'}</a>
+            <a href={`${base}${pre(lang)}/learn/`}>{lang === 'ar' ? 'تعلّم المصطلحات' : 'Learn the terms'}</a>
+            <a href={`${base}${pre(lang)}/map/`}>{s.navMap}</a>
             <a href={`${base}${pre(lang)}/compare/`}>{lang === 'ar' ? 'قارن الشركات' : 'Compare'}</a>
             <a href={`${base}${pre(lang)}/faq/`}>{s.navFaq}</a>
             <a href={`${base}${pre(lang)}/for-founders/`}>{lang === 'ar' ? 'للمؤسسين' : 'For founders'}</a>
