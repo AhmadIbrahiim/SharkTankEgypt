@@ -1,6 +1,7 @@
 // llms.txt (llmstxt.org): a plain-text map of the site for AI assistants and crawlers.
 import { startups, sharks, seasons, dataUpdated, seasonLabel } from '../config';
 import { ROOT } from '../schema';
+import { articles } from '../learn';
 
 export function GET() {
   const deals = startups.filter((x) => x.deal?.made).length;
@@ -23,7 +24,15 @@ Every outcome is recorded only when a public source states it (news articles, th
 - [Sharks](${ROOT}en/sharks/): each shark's deals, sectors and seasons
 - [Founders](${ROOT}en/founders/)
 - [FAQ](${ROOT}en/faq/)
+- [The show at a glance](${ROOT}en/map/): a one-page map of every section
 ${seasons.map((s) => `- [${seasonLabel(s.season, 'en')}](${ROOT}en/season/${s.season}/)`).join('\n')}
+
+## Analysis
+- [The show by the numbers](${ROOT}en/analysis/): deal rate by ask size and by share offered, median deal size and equity by season, each with its sample size
+- [How much do the sharks cut valuations?](${ROOT}en/analysis/valuation-cuts/)
+
+## Learn: the terms used on the show
+${articles.map((a) => `- [${a.title.en}](${ROOT}en/learn/${a.slug}/): ${a.sub.en}`).join('\n')}
 
 ## Sharks
 ${sharks.map((p) => `- [${p.name.en} (${p.name.ar})](${ROOT}en/sharks/${p.id}/): ${p.deals.length} deals`).join('\n')}

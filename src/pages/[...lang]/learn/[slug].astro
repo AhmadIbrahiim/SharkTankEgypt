@@ -1,0 +1,125 @@
+---
+// One Learn article: the term in plain words, a worked example from the directory's records, and its sources.
+import Base from '../../../layouts/Base.astro';
+import { ROOT, ID } from '../../../schema';
+import { langs, seg, pre, digits, dataModified, type Lang } from '../../../config';
+import { articles, article, topics, readMinutes } from '../../../learn';
+import { arCount, AR } from '../../../analysis';
+
+export const getStaticPaths = () => langs.flatMap((lang) => articles.map((a) => ({ params: { lang: seg(lang), slug: a.slug } })));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+const d = (t: string) => digits(t, lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const a = article(Astro.params.slug!);
+const i = articles.indexOf(a);
+const prev = articles[i - 1], next = articles[i + 1];
+const href = (slug: string) => `${base}${pre(lang)}/learn/${slug}/`;
+const src = (url: string) => (/^https?:/.test(url) ? url : `${base}${pre(lang)}/${url}`);
+const title = ar ? `${a.title.ar}: ${a.sub.ar}` : `${a.title.en}: ${a.sub.en}`;
+const description = d(a.lede[lang]);
+const url = new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}learn/${a.slug}/`, ROOT).href;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: title, description: a.lede[lang], inLanguage: lang, url,
+  isPartOf: { '@id': ID.site }, author: { '@id': ID.org }, publisher: { '@id': ID.org }, dateModified: dataModified,
+  about: { '@type': 'DefinedTerm', name: a.title[lang], description: a.short[0][lang] },
+  citation: a.sources.map((s) => (/^https?:/.test(s.url) ? s.url : new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}${s.url}`, ROOT).href)),
+};
+const related = a.related.map(article);
+---
+<Base lang={lang} title={title} description={description} jsonld={jsonld} altPath={`${pre(ar ? 'en' : 'ar')}/learn/${a.slug}/`}>
+  <div class="container">
+    <nav class="crumbs" aria-label={L('Breadcrumb', 'مسار التنقل')}>
+      <a href={`${base}${pre(lang)}/learn/`}>{L('Learn', 'تعلّم')}</a>
+      <span class="pill">{topics[a.topic][lang]}</span>
+      <span class="mins">{L(`${readMinutes(a, lang)} min read`, d(`قراءة في ${arCount(readMinutes(a, lang), AR.minute)}`))}</span>
+    </nav>
+
+    <div class="layout">
+      <article>
+        <h1>{a.title[lang]}</h1>
+        <p class="sub">{a.sub[lang]}</p>
+        <p class="lede">{d(a.lede[lang])}</p>
+
+        {a.sections.map((s) => (
+          <section>
+            <h2>{s.h[lang]}</h2>
+            {s.p.map((p) => <p>{d(p[lang])}</p>)}
+          </section>
+        ))}
+
+        <aside class="show">
+          <h2>{L('On the show', 'من البرنامج')}</h2>
+          <p>{d(a.example[lang])}</p>
+        </aside>
+
+        <section class="sources">
+          <h2>{L('Sources', 'المصادر')}</h2>
+          <ol>{a.sources.map((s) => <li><a href={src(s.url)} rel={/^https?:/.test(s.url) ? 'noopener' : undefined}>{s.label[lang]}</a></li>)}</ol>
+        </section>
+
+        <nav class="pager" aria-label={L('More articles', 'مقالات أخرى')}>
+          {prev ? <a class="prev" href={href(prev.slug)}><small>{L('Previous', 'السابق')}</small><b>{prev.title[lang]}</b></a> : <span />}
+          {next ? <a class="next" href={href(next.slug)}><small>{L('Next', 'التالي')}</small><b>{next.title[lang]}</b></a> : <span />}
+        </nav>
+      </article>
+
+      <aside class="side">
+        <div class="short">
+          <h2>{L('In short', 'باختصار')}</h2>
+          <ul>{a.short.map((t) => <li>{d(t[lang])}</li>)}</ul>
+        </div>
+        <div class="rel">
+          <h2>{L('Read next', 'اقرأ أيضًا')}</h2>
+          <ul>{related.map((r) => <li><a href={href(r.slug)}><b>{r.title[lang]}</b><span>{r.sub[lang]}</span></a></li>)}</ul>
+        </div>
+        <div class="all">
+          <h2>{L('All 10 terms', 'المصطلحات العشرة')}</h2>
+          <ol>{articles.map((r) => <li><a href={href(r.slug)} aria-current={r === a ? 'page' : undefined}>{r.title[lang]}</a></li>)}</ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 28px; font-weight: 700; font-size: .92rem; }
+  .crumbs a { color: var(--aqua); }
+  .pill { background: var(--yellow); color: var(--pop-ink); border: 2px solid var(--pop-ink); border-radius: 99px; padding: 2px 12px; font-weight: 800; }
+  .mins { color: var(--ink-2); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 40px; align-items: start; margin-top: 18px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  h1 { font-size: clamp(2.8rem, 9vw, 6rem); line-height: .95; }
+  :global([dir='rtl']) h1 { font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1.25; }
+  .sub { font-size: 1.3rem; font-weight: 700; color: var(--aqua); margin: 10px 0 0; }
+  .lede { font-size: 1.2rem; line-height: 1.65; margin: 22px 0 0; max-width: 68ch; }
+  article section { margin-top: 34px; max-width: 68ch; }
+  article h2 { font-size: calc(1.9rem * var(--hx)); text-transform: uppercase; color: var(--yellow); }
+  :global([dir='rtl']) article h2 { text-transform: none; }
+  article p { line-height: 1.75; color: var(--ink); margin: 12px 0 0; }
+  .show { margin-top: 36px; max-width: 68ch; background: var(--yellow); color: var(--pop-ink); border: var(--edge); border-radius: 22px; padding: 20px 24px; box-shadow: 7px 7px 0 var(--red); --focus: var(--blue); }
+  .show h2 { color: var(--pop-ink); }
+  .show p { color: var(--pop-ink); font-size: 1.05rem; }
+  .sources ol { margin: 12px 0 0; padding-inline-start: 22px; line-height: 1.9; }
+  .sources a { color: var(--aqua); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 40px; max-width: 68ch; }
+  .pager a { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: #fff; color: var(--pop-ink); border: var(--edge); border-radius: 16px; box-shadow: var(--shadow); text-decoration: none; --focus: var(--yellow); }
+  .pager .next { text-align: end; }
+  .pager small { font-weight: 700; color: #44507a; }
+  .pager b { font-family: var(--display); font-weight: 800; font-size: 1.2rem; }
+  .side { display: grid; gap: 22px; position: sticky; top: 20px; }
+  @media (max-width: 900px) { .side { position: static; } }
+  .side > div { background: #fff; color: var(--pop-ink); border: var(--edge); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); --focus: var(--blue); }
+  .side h2 { font-size: calc(1.3rem * var(--hx)); text-transform: uppercase; }
+  :global([dir='rtl']) .side h2 { text-transform: none; }
+  .side ul, .side ol { margin: 10px 0 0; padding-inline-start: 20px; line-height: 1.6; }
+  .short li + li { margin-top: 8px; }
+  .side a { color: #0050c8; }
+  .rel ul { list-style: none; padding: 0; }
+  .rel li + li { margin-top: 10px; }
+  .rel a { display: flex; flex-direction: column; text-decoration: none; }
+  .rel span { color: #44507a; font-size: .9rem; }
+  .all a[aria-current='page'] { color: var(--pop-ink); font-weight: 800; text-decoration: none; }
+  .short { background: var(--aqua) !important; }
+</style>

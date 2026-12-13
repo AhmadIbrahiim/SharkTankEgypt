@@ -1,0 +1,115 @@
+---
+// Learn hub: ten short articles on the terms the sharks use, every one in the server HTML. The topic chips only hide cards.
+import Base from '../../../layouts/Base.astro';
+import { ROOT, ID } from '../../../schema';
+import { langs, seg, pre, digits, type Lang } from '../../../config';
+import { articles, topics, readMinutes, type Topic } from '../../../learn';
+import { arCount, AR } from '../../../analysis';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (slug: string) => `${base}${pre(lang)}/learn/${slug}/`;
+const title = L('Learn the Shark Tank language', 'تعلّم لغة شارك تانك');
+const description = L(
+  'Ten short articles on the words the sharks use on air, from equity and valuation to royalty deals and due diligence, each explained in plain words with examples from Shark Tank Egypt and linked to its sources.',
+  'عشر مقالات قصيرة عن الكلمات التي يستخدمها المستثمرون على الهواء، من الحصة والتقييم إلى صفقات العائد والعناية الواجبة، يشرح كلٌّ منها المصطلح بأمثلة من شارك تانك مصر ويذكر مصادره.');
+const url = new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}learn/`, ROOT).href;
+const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, inLanguage: lang, isPartOf: { '@id': ID.site },
+  mainEntity: { '@type': 'ItemList', itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${url}${a.slug}/`, name: a.title[lang] })) } };
+const tones: Record<Topic, string> = { ownership: 'yellow', price: 'red', 'deal-types': 'aqua', after: 'blue', numbers: 'green' };
+const starters = ['equity', 'valuation', 'dilution'].map((s) => articles.find((a) => a.slug === s)!);
+---
+<Base lang={lang} title={title} description={description} jsonld={jsonld} altPath={`${pre(ar ? 'en' : 'ar')}/learn/`}>
+  <div class="container">
+    <header class="top">
+      <div>
+        <h1>{title}</h1>
+        <p class="lede">{L('Ten short articles on the words the sharks use on air. Each one explains the term in plain language, applies it to examples from the show and lists its sources.', 'عشر مقالات قصيرة عن الكلمات التي يستخدمها المستثمرون على الهواء. يشرح كلٌّ منها المصطلح بلغة بسيطة، ويطبّقه على أمثلة من البرنامج، ويذكر مصادره.')}</p>
+      </div>
+      <aside class="start">
+        <h2>{L('New here? Start with these three', 'جديد هنا؟ ابدأ بهذه الثلاثة')}</h2>
+        <ol>{starters.map((a) => <li><a href={href(a.slug)}>{a.title[lang]}</a></li>)}</ol>
+      </aside>
+    </header>
+
+    <div class="filter" role="group" aria-label={L('Filter by topic', 'تصفية حسب الموضوع')}>
+      <button type="button" class="chip" data-topic="" aria-pressed="true">{L('All 10 articles', 'كل المقالات العشر')}</button>
+      {(Object.keys(topics) as Topic[]).map((k) => <button type="button" class="chip" data-topic={k} aria-pressed="false">{topics[k][lang]}</button>)}
+    </div>
+
+    <ol class="arts" id="arts">
+      {articles.map((a, i) => (
+        <li data-topic={a.topic}>
+          <a class="art" href={href(a.slug)}>
+            <span class={`band ${tones[a.topic]}`}><b>{a.title[lang]}</b><i aria-hidden="true">{digits(String(i + 1), lang)}</i></span>
+            <span class="in">
+              <strong>{a.sub[lang]}</strong>
+              <span class="d">{digits(a.lede[lang], lang)}</span>
+              <span class="ex"><b>{L('On the show:', 'من البرنامج:')}</b> {digits(a.example[lang], lang)}</span>
+              <small>{topics[a.topic][lang]} · {L(`${readMinutes(a, lang)} min read`, digits(`قراءة في ${arCount(readMinutes(a, lang), AR.minute)}`, lang))}</small>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <section class="cta">
+      <div>
+        <h2>{L('Put the words to work', 'جرّب المصطلحات بالأرقام')}</h2>
+        <p>{L('Try the valuation calculator on the deals page, or read how far the sharks cut founders\' valuations.', 'جرّب حاسبة التقييم في صفحة الصفقات، أو اقرأ كم يخفّض المستثمرون تقييمات المؤسسين.')}</p>
+      </div>
+      <span class="btns">
+        <a class="btn btn-primary" href={`${base}${pre(lang)}/deals/#calc`}>{L('Valuation calculator', 'حاسبة التقييم')}</a>
+        <a class="btn btn-ghost" href={`${base}${pre(lang)}/analysis/`}>{L('Read the analysis', 'اقرأ التحليلات')}</a>
+      </span>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.filter .chip')];
+  const items = [...document.querySelectorAll<HTMLLIElement>('#arts > li')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    items.forEach((li) => { li.hidden = !!c.dataset.topic && li.dataset.topic !== c.dataset.topic; });
+  }));
+</script>
+
+<style>
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 28px 40px; align-items: end; padding-top: 32px; }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } }
+  h1 { font-size: clamp(2.6rem, 8vw, 6.4rem); line-height: .95; }
+  :global([dir='rtl']) h1 { font-size: clamp(2rem, 6vw, 3.6rem); }
+  .lede { max-width: 60ch; font-size: 1.15rem; margin: 16px 0 0; color: var(--ink-2); }
+  .start { background: var(--yellow); color: var(--pop-ink); border: var(--edge); border-radius: 24px; padding: 20px 22px; box-shadow: 8px 8px 0 var(--red); transform: rotate(-1.5deg); --focus: var(--blue); }
+  .start h2 { font-size: calc(1.6rem * var(--hx)); line-height: 1; text-transform: uppercase; }
+  :global([dir='rtl']) .start h2 { text-transform: none; }
+  .start ol { margin: 10px 0 0; padding-inline-start: 22px; font-weight: 800; font-size: 1.05rem; line-height: 1.8; }
+  .start a { color: var(--pop-ink); }
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+  .chip { font: inherit; font-size: .92rem; font-weight: 600; min-height: 40px; padding: 6px 16px; border: 2px solid rgb(255 255 255 / .4); border-radius: 99px; background: transparent; color: #fff; cursor: pointer; }
+  .chip:hover { border-color: var(--yellow); }
+  .chip[aria-pressed='true'] { background: var(--yellow); border-color: var(--pop-ink); color: var(--pop-ink); font-weight: 800; box-shadow: 3px 3px 0 var(--pop-shadow); }
+  .arts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 20px; }
+  .arts li[hidden] { display: none; }
+  .art { display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none; background: #fff; color: var(--pop-ink); border: var(--edge); border-radius: 22px; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; --focus: var(--yellow); }
+  .art:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--pop-shadow); }
+  .band { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: var(--edge); }
+  .band b { font-family: var(--display); font-weight: 900; font-size: calc(1.9rem * var(--hx)); line-height: .95; text-transform: uppercase; }
+  :global([dir='rtl']) .band b { text-transform: none; font-size: 1.5rem; line-height: 1.3; }
+  .band i { flex: none; font-style: normal; font-family: var(--display); font-weight: 900; font-size: 1.6rem; width: 46px; height: 46px; display: grid; place-items: center; border: 3px solid currentColor; border-radius: 50%; }
+  .yellow { background: var(--yellow); } .red { background: var(--red); color: #fff; } .aqua { background: var(--aqua); } .blue { background: var(--blue); color: #fff; } .green { background: #5ee69a; }
+  .in { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; flex: 1; }
+  .in strong { font-size: 1.05rem; }
+  .d { font-size: .95rem; line-height: 1.55; color: #2b3560; }
+  .ex { font-size: .9rem; line-height: 1.5; background: #eaf1ff; border-inline-start: 4px solid var(--red); border-radius: 10px; padding: 8px 10px; }
+  .in small { margin-top: auto; padding-top: 6px; font-weight: 700; color: #44507a; font-size: .82rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; margin-top: var(--gap-sec); padding: 24px 28px; background: var(--stage-2); border: 3px solid var(--aqua); border-radius: 24px; }
+  .cta h2 { font-size: calc(1.8rem * var(--hx)); color: var(--aqua); text-transform: uppercase; }
+  :global([dir='rtl']) .cta h2 { text-transform: none; }
+  .cta p { margin: 6px 0 0; color: var(--ink-2); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>
