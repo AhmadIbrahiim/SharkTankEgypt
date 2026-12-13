@@ -65,7 +65,7 @@ await test('priority pages fit the phone and have current Arabic text-export lin
   for (const prefix of ['en/', '']) {
     const p = await page({ viewport: { width: 375, height: 812 } });
     await p.goto(`${U}/${prefix}`);
-    assert.match(await p.locator('h1').innerText(), prefix ? /Shark Tank Egypt/ : /شارك تانك مصر/);
+    assert.match(await p.locator('h1').textContent(), prefix ? /Shark Tank Egypt/ : /شارك تانك مصر/);
     await p.locator('.method a[href$="/deals/#method"]').click();
     assert.ok(await p.locator('#method').isVisible());
     await p.goto(`${U}/${prefix}sharks/hala-el-kasem/`);
@@ -126,7 +126,7 @@ await test('announced startups have searchable bilingual profiles without unveri
         const photo = exported.find((x) => x.id === startup.id)?.photo;
         assert.equal(await full.locator(`h3 a[href="${href}"]`).count(), 1);
         await p.goto(`${U}${href}`);
-        assert.equal(await p.locator('h1').innerText(), startup.name[prefix ? 'en' : 'ar']);
+        assert.equal(await p.locator('h1').textContent(), startup.name[prefix ? 'en' : 'ar']);
         assert.equal(await p.locator('.scheduled time').getAttribute('datetime'), preview.scheduledAt);
         assert.equal(await p.locator('.score').count(), 0);
         assert.ok(await p.locator('#services li').count() >= 2);

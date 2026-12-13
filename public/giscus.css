@@ -1,52 +1,52 @@
-/* giscus theme in the site's palette: giscus's light theme with our colours, font and corners on top.
+/* giscus theme in the site's palette (white sticker card on the navy stage): giscus's light theme with our colours, font and corners on top.
    Loaded by the comments iframe from data-theme on startup pages. */
 @import url('https://giscus.app/themes/light.css');
 @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..600&display=swap');
 
 main {
-  --color-fg-default: #2a1a14;
-  --color-fg-muted: #6b5b4f;
-  --color-fg-subtle: #6b5b4f;
-  --color-canvas-default: #fbf8f2;
-  --color-canvas-overlay: #fbf8f2;
-  --color-canvas-inset: #f4efe6;
-  --color-canvas-subtle: #f4efe6;
-  --color-border-default: #e3d7c3;
-  --color-border-muted: #ece4d6;
-  --color-neutral-muted: rgb(227 215 195 / 45%);
-  --color-accent-fg: #8e1b1b;
-  --color-accent-emphasis: #8e1b1b;
-  --color-accent-muted: rgb(142 27 27 / 35%);
-  --color-accent-subtle: #f6e7e2;
-  --color-success-fg: #2f6b3a;
-  --color-attention-fg: #6e4f0f;
-  --color-danger-fg: #8e1b1b;
-  --color-btn-text: #2a1a14;
-  --color-btn-bg: #fbf8f2;
-  --color-btn-border: #e3d7c3;
+  --color-fg-default: #0b0a2a;
+  --color-fg-muted: #44507a;
+  --color-fg-subtle: #44507a;
+  --color-canvas-default: #ffffff;
+  --color-canvas-overlay: #ffffff;
+  --color-canvas-inset: #eaf1ff;
+  --color-canvas-subtle: #eaf1ff;
+  --color-border-default: #c6d2f0;
+  --color-border-muted: #eaf1ff;
+  --color-neutral-muted: rgb(198 210 240 / 45%);
+  --color-accent-fg: #0050c8;
+  --color-accent-emphasis: #0050c8;
+  --color-accent-muted: rgb(10 108 255 / 35%);
+  --color-accent-subtle: #eaf1ff;
+  --color-success-fg: #0b7a3e;
+  --color-attention-fg: #7a5a00;
+  --color-danger-fg: #0050c8;
+  --color-btn-text: #0b0a2a;
+  --color-btn-bg: #ffffff;
+  --color-btn-border: #c6d2f0;
   --color-btn-shadow: none;
   --color-btn-inset-shadow: none;
-  --color-btn-hover-bg: #ece4d6;
-  --color-btn-hover-border: #e3d7c3;
-  --color-btn-active-bg: #ece4d6;
-  --color-btn-selected-bg: #ece4d6;
+  --color-btn-hover-bg: #eaf1ff;
+  --color-btn-hover-border: #c6d2f0;
+  --color-btn-active-bg: #eaf1ff;
+  --color-btn-selected-bg: #eaf1ff;
   --color-btn-primary-text: #fff;
-  --color-btn-primary-bg: #8e1b1b;
-  --color-btn-primary-border: #8e1b1b;
+  --color-btn-primary-bg: #0050c8;
+  --color-btn-primary-border: #0050c8;
   --color-btn-primary-shadow: none;
   --color-btn-primary-inset-shadow: none;
-  --color-btn-primary-hover-bg: #741515;
-  --color-btn-primary-hover-border: #741515;
-  --color-btn-primary-selected-bg: #741515;
+  --color-btn-primary-hover-bg: #003a99;
+  --color-btn-primary-hover-border: #003a99;
+  --color-btn-primary-selected-bg: #003a99;
   --color-btn-primary-disabled-text: rgb(255 255 255 / 85%);
-  --color-btn-primary-disabled-bg: #c48a7f;
-  --color-btn-primary-disabled-border: #c48a7f;
-  --color-segmented-control-bg: #ece4d6;
-  --color-segmented-control-button-bg: #fbf8f2;
-  --color-social-reaction-bg-hover: #ece4d6;
-  --color-social-reaction-bg-reacted-hover: #f6e7e2;
-  --color-scale-gray-1: #ece4d6;
-  --color-scale-blue-1: #f6e7e2;
+  --color-btn-primary-disabled-bg: #7aa7ff;
+  --color-btn-primary-disabled-border: #7aa7ff;
+  --color-segmented-control-bg: #eaf1ff;
+  --color-segmented-control-button-bg: #ffffff;
+  --color-social-reaction-bg-hover: #eaf1ff;
+  --color-social-reaction-bg-reacted-hover: #eaf1ff;
+  --color-scale-gray-1: #eaf1ff;
+  --color-scale-blue-1: #eaf1ff;
   font-family: 'Readex Pro', system-ui, sans-serif;
 }
 
@@ -54,4 +54,4 @@ main {
 main .gsc-comment-box, main .gsc-comment, main .gsc-reply-box, main .color-bg-primary,
 main .gsc-comment-box-textarea, main .btn, main .gsc-social-reaction-summary-item { border-radius: 6px; box-shadow: none; }
 main .gsc-reactions-count, main .gsc-comments-count { font-weight: 600; }
-main .gsc-direct-reaction-button-emoji, main .gsc-social-reaction-summary-item.has-reacted { border-color: #8e1b1b; }
+main .gsc-direct-reaction-button-emoji, main .gsc-social-reaction-summary-item.has-reacted { border-color: #0050c8; }
