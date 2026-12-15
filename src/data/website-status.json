@@ -1,1 +1,782 @@
-{}
+{
+ "life-snacks": {
+  "url": "https://lifesnacks.me",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "tern-icecream": {
+  "url": "https://www.ternicecream.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "mothernaked": {
+  "url": "https://www.mother-naked.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "y-studio": {
+  "url": "https://ystudios.net/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "yumby": {
+  "url": "https://yumbyapp.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "stepinside": {
+  "url": "https://stepinside.me",
+  "live": true,
+  "lastLive": null,
+  "checked": "2026-12-15",
+  "fails": 1,
+  "code": 0,
+  "why": "ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR"
+ },
+ "grif": {
+  "url": "https://grifcookware.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "tilestic": {
+  "url": "https://tilestic.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "agrcology": {
+  "url": "https://agrcology.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "scoopy-scooters": {
+  "url": "https://scoobymobility.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "mandoobak-smart": {
+  "url": "https://www.mandobaksmart.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "tutoro": {
+  "url": "https://www.tutoruu.com/",
+  "live": true,
+  "lastLive": null,
+  "checked": "2026-12-15",
+  "fails": 1,
+  "code": 522
+ },
+ "jojos-ranch": {
+  "url": "https://jojosranchbutchery.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "relaxant": {
+  "url": "https://relaxscent.co/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "choroida": {
+  "url": "https://choroida.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "calmy": {
+  "url": "https://calmybaby.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "sporty-pro": {
+  "url": "https://sportypro.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "evica": {
+  "url": "https://efika.company/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "cosmos-bionics": {
+  "url": "https://www.cosmos-bionics.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "career-180": {
+  "url": "https://career-180.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "skoolix": {
+  "url": "https://skoolix.app/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "tomatiki": {
+  "url": "https://tomatiki.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "labtronic": {
+  "url": "https://lab-tronic.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "schoolz": {
+  "url": "https://schoolz.io/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "simple": {
+  "url": "https://sympl.ai/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "shaghalny": {
+  "url": "https://shaghalni.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "supply-list": {
+  "url": "https://thesupplylist.co/",
+  "live": true,
+  "lastLive": null,
+  "checked": "2026-12-15",
+  "fails": 1,
+  "code": 0,
+  "why": "UND_ERR_CONNECT_TIMEOUT"
+ },
+ "simplex": {
+  "url": "https://www.simplexarabia.com/",
+  "live": true,
+  "lastLive": null,
+  "checked": "2026-12-15",
+  "fails": 1,
+  "code": 0,
+  "why": "UND_ERR_CONNECT_TIMEOUT"
+ },
+ "shelter": {
+  "url": "https://sheltereg.com/",
+  "live": true,
+  "lastLive": null,
+  "checked": "2026-12-15",
+  "fails": 1,
+  "code": 0,
+  "why": "ENOTFOUND"
+ },
+ "pov": {
+  "url": "https://pov-worldwide.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "agricash": {
+  "url": "https://agricash.app/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "the-lean-jerky": {
+  "url": "https://theleanjerkycompany.com",
+  "live": true,
+  "lastLive": null,
+  "checked": "2026-12-15",
+  "fails": 1,
+  "code": 0,
+  "why": "UND_ERR_CONNECT_TIMEOUT"
+ },
+ "loriental": {
+  "url": "https://goloriental.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "interact": {
+  "url": "https://interact-labs.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "weddngo": {
+  "url": "https://weddngo.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "salhly": {
+  "url": "https://sal7lyy.net/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "piccup": {
+  "url": "https://piccup.me/",
+  "live": true,
+  "lastLive": null,
+  "checked": "2026-12-15",
+  "fails": 1,
+  "code": 0,
+  "why": "ENOTFOUND"
+ },
+ "abs-shipping": {
+  "url": "https://absegy.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "becom": {
+  "url": "https://www.becomisd.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "horra": {
+  "url": "https://horraofficial.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "al-ahram-cookware": {
+  "url": "https://alahramcookware.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "curlit": {
+  "url": "https://curlit.shop",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "egike": {
+  "url": "https://egike.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "abdelaziz-elmasry": {
+  "url": "https://www.aelmasry.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "tekton": {
+  "url": "https://tekton-house.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "target-egypt": {
+  "url": "https://targetech.org/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "damj": {
+  "url": "https://dameg.net/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "sadu-designs": {
+  "url": "https://sadudesigns.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "zink": {
+  "url": "https://zinkprint.co/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "cippo": {
+  "url": "https://cippo.care/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "dxwand": {
+  "url": "https://dxwand.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "renile": {
+  "url": "https://renile.net/",
+  "live": true,
+  "lastLive": null,
+  "checked": "2026-12-15",
+  "fails": 1,
+  "code": 0,
+  "why": "UND_ERR_CONNECT_TIMEOUT"
+ },
+ "pavo": {
+  "url": "https://bypavo.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "whip-up": {
+  "url": "https://whipup.co/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "tab": {
+  "url": "https://gettap.co/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "the-baby-garage": {
+  "url": "https://thebabygarage.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "irnova": {
+  "url": "https://lrnova.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "ooaps": {
+  "url": "https://ooaaps.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "gabris-wear": {
+  "url": "https://gabriswear.net/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "dentolize": {
+  "url": "https://dentolize.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "hawy": {
+  "url": "https://hawy-eg.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "sparemart": {
+  "url": "https://sparemart.online/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "monsters-table": {
+  "url": "https://themonsterstable.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "srv": {
+  "url": "https://www.srvspaces.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "roufys": {
+  "url": "https://roufys.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "cleo-foods": {
+  "url": "https://cleo-foods.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "health-tag": {
+  "url": "https://healthtag.me/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "cognify": {
+  "url": "https://cognifyedu.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "snugglez": {
+  "url": "https://snugglez.shop",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "amanleek": {
+  "url": "https://amanleek.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "basq": {
+  "url": "https://basqeg.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "waymoure": {
+  "url": "https://waymoure.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "pure-butters": {
+  "url": "https://purebutters-eg.net",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "baby-star": {
+  "url": "https://babystareg.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "haxel": {
+  "url": "https://haxel.me/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "nile-naturals": {
+  "url": "https://nile-naturals.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "the-mat-homes": {
+  "url": "https://themathomes.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "nutrifits": {
+  "url": "https://www.nutrifits.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "pencilight": {
+  "url": "https://pencilight.com",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "plume": {
+  "url": "https://plume-eg.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "gorilla-fits": {
+  "url": "https://gorillaoutfit.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "sphinx-safety": {
+  "url": "https://sphinx-safety.com/",
+  "live": true,
+  "lastLive": null,
+  "checked": "2026-12-15",
+  "fails": 1,
+  "code": 0,
+  "why": "ECONNRESET"
+ },
+ "stunning": {
+  "url": "https://stunning.so/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "havana-socks": {
+  "url": "https://havanasocks.net",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "kak-squad": {
+  "url": "https://kaksquad.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "og-bees": {
+  "url": "https://ogbees.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "connecto": {
+  "url": "https://www.connecto-me.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "aqar-exit": {
+  "url": "https://aqarexit.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "solar-sector": {
+  "url": "https://solarsector.net/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "godly-pride": {
+  "url": "https://godlypride.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "polygon-ev": {
+  "url": "https://www.polygonev.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "sahahly": {
+  "url": "https://sahahly.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "venduo": {
+  "url": "https://venduo.net/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "e-stebdal": {
+  "url": "https://www.e-stebdal.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "welltra": {
+  "url": "https://www.welltra.ai/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "bouga": {
+  "url": "https://www.getbouga.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "wady-le3b": {
+  "url": "https://wadyle3b.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "dtx": {
+  "url": "https://www.dtxprinting.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "go-fresh": {
+  "url": "https://gofresheg.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "makkook-ai": {
+  "url": "https://www.makkook.ai/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "hawk": {
+  "url": "https://hawk-pc.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "pickles": {
+  "url": "https://pickleeg.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "qmc": {
+  "url": "https://www.qmc.group/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "fit-crumble": {
+  "url": "https://fitcrumble-eg.myshopify.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "o2-volta": {
+  "url": "https://o2volta.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "willma": {
+  "url": "https://www.willma.life/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "revio": {
+  "url": "https://reviocard.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "autopulse": {
+  "url": "https://auto-pulse.co/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ },
+ "santi-peccatori": {
+  "url": "https://santi-peccatori.com/",
+  "live": true,
+  "lastLive": "2026-12-15",
+  "checked": "2026-12-15",
+  "fails": 0
+ }
+}
