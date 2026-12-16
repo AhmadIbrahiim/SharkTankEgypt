@@ -45,8 +45,8 @@ const link = (x: Startup) => `${base}${pre(lang)}/${x.id}/`;
 
 const title = L('How much do the sharks cut valuations? Five seasons of Shark Tank Egypt deals', 'كم يخفّض المستثمرون تقييم الشركات؟ صفقات شارك تانك مصر في خمسة مواسم');
 const description = L(
-  `Across ${rows.length} Shark Tank Egypt deals with known terms, the sharks valued the company a median ${r(medCut)}% below what the founders asked. Only ${held.length} kept the founders' valuation.`,
-  `في ${num(rows.length, lang)} صفقة معلنة الشروط من شارك تانك مصر، قيّم المستثمرون الشركة بأقل مما طلبه المؤسسون بنسبة وسيطة ${pct(r(medCut), lang)}، ولم يحافظ على تقييم المؤسسين سوى ${num(held.length, lang)} صفقة.`);
+  `Across ${rows.length} Shark Tank Egypt deals with known terms, the sharks valued the company a median ${r(medCut)}% below what the founders asked. ${held.length} matched or exceeded the founders' valuation.`,
+  `في ${num(rows.length, lang)} صفقة معلنة الشروط من شارك تانك مصر، قيّم المستثمرون الشركة بأقل مما طلبه المؤسسون بنسبة وسيطة ${pct(r(medCut), lang)}، وفي ${num(held.length, lang)} صفقة، ساوى التقييم المتفق عليه تقييم المؤسسين أو تجاوزه.`);
 const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: lang, dateModified: dataModified,
   author: { '@id': ID.org }, publisher: { '@id': ID.org }, about: { '@id': ID.series }, mainEntityOfPage: new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}analysis/valuation-cuts/`, ROOT).href };
 ---
@@ -55,8 +55,8 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline:
     <p class="kicker">{L('Analysis', 'تحليل')}</p>
     <h1>{title}</h1>
     <p class="lede">{L(
-      `A founder on Shark Tank Egypt names a price: an amount for a share of the company, which sets a valuation. The sharks rarely accept it. In the ${rows.length} deals where both the ask and the agreed terms are public, the agreed valuation was a median ${r(medCut)}% lower than the one the founders walked in with. ${held.length} of them kept the founders' valuation or beat it.`,
-      `يدخل المؤسس إلى شارك تانك مصر بسعر محدد: مبلغ مقابل حصة من الشركة، وهو ما يحدد تقييمها. ونادرًا ما يقبل المستثمرون هذا السعر. ففي ${num(rows.length, lang)} صفقة نعرف فيها الطلب والشروط المتفق عليها معًا، جاء التقييم المتفق عليه أقل من تقييم المؤسسين بنسبة وسيطة ${pct(r(medCut), lang)}. وحافظت ${num(held.length, lang)} صفقة فقط على تقييم المؤسسين أو تجاوزته.`)}</p>
+      `On Shark Tank Egypt, the amount a founder asks for and the share they offer together set the company's asking valuation. In the ${rows.length} deals where both the ask and the agreed terms are public, the agreed valuation was a median ${r(medCut)}% lower than the founders’ asking valuation. ${held.length} of them kept the founders' valuation or beat it.`,
+      `في شارك تانك مصر، يحدد المبلغ المطلوب والحصة المعروضة التقييم الذي يبدأ به المؤسسون التفاوض. ففي ${num(rows.length, lang)} صفقة نعرف فيها الطلب والشروط المتفق عليها معًا، جاء التقييم المتفق عليه أقل من تقييم المؤسسين بنسبة وسيطة ${pct(r(medCut), lang)}. وحافظت ${num(held.length, lang)} صفقة فقط على تقييم المؤسسين أو تجاوزته.`)}</p>
 
     <dl class="kpis">
       <div><dt>{L('Median valuation cut', 'وسيط تخفيض التقييم')}</dt><dd>{pct(r(medCut), lang)}</dd><small>{L(`${rows.length} deals`, `${num(rows.length, lang)} صفقة`)}</small></div>
@@ -67,8 +67,8 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline:
 
     <h2>{L('Most of the cut comes through equity', 'التخفيض يأتي غالبًا من الحصة')}</h2>
     <p>{L(
-      `The sharks usually pay roughly what was asked and take a bigger slice for it: in ${nearAsk} of ${rows.length} deals the agreed amount was within 10% of the ask. The median founder offered ${pct(eqAsk, lang)} and gave up ${pct(eqGot, lang)}. In ${doubled} of ${eqRows.length} deals with both figures public, the founders parted with at least double the share they had put on the table.`,
-      `يدفع المستثمرون في الغالب قريبًا من المبلغ المطلوب، لكنهم يأخذون مقابله حصة أكبر، ففي ${num(nearAsk, lang)} من أصل ${num(rows.length, lang)} صفقة جاء المبلغ المتفق عليه في حدود ${pct(10, lang)} من المطلوب. عرض المؤسس الوسيط ${pct(eqAsk, lang)} من شركته وتنازل في النهاية عن ${pct(eqGot, lang)}. وفي ${num(doubled, lang)} من أصل ${num(eqRows.length, lang)} صفقة نعرف فيها الرقمين، خرج المؤسسون بعد التنازل عن ضعف الحصة التي عرضوها على الأقل.`)}</p>
+      `In ${nearAsk} of ${rows.length} deals, the amount agreed on air was within 10% of the ask. The median share founders offered was ${pct(eqAsk, lang)}, and the median share they agreed to was ${pct(eqGot, lang)}. In ${doubled} of ${eqRows.length} deals with both figures public, the agreed share was at least twice the share originally offered.`,
+      `في ${num(nearAsk, lang)} من أصل ${num(rows.length, lang)} صفقة، لم يتجاوز الفرق بين المبلغ المطلوب والمتفق عليه على الهواء ${pct(10, lang)} من المطلوب. وبلغ وسيط الحصة التي عرضها المؤسسون ${pct(eqAsk, lang)}، مقابل ${pct(eqGot, lang)} للحصة المتفق عليها. وفي ${num(doubled, lang)} من أصل ${num(eqRows.length, lang)} صفقة نعرف فيها النسبتين، بلغت الحصة المتفق عليها ضعف الحصة المعروضة على الأقل.`)}</p>
 
     <h2>{L('Shark by shark', 'كل مستثمر على حدة')}</h2>
     {hardest && softest && hardest !== softest && <p>{L(
@@ -89,8 +89,8 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline:
     {solo.length >= MIN && joint.length >= MIN && <>
       <h2>{L('Alone or together', 'منفردين أو معًا')}</h2>
       <p>{L(
-        `When one shark invests alone, the median cut is ${r(median(solo.map((w) => w.cut)))}% (${solo.length} deals). When two or more go in together, it is ${r(median(joint.map((w) => w.cut)))}% (${joint.length} deals).`,
-        `حين يستثمر مستثمر واحد بمفرده يكون وسيط التخفيض ${pct(r(median(solo.map((w) => w.cut))), lang)} (${num(solo.length, lang)} صفقة)، وحين يدخل اثنان أو أكثر معًا يصبح ${pct(r(median(joint.map((w) => w.cut))), lang)} (${num(joint.length, lang)} صفقة).`)}</p>
+        `When the agreement names one shark, the median cut is ${r(median(solo.map((w) => w.cut)))}% (${solo.length} deals). When it names two or more, it is ${r(median(joint.map((w) => w.cut)))}% (${joint.length} deals).`,
+        `حين يضم الاتفاق مستثمرًا واحدًا يكون وسيط التخفيض ${pct(r(median(solo.map((w) => w.cut))), lang)} (${num(solo.length, lang)} صفقة)، وحين يضم مستثمرَين أو أكثر يصبح ${pct(r(median(joint.map((w) => w.cut))), lang)} (${num(joint.length, lang)} صفقة).`)}</p>
     </>}
 
     <h2>{L('The deepest cuts', 'أكبر التخفيضات')}</h2>
@@ -111,7 +111,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline:
       'التخفيض = 1 − (تقييم الصفقة ÷ تقييم الطلب). الرقم السالب يعني أن الصفقة جاءت بتقييم أعلى من الطلب.',
       'تدخل الصفقة في الحساب فقط إذا كان المبلغ والحصة معروفين في الطلب وفي الصفقة معًا، والقيم غير المعروفة لا تُقدَّر.',
       'الصفقة هي اتفاق أُعلن على الهواء، ولا يتتبع الدليل ما إذا اكتمل الاستثمار بعد البرنامج.',
-      'تُعاد الأرقام مع كل تحديث لبيانات الدليل.',
+      'نعيد حساب الأرقام مع كل تحديث لبيانات الدليل.',
     ] : [
       'Valuation = amount ÷ (equity ÷ 100), worked out separately for the ask and for the deal.',
       'Cut = 1 − (deal valuation ÷ asking valuation). A negative cut means the deal valued the company above the ask.',
