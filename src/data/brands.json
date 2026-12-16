@@ -2065,5 +2065,35 @@
   "colors": [],
   "source": "https://santi-peccatori.com/",
   "checked": "2026-12-09"
+ },
+ "plumpy": {
+  "logo": "/logos/plumpy.webp",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#5c4090"
+  ],
+  "source": "https://plumpyshop.com/",
+  "checked": "2026-12-16"
+ },
+ "elixir": {
+  "logo": "/logos/elixir.jpg",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [
+   "#8d7657"
+  ],
+  "source": "https://www.instagram.com/elixireg/",
+  "checked": "2026-12-16"
+ },
+ "vondera": {
+  "logo": "/logos/vondera.svg",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#5900ff"
+  ],
+  "source": "https://www.vondera.app/brand",
+  "checked": "2026-12-16"
  }
 }

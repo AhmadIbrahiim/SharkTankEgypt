@@ -6605,5 +6605,100 @@
     "sources": [
       "https://www.youm7.com/7649718"
     ]
+  },
+  {
+    "id": "ghada-el-hindawy",
+    "kind": "founder",
+    "name": {
+      "en": "Ghada El Hindawy",
+      "ar": "غادة الهنداوي"
+    },
+    "title": {
+      "en": "Founder, Plumpy",
+      "ar": "مؤسسة بلمبي"
+    },
+    "bio": {
+      "en": "Ghada El Hindawy opened G Curls, a salon for curly hair in Sheikh Zayed. She went on to launch Plumpy Curls, which sells shampoos, hair masks and satin accessories.",
+      "ar": "افتتحت غادة الهنداوي صالون G Curls للشعر الكيرلي في الشيخ زايد. ثم أطلقت بلمبي كيرلز، التي تبيع الشامبو وأقنعة الشعر وإكسسوارات الساتان."
+    },
+    "sources": [
+      "https://www.cairo360.com/article/city-life/curly-hair-gems-in-cairo-5-salons-for-beautiful-bouncy-curls/",
+      "https://www.instagram.com/gcurlstudio/"
+    ]
+  },
+  {
+    "id": "mohamed-elshreef",
+    "kind": "founder",
+    "name": {
+      "en": "Mohamed Elshreef",
+      "ar": "محمد الشريف"
+    },
+    "title": {
+      "en": "Co-founder and CEO, Vondera",
+      "ar": "شريك مؤسس والرئيس التنفيذي لفونديرا"
+    },
+    "bio": {
+      "en": "Mohamed Elshreef is Vondera’s co-founder and CEO. Before Vondera, he started Qotoofs, an online fashion brand.",
+      "ar": "محمد الشريف شريك مؤسس لفونديرا ورئيسها التنفيذي. وقبل تأسيسها، أطلق Qotoofs، وهي علامة أزياء تبيع عبر الإنترنت."
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/snowx92/"
+    },
+    "photo": {
+      "url": "/people/mohamed-elshreef.jpg",
+      "credit": "Vondera",
+      "creditUrl": "https://www.vondera.app/en/about"
+    },
+    "sources": [
+      "https://www.vondera.app/en/about",
+      "https://www.linkedin.com/in/snowx92/"
+    ]
+  },
+  {
+    "id": "abdelrahman-elshreef",
+    "kind": "founder",
+    "name": {
+      "en": "Abdelrahman Elshreef",
+      "ar": "عبد الرحمن الشريف"
+    },
+    "title": {
+      "en": "Co-founder and CTO, Vondera",
+      "ar": "شريك مؤسس والرئيس التنفيذي للتكنولوجيا في فونديرا"
+    },
+    "bio": {
+      "en": "Abdelrahman Elshreef co-founded Vondera and serves as its chief technology officer.",
+      "ar": "شارك عبد الرحمن الشريف في تأسيس فونديرا، ويشغل منصب الرئيس التنفيذي للتكنولوجيا فيها."
+    },
+    "sources": [
+      "https://www.vondera.app/en/about"
+    ]
+  },
+  {
+    "id": "khaled-radwan",
+    "kind": "founder",
+    "name": {
+      "en": "Khaled Radwan",
+      "ar": "خالد رضوان"
+    },
+    "title": {
+      "en": "Co-founder and chief growth officer, Vondera",
+      "ar": "شريك مؤسس ومدير النمو في فونديرا"
+    },
+    "bio": {
+      "en": "Khaled Radwan is a co-founder of Vondera and leads its growth team. He also founded Ecomm Arc Academy, which teaches e-commerce.",
+      "ar": "خالد رضوان شريك مؤسس في فونديرا ويتولى إدارة النمو فيها. أسس أيضًا أكاديمية Ecomm Arc لتعليم التجارة الإلكترونية."
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/khaled-radwan-13b6a146/"
+    },
+    "photo": {
+      "url": "/people/khaled-radwan.jpg",
+      "credit": "Vondera",
+      "creditUrl": "https://www.vondera.app/en/about"
+    },
+    "sources": [
+      "https://www.vondera.app/en/about",
+      "https://www.linkedin.com/in/khaled-radwan-13b6a146/"
+    ]
   }
 ]

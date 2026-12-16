@@ -53,9 +53,9 @@ Rules:
 
 ## Writing
 
-All user-facing text should sound natural in English and Arabic. Give every new or edited passage a Humanizer pass before publishing: read it aloud, replace stiff or repetitive phrasing, and check that it says something useful. Write each language naturally instead of translating word for word.
+Use the [project’s `/my-voice` skill](.claude/skills/my-voice/SKILL.md) for every new or edited article, profile and other piece of public copy. Draft each language from the sources in its own words. Before publishing, give both versions a Humanizer pass. Read each version aloud and cut any stiff or repetitive phrasing.
 
-Use plain words and specific details. Cut filler and promotional claims. Preserve facts, financial terms, sources and uncertainty. Do not add invented quotes or personal experience. Use the `humanizer` skill when available, then read the result once more for awkward wording.
+Use plain words and specific details. Cut filler and promotional claims. Preserve facts, financial terms, sources and uncertainty. Do not add invented quotes or personal experience. Use the `humanizer` skill when available. Run `python3 .claude/skills/my-voice/scripts/lint_copy.py <id> [<id> ...]` on edited profiles and review any flags.
 
 Before opening a pull request run:
 

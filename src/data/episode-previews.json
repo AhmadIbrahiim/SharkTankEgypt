@@ -1,1 +1,55 @@
-[]
+[
+  {
+    "season": 5,
+    "episode": 11,
+    "scheduledAt": "2026-12-16T21:00:00+02:00",
+    "checked": "2026-12-16",
+    "announcement": "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
+    "scheduleSource": "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
+    "scheduleNote": {
+      "en": "Shark Tank Egypt announced that Episode 11 would air on CBC Now on Wednesday, 16 December 2026 at 9 p.m. Cairo time and stream exclusively on WATCH IT.",
+      "ar": "أعلن شارك تانك مصر أن الحلقة 11 تُعرض الأربعاء 16 ديسمبر 2026 الساعة 9 مساءً بتوقيت القاهرة على CBC Now، وتُبث عبر الإنترنت حصريًا على WATCH IT."
+    },
+    "startups": [
+      {
+        "id": "plumpy",
+        "name": {
+          "en": "Plumpy",
+          "ar": "بلمبي"
+        },
+        "description": {
+          "en": "Plumpy sells shampoo, conditioner and styling creams for curly hair. Its skincare line is called Plump Me Up.",
+          "ar": "تبيع بلمبي الشامبو والبلسم وكريمات التصفيف للشعر الكيرلي. وتبيع منتجات العناية بالبشرة باسم Plump Me Up."
+        },
+        "url": "https://plumpyshop.com/",
+        "source": "https://www.facebook.com/photo/?fbid=1150889311039512"
+      },
+      {
+        "id": "elixir",
+        "name": {
+          "en": "Elixir",
+          "ar": "إليكسير"
+        },
+        "description": {
+          "en": "Elixir uses carbon dioxide to extract oil from spent Arabica coffee grounds. The company markets the oil to makers of cosmetics and personal care products.",
+          "ar": "تستخلص إليكسير الزيت من تفل قهوة أرابيكا باستخدام ثاني أكسيد الكربون. وتعرضه على مصنّعي مستحضرات التجميل ومنتجات العناية الشخصية لاستخدامه في تركيباتهم."
+        },
+        "url": "https://www.instagram.com/elixireg/",
+        "source": "https://www.facebook.com/photo/?fbid=1150889317706178"
+      },
+      {
+        "id": "vondera",
+        "name": {
+          "en": "Vondera",
+          "ar": "فونديرا"
+        },
+        "description": {
+          "en": "Vondera runs a platform for Egyptian merchants to set up online stores and manage orders. Merchants can also connect the store to local payment providers and couriers.",
+          "ar": "تتيح فونديرا للتجار في مصر إنشاء متاجر إلكترونية وإدارة طلباتها من منصة واحدة. ويمكن للتاجر ربط متجره بمقدّمي خدمات الدفع وشركات الشحن المحلية."
+        },
+        "url": "https://www.vondera.app/",
+        "source": "https://www.facebook.com/photo/?fbid=1150889314372845"
+      }
+    ]
+  }
+]

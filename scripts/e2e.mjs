@@ -100,6 +100,7 @@ await test('announced startups have searchable bilingual profiles without unveri
   const previews = JSON.parse(readFileSync('src/data/episode-previews.json', 'utf8'));
   const aired = JSON.parse(readFileSync('src/data/startups.json', 'utf8'));
   const exported = JSON.parse(readFileSync('dist/data/startups.json', 'utf8')).startups;
+  const brands = JSON.parse(readFileSync('src/data/brands.json', 'utf8'));
   assert.equal(exported.length, aired.length);
   for (const prefix of ['en/', '']) {
     const p = await page({ viewport: { width: 375, height: 812 } });
@@ -123,18 +124,36 @@ await test('announced startups have searchable bilingual profiles without unveri
       assert.equal(await full.locator('a').last().getAttribute('href'), preview.scheduleSource);
       for (const startup of preview.startups) {
         const href = `/${prefix}${startup.id}/`;
-        const photo = exported.find((x) => x.id === startup.id)?.photo;
+        const record = exported.find((x) => x.id === startup.id);
+        const { photo, services } = record;
         assert.equal(await full.locator(`h3 a[href="${href}"]`).count(), 1);
         await p.goto(`${U}${href}`);
         assert.equal(await p.locator('h1').textContent(), startup.name[prefix ? 'en' : 'ar']);
         assert.equal(await p.locator('.scheduled time').getAttribute('datetime'), preview.scheduledAt);
         assert.equal(await p.locator('.score').count(), 0);
-        assert.ok(await p.locator('#services li').count() >= 2);
+        assert.equal(await p.locator('#services li').count(), services?.[prefix ? 'en' : 'ar']?.length ?? 0);
+        const logo = brands[startup.id]?.logo;
+        if (logo) {
+          const image = p.locator('.brandlogo img');
+          assert.equal(await image.getAttribute('src'), logo);
+          assert.ok(await image.evaluate((img) => img.complete && img.naturalWidth > 0), 'official logo loads');
+        }
         if (photo) {
           assert.equal(await p.locator('.stage img.bg').getAttribute('src'), photo.url);
           assert.ok(await p.locator('.stage img.bg').evaluate((img) => img.complete && img.naturalWidth > 0), 'profile photo loads');
         }
         assert.ok(await p.locator('body').evaluate((el) => el.scrollWidth <= innerWidth), 'profile fits a phone');
+        const founderLinks = await p.locator('#team a[href*="/founders/"]').all();
+        assert.equal(founderLinks.length, record.founders.length);
+        const founderPages = await Promise.all(founderLinks.map((link) => link.getAttribute('href')));
+        for (const [index, founderPage] of founderPages.entries()) {
+          assert.ok((await p.goto(`${U}${founderPage}`)).ok());
+          assert.equal(await p.locator(`.grid a[href="${href}"]`).count(), 1, 'founder links back to the startup');
+          const founder = record.founders[index];
+          if (!exported.some((x) => x.appearanceStatus !== 'announced' && x.founders?.includes(founder))) {
+            assert.equal(await p.locator('.score').count(), 0, 'founder page has no unverified pitch result');
+          }
+        }
         await p.goto(`${U}/${prefix}?q=${encodeURIComponent(startup.name.en)}`);
         assert.ok(await p.locator(`#grid a[href="${href}"]`).isVisible(), 'profile is searchable');
         if (photo) assert.equal(await p.locator(`#grid a[href="${href}"] img.shot`).getAttribute('src'), photo.url);

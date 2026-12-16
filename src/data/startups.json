@@ -19123,5 +19123,187 @@
       "credit": "Shark Tank Egypt · CBC",
       "creditUrl": "https://www.facebook.com/photo/?fbid=1143001391828304"
     }
+  },
+  {
+    "id": "plumpy",
+    "season": 5,
+    "episode": 11,
+    "appearanceStatus": "announced",
+    "name": {
+      "en": "Plumpy",
+      "ar": "بلمبي"
+    },
+    "description": {
+      "en": "Plumpy sells shampoo, conditioner and styling creams for curly hair. Its skincare line is called Plump Me Up.",
+      "ar": "تبيع بلمبي الشامبو والبلسم وكريمات التصفيف للشعر الكيرلي. وتبيع منتجات العناية بالبشرة باسم Plump Me Up."
+    },
+    "category": "Beauty",
+    "founders": [
+      "Ghada El Hindawy"
+    ],
+    "website": "https://plumpyshop.com/",
+    "links": {
+      "facebook": "https://www.facebook.com/Plumpy.Curls",
+      "instagram": "https://www.instagram.com/plumpy_co/"
+    },
+    "ask": {
+      "amountEGP": null,
+      "equityPct": null
+    },
+    "deal": null,
+    "checked": "2026-12-16",
+    "photo": {
+      "url": "/startups/plumpy.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.facebook.com/photo/?fbid=1150889311039512"
+    },
+    "sources": [
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
+      "https://www.facebook.com/photo/?fbid=1150889311039512",
+      "https://plumpyshop.com/",
+      "https://plumpyshop.com/pages/about-us",
+      "https://www.facebook.com/Plumpy.Curls",
+      "https://www.cairo360.com/article/city-life/curly-hair-gems-in-cairo-5-salons-for-beautiful-bouncy-curls/"
+    ],
+    "services": {
+      "en": [
+        {
+          "name": "Curly hair care",
+          "desc": "Shampoo, conditioner, masks and styling products for curly hair."
+        },
+        {
+          "name": "Skin care",
+          "desc": "The Plump Me Up range includes facial cleansers and moisturizers."
+        }
+      ],
+      "ar": [
+        {
+          "name": "العناية بالشعر الكيرلي",
+          "desc": "شامبو وبلسم وأقنعة للشعر ومنتجات للتصفيف."
+        },
+        {
+          "name": "العناية بالبشرة",
+          "desc": "تضم مجموعة Plump Me Up غسولًا للوجه ومرطبات للبشرة."
+        }
+      ]
+    }
+  },
+  {
+    "id": "elixir",
+    "season": 5,
+    "episode": 11,
+    "appearanceStatus": "announced",
+    "name": {
+      "en": "Elixir",
+      "ar": "إليكسير"
+    },
+    "description": {
+      "en": "Elixir uses carbon dioxide to extract oil from spent Arabica coffee grounds. The company markets the oil to makers of cosmetics and personal care products.",
+      "ar": "تستخلص إليكسير الزيت من تفل قهوة أرابيكا باستخدام ثاني أكسيد الكربون. وتعرضه على مصنّعي مستحضرات التجميل ومنتجات العناية الشخصية لاستخدامه في تركيباتهم."
+    },
+    "category": "Manufacturing",
+    "founders": [],
+    "website": null,
+    "ask": {
+      "amountEGP": null,
+      "equityPct": null
+    },
+    "deal": null,
+    "checked": "2026-12-16",
+    "photo": {
+      "url": "/startups/elixir.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.facebook.com/photo/?fbid=1150889317706178"
+    },
+    "sources": [
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
+      "https://www.facebook.com/photo/?fbid=1150889317706178",
+      "https://www.facebook.com/reel/1634688011290674/",
+      "https://www.instagram.com/elixireg/",
+      "https://www.instagram.com/elixireg/p/Dg0Vs-7xJ0g/"
+    ],
+    "links": {
+      "instagram": "https://www.instagram.com/elixireg/"
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Arabica coffee oil",
+          "desc": "An ingredient for cosmetics and personal care manufacturers, extracted using supercritical carbon dioxide."
+        }
+      ],
+      "ar": [
+        {
+          "name": "زيت قهوة أرابيكا",
+          "desc": "زيت يُستخلص بثاني أكسيد الكربون في حالته فوق الحرجة، ويُورَّد لمصنّعي مستحضرات التجميل والعناية الشخصية."
+        }
+      ]
+    }
+  },
+  {
+    "id": "vondera",
+    "season": 5,
+    "episode": 11,
+    "appearanceStatus": "announced",
+    "name": {
+      "en": "Vondera",
+      "ar": "فونديرا"
+    },
+    "description": {
+      "en": "Vondera runs a platform for Egyptian merchants to set up online stores and manage orders. Merchants can also connect the store to local payment providers and couriers.",
+      "ar": "تتيح فونديرا للتجار في مصر إنشاء متاجر إلكترونية وإدارة طلباتها من منصة واحدة. ويمكن للتاجر ربط متجره بمقدّمي خدمات الدفع وشركات الشحن المحلية."
+    },
+    "category": "Tech",
+    "founders": [
+      "Mohamed Elshreef",
+      "Abdelrahman Elshreef",
+      "Khaled Radwan"
+    ],
+    "website": "https://www.vondera.app/",
+    "links": {
+      "facebook": "https://www.facebook.com/vondera.eg",
+      "instagram": "https://www.instagram.com/vondera.eg/",
+      "linkedin": "https://www.linkedin.com/company/vondera/"
+    },
+    "ask": {
+      "amountEGP": null,
+      "equityPct": null
+    },
+    "deal": null,
+    "checked": "2026-12-16",
+    "photo": {
+      "url": "/startups/vondera.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.facebook.com/photo/?fbid=1150889314372845"
+    },
+    "sources": [
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
+      "https://www.facebook.com/photo/?fbid=1150889314372845",
+      "https://www.vondera.app/",
+      "https://www.vondera.app/about",
+      "https://www.facebook.com/vondera.eg"
+    ],
+    "services": {
+      "en": [
+        {
+          "name": "Online store builder",
+          "desc": "Merchants can set up a storefront and manage products and orders."
+        },
+        {
+          "name": "Payments and shipping",
+          "desc": "Merchants can connect local payment providers through VPay and couriers through VShip."
+        }
+      ],
+      "ar": [
+        {
+          "name": "إنشاء المتاجر الإلكترونية",
+          "desc": "إنشاء واجهة المتجر وإدارة المنتجات والطلبات."
+        },
+        {
+          "name": "الدفع والشحن",
+          "desc": "يربط التاجر متجره بخدمات الدفع عبر VPay وبشركات الشحن عبر VShip."
+        }
+      ]
+    }
   }
 ]
