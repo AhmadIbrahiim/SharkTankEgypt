@@ -19128,7 +19128,6 @@
     "id": "plumpy",
     "season": 5,
     "episode": 11,
-    "appearanceStatus": "announced",
     "name": {
       "en": "Plumpy",
       "ar": "بلمبي"
@@ -19150,8 +19149,19 @@
       "amountEGP": null,
       "equityPct": null
     },
-    "deal": null,
-    "checked": "2026-12-16",
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Ahmed Tarek Khalil"
+      ],
+      "amountEGP": 4000000,
+      "equityPct": 25
+    },
+    "checked": "2026-12-17",
+    "pitch": {
+      "en": "In Season 5, Episode 11, Plumpy brought its curly-hair and skincare products to the sharks. What the company first asked for is not recorded here. Ahmed Tarek Khalil's final offer was EGP 4 million for 25%, and Plumpy took it. That puts the company's value at EGP 16 million.",
+      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، عرضت بلمبي منتجاتها للعناية بالشعر الكيرلي والبشرة على الشاركس. ولم يُسجَّل هنا المبلغ الذي طلبته الشركة في البداية. وكان العرض النهائي لأحمد طارق خليل 4 ملايين جنيه مقابل 25% من الشركة، فقبلته بلمبي، أي بتقييم 16 مليون جنيه."
+    },
     "photo": {
       "url": "/startups/plumpy.jpg",
       "credit": "Shark Tank Egypt · CBC",
@@ -19192,7 +19202,6 @@
     "id": "elixir",
     "season": 5,
     "episode": 11,
-    "appearanceStatus": "announced",
     "name": {
       "en": "Elixir",
       "ar": "إليكسير"
@@ -19208,8 +19217,19 @@
       "amountEGP": null,
       "equityPct": null
     },
-    "deal": null,
-    "checked": "2026-12-16",
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Abdallah Sallam"
+      ],
+      "amountEGP": 450000,
+      "equityPct": 25
+    },
+    "checked": "2026-12-17",
+    "pitch": {
+      "en": "In Season 5, Episode 11, Elixir pitched its oil extracted from spent Arabica coffee grounds, sold as an ingredient to cosmetics makers. The original ask is not on record here. Abdallah Sallam made a final offer of EGP 450,000 for 25%, which the company accepted, valuing Elixir at EGP 1.8 million.",
+      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، قدّمت إليكسير زيتها المستخلص من تفل قهوة أرابيكا، والذي تبيعه لمصنّعي مستحضرات التجميل. ولا يتضمن هذا السجل المبلغ الذي طلبته الشركة. وقدّم عبد الله سلام عرضًا نهائيًا بـ450 ألف جنيه مقابل 25% من الشركة، وقبلته إليكسير، ليصل تقييمها إلى 1.8 مليون جنيه."
+    },
     "photo": {
       "url": "/startups/elixir.jpg",
       "credit": "Shark Tank Egypt · CBC",
@@ -19244,7 +19264,6 @@
     "id": "vondera",
     "season": 5,
     "episode": 11,
-    "appearanceStatus": "announced",
     "name": {
       "en": "Vondera",
       "ar": "فونديرا"
@@ -19269,8 +19288,20 @@
       "amountEGP": null,
       "equityPct": null
     },
-    "deal": null,
-    "checked": "2026-12-16",
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Abdallah Sallam",
+        "Bishoy Azmy"
+      ],
+      "amountEGP": 4000000,
+      "equityPct": 25
+    },
+    "checked": "2026-12-17",
+    "pitch": {
+      "en": "In Season 5, Episode 11, Vondera pitched its platform for Egyptian merchants to build online stores and handle orders, payments and shipping. Its opening ask is not recorded here. Abdallah Sallam and Bishoy Azmy made a joint final offer of EGP 4 million for 25%, with their stake falling to 20% if the company hits agreed targets, and the founders accepted. At 25%, Vondera is valued at EGP 16 million; at 20%, the same money would value it at EGP 20 million.",
+      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، عرضت فونديرا منصتها التي ينشئ عليها التجار في مصر متاجرهم الإلكترونية ويديرون منها الطلبات والدفع والشحن. ولم يُسجَّل هنا المبلغ الذي طلبه المؤسسون في البداية. وقدّم عبد الله سلام وبيشوي عزمي عرضًا نهائيًا مشتركًا بـ4 ملايين جنيه مقابل 25% من الشركة، تنخفض إلى 20% إذا حققت الشركة الأرقام المتفق عليها، فقبله المؤسسون. وبنسبة 25% تُقيَّم فونديرا بـ16 مليون جنيه، وبنسبة 20% يرتفع التقييم إلى 20 مليون جنيه."
+    },
     "photo": {
       "url": "/startups/vondera.jpg",
       "credit": "Shark Tank Egypt · CBC",
