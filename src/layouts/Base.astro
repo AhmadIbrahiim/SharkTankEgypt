@@ -76,6 +76,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [
   ...(jsonld && !isPage ? [{ '@id': `${url}#main`, ...entity, mainEntityOfPage: { '@id': `${url}#webpage` } }] : []),
 ] };
 const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map|game)\//.exec(Astro.url.pathname)?.[1] ?? 'startups';
+const gamePath = `${base}${pre(lang)}/game/`;
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -134,7 +135,7 @@ const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map|gam
         <nav class="nav" aria-label={s.navMain}>
           <a href={`${base}${pre(lang)}/`} aria-current={section === 'startups' ? 'page' : undefined}>{s.navStartups}</a>
           <a href={`${base}${pre(lang)}/sharks/`} aria-current={section === 'sharks' ? 'page' : undefined}>{s.navSharks}</a>
-          <a href={`${base}${pre(lang)}/game/`} aria-current={section === 'game' ? 'page' : undefined}>{lang === 'ar' ? 'التحدي' : 'Play'}</a>
+          <a href={gamePath} aria-current={section === 'game' ? 'page' : undefined}>{lang === 'ar' ? 'اللعبة' : 'Play'}</a>
           <a href={`${base}${pre(lang)}/founders/`} aria-current={section === 'founders' ? 'page' : undefined}>{s.navFounders}</a>
           <a href={`${base}${pre(lang)}/deals/`} aria-current={section === 'deals' ? 'page' : undefined}>{s.navDeals}</a>
           <a href={`${base}${pre(lang)}/analysis/`} aria-current={section === 'analysis' ? 'page' : undefined}>{s.navAnalysis}</a>
@@ -161,6 +162,13 @@ const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map|gam
       addEventListener('resize', setH); setH();
     </script>
 
+    {section !== 'game' && <a class="btn btn-primary game-launcher" href={gamePath}>
+      <span class="game-launcher-art"><img src={`${base}/game-launcher.webp`} width="44" height="44" alt="" /></span>
+      <span class="game-launcher-label">
+        <strong>{lang === 'ar' ? 'العب التحدي' : 'Play the challenge'}</strong>
+        <small>{lang === 'ar' ? '١٠ أسئلة كل يوم' : '10 questions daily'}</small>
+      </span>
+    </a>}
     <main id="main"><slot /></main>
 
     <footer class="site-footer">
@@ -310,6 +318,32 @@ const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map|gam
   .btn-ghost { background: #fff; color: var(--pop-ink); box-shadow: var(--shadow); }
   .btn-primary:hover, .btn-ghost:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--pop-shadow); }
   .btn-ghost:hover { background: var(--yellow); }
+  .game-launcher {
+    position: fixed;
+    z-index: 15;
+    inset-block-end: max(16px, env(safe-area-inset-bottom));
+    inset-inline-end: max(16px, env(safe-area-inset-right));
+    gap: 8px;
+    padding-block: 5px;
+    padding-inline: 5px 14px;
+    font-size: .9rem;
+    line-height: 1.15;
+    text-align: start;
+    background: linear-gradient(130deg, #ffe670, var(--yellow) 65%);
+    box-shadow: 0 4px 0 var(--pop-ink), 0 7px 20px #0005;
+  }
+  [dir='rtl'] .game-launcher { inset-inline-end: max(16px, env(safe-area-inset-left)); }
+  .game-launcher-art { flex: none; width: 44px; aspect-ratio: 1; border: 1px solid var(--pop-ink); border-radius: 50%; overflow: hidden; background: #061f35; }
+  .game-launcher-art:dir(ltr) { scale: -1 1; }
+  .game-launcher-art img { width: 100%; height: 100%; animation: launcher-dive .7s ease-out .15s both; transition: scale .2s ease; }
+  .game-launcher-label { display: grid; gap: 4px; }
+  .game-launcher-label small { color: #493318; font-size: .72rem; font-weight: 650; }
+  .game-launcher:is(:hover, :focus-visible) img { scale: 1.13; }
+  .game-launcher:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--pop-ink), 0 9px 20px #0005; }
+  @keyframes launcher-dive { from { transform: translate(6px, 4px) scale(1.28); } }
+  @media (max-width: 760px) {
+    .game-launcher ~ .site-footer { padding-block-end: max(80px, calc(env(safe-area-inset-bottom) + 64px)); }
+  }
 
   /* Labels: small stickers. */
   .badge { display: inline-flex; align-items: center; gap: 5px; font-size: .74rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--ink); white-space: nowrap; border: 2px solid var(--pop-ink); }

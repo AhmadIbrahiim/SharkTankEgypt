@@ -38,7 +38,7 @@ await test('episode comparisons separate asks, agreements, missing terms and no-
     await p.goto(`${U}/${prefix}season/5/episode/3/`);
     const row = (id) => p.locator(`.pitch-results tbody tr:has(a[href="${BASE}/${prefix}${id}/"])`);
     assert.equal(await p.locator('.pitch-results tbody tr').count(), 3);
-    assert.equal(await row('gutty').locator('td').nth(1).innerText(), ar ? 'بدون صفقة' : 'No deal');
+    assert.equal(await row('gutty').locator('td').nth(1).innerText(), ar ? 'بلا اتفاق' : 'No deal');
     const digits = (s) => s.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660);
     assert.match(digits(await row('sahahly').locator('td').nth(0).innerText()), /10[%٪]/);
     assert.match(digits(await row('sahahly').locator('td').nth(1).innerText()), /30[%٪]/);
@@ -379,6 +379,46 @@ await test('founder profiles distinguish personal and company links in both lang
     await p.close();
   }
 });
+await test('The floating game link stays in the bottom corner and opens the game in the page language', async () => {
+  const p = await page({viewport:{width:320,height:720},reducedMotion:'reduce'});
+  for (const ar of [true,false]) {
+    const prefix = ar ? '' : 'en/';
+    await p.goto(`${U}/${prefix}sharks/`);
+    const link = p.getByRole('link',{name:ar?'العب التحدي ١٠ أسئلة كل يوم':'Play the challenge 10 questions daily',exact:true});
+    const artwork = link.locator('img');
+    await artwork.evaluate(image => image.decode());
+    assert.equal(await artwork.evaluate(image => getComputedStyle(image).animationName),'none');
+    await p.evaluate(() => window.scrollTo(0,document.body.scrollHeight));
+    assert.ok(await p.evaluate(() => window.scrollY > 0));
+    const box = await link.boundingBox();
+    assert.ok(Math.abs(720 - box.y - box.height - 16) < 1);
+    assert.ok(Math.abs((ar ? box.x : 320 - box.x - box.width) - 16) < 1);
+    await link.click();
+    await p.waitForURL(`${U}/${prefix}game/`);
+    assert.equal(await p.locator('.game-launcher').count(),0);
+    assert.match(await p.locator('#entry h1').textContent(), ar ? /تحدي\s+شارك تانك/ : /Shark\s+Challenge/);
+    assert.ok(await p.locator('#entry h1').evaluate(heading=>{
+      const box = heading.getBoundingClientRect();
+      return box.left >= 0 && box.right <= innerWidth && heading.scrollWidth <= heading.clientWidth;
+    }));
+    if (ar) {
+      for (const width of [320,768,1366]) {
+        await p.setViewportSize({width,height:850});
+        assert.ok(await p.locator('#entry h1 span').evaluate(async title=>{
+          await document.fonts.ready;
+          const range = document.createRange();
+          range.selectNodeContents(title);
+          const text = range.getBoundingClientRect();
+          const form = title.closest('form').getBoundingClientRect();
+          return new Set([...range.getClientRects()].map(rect=>rect.top)).size === 1
+            && text.left >= form.left - 1 && Math.abs(text.right - form.right) <= 1;
+        }), `Arabic wordmark fits on one line at ${width}px`);
+      }
+      await p.setViewportSize({width:320,height:720});
+    }
+  }
+  await p.close();
+});
 await test('200 bilingual questions have distinct prompts, answers, explanations and working sources', async () => {
   const p = await page();
   let keys;
@@ -421,9 +461,37 @@ await test('career shows earned badges, rank thresholds and bilingual progress',
   }
   await p.close();
 });
+await test('Arabic founder titles wrap and ranked scores line up at 320px', async () => {
+  const p = await page({viewport:{width:320,height:720},reducedMotion:'reduce'});
+  await p.goto(`${U}/founders/`);
+  const title = p.locator('#fl small').filter({hasText:'الرئيس التنفيذي للتكنولوجيا في فونديرا'}).first();
+  assert.ok(await title.evaluate(async el=>{
+    await document.fonts.ready;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const lines = [...range.getClientRects()];
+    return lines.length > 1 && lines.every(r=>r.left>=0 && r.right<=innerWidth);
+  }));
+  await p.route('http://127.0.0.1:8787/**', r => r.fulfill({json:{
+    rows:[
+      {place:1,points:3650,total:2,xp:15000,name:'نور Mahmoud 123 عبد الله'},
+      {place:2,points:150,total:2,name:'ليلى علي'},
+    ],
+    resetAt:Date.now()+3600000,
+  }}));
+  await p.goto(`${U}/game/`);
+  await p.click('#openBoard');
+  const scores = p.locator('#rows li > bdi:last-child');
+  await scores.last().waitFor();
+  assert.equal(await scores.count(),2);
+  assert.ok(await p.locator('#board').evaluate(dialog=>dialog.scrollWidth<=dialog.clientWidth));
+  const left = await scores.evaluateAll(items=>items.map(el=>el.getBoundingClientRect().left));
+  assert.ok(Math.abs(left[0]-left[1])<1);
+  await p.close();
+});
 await test('Shark Challenge scores all ten questions and resets on replay in both languages', async () => {
   for (const ar of [false, true]) {
-    const p = await page({ viewport: { width: ar ? 360 : 1280, height: 800 }, reducedMotion: 'reduce' });
+    const p = await page({ viewport: { width: ar ? 320 : 1280, height: 800 }, reducedMotion: 'reduce' });
     await p.clock.install({time: new Date('2026-01-01T00:00:00Z')});
     await p.clock.pauseAt(new Date('2026-01-01T00:00:02Z'));
     await p.goto(`${U}/${ar ? '' : 'en/'}game/`);
@@ -431,13 +499,14 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
     await p.fill('#player', '   ');
     await p.click('#enter');
     assert.ok(await p.isVisible('#entry'));
-    await p.fill('#player', ar ? 'أحمد' : 'Ahmed');
+    await p.fill('#player', ar ? 'أحمد Mahmoud 123' : 'Ahmed');
     await p.click('#enter');
     const prompts = new Set();
     const sources = new Set();
     const card = p.locator('#round article:visible');
     for (let i = 0; i < 10; i++) {
       assert.equal(await card.getAttribute('data-level'), i < 4 ? 'easy' : i < 7 ? 'medium' : 'hard');
+      assert.ok(await p.locator('#round').evaluate(round => round.scrollWidth <= round.clientWidth));
       if (i === 0) {
         await p.click('#half');
         assert.equal(await card.locator('button:enabled').count(), 2);
@@ -462,6 +531,48 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
     assert.equal(sources.size, 10);
     assert.equal(await p.textContent('#total'), ar ? '٣٠٥٠' : '4385');
     assert.equal(await p.textContent('#best'), ar ? '٥' : '10');
+    assert.ok(await p.locator('#result').evaluate(result => result.scrollWidth <= result.clientWidth));
+    await p.click('#shareScore');
+    await p.waitForFunction(() => document.querySelector('#previewCard').naturalHeight === 1350);
+    const link = await p.inputValue('#manualLink');
+    assert.ok(new URL(link).hash.startsWith('#play='));
+    assert.ok(new URL(await p.getAttribute('#whatsapp','href')).searchParams.get('text').includes(link));
+    await p.locator('#formats button').last().click();
+    await p.waitForFunction(() => {
+      const image = document.querySelector('#previewCard');
+      return image.naturalWidth === 1080 && image.naturalHeight === 1920;
+    });
+    assert.equal(await p.getAttribute('#saveCard','download'),'shark-story.png');
+    assert.ok(await p.locator('#shareBox').evaluate(d => d.scrollWidth <= d.clientWidth));
+    assert.equal(await p.inputValue('#manualLink'),link);
+    await p.keyboard.press('Escape');
+
+    const friend = await page({reducedMotion:'reduce'});
+    await friend.clock.install({time:new Date('2026-01-01T00:00:00Z')});
+    await friend.clock.pauseAt(new Date('2026-01-01T00:00:02Z'));
+    await friend.goto(link);
+    const switcher = friend.locator('a.lang');
+    const translated = await switcher.getAttribute('href');
+    assert.equal(new URL(translated,U).hash,new URL(link).hash);
+    await switcher.click();
+    await friend.waitForFunction(() => document.querySelector('#timed').disabled);
+    assert.ok((await friend.textContent('#invite')).includes(ar ? 'أحمد' : 'Ahmed'));
+    await friend.fill('#player','Nour');
+    await friend.click('#enter');
+    const sharedSources = [];
+    for (let i = 0; i < 10; i++) {
+      await friend.locator('.choices [data-answer=yes]').click();
+      sharedSources.push(await friend.getAttribute('#source','href'));
+      await friend.click('#next');
+    }
+    const stripLang = path => path.replace(BASE + '/en/',BASE + '/');
+    assert.deepEqual(sharedSources.map(stripLang), [...sources].map(stripLang));
+    assert.match(await friend.textContent('#comparison'),ar ? /You beat/ : /تعادلت/);
+    await friend.click('#replay');
+    assert.equal(await friend.getAttribute('#source','href'),sharedSources[0]);
+    assert.ok(await friend.isDisabled('#skip'));
+    await friend.close();
+
     await p.click('#replay');
     assert.ok(!prompts.has(await card.locator('h2').textContent()));
     assert.equal(await p.textContent('#score'), ar ? '٠' : '0');
@@ -477,6 +588,72 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
     assert.equal(await p.textContent('#score'), ar ? '١٢٥' : '125');
     await p.close();
   }
+});
+await test('The mobile game defers larger assets and plays audio only after opt-in', async () => {
+  const p = await page({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  await p.addInitScript(() => {
+    window.noteCount = 0;
+    const createOscillator = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      window.noteCount++;
+      return createOscillator.call(this);
+    };
+  });
+  await p.goto(`${U}/game/`);
+  const initial = await p.evaluate(() => performance.getEntriesByType('resource').map(entry => new URL(entry.name).pathname));
+  assert.ok(initial.includes('/tank-mobile.webp') && initial.includes('/career-entry.webp'));
+  assert.ok(!initial.includes('/medals.webp') && !initial.includes('/tank.webp'));
+  assert.ok(!initial.some(path => path.includes('/quiz.')));
+  const toggle = p.getByRole('button',{name:'الصوت',exact:true});
+  assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+  await p.click('#practice');
+  await p.uncheck('#timed');
+  await p.fill('#player','نور');
+  await p.click('#enter');
+  await p.click('.choices [data-answer=yes]');
+  assert.equal(await p.evaluate(() => window.noteCount),0);
+  await toggle.click();
+  await p.waitForFunction(() => window.noteCount === 2);
+  assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+  await p.click('#next');
+  await p.locator('.choices [data-answer=no]').first().click();
+  await p.waitForFunction(() => window.noteCount === 4);
+  await p.reload();
+  assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+  assert.equal(await p.evaluate(() => window.noteCount),0);
+  await toggle.click();
+  await p.reload();
+  assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+  await p.close();
+});
+await test('Ranked friend links open verified results and recover after expiry', async () => {
+  const p = await page({reducedMotion:'reduce'});
+  const day = '2026-12-18';
+  const invite = 'dceb184b-0f69-4a66-8650-cedc392d34de';
+  await p.route('http://127.0.0.1:8787/**', route => {
+    const data = route.request().postDataJSON();
+    if (data.action === 'invite') {
+      if (data.day !== day) return route.fulfill({status:409,json:{error:'reset'}});
+      assert.equal(data.id,invite);
+      return route.fulfill({json:{name:'نور',score:3210}});
+    }
+    if (data.action === 'start') return route.fulfill({json:{
+      day,invite,name:'منى',index:9,best:9,streak:9,score:3500,total:3500,hits:Array(9).fill(true),
+    }});
+    return route.fulfill({json:{day,rows:[]}});
+  });
+  await p.goto(`${U}/game/#daily=${day}.${invite}`);
+  await p.getByText(/تتخطى نتيجة .*نور.* في تحدي اليوم/).waitFor();
+  await p.fill('#player','منى');
+  await p.click('#enter');
+  await p.locator('#comparison').waitFor();
+  assert.match(await p.textContent('#comparison'),/تخطّيت نتيجة .*نور/);
+  await p.click('#shareScore');
+  assert.equal(new URL(await p.inputValue('#manualLink')).hash,`#daily=${day}.${invite}`);
+  await p.goto(`${U}/en/game/#daily=2000-01-01.${invite}`);
+  await p.getByText('This challenge has ended. You can play today’s round.').waitFor();
+  assert.ok(await p.isEnabled('#enter'));
+  await p.close();
 });
 await browser.close(); server.close();
 console.log(`e2e: ${passed} passed${process.exitCode ? ', some FAILED' : ''}`);

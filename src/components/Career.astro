@@ -22,7 +22,7 @@ const number = (n:number) => n.toLocaleString(ar?'ar-EG':'en');
         <small id="remainingXP"></small>
       </div>
     </div>
-    <p class="note">{ar ? 'تكسب ١٠٠ نقطة خبرة عند إكمال تحدي اليوم، ونقطة خبرة عن كل نقطة تسجّلها فيه. تحتفظ بتقدّمك على هذا المتصفح.' : 'Each daily finish earns 100 XP plus one XP per point scored. Your progress is tied to this browser.'}</p>
+    <p class="note">{ar ? 'عند إكمال تحدي اليوم، تُضاف نتيجتك إلى رصيد الخبرة ومعها ١٠٠ نقطة إضافية. تقدّمك مرتبط بهذا المتصفح.' : 'Each daily finish earns 100 XP plus one XP per point scored. Your progress is tied to this browser.'}</p>
     <div class="tabs">
       <button aria-controls="trophies" aria-pressed="true">{ar ? 'الإنجازات' : 'Badges'} <bdi id="badgeCount" dir="ltr"></bdi></button>
       <button aria-controls="ladder" aria-pressed="false">{ar ? 'الرتب' : 'Ranks'}</button>
@@ -45,7 +45,7 @@ const number = (n:number) => n.toLocaleString(ar?'ar-EG':'en');
         <li>
           <i class="insignia" aria-hidden="true" data-index={i}></i>
           <b>{ar ? arabic : en}</b>
-          <small>{number(xp)} {ar ? 'خبرة' : 'XP'}</small>
+          <small>{number(xp)} {ar ? 'نقطة خبرة' : 'XP'}</small>
         </li>
       ))}
     </ol>
@@ -98,5 +98,8 @@ const number = (n:number) => n.toLocaleString(ar?'ar-EG':'en');
     section,li { padding:10px }
     .tabs button { font-size:.85rem }
     h3 { font-size:1.45rem }
+  }
+  @media(max-width:400px) {
+    li i { --badge-size:44px }
   }
 </style>

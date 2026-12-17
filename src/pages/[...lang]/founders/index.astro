@@ -63,14 +63,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   input { width: min(100%, 520px); margin-top: 20px; font: inherit; padding: 11px 14px; border: var(--edge); background: #fff; color: var(--pop-ink); border-radius: 14px; color-scheme: light; }
   input:focus { border-color: var(--sun); }
   .count { font-size: .9rem; }
-  .filters { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-  select { font: inherit; font-size: .9rem; padding: 8px 14px; border: var(--edge); border-radius: 14px; background: #fff; color: var(--pop-ink); color-scheme: light; }
+  .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+  select { max-width: 100%; font: inherit; font-size: .9rem; padding: 8px 14px; border: var(--edge); border-radius: 14px; background: #fff; color: var(--pop-ink); color-scheme: light; }
   #fl li[hidden] { display: none; }
   .people { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 26px; }
   .people a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 10px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
   .people a:hover strong, .people a:hover b { color: var(--sun-ink); text-decoration: underline; }
   .people span { display: flex; flex-direction: column; min-width: 0; }
-  strong { font-weight: 600; }
-  small { color: var(--ink-2); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  strong { font-weight: 600; overflow-wrap: anywhere; }
+  small { color: var(--ink-2); font-size: .82rem; overflow-wrap: anywhere; }
   i { margin-inline-start: auto; color: var(--sun); font-style: normal; }
 </style>

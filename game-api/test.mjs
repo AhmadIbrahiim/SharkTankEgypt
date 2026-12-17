@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { setTimeout as wait } from 'node:timers/promises';
+import worker from './worker.js';
 
 const token = randomBytes(32).toString('hex');
 const peer = randomBytes(32).toString('hex');
@@ -71,3 +72,29 @@ assert.deepEqual(await call('career',{lang:'ar'}),profile);
 assert.equal((await call('board')).rows.find(r=>r.mine).xp,profile.xp);
 assert.equal((await call('career',{token:peer})).xp,0);
 console.log('Career totals, replay and incomplete round checks passed');
+const link = {token:peer,day:state.day,id:state.invite,lang:'ar'};
+assert.deepEqual(await call('invite',{...link,score:999999}),{name,score:state.total});
+assert.equal((await call('start',{lang:'ar'})).invite,link.id);
+await call('invite',{...link,day:'2000-01-01'},409);
+await call('invite',{...link,id:'invalid'},404);
+console.log('Daily invites resolve the saved score and expire when the day changes');
+
+const origin = 'http://localhost:4337';
+const url = 'http://127.0.0.1:8787/';
+const denied = await worker.fetch(new Request(url,{headers:{Origin:'https://example.invalid'}}),{});
+assert.equal(denied.status,403);
+assert.equal(denied.headers.get('Access-Control-Allow-Origin'),null);
+const limited = await worker.fetch(new Request(url,{headers:{Origin:origin},method:'POST'}),{
+  REQUESTS:{limit:async () => ({success:false})},
+});
+assert.equal(limited.status,429);
+assert.deepEqual(await limited.json(),{error:'limit'});
+assert.equal(limited.headers.get('Cache-Control'),'no-store');
+
+const unanswered = await call('start',{token:peer});
+await wait(unanswered.remaining + 50);
+const expired = await call('answer',{token:peer,revision:unanswered.revision,day:unanswered.day,choice:0});
+assert.equal(expired.feedback.choice,null);
+assert.equal(expired.score,0);
+assert.deepEqual(expired.hits,[false]);
+console.log('Unapproved origins, rate-limit decisions and answers past the server deadline are handled as expected');

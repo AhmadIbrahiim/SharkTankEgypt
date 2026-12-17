@@ -33,7 +33,7 @@ export const questions: Question[] = [
       detail: 'Mohamed Mahmoud pitched a robot that cleans solar panels in Season 1.',
     },
     ar: {
-      prompt: 'ما الذي ينظفه روبوت إفيكا؟',
+      prompt: 'ما الذي كان روبوت إفيكا مصمّمًا لتنظيفه؟',
       options: ['حمامات السباحة', 'أرضيات المصانع', 'الألواح الشمسية', 'نوافذ المباني الشاهقة'],
       detail: 'عرض محمد محمود روبوتًا لتنظيف الألواح الشمسية في الموسم الأول.',
     },
@@ -48,7 +48,7 @@ export const questions: Question[] = [
     ar: {
       prompt: 'إلى ماذا يحوّل جهاز إنتراكت شاشة العرض العادية؟',
       options: ['شاشة تفاعلية', 'كاميرا فيديو', 'جهاز عرض ثلاثي الأبعاد', 'موجّه واي فاي'],
-      detail: 'قدّم مؤسسو إنتراكت الجهاز كبديل لشراء سبورة ذكية.',
+      detail: 'قدّم مؤسسو إنتراكت الجهاز بديلًا عن شراء سبورة ذكية.',
     },
   },
   {
@@ -59,7 +59,7 @@ export const questions: Question[] = [
       detail: 'Mohamed and Mostafa El-Ashmawy asked for EGP 80 million for 30% of Al Ahram Cookware.',
     },
     ar: {
-      prompt: 'كم طلب صاحبا طقم «كوكيتو» من المستثمرين؟',
+      prompt: 'كم طلب مؤسسا «كوكيتو» من المستثمرين؟',
       options: ['20 مليون جنيه', '40 مليون جنيه', '60 مليون جنيه', '80 مليون جنيه'],
       detail: 'طلب محمد ومصطفى العشماوي 80 مليون جنيه مقابل 30% من شركة الأهرام لأواني الطهي.',
     },
@@ -72,9 +72,9 @@ export const questions: Question[] = [
       detail: 'Robert Herjavec joined the Egyptian panel for the July 2025 specials. Tern pitched in the second episode.',
     },
     ar: {
-      prompt: 'من كان ضيف لجنة المستثمرين أثناء عرض تيرن آيس كريم؟',
+      prompt: 'من كان ضيف لجنة المستثمرين في حلقة تيرن آيس كريم؟',
       options: ['مارك كوبان', 'روبرت هيرجافيك', 'كيفن أوليري', 'دايموند جون'],
-      detail: 'انضم روبرت هيرجافيك إلى اللجنة في الحلقات الخاصة في يوليو 2025. وظهرت تيرن في الحلقة الثانية.',
+      detail: 'انضم روبرت هيرجافيك إلى اللجنة في حلقات يوليو 2025 الخاصة. قدّمت تيرن عرضها في ثاني تلك الحلقات.',
     },
   },
   {
@@ -98,7 +98,7 @@ export const questions: Question[] = [
       detail: 'Haxel reached an on-air agreement with Aya and Mounaz Abdel Raouf, the co-founders of OKHTEIN.',
     },
     ar: {
-      prompt: 'من اتفق مع مؤسسي هاكسل لأحذية الجري على الاستثمار في البرنامج؟',
+      prompt: 'أيّ مستثمرين اتفقا مع مؤسسي هاكسل لأحذية الجري في البرنامج؟',
       options: ['دينا غبور وهيلدا لوقا', 'أيمن عباس وعبد الله سلام', 'آية وموناز عبد الرؤوف', 'محمد فاروق وأحمد طارق خليل'],
       detail: 'اتفق مؤسسا هاكسل على الهواء مع آية وموناز عبد الرؤوف، مؤسستَي أختين.',
     },
@@ -124,7 +124,7 @@ export const questions: Question[] = [
       detail: 'Three sharks made offers. Sahahly accepted Ayman Abbas’s offer, which included cash and services.',
     },
     ar: {
-      prompt: 'عرض أي مستثمر قبله مؤسسا صححلي؟',
+      prompt: 'مَن صاحب العرض الذي قبله مؤسسا صححلي؟',
       options: ['دينا غبور', 'أيمن عباس', 'أحمد طارق خليل', 'عبد الله سلام'],
       detail: 'تلقى المؤسسان ثلاثة عروض، وقبلا عرض أيمن عباس الذي جمع بين مبلغ نقدي وخدمات.',
     },
@@ -137,7 +137,7 @@ export const questions: Question[] = [
       detail: 'Farouk offered EGP 1 million for 30%. The founders had asked for EGP 500,000 for 10%.',
     },
     ar: {
-      prompt: 'ما الحصة التي طلبها محمد فاروق مقابل مليون جنيه في عرضه لأو تو فولتا؟',
+      prompt: 'عرض محمد فاروق مليون جنيه على أو تو فولتا. كم طلب من الشركة؟',
       options: ['10%', '20%', '30%', '40%'],
       detail: 'عرض محمد فاروق مليون جنيه مقابل 30%، وكان المؤسسون قد طلبوا 500,000 جنيه مقابل 10%.',
     },
@@ -151,9 +151,9 @@ export const questions: Question[] = [
       detail: 'Yumby users save their favourite restaurants and share recommendations with friends.',
     },
     ar: {
-      prompt: 'ما الذي يساعدك تطبيق يامبي على اكتشافه؟',
+      prompt: 'عمّ يبحث مستخدمو تطبيق يامبي؟',
       options: ['الفنادق', 'الصالات الرياضية', 'المطاعم', 'المكتبات'],
-      detail: 'يتيح يامبي للمستخدمين حفظ مطاعمهم المفضلة وتبادل الترشيحات مع الأصدقاء.',
+      detail: 'يحفظ المستخدمون على يامبي مطاعمهم المفضلة ويتبادلون الترشيحات مع الأصدقاء.',
     },
   },
   {
@@ -179,7 +179,7 @@ export const questions: Question[] = [
     ar: {
       prompt: 'ما الحصة التي عرضتها لايف سناكس مقابل 30 مليون جنيه؟',
       options: ['10%', '15%', '20%', '25%'],
-      detail: 'طلبت لايف سناكس 30 مليون جنيه مقابل 15% في الحلقة المميزة الأولى.',
+      detail: 'طلبت لايف سناكس 30 مليون جنيه مقابل 15% في أولى الحلقات الخاصة.',
     },
   },
   {
@@ -190,7 +190,7 @@ export const questions: Question[] = [
       detail: "Children use the card and a companion app to learn how to manage their allowance.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع مصروفي؟",
+      prompt: "ماذا يقدّم مصروفي؟",
       options: ["ممارسة اللغات", "سكوترات كهربائية", "قهوة مختصة", "بطاقات مدفوعة مسبقًا"],
       detail: "يتعلم الأطفال إدارة مصروفهم ببطاقة وتطبيق على الهاتف.",
     },
@@ -203,7 +203,7 @@ export const questions: Question[] = [
       detail: "Tutoruu matches university students with tutors who know the course from experience.",
     },
     ar: {
-      prompt: "يشرح المقرر الجامعي طلاب سبق لهم اجتيازه. ما اسم المشروع؟",
+      prompt: "أي منصة تربط الطالب بزملاء سبق لهم اجتياز المقرر نفسه؟",
       options: ["أمانليك", "تشاج أب", "توتورو", "بوليجون إي في"],
       detail: "تربط توتورو الطالب الجامعي بزميل درس المقرر نفسه ونجح فيه.",
     },
@@ -216,7 +216,7 @@ export const questions: Question[] = [
       detail: "The app gives children a chance to use the language they’re learning in practical exercises.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع بيكادو؟",
+      prompt: "ما الخدمة التي قدّمها فريق بيكادو؟",
       options: ["إنشاء مواقع بالذكاء الاصطناعي", "ميلك شيك", "ممارسة اللغات", "طلب الأدوية"],
       detail: "يتدرب الأطفال على استخدام اللغة التي يتعلمونها في تمارين عملية.",
     },
@@ -229,7 +229,7 @@ export const questions: Question[] = [
       detail: "Career 180 combines job listings with career coaching for young people.",
     },
     ar: {
-      prompt: "تجمع المنصة بين الاستشارات المهنية والبحث عن عمل للشباب. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "أي منصة تجمع بين الإرشاد المهني والبحث عن عمل للشباب؟",
       options: ["نوي فراجرانسز", "جولدابيكيا", "فارمابيل", "كارير 180"],
       detail: "تجمع كارير 180 بين فرص العمل وجلسات التوجيه المهني للشباب.",
     },
@@ -242,7 +242,7 @@ export const questions: Question[] = [
       detail: "Teachers record attendance, set homework and share grades with families in one app.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع سكوليكس؟",
+      prompt: "ما نوع البرنامج الذي قدّمه فريق سكوليكس؟",
       options: ["بطاقات أعمال رقمية", "تيل فرامل الدراجات النارية", "برنامج لإدارة المدارس", "عطور"],
       detail: "يسجّل المعلمون الحضور والواجبات والدرجات ويتابعها أولياء الأمور في تطبيق واحد.",
     },
@@ -255,7 +255,7 @@ export const questions: Question[] = [
       detail: "Schoolz organises the school run. Drivers take pupils to school through the platform.",
     },
     ar: {
-      prompt: "تنظّم المنصة رحلات لنقل التلاميذ إلى مدارسهم من مقرها في القاهرة. ما اسم المشروع؟",
+      prompt: "ما اسم المنصة التي تنظّم رحلات التلاميذ إلى المدارس من مقرها في القاهرة؟",
       options: ["نايدين", "سكولز", "المتحدة", "نوي فراجرانسز"],
       detail: "تتولى سكولز تنظيم رحلات التلاميذ بين البيت والمدرسة.",
     },
@@ -268,7 +268,7 @@ export const questions: Question[] = [
       detail: "Shoppers can split a purchase into smaller payments at participating stores.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع سيمبل؟",
+      prompt: "ما الخدمة التي يقدّمها سيمبل للمتسوقين؟",
       options: ["ميلك شيك", "الدفع على أقساط", "دروس جامعية", "محادثات بالذكاء الاصطناعي"],
       detail: "يستطيع المشتري سداد قيمة مشترياته على دفعات في المتاجر المشاركة.",
     },
@@ -281,7 +281,7 @@ export const questions: Question[] = [
       detail: "Engine analyses DNA to read genetic information.",
     },
     ar: {
-      prompt: "يحلل الفريق عينات الحمض النووي لقراءة البيانات الوراثية. ما اسم المشروع؟",
+      prompt: "أي فريق يحلّل عينات الحمض النووي لقراءة البيانات الوراثية؟",
       options: ["بي أو في", "حرة", "إنجين", "سبير مارت"],
       detail: "تقرأ إنجين البيانات الوراثية من خلال تحليل الحمض النووي.",
     },
@@ -296,7 +296,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "ماذا قدّم فريق دارك سليوشن في البرنامج؟",
       options: ["عطور", "قهوة مختصة", "إنشاء مواقع بالذكاء الاصطناعي", "نباتات منزلية"],
-      detail: "للعلامة محمصة خاصة لتحميص حبوب البن.",
+      detail: "تحمّص دارك سليوشن حبوب البن في محمصتها.",
     },
   },
   {
@@ -307,7 +307,7 @@ export const questions: Question[] = [
       detail: "Zero Sugar makes sugar-free versions of familiar treats, including ice cream.",
     },
     ar: {
-      prompt: "تشمل المنتجات الآيس كريم وحلويات تقليدية تُصنع دون سكر. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "أي علامة تبيع آيس كريم وحلويات تقليدية من دون سكر؟",
       options: ["دي إكس واند", "زيرو شوجر", "كارير 180", "سكوبي"],
       detail: "تصنع زيرو شوجر آيس كريم وحلويات تقليدية خالية من السكر.",
     },
@@ -320,7 +320,7 @@ export const questions: Question[] = [
       detail: "Pharmacies use the platform to reach medicine warehouses.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع فارمابيل؟",
+      prompt: "ما الخدمة التي يقدّمها فارمابيل؟",
       options: ["الإرشاد المهني", "طلب الأدوية", "مزالق القمامة", "إنشاء مواقع بالذكاء الاصطناعي"],
       detail: "تربط المنصة الصيدليات بمخازن الأدوية.",
     },
@@ -333,7 +333,7 @@ export const questions: Question[] = [
       detail: "El Motaheda manufactures the pads that press against a motorcycle’s brake disc.",
     },
     ar: {
-      prompt: "ينتج المصنع تيل فرامل الدراجات النارية محليًا في مصر. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "أي مصنع يُنتج تيل فرامل الدراجات النارية في مصر؟",
       options: ["سكوبي", "ميستري باج", "المتحدة", "أمانليك"],
       detail: "تنتج المتحدة في مصر تيل الفرامل المستخدم في الدراجات النارية.",
     },
@@ -346,7 +346,7 @@ export const questions: Question[] = [
       detail: "Patients can speak to a doctor through a primary care app.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع ميتادوك؟",
+      prompt: "ماذا يقدّم تطبيق ميتادوك؟",
       options: ["لحوم من مزرعة ماشية", "دجاج مقلي", "زيت القهوة", "استشارات طبية عن بُعد"],
       detail: "يتيح تطبيق الرعاية الأولية للمريض استشارة طبيب عبر الهاتف.",
     },
@@ -359,7 +359,7 @@ export const questions: Question[] = [
       detail: "Halite Egypt takes its name from halite, the mineral form of rock salt found in Siwa.",
     },
     ar: {
-      prompt: "يعمل الفريق في إنتاج الملح الصخري بواحة سيوة. ما اسم المشروع؟",
+      prompt: "أي مشروع يعمل في إنتاج الملح الصخري في واحة سيوة؟",
       options: ["تاب", "هاليت إيجيبت", "بروتايل", "أمانليك"],
       detail: "يرجع اسم هاليت إيجيبت إلى الهاليت، وهو الملح الصخري الموجود في سيوة.",
     },
@@ -372,7 +372,7 @@ export const questions: Question[] = [
       detail: "People can share contact details using a card, sticker or key ring.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع تاب؟",
+      prompt: "ماذا قدّم فريق تاب في البرنامج؟",
       options: ["بطاقات أعمال رقمية", "بطاقات مدفوعة مسبقًا", "ميلك شيك", "دروس البرمجة والروبوتات"],
       detail: "يمكن تبادل بيانات الاتصال ببطاقة أو ملصق أو ميدالية مفاتيح.",
     },
@@ -385,7 +385,7 @@ export const questions: Question[] = [
       detail: "The Baby Garage gives families a place to trade new and used baby supplies.",
     },
     ar: {
-      prompt: "يبيع الآباء والأمهات مستلزمات أطفالهم المستعملة أو يتبرعون بها عبر المنصة. ما اسم المشروع؟",
+      prompt: "على أي منصة يمكن للأهل بيع مستلزمات أطفالهم المستعملة أو التبرع بها؟",
       options: ["ذا بيبي جراچ", "المتحدة", "بروتايل", "أمانليك"],
       detail: "يعرض الآباء والأمهات على ذا بيبي جراچ مستلزمات الأطفال الجديدة والمستعملة.",
     },
@@ -398,7 +398,7 @@ export const questions: Question[] = [
       detail: "Dentists manage their practices through the app and patients can book appointments.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع دنتولايز؟",
+      prompt: "ماذا يقدّم دنتولايز؟",
       options: ["عطور", "منحل ذكي", "الطباعة الرقمية على الأقمشة", "برنامج لعيادات الأسنان"],
       detail: "يدير أطباء الأسنان عياداتهم عبر التطبيق ويحجز المرضى مواعيد الكشف.",
     },
@@ -411,7 +411,7 @@ export const questions: Question[] = [
       detail: "Sparemart is an online parts market for motorists in Egypt.",
     },
     ar: {
-      prompt: "توصّل المنصة قطع الغيار إلى أصحاب السيارات من مقرها في القاهرة. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "أي سوق إلكترونية في القاهرة توصل قطع الغيار إلى أصحاب السيارات؟",
       options: ["سبير مارت", "كينونة", "لاماركي", "ميتادوك"],
       detail: "سبير مارت سوق إلكترونية لقطع غيار السيارات توصل الطلبات إلى العميل.",
     },
@@ -437,7 +437,7 @@ export const questions: Question[] = [
       detail: "Cleo Foods sells rice cakes in several flavours as a substitute for bread.",
     },
     ar: {
-      prompt: "تبيع الشركة كعك الأرز بنكهات مختلفة بديلًا للخبز. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "أي علامة تبيع كعك الأرز بنكهات مختلفة ليؤكل بدلًا من الخبز؟",
       options: ["كليو فودز", "تاب", "لاماركي", "سبير مارت"],
       detail: "تقدّم كليو فودز كعك الأرز بنكهات مختلفة لمن يبحث عن بديل للخبز.",
     },
@@ -451,8 +451,8 @@ export const questions: Question[] = [
     },
     ar: {
       prompt: "ماذا قدّم فريق سناجلز في البرنامج؟",
-      options: ["بطاقات أعمال رقمية", "الدفع على أقساط", "أكياس نوم يرتديها الطفل", "مشغولات من مخلفات النخيل"],
-      detail: "صُممت أكياس النوم بحيث يرتديها الرضع والأطفال الصغار.",
+      options: ["بطاقات أعمال رقمية", "الدفع على أقساط", "أكياس نوم قابلة للارتداء", "مشغولات من مخلفات النخيل"],
+      detail: "صمّم الفريق أكياس نوم يرتديها الرضّع والأطفال الصغار.",
     },
   },
   {
@@ -463,7 +463,7 @@ export const questions: Question[] = [
       detail: "Amanleek is an online insurance broker for individuals and businesses.",
     },
     ar: {
-      prompt: "يقارن العملاء عروض التأمين الطبي وتأمين السيارات من عدة شركات. ما اسم المشروع؟",
+      prompt: "أين يمكن للعملاء مقارنة عروض التأمين الطبي وتأمين السيارات من عدة شركات؟",
       options: ["جامباز", "وادي لعب", "ميتادوك", "أمانليك"],
       detail: "أمانليك وسيط تأمين إلكتروني يخدم الأفراد والشركات.",
     },
@@ -476,7 +476,7 @@ export const questions: Question[] = [
       detail: "The brand designs luggage to resist breakage during travel.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع وايمور؟",
+      prompt: "ما المنتج الذي تصمّمه وايمور؟",
       options: ["حقائب سفر", "وجبات من اللحم المجفف", "سيارات حسب الطلب", "معجون أسنان"],
       detail: "تصمم العلامة حقائب تتحمل الصدمات أثناء السفر.",
     },
@@ -489,7 +489,7 @@ export const questions: Question[] = [
       detail: "Kaynuna helps first-time plant owners work out what will grow well indoors.",
     },
     ar: {
-      prompt: "يختار العملاء النباتات وفق الإضاءة والمساحة المتاحة في المنزل. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي مشروع يساعدك في اختيار نبات يناسب إضاءة بيتك ومساحته؟",
       options: ["دنتولايز", "كينونة", "سبير مارت", "نوي فراجرانسز"],
       detail: "تساعد كينونة من يزرع لأول مرة على اختيار نبات يناسب ظروف بيته.",
     },
@@ -502,8 +502,8 @@ export const questions: Question[] = [
       detail: "Drivers can request help through the app when their car breaks down.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع هيلبو؟",
-      options: ["تيل فرامل الدراجات النارية", "صابون يدوي", "المساعدة على الطريق", "قطع غيار السيارات"],
+      prompt: "ما الخدمة التي يقدّمها هيلبو؟",
+      options: ["تيل فرامل الدراجات النارية", "صابون مصنوع يدويًا", "المساعدة على الطريق", "قطع غيار السيارات"],
       detail: "يطلب السائق المساعدة عبر التطبيق إذا تعطلت سيارته على الطريق.",
     },
   },
@@ -515,7 +515,7 @@ export const questions: Question[] = [
       detail: "Mystery Bag connects customers with restaurants that have food left over to sell.",
     },
     ar: {
-      prompt: "تجمع المطاعم فائض الطعام في أكياس يستلمها العملاء. ما اسم المشروع؟",
+      prompt: "أي مشروع يتيح لك شراء فائض طعام المطاعم في أكياس جاهزة للاستلام؟",
       options: ["ميستري باج", "كارير 180", "توتورو", "لاماركي"],
       detail: "تربط ميستري باج العملاء بمطاعم لديها فائض طعام معروض للبيع.",
     },
@@ -528,7 +528,7 @@ export const questions: Question[] = [
       detail: "Car owners book a technician to come to them instead of driving to a workshop.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع كار فيزيتا؟",
+      prompt: "أي خدمة يستطيع صاحب السيارة حجزها عبر كار فيزيتا؟",
       options: ["دروس جامعية", "صيانة سيارات متنقلة", "شحن السيارات الكهربائية", "لحوم من مزرعة ماشية"],
       detail: "يحجز صاحب السيارة زيارة من الفني عبر التطبيق فتتم الصيانة في مكان السيارة.",
     },
@@ -541,9 +541,9 @@ export const questions: Question[] = [
       detail: "Good Steel Chute Systems makes the chutes that carry rubbish down apartment buildings.",
     },
     ar: {
-      prompt: "يضع السكان أكياس القمامة في فتحة المزلَق في طابقهم لتنزل إلى أسفل المبنى. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي شركة تصنع مزالق تُنزِل أكياس القمامة من طوابق العمارات؟",
       options: ["دي إكس واند", "جود ستيل", "بيكادو", "تشاج أب"],
-      detail: "تصنع جود ستيل مزالق تنقل القمامة من طوابق العمارات إلى أسفل المبنى.",
+      detail: "تصنع جود ستيل مزالق تسمح للسكان بإلقاء القمامة من طوابق العمارات إلى أسفل المبنى.",
     },
   },
   {
@@ -554,8 +554,8 @@ export const questions: Question[] = [
       detail: "Used lithium cells go into units that store electricity.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع جولدابيكيا؟",
-      options: ["دروس جامعية", "مقارنة عروض التأمين", "برنامج لعيادات الأسنان", "بطاريات ليثيوم معاد استخدامها"],
+      prompt: "ماذا يصنع فريق جولدابيكيا؟",
+      options: ["دروس جامعية", "مقارنة عروض التأمين", "برنامج لعيادات الأسنان", "بطاريات ليثيوم يُعاد استخدامها"],
       detail: "يجمع الفريق خلايا الليثيوم المستعملة ويصنع منها وحدات لتخزين الكهرباء.",
     },
   },
@@ -567,7 +567,7 @@ export const questions: Question[] = [
       detail: "Churrito specialises in churros, the Spanish fried dough dessert.",
     },
     ar: {
-      prompt: "تُقلى أصابع العجين على الطريقة الإسبانية حتى تصبح مقرمشة. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "أي مشروع يبيع أصابع العجين المقلية على الطريقة الإسبانية؟",
       options: ["جود ستيل", "تشوريتو", "حرة", "توتورو"],
       detail: "تتخصص تشوريتو في حلوى التشوروز الإسبانية المصنوعة من العجين المقلي.",
     },
@@ -581,7 +581,7 @@ export const questions: Question[] = [
     },
     ar: {
       prompt: "ماذا قدّم فريق نايل ناتشورالز في البرنامج؟",
-      options: ["صابون يدوي", "وجبات من اللحم المجفف", "شحن السيارات الكهربائية", "دروس جامعية"],
+      options: ["صابون مصنوع يدويًا", "وجبات من اللحم المجفف", "شحن السيارات الكهربائية", "دروس جامعية"],
       detail: "تشترك العائلة في صنع الصابون الطبيعي يدويًا.",
     },
   },
@@ -593,9 +593,9 @@ export const questions: Question[] = [
       detail: "Chug Up pairs a water bottle with a scented pod so the aroma changes the experience of drinking.",
     },
     ar: {
-      prompt: "تحتوي الزجاجة على كبسولات عطرية تغيّر إحساس الشارب بمذاق الماء. أي فريق قدّم هذا المشروع؟",
+      prompt: "من قدّم زجاجة ماء تستخدم كبسولات عطرية لتغيير الإحساس بالمذاق؟",
       options: ["سكوبي", "حرة", "تشاج أب", "ليل كيتشن"],
-      detail: "تجمع تشاج أب بين زجاجة ماء وكبسولة عطرية تصل رائحتها إلى الشارب مع كل رشفة.",
+      detail: "مع كل رشفة من زجاجة تشاج أب، يشمّ المستخدم رائحة الكبسولة العطرية.",
     },
   },
   {
@@ -606,9 +606,9 @@ export const questions: Question[] = [
       detail: "A family workshop grew into a supplier of bed linen to hotels.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع بلوم؟",
+      prompt: "ما المنتج الذي عرضته بلوم في البرنامج؟",
       options: ["نباتات منزلية", "إكسسوارات للتصوير بالهاتف", "مفروشات أسرّة", "سكوترات كهربائية"],
-      detail: "بدأ المشروع بورشة عائلية ثم توسع في توريد مفروشات الأسرّة للفنادق.",
+      detail: "بدأت بلوم في ورشة عائلية، ثم توسعت في توريد مفروشات الأسرّة للفنادق.",
     },
   },
   {
@@ -619,7 +619,7 @@ export const questions: Question[] = [
       detail: "Lamarckii pitched a smart apiary to help beekeepers monitor their hives.",
     },
     ar: {
-      prompt: "يستخدم الفريق التكنولوجيا في المنحل لمواجهة اختفاء النحل من الخلايا. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي فريق قدّم تقنية لمواجهة اختفاء النحل من الخلايا؟",
       options: ["ليل كيتشن", "نايل ناتشورالز", "لاماركي", "جود ستيل"],
       detail: "عرض فريق لاماركي منحلًا ذكيًا يساعد النحّالين على متابعة الخلايا.",
     },
@@ -633,7 +633,7 @@ export const questions: Question[] = [
     },
     ar: {
       prompt: "ماذا قدّم فريق جذور في البرنامج؟",
-      options: ["بلاط للواجهات", "بطاريات ليثيوم معاد استخدامها", "مشغولات من مخلفات النخيل", "دجاج مقلي"],
+      options: ["بلاط للواجهات", "بطاريات ليثيوم يُعاد استخدامها", "مشغولات من مخلفات النخيل", "دجاج مقلي"],
       detail: "يصنع الحرفيون حقائب وقطع ديكور من مخلفات نخيل البلح.",
     },
   },
@@ -645,7 +645,7 @@ export const questions: Question[] = [
       detail: "Iron Mist is a spray for clothes. Its makers pitch it as an alternative to ironing.",
     },
     ar: {
-      prompt: "صُمم البخاخ لفرد ثنيات الملابس دون مكواة. ما اسم المشروع؟",
+      prompt: "أي مشروع قدّم بخاخًا لفرد تجاعيد الملابس بدلًا من كيّها؟",
       options: ["أيرون ميست", "إيميز بيكري", "سكوبي", "هاليت إيجيبت"],
       detail: "قدّم فريق أيرون ميست البخاخ بديلًا لكيّ الملابس.",
     },
@@ -658,9 +658,9 @@ export const questions: Question[] = [
       detail: "Two sisters developed oversized cookies that several people can share.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع إيميز بيكري؟",
-      options: ["عطور", "الطباعة الرقمية على الأقمشة", "كعكات كوكيز", "حجز أماكن في مباريات كرة القدم"],
-      detail: "ابتكرت أختان كعكات كوكيز بحجم يكفي عدة أشخاص.",
+      prompt: "ما المنتج الذي ابتكرته إيميز بيكري؟",
+      options: ["عطور", "الطباعة الرقمية على الأقمشة", "قطع كوكيز كبيرة", "حجز أماكن في مباريات كرة القدم"],
+      detail: "ابتكرت أختان قطع كوكيز كبيرة تكفي كل قطعة منها عدة أشخاص.",
     },
   },
   {
@@ -684,7 +684,7 @@ export const questions: Question[] = [
       detail: "The company provides charging services for electric cars in New Cairo.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع بوليجون إي في؟",
+      prompt: "ما الخدمة التي توفّرها بوليجون إي في؟",
       options: ["ممارسة اللغات", "شحن السيارات الكهربائية", "استشارات طبية عن بُعد", "الإرشاد المهني"],
       detail: "تعمل الشركة في مجال شحن السيارات الكهربائية بالقاهرة الجديدة.",
     },
@@ -697,7 +697,7 @@ export const questions: Question[] = [
       detail: "ProTile combines recycled stone with insulation against heat and moisture.",
     },
     ar: {
-      prompt: "يدخل رخام وجرانيت من مخلفات التصنيع في بلاط الواجهات المزود بطبقة عازلة. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي فريق عرض بلاط واجهات عازلًا مصنوعًا من بقايا الرخام والجرانيت؟",
       options: ["فارمابيل", "بروتايل", "لاماركي", "دنتولايز"],
       detail: "تجمع بروتايل بين مخلفات الأحجار وطبقة عازلة للحرارة والرطوبة.",
     },
@@ -710,7 +710,7 @@ export const questions: Question[] = [
       detail: "Customers submit return requests online for Shopify merchants to review.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع إي استبدال؟",
+      prompt: "ما الذي يتولّاه إي استبدال لأصحاب المتاجر؟",
       options: ["تشوروز", "المرتجعات والاستبدال", "مزالق القمامة", "تسجيل الوجبات"],
       detail: "يرسل العملاء طلبات الإرجاع إلكترونيًا ليراجعها أصحاب متاجر شوبيفاي.",
     },
@@ -723,9 +723,9 @@ export const questions: Question[] = [
       detail: "Wady Le3b sells places in organised amateur football matches in Cairo.",
     },
     ar: {
-      prompt: "يحجز اللاعب مكانًا في مباراة للهواة دون أن يجمع فريقًا كاملًا. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "على أي منصة يمكنك حجز مكان في مباراة للهواة من دون أن تجمع فريقًا كاملًا؟",
       options: ["هاليت إيجيبت", "المتحدة", "وادي لعب", "نايدين"],
-      detail: "يبيع وادي لعب أماكن فردية في مباريات كرة قدم للهواة في القاهرة.",
+      detail: "يمكن للاعب أن يحجز لنفسه مكانًا في إحدى مباريات كرة القدم للهواة التي يعرضها وادي لعب في القاهرة.",
     },
   },
   {
@@ -736,7 +736,7 @@ export const questions: Question[] = [
       detail: "Customers send in designs to print on natural or synthetic fabrics.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع دي تي إكس؟",
+      prompt: "ما الخدمة التي يقدّمها دي تي إكس؟",
       options: ["منحل ذكي", "محادثات بالذكاء الاصطناعي", "طلب الأدوية", "الطباعة الرقمية على الأقمشة"],
       detail: "يرسل العملاء تصميماتهم لطباعتها على أقمشة طبيعية أو صناعية.",
     },
@@ -749,7 +749,7 @@ export const questions: Question[] = [
       detail: "Vooo lets shops arrange delivery one order at a time.",
     },
     ar: {
-      prompt: "يطلب صاحب المتجر مندوبًا لتوصيل طلب واحد دون توظيف فريق للتوصيل. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي تطبيق يتيح لصاحب المتجر طلب مندوب لعملية توصيل واحدة؟",
       options: ["أمانليك", "فووو", "ليل كيتشن", "مصروفي"],
       detail: "يتيح تطبيق فووو للمتجر طلب مندوب لكل عملية توصيل على حدة.",
     },
@@ -762,8 +762,8 @@ export const questions: Question[] = [
       detail: "Schools buy curricula and teaching tools for children aged 3 to 18.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع شغوف؟",
-      options: ["بلاط للواجهات", "دروس البرمجة والروبوتات", "كعكات كوكيز", "تسجيل الوجبات"],
+      prompt: "ماذا تشتري المدارس من شغوف؟",
+      options: ["بلاط للواجهات", "دروس البرمجة والروبوتات", "قطع كوكيز كبيرة", "تسجيل الوجبات"],
       detail: "تشتري المدارس مناهج وأدوات لتعليم البرمجة والروبوتات للأطفال من سن 3 إلى 18 عامًا.",
     },
   },
@@ -775,9 +775,9 @@ export const questions: Question[] = [
       detail: "WILLMA uses AI to track meals from photos of Egyptian dishes.",
     },
     ar: {
-      prompt: "يسجّل التطبيق الوجبة من صورة الطبق، ويشمل ذلك الأكلات المصرية. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "أي تطبيق يسجّل وجبتك من صورة الطبق، حتى لو كانت أكلة مصرية؟",
       options: ["ميستري باج", "جذور", "كينونة", "ويلما"],
-      detail: "يستخدم تطبيق ويلما الذكاء الاصطناعي لتسجيل الوجبات من صور الأطباق المصرية.",
+      detail: "يتعرّف ويلما على الأكلات المصرية من صور الأطباق بالذكاء الاصطناعي ويسجّلها في التطبيق.",
     },
   },
   {
@@ -801,7 +801,7 @@ export const questions: Question[] = [
       detail: "Elixir uses carbon dioxide to recover oil from used coffee grounds.",
     },
     ar: {
-      prompt: "يستخلص الفريق الزيت من تفل بن أرابيكا لاستخدامه في صناعة مستحضرات التجميل. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي فريق يستخلص الزيت من بقايا قهوة الأرابيكا لاستخدامه في مستحضرات التجميل؟",
       options: ["أيرون ميست", "إليكسير", "تشاج أب", "دنتولايز"],
       detail: "تستخلص إليكسير الزيت من تفل القهوة باستخدام ثاني أكسيد الكربون.",
     },
@@ -814,7 +814,7 @@ export const questions: Question[] = [
       detail: "Merchants build a storefront, connect payment services and manage orders online.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع فونديرا؟",
+      prompt: "ماذا يقدّم فونديرا للتجار؟",
       options: ["بيع فائض الطعام", "عطور", "تشوروز", "برامج لإنشاء متاجر إلكترونية"],
       detail: "ينشئ التاجر متجره ويربطه بخدمات الدفع ويدير الطلبات عبر الإنترنت.",
     },
@@ -827,7 +827,7 @@ export const questions: Question[] = [
       detail: "Nada Khroub founded the beauty brand to sell products for the skin and lips.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع مذرنيكد؟",
+      prompt: "ما المنتجات التي تبيعها مذرنيكد؟",
       options: ["بطاقات أعمال رقمية", "العناية بالبشرة والشفاه", "بطاقات مدفوعة مسبقًا", "حقائب يد ومحافظ"],
       detail: "أسست ندى خروب علامة تجميل تقدم منتجات للبشرة والشفاه.",
     },
@@ -840,8 +840,8 @@ export const questions: Question[] = [
       detail: "Riders pick up a scooter nearby for a short trip around the city.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع سكوبي؟",
-      options: ["سكوترات كهربائية", "بطاريات ليثيوم معاد استخدامها", "طلب الأدوية", "سيارات حسب الطلب"],
+      prompt: "ما وسيلة التنقّل التي يوفّرها سكوبي؟",
+      options: ["سكوترات كهربائية", "بطاريات ليثيوم يُعاد استخدامها", "طلب الأدوية", "سيارات حسب الطلب"],
       detail: "يستقل المستخدم سكوترًا كهربائيًا من أقرب نقطة لقطع مسافة قصيرة داخل المدينة.",
     },
   },
@@ -853,7 +853,7 @@ export const questions: Question[] = [
       detail: "Plus Gear designed a training vest that people can wear during home workouts.",
     },
     ar: {
-      prompt: "صُممت السترة للرياضيين ولمن يمارسون التمارين في البيت. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي فريق صمّم سترة يرتديها الرياضيون ومن يتمرّنون في البيت؟",
       options: ["سيمبل", "توتورو", "إنجين", "بلس جير"],
       detail: "صمّم فريق بلس جير سترة يمكن ارتداؤها أثناء التمرين في المنزل.",
     },
@@ -892,7 +892,7 @@ export const questions: Question[] = [
       detail: "The buyer specifies how the car should be built before production starts.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع آي أيب؟",
+      prompt: "ما الذي يصنعه فريق آي أيب؟",
       options: ["محادثات بالذكاء الاصطناعي", "سيارات حسب الطلب", "شموع معطرة", "استشارات طبية عن بُعد"],
       detail: "يحدد المشتري مواصفات سيارته قبل أن يبدأ الفريق في تصنيعها.",
     },
@@ -905,7 +905,7 @@ export const questions: Question[] = [
       detail: "Not Foods makes plant-based alternatives to meat and dairy products.",
     },
     ar: {
-      prompt: "تشمل المنتجات برجر دون لحم وبديلًا نباتيًا لجبن الموتزاريلا. ما اسم المشروع؟",
+      prompt: "أي علامة تصنع برجر من دون لحم وبديلًا نباتيًا للموتزاريلا؟",
       options: ["آي أيب", "كارير 180", "نوت فودز", "ويلما"],
       detail: "تصنع نوت فودز بدائل نباتية للحوم ومنتجات الألبان.",
     },
@@ -918,7 +918,7 @@ export const questions: Question[] = [
       detail: "The Cairo studio turns scrap tyres into furniture and decorative pieces.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع موبيكيا؟",
+      prompt: "ماذا يصنع استوديو موبيكيا؟",
       options: ["أثاث من المخلفات", "لحوم من مزرعة ماشية", "معجون أسنان", "طلب الأدوية"],
       detail: "يحوّل الاستوديو في القاهرة الإطارات القديمة إلى أثاث وقطع ديكور.",
     },
@@ -931,7 +931,7 @@ export const questions: Question[] = [
       detail: "Lelu grew from a T-shirt shop into a streetwear label.",
     },
     ar: {
-      prompt: "بدأت العلامة بتيشيرتات مستوحاة من أزياء الثمانينيات والتسعينيات. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "أي علامة بدأت بتيشيرتات مستوحاة من أزياء الثمانينيات والتسعينيات؟",
       options: ["إليكسير", "ليلو", "ميتادوك", "دارك سليوشن"],
       detail: "بدأت ليلو بمتجر للتيشيرتات ثم توسعت في إنتاج الملابس اليومية.",
     },
@@ -944,8 +944,8 @@ export const questions: Question[] = [
       detail: "The designs help families fit furniture into small rooms.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع شيلتر؟",
-      options: ["أثاث موفر للمساحة", "الملح", "قطع غيار السيارات", "إنشاء مواقع بالذكاء الاصطناعي"],
+      prompt: "ماذا تصمّم شيلتر؟",
+      options: ["أثاث للمساحات الصغيرة", "الملح", "قطع غيار السيارات", "إنشاء مواقع بالذكاء الاصطناعي"],
       detail: "تساعد التصميمات الأسر على تأثيث الغرف الصغيرة واستغلال مساحتها.",
     },
   },
@@ -957,9 +957,9 @@ export const questions: Question[] = [
       detail: "POV makes accessories for people who use a phone as their main camera.",
     },
     ar: {
-      prompt: "يستخدم صناع المحتوى هذه الإكسسوارات لتصوير الفيديو والصور بالهاتف. ما اسم المشروع؟",
+      prompt: "أي مشروع يصنع إكسسوارات لتصوير الفيديو والتقاط الصور بالهاتف؟",
       options: ["بي أو في", "دنتولايز", "ميستري باج", "دارك سليوشن"],
-      detail: "تصنع بي أو في إكسسوارات لمن يعتمدون على كاميرا الهاتف في التصوير.",
+      detail: "تصنع بي أو في أدوات تصوير لمن يستخدمون كاميرا الهاتف.",
     },
   },
   {
@@ -972,7 +972,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "ماذا قدّم فريق ذا لين جيركي في البرنامج؟",
       options: ["زجاجات مياه", "بلاط للواجهات", "وجبات من اللحم المجفف", "عطور"],
-      detail: "تنتج العلامة في القاهرة كميات صغيرة من شرائح اللحم المجفف في كل دفعة.",
+      detail: "تنتج العلامة شرائح اللحم المجفف في القاهرة على دفعات صغيرة.",
     },
   },
   {
@@ -983,7 +983,7 @@ export const questions: Question[] = [
       detail: "Gammbaz makes home fragrances, including candles scented with oils.",
     },
     ar: {
-      prompt: "تدخل الزيوت العطرية في صناعة الشموع لتعطير الغرف. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "أي علامة تبيع شموعًا تحتوي على زيوت عطرية لتعطير الغرف؟",
       options: ["المتحدة", "أمانليك", "نايل ناتشورالز", "جامباز"],
       detail: "تصنع جامباز معطرات للمنازل، منها شموع تحتوي على زيوت عطرية.",
     },
@@ -997,7 +997,7 @@ export const questions: Question[] = [
     },
     ar: {
       prompt: "ماذا قدّم فريق إيه بي إس في البرنامج؟",
-      options: ["لحوم من مزرعة ماشية", "كعكات كوكيز", "بيع فائض الطعام", "توصيل الطرود"],
+      options: ["لحوم من مزرعة ماشية", "قطع كوكيز كبيرة", "بيع فائض الطعام", "توصيل الطرود"],
       detail: "بدأت شركة الشحن عام 2001 وتتولى توصيل الطرود إلى عناوين المستلمين.",
     },
   },
@@ -1009,7 +1009,7 @@ export const questions: Question[] = [
       detail: "Naseej is a family business in home textiles. It handles both design and distribution.",
     },
     ar: {
-      prompt: "تتولى الشركة العائلية تصميم أقمشة للمنازل وتوزيعها. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي شركة عائلية تصمّم أقمشة للمنازل وتتولّى توزيعها؟",
       options: ["نسيج", "أمانليك", "كارير 180", "ميستري باج"],
       detail: "نسيج شركة عائلية تعمل في تصميم المنسوجات المنزلية وتوزيعها.",
     },
@@ -1022,7 +1022,7 @@ export const questions: Question[] = [
       detail: "The brand makes women’s bags and wallets by hand.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع حرة؟",
+      prompt: "ما الذي تصنعه حرة يدويًا؟",
       options: ["وجبات من اللحم المجفف", "منحل ذكي", "برنامج لعيادات الأسنان", "حقائب يد ومحافظ"],
       detail: "تُصنع الحقائب النسائية والمحافظ يدويًا.",
     },
@@ -1035,7 +1035,7 @@ export const questions: Question[] = [
       detail: "Yahia Zaky was 18 when he started YAYA in London.",
     },
     ar: {
-      prompt: "بدأ يحيى زكي مشروع الميلك شيك في لندن ثم نقله إلى مصر. أي مشروع ينطبق عليه هذا الوصف؟",
+      prompt: "ما اسم مشروع الميلك شيك الذي بدأه يحيى زكي في لندن ثم نقله إلى مصر؟",
       options: ["سبير مارت", "بي أو في", "يايا", "بوليجون إي في"],
       detail: "كان يحيى زكي في سن 18 عامًا عندما بدأ يايا في لندن.",
     },
@@ -1048,7 +1048,7 @@ export const questions: Question[] = [
       detail: "The scents draw inspiration from well-known international perfumes.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع نوي فراجرانسز؟",
+      prompt: "ماذا تنتج نوي فراجرانسز؟",
       options: ["نباتات منزلية", "مقارنة عروض التأمين", "برنامج لعيادات الأسنان", "عطور"],
       detail: "تستوحي العلامة روائحها من عطور عالمية معروفة.",
     },
@@ -1061,7 +1061,7 @@ export const questions: Question[] = [
       detail: "DXwand builds software for automated conversations in Arabic, including call centre work.",
     },
     ar: {
-      prompt: "يتعامل البرنامج مع المحادثات الصوتية والنصية باللغة العربية. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي فريق طوّر برنامجًا يتعامل مع المحادثات الصوتية والنصية بالعربية؟",
       options: ["دي إكس واند", "وادي لعب", "جامباز", "كارير 180"],
       detail: "تطوّر دي إكس واند برامج للمحادثات الآلية بالعربية، منها ما يُستخدم في مراكز الاتصال.",
     },
@@ -1087,7 +1087,7 @@ export const questions: Question[] = [
       detail: "Bubble Store puts dispensers inside its branches so customers can reuse their containers.",
     },
     ar: {
-      prompt: "يملأ العملاء عبوات المنظفات من ماكينات داخل الفروع. أي فريق قدّم هذا المشروع؟",
+      prompt: "أي متجر يتيح للعملاء إعادة تعبئة عبوات المنظفات في فروعه؟",
       options: ["أمانليك", "بابل ستور", "جامباز", "تاب"],
       detail: "تضع بابل ستور ماكينات تعبئة في فروعها ليستخدم العميل العبوة أكثر من مرة.",
     },
@@ -1100,7 +1100,7 @@ export const questions: Question[] = [
       detail: "The range includes cleaners for feeding bottles and baby clothes.",
     },
     ar: {
-      prompt: "بماذا يشتهر مشروع بيبي ستار؟",
+      prompt: "ما المنتجات التي تبيعها بيبي ستار؟",
       options: ["برنامج لعيادات الأسنان", "دروس جامعية", "منظفات لمستلزمات الرضع", "منحل ذكي"],
       detail: "تضم المجموعة منظفات لزجاجات الرضاعة وملابس الرضع.",
     },
@@ -1115,7 +1115,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "بدأ شباب من الفيوم مشروع الدجاج المقلي بمطبخ يجهز طلبات التوصيل. ما اسم المشروع؟",
       options: ["جامباز", "بروتايل", "ليل كيتشن", "بي أو في"],
-      detail: "بدأ ليل كيتشن بمطبخ يجهّز وجبات الدجاج المقلي للتوصيل.",
+      detail: "بدأ ليل كيتشن بمطبخ يجهّز طلبات الدجاج المقلي للتوصيل.",
     },
   },
   {
@@ -1127,8 +1127,8 @@ export const questions: Question[] = [
     },
     ar: {
       prompt: "ماذا قدّم فريق ذا ناينز في البرنامج؟",
-      options: ["أغطية حقائب السفر", "إكسسوارات للتصوير بالهاتف", "بطاريات ليثيوم معاد استخدامها", "لحوم من مزرعة ماشية"],
-      detail: "يضع المسافر الغطاء فوق حقيبته ليمنحها شكلًا يميّزها.",
+      options: ["أغطية حقائب السفر", "إكسسوارات للتصوير بالهاتف", "بطاريات ليثيوم يُعاد استخدامها", "لحوم من مزرعة ماشية"],
+      detail: "يضع المسافر الغطاء على حقيبته حتى يسهل تمييزها.",
     },
   },
   {
@@ -1139,7 +1139,7 @@ export const questions: Question[] = [
       detail: "Mohamed Hamad founded the local label to make clothes for sports.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع جوريلا فيتس؟",
+      prompt: "ما الذي تنتجه جوريلا فيتس؟",
       options: ["دروس البرمجة والروبوتات", "تشوروز", "تيل فرامل الدراجات النارية", "ملابس رياضية"],
       detail: "أسس محمد حمد علامة محلية لإنتاج الملابس الرياضية.",
     },
@@ -1152,7 +1152,7 @@ export const questions: Question[] = [
       detail: "Users can describe a site aloud or in writing and the platform builds it.",
     },
     ar: {
-      prompt: "أي من هذه الخيارات يقدّمه مشروع ستانينج؟",
+      prompt: "ما الذي تتيحه لك منصة ستانينج؟",
       options: ["بخاخ لفرد الملابس", "إنشاء مواقع بالذكاء الاصطناعي", "بلاط للواجهات", "ممارسة اللغات"],
       detail: "يصف المستخدم الموقع المطلوب بصوته أو كتابةً فتُنشئه المنصة.",
     },
@@ -1179,7 +1179,7 @@ export const questions: Question[] = [
     },
     ar: {
       prompt: "ما المادة التي تعيد بيكوك ديزاينز استخدامها لصنع الأثاث؟",
-      options: ["إطارات قديمة", "قصاصات قطن", "جريد النخيل", "زجاجات زجاجية"],
+      options: ["إطارات قديمة", "قصاصات قماش قطني", "جريد النخيل", "عبوات زجاجية"],
       detail: "يحوّل المصممون جريد النخيل وسعفه إلى أثاث وأدوات منزلية.",
     },
   },
@@ -1243,9 +1243,9 @@ export const questions: Question[] = [
       detail: "The factory makes compressors for trucks carrying loose cement.",
     },
     ar: {
-      prompt: "ما الحمولة التي تفرّغها ضواغط فلوكسو من الشاحنات؟",
+      prompt: "ما المادة التي تساعد ضواغط فلوكسو على تفريغها من الشاحنات؟",
       options: ["الأسمنت السائب", "مياه الشرب", "الحبوب", "النفط الخام"],
-      detail: "يصنع الفريق ضواغط لشاحنات تنقل الأسمنت سائبًا دون أكياس.",
+      detail: "يصنع فريق فلوكسو ضواغط لشاحنات تنقل الأسمنت سائبًا من دون أكياس.",
     },
   },
   {
@@ -1308,7 +1308,7 @@ export const questions: Question[] = [
       detail: "They called it a smartwatch for cars because it tracks the car’s condition and flags possible faults.",
     },
     ar: {
-      prompt: "بماذا شبّه مؤسسا أوتو بالس جهازهما للسيارة؟",
+      prompt: "بماذا شبّه مؤسسا أوتو بالس الجهاز الذي طوّراه للسيارات؟",
       options: ["ساعة ذكية", "كاميرا", "مذياع", "بوصلة"],
       detail: "وصفاه بأنه ساعة ذكية للسيارة لأنه يتابع حالتها وينبّه السائق إلى الأعطال المحتملة.",
     },
@@ -1321,7 +1321,7 @@ export const questions: Question[] = [
       detail: "Divide EGP 900,000 by 0.1 to get EGP 9,000,000 for 100% of the company.",
     },
     ar: {
-      prompt: "طلب فريق جريف مبلغ 900,000 جنيه مقابل 10%. كم يبلغ تقييم الشركة بعد الاستثمار وفق هذا الطلب؟",
+      prompt: "طلب فريق جريف 900,000 جنيه مقابل 10%. كم يصبح تقييم الشركة بعد الاستثمار؟",
       options: ["9,000,000 جنيه", "4,000,000 جنيه", "7,000,000 جنيه", "8,000,000 جنيه"],
       detail: "بقسمة 900,000 جنيه على 0.1 نحصل على قيمة الشركة كاملة، وهي 9,000,000 جنيه.",
     },
@@ -1334,7 +1334,7 @@ export const questions: Question[] = [
       detail: "The ask implies EGP 6,000,000 after investment. Subtract EGP 600,000 to get EGP 5,400,000 before investment.",
     },
     ar: {
-      prompt: "طلب فريق تايلستك مبلغ 600,000 جنيه مقابل 10%. كم يبلغ تقييم الشركة قبل ضخ هذا المبلغ؟",
+      prompt: "طلب فريق تايلستك 600,000 جنيه مقابل 10%. كم يبلغ تقييم الشركة قبل دخول الاستثمار؟",
       options: ["6,000,000 جنيه", "9,000,000 جنيه", "8,000,000 جنيه", "5,400,000 جنيه"],
       detail: "يعني الطلب أن قيمة الشركة بعد الاستثمار 6,000,000 جنيه. نطرح مبلغ الاستثمار، فيتبقى 5,400,000 جنيه قبل الاستثمار.",
     },
@@ -1347,7 +1347,7 @@ export const questions: Question[] = [
       detail: "The ask of EGP 3,000,000 represents 10% of EGP 30,000,000.",
     },
     ar: {
-      prompt: "طلب فريق كوزموس بايونيكس مبلغ 3,000,000 جنيه على أساس تقييم 30,000,000 جنيه بعد الاستثمار. ما الحصة المعروضة؟",
+      prompt: "طلب فريق كوزموس بايونيكس 3,000,000 جنيه على أساس تقييم 30,000,000 جنيه بعد الاستثمار. ما الحصة المعروضة؟",
       options: ["10%", "30%", "2%", "5%"],
       detail: "يمثل المبلغ المطلوب، وهو 3,000,000 جنيه، نسبة 10% من إجمالي التقييم البالغ 30,000,000 جنيه.",
     },
@@ -1360,7 +1360,7 @@ export const questions: Question[] = [
       detail: "Divide EGP 15,000,000 by 0.1 to get EGP 150,000,000 for 100% of the company.",
     },
     ar: {
-      prompt: "طلب فريق رومارت مبلغ 15,000,000 جنيه مقابل 10%. كم يبلغ تقييم الشركة بعد الاستثمار وفق هذا الطلب؟",
+      prompt: "طلب فريق رومارت 15,000,000 جنيه مقابل 10%. كم يصبح تقييم الشركة بعد الاستثمار؟",
       options: ["150,000,000 جنيه", "80,000,000 جنيه", "75,000,000 جنيه", "90,000,000 جنيه"],
       detail: "بقسمة 15,000,000 جنيه على 0.1 نحصل على قيمة الشركة كاملة، وهي 150,000,000 جنيه.",
     },
@@ -1373,7 +1373,7 @@ export const questions: Question[] = [
       detail: "The ask implies EGP 60,000,000 after investment. Subtract EGP 12,000,000 to get EGP 48,000,000 before investment.",
     },
     ar: {
-      prompt: "طلب فريق ويدنجو مبلغ 12,000,000 جنيه مقابل 20%. كم يبلغ تقييم الشركة قبل ضخ هذا المبلغ؟",
+      prompt: "طلب فريق ويدنجو 12,000,000 جنيه مقابل 20%. كم يبلغ تقييم الشركة قبل دخول الاستثمار؟",
       options: ["60,000,000 جنيه", "48,000,000 جنيه", "20,000,000 جنيه", "35,000,000 جنيه"],
       detail: "يعني الطلب أن قيمة الشركة بعد الاستثمار 60,000,000 جنيه. نطرح مبلغ الاستثمار، فيتبقى 48,000,000 جنيه قبل الاستثمار.",
     },
@@ -1386,7 +1386,7 @@ export const questions: Question[] = [
       detail: "The ask of EGP 5,000,000 represents 5% of EGP 100,000,000.",
     },
     ar: {
-      prompt: "طلب فريق هودز مبلغ 5,000,000 جنيه على أساس تقييم 100,000,000 جنيه بعد الاستثمار. ما الحصة المعروضة؟",
+      prompt: "طلب فريق هودز 5,000,000 جنيه على أساس تقييم 100,000,000 جنيه بعد الاستثمار. ما الحصة المعروضة؟",
       options: ["10%", "15%", "5%", "20%"],
       detail: "يمثل المبلغ المطلوب، وهو 5,000,000 جنيه، نسبة 5% من إجمالي التقييم البالغ 100,000,000 جنيه.",
     },
@@ -1399,7 +1399,7 @@ export const questions: Question[] = [
       detail: "Divide EGP 6,000,000 by 0.25 to get EGP 24,000,000 for 100% of the company.",
     },
     ar: {
-      prompt: "طلب فريق بيت السعد مبلغ 6,000,000 جنيه مقابل 25%. كم يبلغ تقييم الشركة بعد الاستثمار وفق هذا الطلب؟",
+      prompt: "طلب فريق بيت السعد 6,000,000 جنيه مقابل 25%. كم يصبح تقييم الشركة بعد الاستثمار؟",
       options: ["24,000,000 جنيه", "40,000,000 جنيه", "12,000,000 جنيه", "35,000,000 جنيه"],
       detail: "بقسمة 6,000,000 جنيه على 0.25 نحصل على قيمة الشركة كاملة، وهي 24,000,000 جنيه.",
     },
@@ -1412,7 +1412,7 @@ export const questions: Question[] = [
       detail: "The ask implies EGP 10,000,000 after investment. Subtract EGP 1,000,000 to get EGP 9,000,000 before investment.",
     },
     ar: {
-      prompt: "طلب فريق يلا حاجز مبلغ 1,000,000 جنيه مقابل 10%. كم يبلغ تقييم الشركة قبل ضخ هذا المبلغ؟",
+      prompt: "طلب فريق يلا حاجز 1,000,000 جنيه مقابل 10%. كم يبلغ تقييم الشركة قبل دخول الاستثمار؟",
       options: ["6,000,000 جنيه", "12,000,000 جنيه", "5,000,000 جنيه", "9,000,000 جنيه"],
       detail: "يعني الطلب أن قيمة الشركة بعد الاستثمار 10,000,000 جنيه. نطرح مبلغ الاستثمار، فيتبقى 9,000,000 جنيه قبل الاستثمار.",
     },
@@ -1425,7 +1425,7 @@ export const questions: Question[] = [
       detail: "The ask of EGP 2,000,000 represents 10% of EGP 20,000,000.",
     },
     ar: {
-      prompt: "طلب فريق بنسلايت مبلغ 2,000,000 جنيه على أساس تقييم 20,000,000 جنيه بعد الاستثمار. ما الحصة المعروضة؟",
+      prompt: "طلب فريق بنسلايت 2,000,000 جنيه على أساس تقييم 20,000,000 جنيه بعد الاستثمار. ما الحصة المعروضة؟",
       options: ["5%", "30%", "10%", "15%"],
       detail: "يمثل المبلغ المطلوب، وهو 2,000,000 جنيه، نسبة 10% من إجمالي التقييم البالغ 20,000,000 جنيه.",
     },
@@ -1438,7 +1438,7 @@ export const questions: Question[] = [
       detail: "Divide EGP 36,000,000 by 0.2 to get EGP 180,000,000 for 100% of the company.",
     },
     ar: {
-      prompt: "طلب فريق أوليمبيك سبورتس مبلغ 36,000,000 جنيه مقابل 20%. كم يبلغ تقييم الشركة بعد الاستثمار وفق هذا الطلب؟",
+      prompt: "طلب فريق أوليمبيك سبورتس 36,000,000 جنيه مقابل 20%. كم يصبح تقييم الشركة بعد الاستثمار؟",
       options: ["80,000,000 جنيه", "350,000,000 جنيه", "225,000,000 جنيه", "180,000,000 جنيه"],
       detail: "بقسمة 36,000,000 جنيه على 0.2 نحصل على قيمة الشركة كاملة، وهي 180,000,000 جنيه.",
     },
@@ -1451,7 +1451,7 @@ export const questions: Question[] = [
       detail: "The ask implies EGP 200,000,000 after investment. Subtract EGP 10,000,000 to get EGP 190,000,000 before investment.",
     },
     ar: {
-      prompt: "طلب فريق عقار إكزت مبلغ 10,000,000 جنيه مقابل 5%. كم يبلغ تقييم الشركة قبل ضخ هذا المبلغ؟",
+      prompt: "طلب فريق عقار إكزت 10,000,000 جنيه مقابل 5%. كم يبلغ تقييم الشركة قبل دخول الاستثمار؟",
       options: ["190,000,000 جنيه", "90,000,000 جنيه", "350,000,000 جنيه", "200,000,000 جنيه"],
       detail: "يعني الطلب أن قيمة الشركة بعد الاستثمار 200,000,000 جنيه. نطرح مبلغ الاستثمار، فيتبقى 190,000,000 جنيه قبل الاستثمار.",
     },
@@ -1464,7 +1464,7 @@ export const questions: Question[] = [
       detail: "The ask of EGP 25,000,000 represents 5% of EGP 500,000,000.",
     },
     ar: {
-      prompt: "طلب فريق ويلترا مبلغ 25,000,000 جنيه على أساس تقييم 500,000,000 جنيه بعد الاستثمار. ما الحصة المعروضة؟",
+      prompt: "طلب فريق ويلترا 25,000,000 جنيه على أساس تقييم 500,000,000 جنيه بعد الاستثمار. ما الحصة المعروضة؟",
       options: ["15%", "10%", "30%", "5%"],
       detail: "يمثل المبلغ المطلوب، وهو 25,000,000 جنيه، نسبة 5% من إجمالي التقييم البالغ 500,000,000 جنيه.",
     },
@@ -1477,7 +1477,7 @@ export const questions: Question[] = [
       detail: "The agreed stake was 50%, up 25 percentage points from 25%.",
     },
     ar: {
-      prompt: "عرض فريق أجركولوجي حصة 25% في البداية. بكم نقطة مئوية زادت الحصة في اتفاق البرنامج؟",
+      prompt: "عرض فريق أجركولوجي 25% من الشركة في البداية. بكم نقطة مئوية زادت حصة المستثمرين عند الاتفاق؟",
       options: ["15", "25", "5", "20"],
       detail: "ارتفعت الحصة من 25% إلى 50%، بفارق 25 نقطة مئوية.",
     },
@@ -1503,7 +1503,7 @@ export const questions: Question[] = [
       detail: "The agreed stake was 35%, up 20 percentage points from 15%.",
     },
     ar: {
-      prompt: "عرض فريق مندوبك سمارت حصة 15% في البداية. بكم نقطة مئوية زادت الحصة في اتفاق البرنامج؟",
+      prompt: "عرض فريق مندوبك سمارت 15% من الشركة في البداية. كم نقطة مئوية زادت الحصة في الاتفاق؟",
       options: ["12", "20", "30", "25"],
       detail: "ارتفعت الحصة من 15% إلى 35%، بفارق 20 نقطة مئوية.",
     },
@@ -1529,7 +1529,7 @@ export const questions: Question[] = [
       detail: "The agreed stake was 35%, up 25 percentage points from 10%.",
     },
     ar: {
-      prompt: "عرض فريق لابترونيك حصة 10% في البداية. بكم نقطة مئوية زادت الحصة في اتفاق البرنامج؟",
+      prompt: "عرض فريق لابترونيك 10% من الشركة في البداية. كم نقطة مئوية زادت الحصة في اتفاق البرنامج؟",
       options: ["10", "35", "5", "25"],
       detail: "ارتفعت الحصة من 10% إلى 35%، بفارق 25 نقطة مئوية.",
     },
@@ -1555,7 +1555,7 @@ export const questions: Question[] = [
       detail: "The agreed stake was 27%, up 12 percentage points from 15%.",
     },
     ar: {
-      prompt: "عرض فريق دواية حصة 15% في البداية. بكم نقطة مئوية زادت الحصة في اتفاق البرنامج؟",
+      prompt: "عرض فريق دواية 15% من الشركة في البداية. كم نقطة مئوية زادت الحصة في الاتفاق على الهواء؟",
       options: ["35", "12", "30", "20"],
       detail: "ارتفعت الحصة من 15% إلى 27%، بفارق 12 نقطة مئوية.",
     },
@@ -1581,7 +1581,7 @@ export const questions: Question[] = [
       detail: "Ahmed El Sewedy and Ayman Abbas agreed on air to invest EGP 700,000 for 50% of Country's.",
     },
     ar: {
-      prompt: "من المستثمران اللذان اتفقا مع فريق كانتريز على الهواء؟",
+      prompt: "مع أيّ مستثمرين اتفق فريق كانتريز على الهواء؟",
       options: ["أحمد السويدي وأيمن عباس", "أحمد طارق خليل وأيمن عباس", "أحمد السويدي وهيلدا لوقا", "أيمن عباس ومحمد فاروق"],
       detail: "اتفق فريق كانتريز مع أحمد السويدي وأيمن عباس في البرنامج على 700,000 جنيه مقابل 50% من الشركة.",
     },
@@ -1594,7 +1594,7 @@ export const questions: Question[] = [
       detail: "Ayman Abbas and Mohamed Farouk agreed on air to invest EGP 5,000,000 for 50% of Dajin.",
     },
     ar: {
-      prompt: "من شارك أيمن عباس في اتفاق داجن على الهواء؟",
+      prompt: "من شارك أيمن عباس في الاستثمار الذي اتفق عليه مع فريق داجن على الهواء؟",
       options: ["عبد الله سلام", "محمد فاروق", "أحمد السويدي", "هيلدا لوقا"],
       detail: "اتفق فريق داجن مع أيمن عباس ومحمد فاروق في البرنامج على 5,000,000 جنيه مقابل 50% من الشركة.",
     },
@@ -1607,7 +1607,7 @@ export const questions: Question[] = [
       detail: "Ahmed El Sewedy and Hilda Louca agreed on air to invest EGP 500,000 for 50% of Tam Leather.",
     },
     ar: {
-      prompt: "من المستثمران اللذان اتفقا مع فريق تام ليذر على الهواء؟",
+      prompt: "مع أيّ مستثمرين اتفق فريق تام ليذر على الهواء؟",
       options: ["أحمد السويدي وهيلدا لوقا", "أيمن عباس ومحمد إسماعيل منصور", "هالة خالد القاسم ومحمد فاروق", "أيمن عباس ومحمد فاروق"],
       detail: "اتفق فريق تام ليذر مع أحمد السويدي وهيلدا لوقا في البرنامج على 500,000 جنيه مقابل 50% من الشركة.",
     },
@@ -1620,7 +1620,7 @@ export const questions: Question[] = [
       detail: "Ahmed Tarek Khalil and Ayman Abbas agreed on air to invest EGP 1,500,000 for 30% of Super Abla.",
     },
     ar: {
-      prompt: "من شارك أيمن عباس في اتفاق سوبر أبلة على الهواء؟",
+      prompt: "من كان مع أيمن عباس في العرض الذي اتفق عليه مع فريق سوبر أبلة؟",
       options: ["محمد إسماعيل منصور", "عبد الله سلام", "أحمد طارق خليل", "أحمد السويدي"],
       detail: "اتفق فريق سوبر أبلة مع أحمد طارق خليل وأيمن عباس في البرنامج على 1,500,000 جنيه مقابل 30% من الشركة.",
     },
@@ -1633,7 +1633,7 @@ export const questions: Question[] = [
       detail: "Ahmed El Sewedy and Ayman Abbas agreed on air to invest EGP 1,200,000 for 40% of Rnkl.",
     },
     ar: {
-      prompt: "من المستثمران اللذان اتفقا مع فريق رنكل على الهواء؟",
+      prompt: "مع أيّ مستثمرين اتفق فريق رنكل على الهواء؟",
       options: ["هالة خالد القاسم ومحمد فاروق", "أحمد السويدي وهيلدا لوقا", "أيمن عباس ومحمد إسماعيل منصور", "أحمد السويدي وأيمن عباس"],
       detail: "اتفق فريق رنكل مع أحمد السويدي وأيمن عباس في البرنامج على 1,200,000 جنيه مقابل 40% من الشركة.",
     },
@@ -1646,7 +1646,7 @@ export const questions: Question[] = [
       detail: "Ayman Abbas and Mohamed Ismail Mansour agreed on air to invest EGP 3,000,000 for 40% of Euphoria Denims.",
     },
     ar: {
-      prompt: "من شارك أيمن عباس في اتفاق يوفوريا دنيمز على الهواء؟",
+      prompt: "من شارك أيمن عباس في العرض المتفق عليه مع فريق يوفوريا دنيمز؟",
       options: ["عبد الله سلام", "أحمد طارق خليل", "أحمد السويدي", "محمد إسماعيل منصور"],
       detail: "اتفق فريق يوفوريا دنيمز مع أيمن عباس ومحمد إسماعيل منصور في البرنامج على 3,000,000 جنيه مقابل 40% من الشركة.",
     },
@@ -1659,7 +1659,7 @@ export const questions: Question[] = [
       detail: "Abdallah Sallam and Mohamed Farouk agreed on air to invest EGP 2,000,000 for 25% of Aftah Topic. The stake drops to 20% if the team meets its targets. The terms also include a 2% usage fee.",
     },
     ar: {
-      prompt: "من المستثمران اللذان اتفقا مع فريق افتح توبك على الهواء؟",
+      prompt: "مع أيّ مستثمرين اتفق فريق افتح توبك على الهواء؟",
       options: ["هالة خالد القاسم ومحمد فاروق", "عبد الله سلام ومحمد فاروق", "أحمد طارق خليل وأيمن عباس", "أيمن عباس ومحمد إسماعيل منصور"],
       detail: "اتفق فريق افتح توبك مع عبد الله سلام ومحمد فاروق في البرنامج على 2,000,000 جنيه مقابل 25% من الشركة. وتنخفض الحصة إلى 20% إذا حقق الفريق الأهداف المتفق عليها. ويشمل الاتفاق أيضًا رسوم استخدام بنسبة 2%.",
     },
@@ -1672,7 +1672,7 @@ export const questions: Question[] = [
       detail: "Hala El-Kasem and Mohamed Farouk agreed on air to invest EGP 3,000,000 for 25% of Godly Pride.",
     },
     ar: {
-      prompt: "من شارك محمد فاروق في اتفاق جودلي برايد على الهواء؟",
+      prompt: "من شارك محمد فاروق في العرض الذي وافق عليه فريق جودلي برايد؟",
       options: ["هيلدا لوقا", "أحمد طارق خليل", "أحمد السويدي", "هالة خالد القاسم"],
       detail: "اتفق فريق جودلي برايد مع هالة خالد القاسم ومحمد فاروق في البرنامج على 3,000,000 جنيه مقابل 25% من الشركة.",
     },
@@ -1685,9 +1685,9 @@ export const questions: Question[] = [
       detail: "The agreed amount was EGP 600,000. Subtract the opening ask of EGP 500,000 to get EGP 100,000.",
     },
     ar: {
-      prompt: "طلب فريق ريلاكسنت مبلغ 500,000 جنيه. بكم زاد مبلغ الاتفاق على الهواء عن الطلب؟",
+      prompt: "طلب فريق ريلاكسنت 500,000 جنيه. بكم زاد الاتفاق على الهواء عن الطلب؟",
       options: ["150,000 جنيه", "100,000 جنيه", "50,000 جنيه", "200,000 جنيه"],
-      detail: "بلغ الاتفاق 600,000 جنيه، أي بزيادة 100,000 جنيه عن الطلب الأول البالغ 500,000 جنيه.",
+      detail: "اتفق الطرفان على 600,000 جنيه، بزيادة 100,000 جنيه على الطلب الأول البالغ 500,000 جنيه.",
     },
   },
   {
@@ -1698,9 +1698,9 @@ export const questions: Question[] = [
       detail: "The agreed amount was EGP 3,500,000. Subtract the opening ask of EGP 1,700,000 to get EGP 1,800,000.",
     },
     ar: {
-      prompt: "طلب فريق بار أند جار مبلغ 1,700,000 جنيه. بكم زاد مبلغ الاتفاق على الهواء عن الطلب؟",
+      prompt: "طلب فريق بار أند جار 1,700,000 جنيه. بكم زاد الاتفاق على الهواء عن الطلب؟",
       options: ["4,000,000 جنيه", "2,000,000 جنيه", "1,500,000 جنيه", "1,800,000 جنيه"],
-      detail: "بلغ الاتفاق 3,500,000 جنيه، أي بزيادة 1,800,000 جنيه عن الطلب الأول البالغ 1,700,000 جنيه.",
+      detail: "اتفق الطرفان على 3,500,000 جنيه، بزيادة 1,800,000 جنيه على الطلب الأول البالغ 1,700,000 جنيه.",
     },
   },
   {
@@ -1711,9 +1711,9 @@ export const questions: Question[] = [
       detail: "The agreed amount was EGP 10,000,000. Subtract the opening ask of EGP 9,000,000 to get EGP 1,000,000.",
     },
     ar: {
-      prompt: "طلب فريق إيرا كير مبلغ 9,000,000 جنيه. بكم زاد مبلغ الاتفاق على الهواء عن الطلب؟",
+      prompt: "طلب فريق إيرا كير 9,000,000 جنيه. بكم زاد الاتفاق على الهواء عن الطلب؟",
       options: ["700,000 جنيه", "500,000 جنيه", "1,000,000 جنيه", "600,000 جنيه"],
-      detail: "بلغ الاتفاق 10,000,000 جنيه، أي بزيادة 1,000,000 جنيه عن الطلب الأول البالغ 9,000,000 جنيه.",
+      detail: "اتفق الطرفان على 10,000,000 جنيه، بزيادة 1,000,000 جنيه على الطلب الأول البالغ 9,000,000 جنيه.",
     },
   },
   {
@@ -1724,9 +1724,9 @@ export const questions: Question[] = [
       detail: "The agreed amount was EGP 5,000,000. Subtract the opening ask of EGP 2,000,000 to get EGP 3,000,000.",
     },
     ar: {
-      prompt: "طلب فريق كيرليت مبلغ 2,000,000 جنيه. بكم زاد مبلغ الاتفاق على الهواء عن الطلب؟",
+      prompt: "طلب فريق كيرليت 2,000,000 جنيه. بكم زاد الاتفاق على الهواء عن الطلب؟",
       options: ["1,500,000 جنيه", "5,000,000 جنيه", "3,000,000 جنيه", "2,000,000 جنيه"],
-      detail: "بلغ الاتفاق 5,000,000 جنيه، أي بزيادة 3,000,000 جنيه عن الطلب الأول البالغ 2,000,000 جنيه.",
+      detail: "اتفق الطرفان على 5,000,000 جنيه، بزيادة 3,000,000 جنيه على الطلب الأول البالغ 2,000,000 جنيه.",
     },
   },
   {
@@ -1737,9 +1737,9 @@ export const questions: Question[] = [
       detail: "The agreed amount was EGP 10,000,000. Subtract the opening ask of EGP 6,000,000 to get EGP 4,000,000.",
     },
     ar: {
-      prompt: "طلب فريق لوب مبلغ 6,000,000 جنيه. بكم زاد مبلغ الاتفاق على الهواء عن الطلب؟",
+      prompt: "طلب فريق لوب 6,000,000 جنيه. بكم زاد الاتفاق على الهواء عن الطلب؟",
       options: ["4,000,000 جنيه", "2,000,000 جنيه", "3,500,000 جنيه", "8,000,000 جنيه"],
-      detail: "بلغ الاتفاق 10,000,000 جنيه، أي بزيادة 4,000,000 جنيه عن الطلب الأول البالغ 6,000,000 جنيه.",
+      detail: "اتفق الطرفان على 10,000,000 جنيه، بزيادة 4,000,000 جنيه على الطلب الأول البالغ 6,000,000 جنيه.",
     },
   },
   {
@@ -1750,9 +1750,9 @@ export const questions: Question[] = [
       detail: "The agreed amount was EGP 6,000,000. Subtract the opening ask of EGP 5,000,000 to get EGP 1,000,000.",
     },
     ar: {
-      prompt: "طلب فريق كونكتو مبلغ 5,000,000 جنيه. بكم زاد مبلغ الاتفاق على الهواء عن الطلب؟",
+      prompt: "طلب فريق كونكتو 5,000,000 جنيه. بكم زاد الاتفاق على الهواء عن الطلب؟",
       options: ["800,000 جنيه", "700,000 جنيه", "1,000,000 جنيه", "900,000 جنيه"],
-      detail: "بلغ الاتفاق 6,000,000 جنيه، أي بزيادة 1,000,000 جنيه عن الطلب الأول البالغ 5,000,000 جنيه.",
+      detail: "اتفق الطرفان على 6,000,000 جنيه، بزيادة 1,000,000 جنيه على الطلب الأول البالغ 5,000,000 جنيه.",
     },
   },
   {
@@ -1763,9 +1763,9 @@ export const questions: Question[] = [
       detail: "The agreed amount was EGP 500,000. Subtract the opening ask of EGP 400,000 to get EGP 100,000.",
     },
     ar: {
-      prompt: "طلب فريق سنتورا مبلغ 400,000 جنيه. بكم زاد مبلغ الاتفاق على الهواء عن الطلب؟",
+      prompt: "طلب فريق سنتورا 400,000 جنيه. بكم زاد الاتفاق على الهواء عن الطلب؟",
       options: ["100,000 جنيه", "200,000 جنيه", "150,000 جنيه", "50,000 جنيه"],
-      detail: "بلغ الاتفاق 500,000 جنيه، أي بزيادة 100,000 جنيه عن الطلب الأول البالغ 400,000 جنيه.",
+      detail: "اتفق الطرفان على 500,000 جنيه، بزيادة 100,000 جنيه على الطلب الأول البالغ 400,000 جنيه.",
     },
   },
   {
@@ -1776,9 +1776,9 @@ export const questions: Question[] = [
       detail: "The agreed amount was EGP 1,600,000. Subtract the opening ask of EGP 1,000,000 to get EGP 600,000.",
     },
     ar: {
-      prompt: "طلب فريق بيكلز مبلغ 1,000,000 جنيه. بكم زاد مبلغ الاتفاق على الهواء عن الطلب؟",
+      prompt: "طلب فريق بيكلز 1,000,000 جنيه. بكم زاد الاتفاق على الهواء عن الطلب؟",
       options: ["900,000 جنيه", "300,000 جنيه", "600,000 جنيه", "1,000,000 جنيه"],
-      detail: "بلغ الاتفاق 1,600,000 جنيه، أي بزيادة 600,000 جنيه عن الطلب الأول البالغ 1,000,000 جنيه.",
+      detail: "اتفق الطرفان على 1,600,000 جنيه، بزيادة 600,000 جنيه على الطلب الأول البالغ 1,000,000 جنيه.",
     },
   },
   {
@@ -1789,7 +1789,7 @@ export const questions: Question[] = [
       detail: "Ayman Abbas agreed on air to invest EGP 2,500,000 for 51% of MaWard.",
     },
     ar: {
-      prompt: "من اتفق مع فريق ماورد على الاستثمار في البرنامج؟",
+      prompt: "مَن المستثمر الذي اتفق معه فريق ماورد في البرنامج؟",
       options: ["عبد الله سلام", "أحمد السويدي", "أيمن عباس", "محمد إسماعيل منصور"],
       detail: "اتفق فريق ماورد مع أيمن عباس في البرنامج على 2,500,000 جنيه مقابل 51% من الشركة.",
     },
@@ -1802,7 +1802,7 @@ export const questions: Question[] = [
       detail: "Abdallah Sallam agreed on air to invest EGP 1,000,000 for 30% of Serket.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق سيركت في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق سيركت في البرنامج؟",
       options: ["عبد الله سلام", "أحمد السويدي", "أحمد طارق خليل", "دينا غبور"],
       detail: "اتفق فريق سيركت مع عبد الله سلام في البرنامج على 1,000,000 جنيه مقابل 30% من الشركة.",
     },
@@ -1815,7 +1815,7 @@ export const questions: Question[] = [
       detail: "Mohamed Ismail Mansour agreed on air to invest EGP 2,000,000 for 25% of Calmy.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق كالمي في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق كالمي في البرنامج؟",
       options: ["عبد الله سلام", "محمد إسماعيل منصور", "دينا غبور", "أحمد السويدي"],
       detail: "اتفق فريق كالمي مع محمد إسماعيل منصور في البرنامج على 2,000,000 جنيه مقابل 25% من الشركة.",
     },
@@ -1828,7 +1828,7 @@ export const questions: Question[] = [
       detail: "Ahmed El Sewedy agreed on air to invest EGP 2,000,000 for 50% of Tomatiki.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق توماتيكي في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق توماتيكي في البرنامج؟",
       options: ["محمد فاروق", "محمد إسماعيل منصور", "أيمن عباس", "أحمد السويدي"],
       detail: "اتفق فريق توماتيكي مع أحمد السويدي في البرنامج على 2,000,000 جنيه مقابل 50% من الشركة.",
     },
@@ -1841,7 +1841,7 @@ export const questions: Question[] = [
       detail: "Ayman Abbas agreed on air to invest EGP 5,000,000 for 35% of Shaghalny.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق شغلني في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق شغلني في البرنامج؟",
       options: ["عبد الله سلام", "أيمن عباس", "دينا غبور", "محمد إسماعيل منصور"],
       detail: "اتفق فريق شغلني مع أيمن عباس في البرنامج على 5,000,000 جنيه مقابل 35% من الشركة.",
     },
@@ -1854,7 +1854,7 @@ export const questions: Question[] = [
       detail: "Mohamed Farouk agreed on air to invest EGP 4,000,000 for 51% of Supply List.",
     },
     ar: {
-      prompt: "من اتفق مع فريق سبلاي ليست على الاستثمار في البرنامج؟",
+      prompt: "مَن المستثمر الذي اتفق معه فريق سبلاي ليست في البرنامج؟",
       options: ["أحمد طارق خليل", "أحمد السويدي", "عبد الله سلام", "محمد فاروق"],
       detail: "اتفق فريق سبلاي ليست مع محمد فاروق في البرنامج على 4,000,000 جنيه مقابل 51% من الشركة.",
     },
@@ -1867,7 +1867,7 @@ export const questions: Question[] = [
       detail: "Ahmed Tarek Khalil agreed on air to invest EGP 1,500,000 for 50% of Country House.",
     },
     ar: {
-      prompt: "من اتفق مع فريق كونتري هاوس على الاستثمار في البرنامج؟",
+      prompt: "مَن المستثمر الذي اتفق معه فريق كونتري هاوس في البرنامج؟",
       options: ["دينا غبور", "أحمد طارق خليل", "أيمن عباس", "عبد الله سلام"],
       detail: "اتفق فريق كونتري هاوس مع أحمد طارق خليل في البرنامج على 1,500,000 جنيه مقابل 50% من الشركة.",
     },
@@ -1880,7 +1880,7 @@ export const questions: Question[] = [
       detail: "Dina Ghabbour agreed on air to invest EGP 6,000,000 for 20% of The Potcast Productions.",
     },
     ar: {
-      prompt: "من اتفق مع فريق ذا بوتكاست على الاستثمار في البرنامج؟",
+      prompt: "مَن المستثمر الذي اتفق معه فريق ذا بوتكاست في البرنامج؟",
       options: ["دينا غبور", "محمد فاروق", "محمد إسماعيل منصور", "أيمن عباس"],
       detail: "اتفق فريق ذا بوتكاست مع دينا غبور في البرنامج على 6,000,000 جنيه مقابل 20% من الشركة.",
     },
@@ -1893,7 +1893,7 @@ export const questions: Question[] = [
       detail: "Ayman Abbas agreed on air to invest EGP 5,000,000 for 50% of Masafa.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق مسافة في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق مسافة في البرنامج؟",
       options: ["محمد فاروق", "أحمد السويدي", "أيمن عباس", "أحمد طارق خليل"],
       detail: "اتفق فريق مسافة مع أيمن عباس في البرنامج على 5,000,000 جنيه مقابل 50% من الشركة.",
     },
@@ -1906,7 +1906,7 @@ export const questions: Question[] = [
       detail: "Dina Ghabbour agreed on air to invest EGP 2,000,000 for 35% of Carpetivity.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق كاربيتيفيتي في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق كاربيتيفيتي في البرنامج؟",
       options: ["دينا غبور", "أحمد طارق خليل", "أيمن عباس", "محمد إسماعيل منصور"],
       detail: "اتفق فريق كاربيتيفيتي مع دينا غبور في البرنامج على 2,000,000 جنيه مقابل 35% من الشركة.",
     },
@@ -1919,7 +1919,7 @@ export const questions: Question[] = [
       detail: "Ahmed Tarek Khalil agreed on air to invest EGP 9,000,000 for 45% of Ostrich Land.",
     },
     ar: {
-      prompt: "من اتفق مع فريق أوستريتش لاند على الاستثمار في البرنامج؟",
+      prompt: "مَن المستثمر الذي اتفق معه فريق أوستريتش لاند في البرنامج؟",
       options: ["أحمد طارق خليل", "أحمد السويدي", "أيمن عباس", "دينا غبور"],
       detail: "اتفق فريق أوستريتش لاند مع أحمد طارق خليل في البرنامج على 9,000,000 جنيه مقابل 45% من الشركة.",
     },
@@ -1932,7 +1932,7 @@ export const questions: Question[] = [
       detail: "Abdallah Sallam agreed on air to invest EGP 3,000,000 for 30% of Monster's Table.",
     },
     ar: {
-      prompt: "من اتفق مع فريق مونسترز تيبل على الاستثمار في البرنامج؟",
+      prompt: "مَن المستثمر الذي اتفق معه فريق مونسترز تيبل في البرنامج؟",
       options: ["عبد الله سلام", "أيمن عباس", "محمد إسماعيل منصور", "أحمد طارق خليل"],
       detail: "اتفق فريق مونسترز تيبل مع عبد الله سلام في البرنامج على 3,000,000 جنيه مقابل 30% من الشركة.",
     },
@@ -1945,7 +1945,7 @@ export const questions: Question[] = [
       detail: "Abdallah Sallam agreed on air to invest EGP 500,000 for 20% of Runners.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق رانرز في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق رانرز في البرنامج؟",
       options: ["أيمن عباس", "محمد فاروق", "أحمد السويدي", "عبد الله سلام"],
       detail: "اتفق فريق رانرز مع عبد الله سلام في البرنامج على 500,000 جنيه مقابل 20% من الشركة.",
     },
@@ -1958,7 +1958,7 @@ export const questions: Question[] = [
       detail: "Ayman Abbas agreed on air to invest EGP 5,000,000 for 25% of HAVANA.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق هافانا في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق هافانا في البرنامج؟",
       options: ["أيمن عباس", "أحمد السويدي", "محمد إسماعيل منصور", "محمد فاروق"],
       detail: "اتفق فريق هافانا مع أيمن عباس في البرنامج على 5,000,000 جنيه مقابل 25% من الشركة.",
     },
@@ -1971,7 +1971,7 @@ export const questions: Question[] = [
       detail: "Mohamed Farouk agreed on air to invest EGP 500,000 for 15% of Bouga.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق بوجا في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق بوجا في البرنامج؟",
       options: ["محمد فاروق", "دينا غبور", "محمد إسماعيل منصور", "عبد الله سلام"],
       detail: "اتفق فريق بوجا مع محمد فاروق في البرنامج على 500,000 جنيه مقابل 15% من الشركة.",
     },
@@ -1984,7 +1984,7 @@ export const questions: Question[] = [
       detail: "Ahmed Tarek Khalil agreed on air to invest EGP 15,000,000 for 50% of Hawk.",
     },
     ar: {
-      prompt: "عرض أي مستثمر قبله فريق هوك في البرنامج؟",
+      prompt: "مَن صاحب العرض الذي قبله فريق هوك في البرنامج؟",
       options: ["عبد الله سلام", "أحمد طارق خليل", "محمد فاروق", "أيمن عباس"],
       detail: "اتفق فريق هوك مع أحمد طارق خليل في البرنامج على 15,000,000 جنيه مقابل 50% من الشركة.",
     },
@@ -1997,9 +1997,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 1, Episode 11 put the investors’ combined stake at 30% for EGP 2,500,000.",
     },
     ar: {
-      prompt: "ما الحصة المتفق عليها في البرنامج مقابل 2,500,000 جنيه في عصفورة؟",
+      prompt: "اتفق فريق عصفورة مع المستثمرين على 2,500,000 جنيه. كم بلغت حصتهم؟",
       options: ["45%", "15%", "30%", "60%"],
-      detail: "نصّ الاتفاق في الحلقة 11 من الموسم 1 على حصة إجمالية قدرها 30% مقابل 2,500,000 جنيه.",
+      detail: "بلغ إجمالي حصة المستثمرين 30% مقابل 2,500,000 جنيه في الحلقة 11 من الموسم 1.",
     },
   },
   {
@@ -2010,9 +2010,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 2, Episode 1 put the investors’ combined stake at 50% for EGP 8,000,000.",
     },
     ar: {
-      prompt: "على أي مبلغ اتفق المستثمرون مع فريق بلومز إيجيبت مقابل 50%؟",
+      prompt: "كم اتفق المستثمرون مع فريق بلومز إيجيبت على استثماره مقابل 50% من الشركة؟",
       options: ["6,000,000 جنيه", "18,000,000 جنيه", "10,000,000 جنيه", "8,000,000 جنيه"],
-      detail: "نصّ الاتفاق في الحلقة 1 من الموسم 2 على حصة إجمالية قدرها 50% مقابل 8,000,000 جنيه.",
+      detail: "في الحلقة 1 من الموسم 2، اتفق الطرفان على 8,000,000 جنيه مقابل 50% من الشركة.",
     },
   },
   {
@@ -2023,9 +2023,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 2, Episode 5 put the investors’ combined stake at 27.5% for EGP 50,000,000.",
     },
     ar: {
-      prompt: "بلغ اتفاق سيمبلكس في البرنامج 50,000,000 جنيه. كم بلغت حصة المستثمرين؟",
+      prompt: "اتفق فريق سيمبلكس مع المستثمرين على 50,000,000 جنيه. ما حصتهم في الشركة؟",
       options: ["10%", "25%", "30%", "27.5%"],
-      detail: "نصّ الاتفاق في الحلقة 5 من الموسم 2 على حصة إجمالية قدرها 27.5% مقابل 50,000,000 جنيه.",
+      detail: "شهدت الحلقة 5 من الموسم 2 اتفاقًا على حصة إجمالية قدرها 27.5% مقابل 50,000,000 جنيه.",
     },
   },
   {
@@ -2036,9 +2036,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 2, Episode 8 put the investors’ combined stake at 40% for EGP 15,000,000.",
     },
     ar: {
-      prompt: "ما الحصة المتفق عليها في البرنامج مقابل 15,000,000 جنيه في أجري كاش؟",
+      prompt: "ما حصة المستثمرين في أجري كاش مقابل 15,000,000 جنيه وفق الاتفاق في البرنامج؟",
       options: ["45%", "40%", "51%", "20%"],
-      detail: "نصّ الاتفاق في الحلقة 8 من الموسم 2 على حصة إجمالية قدرها 40% مقابل 15,000,000 جنيه.",
+      detail: "بلغ إجمالي حصة المستثمرين 40% مقابل 15,000,000 جنيه في الحلقة 8 من الموسم 2.",
     },
   },
   {
@@ -2049,9 +2049,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 2, Episode 18 put the investor’s stake at 35% for EGP 25,000,000.",
     },
     ar: {
-      prompt: "على أي مبلغ اتفق فريق ذا ميكر مقابل 35%؟",
+      prompt: "كم اتفق فريق ذا ميكر على الحصول عليه مقابل 35% من الشركة؟",
       options: ["25,000,000 جنيه", "40,000,000 جنيه", "15,000,000 جنيه", "10,000,000 جنيه"],
-      detail: "نصّ الاتفاق في الحلقة 18 من الموسم 2 على حصة إجمالية قدرها 35% مقابل 25,000,000 جنيه.",
+      detail: "في الحلقة 18 من الموسم 2، اتفق الطرفان على 25,000,000 جنيه مقابل 35% من الشركة.",
     },
   },
   {
@@ -2062,9 +2062,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 2, Episode 19 put the investors’ combined stake at 35% for EGP 1,000,000.",
     },
     ar: {
-      prompt: "بلغ اتفاق البوكس في البرنامج 1,000,000 جنيه. كم بلغت حصة المستثمرين؟",
+      prompt: "اتفق فريق البوكس مع المستثمرين على 1,000,000 جنيه. ما حصتهم في الشركة؟",
       options: ["25%", "35%", "15%", "30%"],
-      detail: "نصّ الاتفاق في الحلقة 19 من الموسم 2 على حصة إجمالية قدرها 35% مقابل 1,000,000 جنيه.",
+      detail: "شهدت الحلقة 19 من الموسم 2 اتفاقًا على حصة إجمالية قدرها 35% مقابل 1,000,000 جنيه.",
     },
   },
   {
@@ -2075,9 +2075,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 3, Episode 6 put the investors’ combined stake at 50% for EGP 8,500,000.",
     },
     ar: {
-      prompt: "ما الحصة المتفق عليها في البرنامج مقابل 8,500,000 جنيه في تارجتيك؟",
+      prompt: "اتفق فريق تارجتيك مع المستثمرين على 8,500,000 جنيه. ما حصتهم في الشركة؟",
       options: ["45%", "50%", "10%", "25%"],
-      detail: "نصّ الاتفاق في الحلقة 6 من الموسم 3 على حصة إجمالية قدرها 50% مقابل 8,500,000 جنيه.",
+      detail: "بلغ إجمالي حصة المستثمرين 50% مقابل 8,500,000 جنيه في الحلقة 6 من الموسم 3.",
     },
   },
   {
@@ -2088,9 +2088,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 3, Episode 15 put the investors’ combined stake at 50% for EGP 14,000,000.",
     },
     ar: {
-      prompt: "على أي مبلغ اتفق المستثمرون مع فريق روفيز مقابل 50%؟",
+      prompt: "كم اتفق المستثمرون على دفعه مقابل 50% من روفيز؟",
       options: ["8,000,000 جنيه", "20,000,000 جنيه", "15,000,000 جنيه", "14,000,000 جنيه"],
-      detail: "نصّ الاتفاق في الحلقة 15 من الموسم 3 على حصة إجمالية قدرها 50% مقابل 14,000,000 جنيه.",
+      detail: "في الحلقة 15 من الموسم 3، اتفق الطرفان على 14,000,000 جنيه مقابل 50% من الشركة.",
     },
   },
   {
@@ -2101,9 +2101,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 3, Episode 20 put the investors’ combined stake at 25% for EGP 3,000,000.",
     },
     ar: {
-      prompt: "بلغ اتفاق باسك في البرنامج 3,000,000 جنيه. كم بلغت حصة المستثمرين؟",
+      prompt: "اتفق فريق باسك مع المستثمرين على 3,000,000 جنيه في البرنامج. ما حصتهم؟",
       options: ["15%", "50%", "10%", "25%"],
-      detail: "نصّ الاتفاق في الحلقة 20 من الموسم 3 على حصة إجمالية قدرها 25% مقابل 3,000,000 جنيه.",
+      detail: "شهدت الحلقة 20 من الموسم 3 اتفاقًا على حصة إجمالية قدرها 25% مقابل 3,000,000 جنيه.",
     },
   },
   {
@@ -2114,9 +2114,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 4, Episode 15 put the investors’ combined stake at 35% for EGP 10,000,000.",
     },
     ar: {
-      prompt: "ما الحصة المتفق عليها في البرنامج مقابل 10,000,000 جنيه في سفنكس؟",
+      prompt: "ما حصة المستثمرين في سفنكس مقابل 10,000,000 جنيه وفق الاتفاق في البرنامج؟",
       options: ["35%", "15%", "20%", "40%"],
-      detail: "نصّ الاتفاق في الحلقة 15 من الموسم 4 على حصة إجمالية قدرها 35% مقابل 10,000,000 جنيه.",
+      detail: "بلغ إجمالي حصة المستثمرين 35% مقابل 10,000,000 جنيه في الحلقة 15 من الموسم 4.",
     },
   },
   {
@@ -2127,9 +2127,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 5, Episode 6 put the investor’s stake at 15% for EGP 1,000,000.",
     },
     ar: {
-      prompt: "على أي مبلغ اتفق فريق جو فريش مقابل 15%؟",
+      prompt: "كم اتفق فريق جو فريش على الحصول عليه مقابل 15% من الشركة؟",
       options: ["2,000,000 جنيه", "1,500,000 جنيه", "700,000 جنيه", "1,000,000 جنيه"],
-      detail: "نصّ الاتفاق في الحلقة 6 من الموسم 5 على حصة إجمالية قدرها 15% مقابل 1,000,000 جنيه.",
+      detail: "في الحلقة 6 من الموسم 5، اتفق الطرفان على 1,000,000 جنيه مقابل 15% من الشركة.",
     },
   },
   {
@@ -2140,9 +2140,9 @@ export const questions: Question[] = [
       detail: "The agreement in Season 5, Episode 10 put the investors’ combined stake at 40% for EGP 10,000,000.",
     },
     ar: {
-      prompt: "بلغ اتفاق سانتي بيكاتوري في البرنامج 10,000,000 جنيه. كم بلغت حصة المستثمرين؟",
+      prompt: "اتفق فريق سانتي بيكاتوري مع المستثمرين على 10,000,000 جنيه. ما حصتهم في الشركة؟",
       options: ["45%", "50%", "40%", "15%"],
-      detail: "نصّ الاتفاق في الحلقة 10 من الموسم 5 على حصة إجمالية قدرها 40% مقابل 10,000,000 جنيه.",
+      detail: "شهدت الحلقة 10 من الموسم 5 اتفاقًا على حصة إجمالية قدرها 40% مقابل 10,000,000 جنيه.",
     },
   },
   {
@@ -2155,7 +2155,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "كم طلب فريق واي ستوديوز في البداية مقابل 10% من الشركة؟",
       options: ["2,500,000 جنيه", "700,000 جنيه", "1,500,000 جنيه", "2,000,000 جنيه"],
-      detail: "بدأ فريق واي ستوديوز بطلب 1,500,000 جنيه مقابل 10% من الشركة. واتفق الطرفان على الهواء على حصة قدرها 15%.",
+      detail: "طلب فريق واي ستوديوز في بداية العرض 1,500,000 جنيه مقابل 10% من الشركة. وبلغت الحصة في الاتفاق على الهواء 15%.",
     },
   },
   {
@@ -2168,7 +2168,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "ما الحصة التي عرضها فريق تاب تاج في البداية مقابل 370,000 جنيه؟",
       options: ["15%", "25%", "30%", "10%"],
-      detail: "بدأ فريق تاب تاج بطلب 370,000 جنيه مقابل 15% من الشركة.",
+      detail: "طلب فريق تاب تاج في بداية العرض 370,000 جنيه مقابل 15% من الشركة.",
     },
   },
   {
@@ -2181,7 +2181,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "كم طلب فريق سبورتي برو في البداية مقابل 7.5% من الشركة؟",
       options: ["3,500,000 جنيه", "2,500,000 جنيه", "4,000,000 جنيه", "2,000,000 جنيه"],
-      detail: "بدأ فريق سبورتي برو بطلب 3,500,000 جنيه مقابل 7.5% من الشركة. واتفق الطرفان على الهواء على حصة قدرها 40%.",
+      detail: "طلب فريق سبورتي برو في بداية العرض 3,500,000 جنيه مقابل 7.5% من الشركة. وبلغت الحصة في الاتفاق على الهواء 40%.",
     },
   },
   {
@@ -2194,7 +2194,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "كم طلب فريق زي في البداية مقابل 15% من الشركة؟",
       options: ["15,000,000 جنيه", "30,000,000 جنيه", "18,000,000 جنيه", "12,000,000 جنيه"],
-      detail: "بدأ فريق زي بطلب 15,000,000 جنيه مقابل 15% من الشركة. واتفق الطرفان على الهواء على حصة قدرها 25%.",
+      detail: "طلب فريق زي في بداية العرض 15,000,000 جنيه مقابل 15% من الشركة. وبلغت الحصة في الاتفاق على الهواء 25%.",
     },
   },
   {
@@ -2207,7 +2207,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "ما الحصة التي عرضها فريق فيت آند فريش في البداية مقابل 10,000,000 جنيه؟",
       options: ["5%", "30%", "10%", "25%"],
-      detail: "بدأ فريق فيت آند فريش بطلب 10,000,000 جنيه مقابل 10% من الشركة. واتفق الطرفان على الهواء على حصة قدرها 35%.",
+      detail: "طلب فريق فيت آند فريش في بداية العرض 10,000,000 جنيه مقابل 10% من الشركة. وبلغت الحصة في الاتفاق على الهواء 35%.",
     },
   },
   {
@@ -2220,7 +2220,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "كم طلب فريق زينك في البداية مقابل 20% من الشركة؟",
       options: ["10,000,000 جنيه", "7,000,000 جنيه", "3,000,000 جنيه", "5,000,000 جنيه"],
-      detail: "بدأ فريق زينك بطلب 5,000,000 جنيه مقابل 20% من الشركة. واتفق الطرفان على الهواء على حصة قدرها 50%.",
+      detail: "طلب فريق زينك في بداية العرض 5,000,000 جنيه مقابل 20% من الشركة. وبلغت الحصة في الاتفاق على الهواء 50%.",
     },
   },
   {
@@ -2233,7 +2233,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "كم طلب فريق ويب أب في البداية مقابل 20% من الشركة؟",
       options: ["15,000,000 جنيه", "30,000,000 جنيه", "25,000,000 جنيه", "20,000,000 جنيه"],
-      detail: "بدأ فريق ويب أب بطلب 25,000,000 جنيه مقابل 20% من الشركة. واتفق الطرفان على الهواء على حصة قدرها 35%.",
+      detail: "طلب فريق ويب أب في بداية العرض 25,000,000 جنيه مقابل 20% من الشركة. وبلغت الحصة في الاتفاق على الهواء 35%.",
     },
   },
   {
@@ -2246,7 +2246,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "ما الحصة التي عرضها فريق هيلث تاج في البداية مقابل 20,000,000 جنيه؟",
       options: ["10%", "15%", "30%", "20%"],
-      detail: "بدأ فريق هيلث تاج بطلب 20,000,000 جنيه مقابل 15% من الشركة. واتفق الطرفان على الهواء على حصة قدرها 60%.",
+      detail: "طلب فريق هيلث تاج في بداية العرض 20,000,000 جنيه مقابل 15% من الشركة. وبلغت الحصة في الاتفاق على الهواء 60%.",
     },
   },
   {
@@ -2259,7 +2259,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "كم طلب فريق إن إن أو هوم في البداية مقابل 25% من الشركة؟",
       options: ["1,500,000 جنيه", "800,000 جنيه", "4,000,000 جنيه", "2,000,000 جنيه"],
-      detail: "بدأ فريق إن إن أو هوم بطلب 2,000,000 جنيه مقابل 25% من الشركة.",
+      detail: "طلب فريق إن إن أو هوم في بداية العرض 2,000,000 جنيه مقابل 25% من الشركة.",
     },
   },
   {
@@ -2272,7 +2272,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "كم طلب فريق ري بلوكس في البداية مقابل 10% من الشركة؟",
       options: ["900,000 جنيه", "2,000,000 جنيه", "500,000 جنيه", "1,000,000 جنيه"],
-      detail: "بدأ فريق ري بلوكس بطلب 1,000,000 جنيه مقابل 10% من الشركة.",
+      detail: "طلب فريق ري بلوكس في بداية العرض 1,000,000 جنيه مقابل 10% من الشركة.",
     },
   },
   {
@@ -2285,7 +2285,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "ما الحصة التي عرضها فريق سولار سيكتور في البداية مقابل 1,000,000 جنيه؟",
       options: ["10%", "35%", "30%", "5%"],
-      detail: "بدأ فريق سولار سيكتور بطلب 1,000,000 جنيه مقابل 10% من الشركة. واتفق الطرفان على الهواء على حصة قدرها 51%.",
+      detail: "طلب فريق سولار سيكتور في بداية العرض 1,000,000 جنيه مقابل 10% من الشركة. وبلغت الحصة في الاتفاق على الهواء 51%.",
     },
   },
   {
@@ -2298,7 +2298,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "كم طلب فريق مكوك للذكاء الاصطناعي في البداية مقابل 5% من الشركة؟",
       options: ["30,000,000 جنيه", "75,000,000 جنيه", "15,000,000 جنيه", "35,000,000 جنيه"],
-      detail: "بدأ فريق مكوك للذكاء الاصطناعي بطلب 35,000,000 جنيه مقابل 5% من الشركة. واتفق الطرفان على الهواء على حصة قدرها 7%. ولا تشمل هذه النسبة أسهم الاستشارات الإضافية.",
+      detail: "طلب فريق مكوك للذكاء الاصطناعي في بداية العرض 35,000,000 جنيه مقابل 5% من الشركة. وبلغت الحصة في الاتفاق على الهواء 7%. ولا تشمل هذه النسبة أسهم الاستشارات الإضافية.",
     },
   },
   {
@@ -2309,9 +2309,9 @@ export const questions: Question[] = [
       detail: "Hossam Sami is a founder of StepInside, featured in Season 1, Episode 1.",
     },
     ar: {
-      prompt: "من أسّس مشروع ستيب إنسايد؟",
+      prompt: "مَن شارك في تأسيس ستيب إنسايد؟",
       options: ["أبانوب رمزي", "حسام سامي", "ياسمين موافي", "ليليان غبريال"],
-      detail: "ظهر مشروع ستيب إنسايد في الحلقة 1 من الموسم 1، ومن مؤسسيه حسام سامي.",
+      detail: "شارك حسام سامي في تأسيس مشروع ستيب إنسايد، الذي ظهر في الحلقة 1 من الموسم 1.",
     },
   },
   {
@@ -2324,7 +2324,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "أي مشروع شارك مصطفى وهدان في تأسيسه؟",
       options: ["ستيب إنسايد", "رصيدي", "شيفس هاوس", "ثينك تري"],
-      detail: "ظهر مشروع شيفس هاوس في الحلقة 10 من الموسم 1، ومن مؤسسيه مصطفى وهدان.",
+      detail: "شارك مصطفى وهدان في تأسيس مشروع شيفس هاوس، الذي ظهر في الحلقة 10 من الموسم 1.",
     },
   },
   {
@@ -2335,9 +2335,9 @@ export const questions: Question[] = [
       detail: "Hoda Hosny is a founder of Fool Tank, featured in Season 2, Episode 3.",
     },
     ar: {
-      prompt: "من أسّس مشروع فول تانك؟",
+      prompt: "مَن شارك في تأسيس فول تانك؟",
       options: ["أحمد عطا الله", "هدى حسني", "ياسمين موافي", "تامر الخراط"],
-      detail: "ظهر مشروع فول تانك في الحلقة 3 من الموسم 2، ومن مؤسسيه هدى حسني.",
+      detail: "شاركت هدى حسني في تأسيس مشروع فول تانك، الذي ظهر في الحلقة 3 من الموسم 2.",
     },
   },
   {
@@ -2350,7 +2350,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "أي مشروع شاركت ياسمين موافي في تأسيسه؟",
       options: ["أجري كيميت", "ستيب إنسايد", "جابريز وير", "أبجد"],
-      detail: "ظهر مشروع أبجد في الحلقة 12 من الموسم 2، ومن مؤسسيه ياسمين موافي.",
+      detail: "شاركت ياسمين موافي في تأسيس مشروع أبجد، الذي ظهر في الحلقة 12 من الموسم 2.",
     },
   },
   {
@@ -2361,9 +2361,9 @@ export const questions: Question[] = [
       detail: "Nourhan Massoud is a founder of AgriKemet, featured in Season 2, Episode 14.",
     },
     ar: {
-      prompt: "من أسّس مشروع أجري كيميت؟",
+      prompt: "مَن شارك في تأسيس أجري كيميت؟",
       options: ["مصطفى وهدان", "نورهان مسعود", "تامر الخراط", "ياسمين موافي"],
-      detail: "ظهر مشروع أجري كيميت في الحلقة 14 من الموسم 2، ومن مؤسسيه نورهان مسعود.",
+      detail: "شاركت نورهان مسعود في تأسيس مشروع أجري كيميت، الذي ظهر في الحلقة 14 من الموسم 2.",
     },
   },
   {
@@ -2376,7 +2376,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "أي مشروع شارك أحمد حافظ في تأسيسه؟",
       options: ["جيلاتو أون ذا ويل", "شيفس هاوس", "سيبو", "أجري كيميت"],
-      detail: "ظهر مشروع جيلاتو أون ذا ويل في الحلقة 18 من الموسم 2، ومن مؤسسيه أحمد حافظ.",
+      detail: "شارك أحمد حافظ في تأسيس مشروع جيلاتو أون ذا ويل، الذي ظهر في الحلقة 18 من الموسم 2.",
     },
   },
   {
@@ -2387,9 +2387,9 @@ export const questions: Question[] = [
       detail: "Tamer El-Kharrat is a founder of CIPPO, featured in Season 3, Episode 8.",
     },
     ar: {
-      prompt: "من أسّس مشروع سيبو؟",
+      prompt: "مَن شارك في تأسيس سيبو؟",
       options: ["أحمد قداح", "أبانوب رمزي", "تامر الخراط", "مصطفى وهدان"],
-      detail: "ظهر مشروع سيبو في الحلقة 8 من الموسم 3، ومن مؤسسيه تامر الخراط.",
+      detail: "شارك تامر الخراط في تأسيس مشروع سيبو، الذي ظهر في الحلقة 8 من الموسم 3.",
     },
   },
   {
@@ -2402,7 +2402,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "أي مشروع شاركت ليليان غبريال في تأسيسه؟",
       options: ["جابريز وير", "جيلاتو أون ذا ويل", "رصيدي", "ستيب إنسايد"],
-      detail: "ظهر مشروع جابريز وير في الحلقة 12 من الموسم 3، ومن مؤسسيه ليليان غبريال.",
+      detail: "شاركت ليليان غبريال في تأسيس مشروع جابريز وير، الذي ظهر في الحلقة 12 من الموسم 3.",
     },
   },
   {
@@ -2413,9 +2413,9 @@ export const questions: Question[] = [
       detail: "Ahmed Attallah is a founder of Raseedi, featured in Season 3, Episode 19.",
     },
     ar: {
-      prompt: "من أسّس مشروع رصيدي؟",
+      prompt: "مَن شارك في تأسيس رصيدي؟",
       options: ["أحمد حافظ", "أحمد عطا الله", "هدى حسني", "مصطفى وهدان"],
-      detail: "ظهر مشروع رصيدي في الحلقة 19 من الموسم 3، ومن مؤسسيه أحمد عطا الله.",
+      detail: "شارك أحمد عطا الله في تأسيس مشروع رصيدي، الذي ظهر في الحلقة 19 من الموسم 3.",
     },
   },
   {
@@ -2428,7 +2428,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "أي مشروع شارك أبانوب رمزي في تأسيسه؟",
       options: ["رصيدي", "أجري كيميت", "ثينك تري", "طيار"],
-      detail: "ظهر مشروع طيار في الحلقة 4 من الموسم 4، ومن مؤسسيه أبانوب رمزي.",
+      detail: "شارك أبانوب رمزي في تأسيس مشروع طيار، الذي ظهر في الحلقة 4 من الموسم 4.",
     },
   },
   {
@@ -2439,9 +2439,9 @@ export const questions: Question[] = [
       detail: "Ahmed El-Adly is a founder of Think Tree, featured in Season 4, Episode 9.",
     },
     ar: {
-      prompt: "من أسّس مشروع ثينك تري؟",
+      prompt: "مَن شارك في تأسيس ثينك تري؟",
       options: ["أحمد العدلي", "حسام سامي", "أحمد حافظ", "تامر الخراط"],
-      detail: "ظهر مشروع ثينك تري في الحلقة 9 من الموسم 4، ومن مؤسسيه أحمد العدلي.",
+      detail: "شارك أحمد العدلي في تأسيس مشروع ثينك تري، الذي ظهر في الحلقة 9 من الموسم 4.",
     },
   },
   {
@@ -2454,7 +2454,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "أي مشروع شارك أحمد قداح في تأسيسه؟",
       options: ["أبجد", "فول تانك", "لولو", "أجري كيميت"],
-      detail: "ظهر مشروع لولو في الحلقة 4 من الموسم 5، ومن مؤسسيه أحمد قداح.",
+      detail: "شارك أحمد قداح في تأسيس مشروع لولو، الذي ظهر في الحلقة 4 من الموسم 5.",
     },
   },
   {
@@ -2584,7 +2584,7 @@ export const questions: Question[] = [
     ar: {
       prompt: "أي من هذه المشاريع ظهر في الموسم 4؟",
       options: ["ميني ميلتس", "زونتا", "كيك", "كات إكس"],
-      detail: "ظهر الأصدقاء مؤسسو كيك للوجبات الخفيفة في الحلقة 9 من الموسم 4.",
+      detail: "عرض الأصدقاء الذين أسسوا كيك وجباتهم الخفيفة في الحلقة 9 من الموسم 4.",
     },
   },
   {

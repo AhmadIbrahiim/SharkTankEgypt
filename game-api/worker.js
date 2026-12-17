@@ -76,6 +76,13 @@ async function play(request, env) {
   const db = env.DB;
   const now = Date.now();
   const day = dayOf(now);
+  if (action === 'invite') {
+    if (data.day !== day) fail('reset',409);
+    if (typeof data.id !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(data.id)) fail('missing',404);
+    const target = await db.prepare(`SELECT name, score FROM attempts WHERE day=? AND score IS NOT NULL
+      AND json_extract(state,'$.invite')=?`).bind(day,data.id).first();
+    return target || fail('missing',404);
+  }
   if (action === 'career') return progress(db, player, day);
   if (action === 'board') return standings(db, day, player, data.period);
   if (action !== 'start' && data.day !== day) fail('reset',409);
@@ -124,7 +131,10 @@ async function play(request, env) {
       const gain = hit ? award(q.level,Math.ceil((s.deadline-now)/1000),s.streak,last) : {speed:0,points:0};
       s.score += gain.points;
       s.feedback = {choice, ...gain};
-      if (last) row.score = s.score + (s.streak === deck.length ? 500 : 0);
+      if (last) {
+        row.score = s.score + (s.streak === deck.length ? 500 : 0);
+        s.invite = crypto.randomUUID();
+      }
     } else if (['half','extra','skip'].includes(action) && !s.used.includes(action)) {
       s.used.push(action);
       if (action === 'extra') s.deadline += 10000;
@@ -145,8 +155,15 @@ async function play(request, env) {
     if (change.meta.changes !== 1) fail('stale',409);
     row.revision++;
   }
+  if (row.score !== null && !s.invite) {
+    // Keep results completed before invites shipped shareable for the rest of the day.
+    const saved = await db.prepare(`UPDATE attempts SET state=json_set(state,'$.invite',COALESCE(json_extract(state,'$.invite'),?))
+      WHERE day=? AND player=? RETURNING json_extract(state,'$.invite') AS invite`)
+      .bind(crypto.randomUUID(),day,player).first();
+    s.invite = saved.invite;
+  }
   return {
-    career: row.score === null ? undefined : await progress(db, player, day),
+    invite:s.invite, career: row.score === null ? undefined : await progress(db, player, day),
     day, name:row.name, revision:row.revision, total:row.score, score:s.score, streak:s.streak,
     best:s.best, hits:s.hits, used:s.used, removed:s.removed, index:s.index,
     remaining:Math.max(0,s.deadline-Date.now()), level:q.level, prompt:q[lang].prompt,

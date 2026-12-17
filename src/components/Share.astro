@@ -1,0 +1,59 @@
+---
+const {ar} = Astro.props;
+---
+<dialog id="shareBox" aria-labelledby="shareHeading">
+  <header>
+    <h2 id="shareHeading">{ar?'تحدَّ أصدقاءك':'Challenge your friends'}</h2>
+    <button id="closeShare" aria-label={ar?'إغلاق':'Close'}>×</button>
+  </header>
+  <div class="shareGrid">
+    <div class="preview">
+      <img id="previewCard" hidden alt={ar?'بطاقة نتيجتك':'Score card preview'} />
+    </div>
+    <div>
+      <div id="formats">
+        <button aria-pressed="true">{ar?'واتساب':'WhatsApp'}</button>
+        <button aria-pressed="false">{ar?'قصة إنستغرام':'Instagram Story'}</button>
+      </div>
+      <p id="howShare"></p>
+      <button id="nativeShare" hidden>{ar?'مشاركة البطاقة':'Share card'}</button>
+      <a id="saveCard" hidden>{ar?'حفظ الصورة':'Save image'}</a>
+      <a id="whatsapp" target="_blank" rel="noopener noreferrer">{ar?'إرسال الرابط على واتساب':'Send challenge on WhatsApp'}</a>
+      <button id="copyLink">{ar?'نسخ رابط التحدي':'Copy challenge link'}</button>
+      <input readonly hidden id="manualLink" dir="ltr" aria-label={ar?'رابط التحدي':'Challenge link'}/>
+      <small id="shareStatus" role="status"></small>
+    </div>
+  </div>
+</dialog>
+<style>
+  dialog { margin:auto; background:#031a32; color:white; width:min(94vw,690px); max-height:94svh; padding:20px; border:1px solid #5dfff380; border-radius:24px }
+  dialog::backdrop { background:#001329db; backdrop-filter:blur(7px) }
+  header,#formats { display:flex; gap:8px; align-items:center; justify-content:space-between }
+  header { margin-bottom:14px }
+  h2 { color:var(--gold); font-size:1.7rem }
+  .shareGrid { display:grid; grid-template-columns:1fr 1.15fr; gap:18px; align-items:center }
+  img { width:100%; max-height:66svh; object-fit:contain }
+  button,a,input { display:block; width:100%; font:700 .95rem/1.4 var(--font-body); padding:11px 5px; color:white; background:#143752; border-radius:12px; min-height:44px; border:1px solid #ffffff30; text-align:center; cursor:pointer; text-decoration:none }
+  [hidden] { display:none }
+  a,button#copyLink,small { margin-top:8px }
+  #closeShare { flex:none; width:44px }
+  [aria-pressed=true],#nativeShare { background:var(--aqua);color:#052236 }
+  #whatsapp { background:#096749 }
+  #saveCard { color:var(--gold) }
+  p,small { display:block; font-size:.89rem; line-height:1.55; color:#deefff }
+  :is(button,a):hover { border-color:var(--gold) }
+  .preview { min-width:0; min-height:160px; display:grid; place-items:center; background:#02152b; border-radius:14px; overflow:hidden }
+  #previewCard { animation:show-card .22s ease-out }
+  @keyframes show-card { from { opacity:0; transform:translateY(6px) } }
+  @media(prefers-reduced-motion:reduce) { #previewCard { animation:none } }
+  @media(max-width:600px){
+    dialog { padding:12px }
+    .shareGrid { grid-template-columns:1fr; gap:10px }
+    .preview { min-height:120px }
+    img { max-height:33svh }
+    p { margin:8px 0 }
+  }
+  @media(max-width:600px) and (max-height:650px) {
+    img { max-height:24svh }
+  }
+</style>
