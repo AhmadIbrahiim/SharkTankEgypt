@@ -402,6 +402,25 @@ await test('200 bilingual questions have distinct prompts, answers, explanations
   }
   await p.close();
 });
+await test('career shows earned badges, rank thresholds and bilingual progress', async () => {
+  const p = await page({viewport:{width:320,height:720}, reducedMotion:'reduce'});
+  await p.route('http://127.0.0.1:8787/**', r => r.fulfill({json:{
+    xp:4485, counts:{perfect:10,fast:5,valuation:1,chain:10,days:1,investor:1,wins:0,hits:10}, unlocked:[],
+  }}));
+  for (const ar of [false,true]) {
+    await p.goto(`${U}/${ar ? '' : 'en/'}game/`);
+    await p.click('#openCareer');
+    await p.waitForSelector('#collection:visible',{timeout:4000});
+    assert.equal(await p.textContent('#tierName'),ar ? 'صياد الصفقات' : 'Deal Hunter');
+    assert.equal(await p.locator('#trophies .earned').count(),3);
+    await p.click('[aria-controls=ladder]');
+    assert.ok(await p.isHidden('#trophies'));
+    assert.equal(await p.locator('#ladder li:visible').count(),8);
+    assert.ok(await p.locator('#career').evaluate(d=>d.scrollWidth<=d.clientWidth));
+    await p.keyboard.press('Escape');
+  }
+  await p.close();
+});
 await test('Shark Challenge scores all ten questions and resets on replay in both languages', async () => {
   for (const ar of [false, true]) {
     const p = await page({ viewport: { width: ar ? 360 : 1280, height: 800 }, reducedMotion: 'reduce' });

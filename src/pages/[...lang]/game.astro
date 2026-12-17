@@ -1,4 +1,5 @@
 ---
+import Career from '../../components/Career.astro';
 import Base from '../../layouts/Base.astro';
 import { langs, seg, pre, type Lang } from '../../config';
 import { rules } from '../../game-rules.mjs';
@@ -14,7 +15,7 @@ const levels = {
   medium: { label: ar ? 'متوسط' : 'Medium', ...rules.medium },
   hard: { label: ar ? 'صعب' : 'Hard', ...rules.hard },
 };
-const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خبير الشارك'] : ['Rookie','Analyst','Investor','Shark','Master Shark'];
+
 ---
 <Base lang={lang} title={title} description={description} altPath={ar ? '/en/game/' : '/game/'}>
   <div id="tank">
@@ -36,8 +37,12 @@ const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خب�
         <input id="player" dir="auto" required maxlength="24" pattern=".*\S.*" autocomplete="nickname" placeholder={ar ? 'اكتب اسمك' : 'Enter your name'} />
         <label class="mode" hidden id="timerMode"><input type="checkbox" id="timed" checked /> {ar ? 'مؤقت ومكافأة سرعة تصل إلى ٥٠ نقطة' : 'Play against the clock for up to 50 extra points'}</label>
         <button id="enter" class="action">{ar ? 'ابدأ التحدي' : 'Enter the Tank'} <span aria-hidden="true">→</span></button>
-        <button type="button" class="boardLink" id="openBoard">{ar ? '★ ترتيب اللاعبين' : '★ Leaderboard'}</button>
+        <div class="destinations">
+          <button type="button" class="boardLink" id="openCareer"><i class="insignia" aria-hidden="true"></i>{ar ? 'مسيرتي' : 'My career'}</button>
+          <button type="button" class="boardLink" id="openBoard">{ar ? '★ ترتيب اللاعبين' : '★ Leaderboard'}</button>
+        </div>
       </form>
+      <Career lang={lang}/>
       <dialog id="board" aria-labelledby="boardTitle">
         <header><h2 id="boardTitle">{ar ? 'ترتيب اللاعبين' : 'Leaderboard'}</h2>
           <button id="closeBoard" aria-label={ar ? 'إغلاق' : 'Close'}>×</button>
@@ -109,15 +114,22 @@ const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خب�
         </button>
       </section>
       <section id="result" hidden>
-        <div class="medal" aria-hidden="true">★</div>
+        <div class="emblem" aria-hidden="true"><i class="insignia" id="rankMedal"></i></div>
         <div class="kicker"><bdi id="winner"></bdi></div>
-        <h2 tabindex="-1">{ranks.map(rank => <span hidden>{rank}</span>)}</h2>
+        <small id="promotion"></small>
+        <h2 tabindex="-1" id="rankTitle"></h2>
         <strong id="perfect" hidden>{ar ? '١٠ من ١٠. حصلت على ٥٠٠ نقطة إضافية.' : 'Perfect round. You earned an extra 500 points.'}</strong>
         <p><b id="total"></b> {ar ? 'نقطة' : 'points'}</p>
         <div class="stats">
           <span>{ar ? 'إجابات صحيحة' : 'Correct'} <b id="hits" dir="ltr"></b></span>
           <span>{ar ? 'أطول سلسلة' : 'Best streak'} <b id="best"></b></span>
         </div>
+        <button id="viewRewards" hidden>
+          <strong id="xpGain" dir="auto"></strong>
+          <small id="nextTier"></small>
+          <span id="unlocks"></span>
+          <small>{ar ? 'عرض المسيرة والإنجازات' : 'View career and badges'} ›</small>
+        </button>
         <button id="standing" class="boardLink" hidden></button>
         <button class="action" id="replay">{ar ? 'العب مرة أخرى' : 'Play again'}</button>
         <button id="change">{ar ? 'تغيير الاسم' : 'Change name'}</button>
@@ -127,6 +139,7 @@ const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خب�
 </Base>
 
 <script>
+  import { tiers, achievements, tierFor } from '../../career.mjs';
   import { award, multiplier } from '../../game-rules.mjs';
   const el = (id: string) => document.getElementById(id)!;
   const player = el('player') as HTMLInputElement;
@@ -159,11 +172,11 @@ const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خب�
     ? 'http://127.0.0.1:8787/' : 'https://shark-challenge-egypt.3lagnb.workers.dev/';
   type Daily = {
     name:string; day:string; revision:number; index:number; level:Level; prompt:string; options:string[];
-    best:number; hits:boolean[]; streak:number; score:number; total:number|null;
+    career?:Career; best:number; hits:boolean[]; streak:number; score:number; total:number|null;
     used:string[]; removed:number[]; remaining:number;
     feedback:null | {choice:number|null; correct:number; detail:string; source:string; speed:number; points:number};
   };
-  type Row = {place:number; points:number; total:number; mine:number; name:string};
+  type Row = {xp:number;place:number; points:number; total:number; mine:number; name:string};
   let dailyState: Daily | undefined;
   let ranked = true, busy = false;
   const board = el('board') as HTMLDialogElement;
@@ -197,6 +210,90 @@ const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خب�
     const body = await response.json();
     if (!response.ok) throw new Error(body.error);
     return body;
+  }
+
+  type Career = {xp:number; counts:Record<string,number>; unlocked:string[]};
+  const career = el('career') as HTMLDialogElement;
+  const rankName = (tier:number) => tiers[tier][ar ? 2 : 1];
+  const xpText = (xp:number) => fmt.format(xp) + (ar ? ' نقطة خبرة' : ' XP');
+  function nextRank(xp:number) {
+    const tier = tierFor(xp);
+    const next = tiers[tier+1];
+    if (!next) return ar ? 'وصلت إلى أعلى رتبة' : 'Highest rank reached';
+    return xpText(next[0]-xp) + (ar ? ' للوصول إلى رتبة ' : ' to ') + rankName(tier+1);
+  }
+  function illustrate(icon:HTMLElement, i:number) {
+    icon.style.backgroundPosition = (i%4 * 100/3) + '% ' + (Math.floor(i/4) * 100/3) + '%';
+  }
+  function medal(i:number) {
+    const icon = document.createElement('i');
+    icon.className = 'insignia';
+    illustrate(icon,i);
+    icon.setAttribute('aria-hidden','true');
+    return icon;
+  }
+  const careerTabs = career.querySelectorAll<HTMLButtonElement>('[aria-controls]');
+  careerTabs.forEach(tab => tab.onclick = () => {
+    for (const button of careerTabs) {
+      button.setAttribute('aria-pressed',String(button === tab));
+      el(button.getAttribute('aria-controls')!).hidden = button !== tab;
+    }
+  });
+  el('closeCareer').onclick = () => career.close();
+  async function openCareer() {
+    el('collection').hidden = true;
+    el('careerStatus').textContent = ar ? 'جارٍ تحميل الإنجازات…' : 'Loading your badges…';
+    career.showModal();
+    career.scrollTop = 0;
+    careerTabs[0].click();
+    try {
+      const {xp,counts}: Career = await request('career',{});
+      const tier = tierFor(xp);
+      illustrate(career.querySelector('.heroRank i')!,tier);
+      el('tierName').textContent = rankName(tier);
+      el('lifetime').textContent = xpText(xp);
+      el('remainingXP').textContent = nextRank(xp);
+      const min = tiers[tier][0], max = tiers[tier+1]?.[0];
+      career.querySelector<HTMLElement>('.heroRank .meter span')!.style.width = (max ? (xp-min)/(max-min)*100 : 100)+'%';
+      career.querySelectorAll<HTMLElement>('[data-index]').forEach(icon => illustrate(icon,+icon.dataset.index!));
+      career.querySelectorAll('#ladder li').forEach((row,i) => {
+        row.classList.toggle('earned',i <= tier);
+        row.setAttribute('aria-current',String(i === tier));
+      });
+      let earned = 0;
+      career.querySelectorAll('#trophies section').forEach((panel,i) => {
+        const [key,goal] = achievements[i];
+        const value = Math.min(counts[key],goal);
+        panel.classList.toggle('earned',value === goal);
+        panel.querySelector<HTMLElement>('.meter span')!.style.width = value/goal*100+'%';
+        panel.querySelector('bdi')!.textContent = value === goal
+          ? (ar ? '✓ مكتمل' : '✓ Earned') : fmt.format(value)+' / '+fmt.format(goal);
+        if (value === goal) earned++;
+      });
+      el('badgeCount').textContent = fmt.format(earned)+' / '+fmt.format(achievements.length);
+      el('careerStatus').textContent = '';
+      el('collection').hidden = false;
+    } catch { el('careerStatus').textContent = offline; }
+  }
+  el('openCareer').onclick = el('viewRewards').onclick = openCareer;
+
+  function rewards(data:Career, points:number) {
+    const {xp,unlocked} = data;
+    const tier = tierFor(xp);
+    const promoted = tier > tierFor(xp-points-100);
+    el('result').classList.toggle('celebrate',promoted || unlocked.length > 0);
+    el('rankTitle').textContent = rankName(tier);
+    illustrate(el('rankMedal'),tier);
+    el('promotion').textContent = promoted ? (ar ? 'ترقية جديدة' : 'Rank up') : (ar ? 'رتبتك الحالية' : 'Career rank');
+    el('xpGain').textContent = '+' + xpText(points+100);
+    el('nextTier').textContent = nextRank(xp);
+    el('unlocks').replaceChildren();
+    achievements.forEach(([key,,en,arabic],i) => {
+      if (!unlocked.includes(key)) return;
+      const item = document.createElement('span');
+      item.append(medal(i+8),ar ? arabic : en);
+      el('unlocks').append(item);
+    });
   }
 
   let countdown = 0;
@@ -234,10 +331,17 @@ const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خب�
       for (const row of rows) {
         const item = document.createElement('li');
         if (row.mine) item.className = 'mine';
-        for (const value of ['#'+fmt.format(row.place),row.name,fmt.format(row.points)]) {
+        for (const [column,value] of ['#'+fmt.format(row.place),row.name,fmt.format(row.points)].entries()) {
           const field = document.createElement('bdi');
           field.textContent = value;
-          item.append(field);
+          if (column === 1 && row.xp != null) {
+            const tier = tierFor(row.xp);
+            const group = document.createElement('div');
+            const label = document.createElement('small');
+            label.textContent = rankName(tier);
+            group.append(field,label);
+            item.append(medal(tier),group);
+          } else item.append(field);
         }
         el('rows').append(item);
       }
@@ -497,8 +601,14 @@ const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خب�
     results();
   };
   function results() {
-    const rank = correct === track.length ? 4 : correct >= 8 ? 3 : correct >= 6 ? 2 : correct >= 3 ? 1 : 0;
-    el('result').querySelectorAll('h2 span').forEach((s,i) => s.hidden = i !== rank);
+    el('viewRewards').hidden = !dailyState?.career;
+    el('result').classList.remove('celebrate');
+    if (dailyState?.career) rewards(dailyState.career,dailyState.total!);
+    else {
+      el('promotion').textContent = '';
+      el('rankTitle').textContent = dailyState ? (ar ? 'نتيجة اليوم' : 'Daily score') : (ar ? 'نتيجة التدريب' : 'Practice score');
+      illustrate(el('rankMedal'),correct === 10 ? 8 : 13);
+    }
     el('perfect').hidden = correct !== track.length;
     el('total').textContent = fmt.format(dailyState?.total ?? score + (correct === track.length ? 500 : 0));
     el('hits').textContent = fraction(correct);
@@ -572,13 +682,42 @@ const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خب�
   strong:last-of-type { color:#ffacaf }
   .reveal p { font-size:1rem; margin:5px 0 }
   #result { text-align:center; overflow-wrap:anywhere }
-  #result .kicker { justify-content:center; margin:24px 0 10px }
+  #result .kicker { justify-content:center; margin:10px 0 4px }
   #result .kicker::before { display:none }
-  #result h2 { font-size:clamp(2rem,5vw,5rem); text-transform:uppercase }
+  #result h2 { text-transform:uppercase }
   #total { font:900 3rem var(--display); color:var(--aqua) }
-  #result .stats { margin:24px 0 }
+
   #change { margin-top:12px; background:none; border:none }
-  .medal { width:108px; margin:auto; border-radius:50%; background:linear-gradient(135deg,#fff8bf,#ffc12f 65%,#c57205); color:#9c5100; font-size:64px; line-height:100px; border:4px solid #fff2ab; box-shadow:0 0 55px #ffb22088,inset 0 0 0 5px #ba6f11; animation:pop .7s both }
+  #tank :global(.insignia) { display:inline-block; flex:none; width:var(--badge-size,40px); aspect-ratio:1; background:url('/medals.webp') 0 0/400% 400% no-repeat; clip-path:circle(50%) }
+  .destinations { display:flex; gap:8px }
+  .destinations button { display:flex; align-items:center; justify-content:center; gap:6px; font-size:.88rem }
+  #tank #openCareer i { width:31px; background-position:66.6667% 100% }
+  #tank .emblem #rankMedal { width:128px; animation:revealRank .85s both }
+  .emblem { position:relative; display:grid; place-items:center; isolation:isolate; filter:drop-shadow(0 0 18px #43d8ff70) }
+  .celebrate .emblem::before { content:''; position:absolute; width:310px; aspect-ratio:1; z-index:-1; background:repeating-conic-gradient(#ffd04c80 0deg,transparent 5deg 18deg); mask-image:radial-gradient(black 12%,transparent 69%); animation:rays 18s linear infinite }
+
+  #result h2 { font-size:clamp(1.65rem,4vw,3.3rem) }
+  #result .stats { margin:10px 0 }
+  #promotion { color:#c1e5ff; font-weight:700 }
+  .celebrate #promotion { color:var(--gold); animation:pop .8s both }
+  #viewRewards { background:linear-gradient(120deg,#05385c,#041e34); border-color:#2ce1d391; animation:enter .55s both }
+  #viewRewards small { display:block; color:#d6eaff; margin-top:4px }
+  #viewRewards small:last-child { color:var(--gold) }
+  #xpGain { display:block; color:var(--aqua); font-size:1.4rem; animation:pop .6s .25s both }
+  #rows :global(li small) { display:block; color:#c0d5e8; font-weight:500; font-size:.8rem }
+  #rows :global(li div) { min-width:0 }
+  #rows :global(li bdi) { unicode-bidi:isolate }
+  #unlocks:not(:empty)::before { content:'Badges earned'; width:100%; font-size:.82rem; margin-top:8px; margin-bottom:-10px; color:var(--gold) }
+  #unlocks:lang(ar):not(:empty)::before { content:'شارات جديدة' }
+  @media(max-width:760px), (max-aspect-ratio:1/1) {
+    .stage:has(#result:not([hidden])) { padding-top:min(39vw,220px) }
+    #tank .emblem #rankMedal { width:94px }
+  }
+  #unlocks { display:flex; flex-wrap:wrap; justify-content:center; gap:10px }
+  #unlocks :global(span) { display:grid; justify-items:center; font-size:.8rem; gap:4px; margin-top:10px; animation:revealRank .7s .3s both }
+  #tank #unlocks :global(i) { width:54px }
+  @keyframes revealRank { from { opacity:0; transform:perspective(480px) rotateY(-85deg) scale(.25) } 70% { transform:perspective(480px) rotateY(12deg) scale(1.12) } }
+  @keyframes rays { to { rotate:360deg } }
   @keyframes enter { from { opacity:0; translate:0 15px } }
   @keyframes light { to { opacity:.25; transform:skew(-6deg) } }
   @keyframes rise { to { transform:translate(32px,-115vh); opacity:0 } }
@@ -661,7 +800,7 @@ const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خب�
   #board p { font-size:.95rem }
   #board small { color:#aac7de }
   #rows { margin:12px 0; padding:0 }
-  #rows :global(li) { display:grid; grid-template-columns:auto 1fr auto; align-items:center; padding:10px; gap:15px; border-bottom:1px solid #ffffff1f; font-weight:700; overflow-wrap:anywhere }
+  #rows :global(li) { display:grid; grid-template-columns:auto auto 1fr auto; align-items:center; padding:10px; gap:9px; border-bottom:1px solid #ffffff1f; font-weight:700; overflow-wrap:anywhere }
   #rows :global(li:nth-child(-n+3) bdi:first-child) { color:var(--gold) }
   #rows :global(.mine) { background:#00fff01c; color:var(--aqua); border-radius:10px }
   #dailyLabel { display:block; color:var(--aqua); margin-bottom:6px; font-weight:800 }

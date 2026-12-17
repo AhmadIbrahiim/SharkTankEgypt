@@ -1,0 +1,102 @@
+---
+import { achievements, tiers } from '../career.mjs';
+import { digits, type Lang } from '../config';
+const {lang} = Astro.props as {lang: Lang};
+const ar = lang === 'ar';
+const number = (n:number) => n.toLocaleString(ar?'ar-EG':'en');
+---
+<dialog id="career" aria-labelledby="careerTitle">
+  <header>
+    <h2 id="careerTitle">{ar ? 'مسيرتي' : 'My career'}</h2>
+    <button id="closeCareer" aria-label={ar ? 'إغلاق' : 'Close'}>×</button>
+  </header>
+  <p id="careerStatus" role="status"></p>
+  <div id="collection" hidden>
+    <div class="heroRank">
+      <i class="insignia" aria-hidden="true"></i>
+      <div>
+        <small>{ar ? 'رتبتك الحالية' : 'Career rank'}</small>
+        <h3 id="tierName"></h3>
+        <b id="lifetime"></b>
+        <div class="meter"><span></span></div>
+        <small id="remainingXP"></small>
+      </div>
+    </div>
+    <p class="note">{ar ? 'تكسب ١٠٠ نقطة خبرة عند إكمال تحدي اليوم، ونقطة خبرة عن كل نقطة تسجّلها فيه. تحتفظ بتقدّمك على هذا المتصفح.' : 'Each daily finish earns 100 XP plus one XP per point scored. Your progress is tied to this browser.'}</p>
+    <div class="tabs">
+      <button aria-controls="trophies" aria-pressed="true">{ar ? 'الإنجازات' : 'Badges'} <bdi id="badgeCount" dir="ltr"></bdi></button>
+      <button aria-controls="ladder" aria-pressed="false">{ar ? 'الرتب' : 'Ranks'}</button>
+    </div>
+    <div id="trophies">
+      {achievements.map(([,,en,arabic,text,translation],i) => (
+        <section>
+          <i class="insignia" aria-hidden="true" data-index={i+8}></i>
+          <div>
+            <h4>{ar ? arabic : en}</h4>
+            <small>{digits(ar ? translation : text,lang)}</small>
+            <div class="meter"><span></span></div>
+            <bdi dir="ltr"></bdi>
+          </div>
+        </section>
+      ))}
+    </div>
+    <ol id="ladder" hidden>
+      {tiers.map(([xp,en,arabic],i) => (
+        <li>
+          <i class="insignia" aria-hidden="true" data-index={i}></i>
+          <b>{ar ? arabic : en}</b>
+          <small>{number(xp)} {ar ? 'خبرة' : 'XP'}</small>
+        </li>
+      ))}
+    </ol>
+  </div>
+</dialog>
+
+<style>
+  #career { width:min(94vw,740px); max-height:90svh; margin:auto; padding:0 22px 22px; background:radial-gradient(ellipse at 15% 0,#07546d,transparent 50%),#031931; color:white; border:1px solid #54dfed80; border-radius:24px; overscroll-behavior:contain }
+  #career [hidden],#careerStatus:empty { display:none }
+  #career::backdrop { background:#001127cc; backdrop-filter:blur(7px) }
+  header,.heroRank,section,li,.tabs { display:flex; align-items:center; gap:14px }
+  header { position:sticky; top:0; z-index:1; justify-content:space-between; background:#021931f5; margin-inline:-22px; padding:12px 22px; border-bottom:1px solid #ffffff23 }
+  h2,h3 { font-size:1.85rem; color:var(--gold) }
+  h3 { color:white; margin:4px 0 }
+  h4 { font:800 1rem/1.4 var(--font-body); margin:0 }
+  .heroRank { padding-top:16px }
+  .heroRank i { --badge-size:clamp(80px,22vw,136px); filter:drop-shadow(0 0 15px #2cddea66); animation:ascend .7s both }
+  .heroRank div,section div { flex:1 }
+  small,.note { font-size:.85rem; color:#c4d9eb; line-height:1.55; display:block }
+  #lifetime,#trophies bdi { color:var(--aqua); font-weight:800 }
+  .meter { background:#b1d7ff26; height:6px; border-radius:6px; overflow:hidden; margin:8px 0 4px }
+  .meter span { display:block; height:100%; background:linear-gradient(90deg,#02b4f2,var(--aqua)); animation:fill .85s both }
+  .heroRank .meter span { background:linear-gradient(90deg,#ff9333,var(--gold)) }
+  .note { margin:16px 0 }
+  button { color:white; font:700 1rem var(--font-body); border:0; border-radius:12px; background:#163451; min-height:44px; cursor:pointer }
+  #closeCareer { width:44px; font-size:1.4rem }
+  button:hover { box-shadow:inset 0 0 0 1px var(--aqua) }
+  button:focus-visible { outline:3px solid white; outline-offset:2px }
+  .tabs { gap:6px; margin-bottom:14px }
+  .tabs button { flex:1 }
+  .tabs [aria-pressed=true] { color:#041931; background:var(--aqua) }
+  #ladder:not([hidden]),#trophies:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0; padding:0 }
+  section,li { padding:14px; border:1px solid #41719788; border-radius:16px; background:#061e39 }
+  #trophies bdi { font-size:.78rem }
+  li small { margin-inline-start:auto; white-space:nowrap }
+  section i,li i { --badge-size:68px; filter:grayscale(.85) brightness(.72) }
+  .earned { border-color:#ffcd5d99; background:linear-gradient(115deg,#624a2280,#102444) }
+  .earned i { filter:drop-shadow(0 0 8px #ffc53455); animation:ascend .5s both }
+  .earned h4,.earned b { color:var(--gold) }
+  #ladder [aria-current=true] { border-color:var(--aqua); box-shadow:inset 0 0 28px #08d7f327 }
+  @keyframes ascend { from { opacity:0; translate:0 12px; scale:.74 } 65% { scale:1.07 } }
+  @keyframes fill { from { width:0 } }
+  @media(prefers-reduced-motion:reduce) {
+    #career * { animation:none!important }
+  }
+  @media(max-width:680px) {
+    #ladder:not([hidden]),#trophies:not([hidden]) { grid-template-columns:1fr }
+    #career { padding-inline:14px }
+    header { margin-inline:-14px; padding-inline:14px }
+    section,li { padding:10px }
+    .tabs button { font-size:.85rem }
+    h3 { font-size:1.45rem }
+  }
+</style>

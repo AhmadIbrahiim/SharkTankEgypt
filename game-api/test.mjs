@@ -63,3 +63,11 @@ for (const period of ['today','week','all']) {
   assert.ok(!JSON.stringify(board).includes(token));
 }
 console.log('Daily round, shared rankings, persistence and server checks passed');
+const profile = await call('career',{xp:999999,unlocked:['perfect']});
+assert.equal(profile.xp,state.total + 100);
+assert.equal(profile.counts.hits,state.hits.filter(Boolean).length);
+assert.deepEqual(profile,state.career);
+assert.deepEqual(await call('career',{lang:'ar'}),profile);
+assert.equal((await call('board')).rows.find(r=>r.mine).xp,profile.xp);
+assert.equal((await call('career',{token:peer})).xp,0);
+console.log('Career totals, replay and incomplete round checks passed');

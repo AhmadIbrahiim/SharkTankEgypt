@@ -1,3 +1,4 @@
+import { progress } from './career.js';
 import { questions } from '../src/quiz.ts';
 import { award, rules } from '../src/game-rules.mjs';
 
@@ -49,7 +50,9 @@ async function standings(db, day, player, period) {
       SELECT *, RANK() OVER (ORDER BY points DESC) AS place, COUNT(*) OVER () AS total,
         ROW_NUMBER() OVER (ORDER BY points DESC, player) AS rownum FROM totals
     )
-    SELECT name, points, place, games, total, player = ? AS mine FROM ranked
+    SELECT name, points, place, games, total, player = ? AS mine,
+      (SELECT SUM(score + 100) FROM attempts WHERE player=ranked.player AND score IS NOT NULL) AS xp
+    FROM ranked
     WHERE rownum <= 10 OR player = ? ORDER BY rownum
   `).bind(since, day, player, player).all();
   const stats = await db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games FROM attempts WHERE player=?').bind(player).first();
@@ -73,6 +76,7 @@ async function play(request, env) {
   const db = env.DB;
   const now = Date.now();
   const day = dayOf(now);
+  if (action === 'career') return progress(db, player, day);
   if (action === 'board') return standings(db, day, player, data.period);
   if (action !== 'start' && data.day !== day) fail('reset',409);
   let row = await db.prepare('SELECT * FROM attempts WHERE day=? AND player=?').bind(day,player).first();
@@ -114,6 +118,8 @@ async function play(request, env) {
       s.streak = hit ? s.streak + 1 : 0;
       s.best = Math.max(s.best,s.streak);
       s.hits.push(hit);
+      if (hit && now - s.started < 3000) s.fast = (s.fast || 0) + 1;
+      if (hit && ['valuation','investor'].includes(q.topic)) s[q.topic] = (s[q.topic] || 0) + 1;
       const last = s.hits.length === deck.length;
       const gain = hit ? award(q.level,Math.ceil((s.deadline-now)/1000),s.streak,last) : {speed:0,points:0};
       s.score += gain.points;
@@ -140,6 +146,7 @@ async function play(request, env) {
     row.revision++;
   }
   return {
+    career: row.score === null ? undefined : await progress(db, player, day),
     day, name:row.name, revision:row.revision, total:row.score, score:s.score, streak:s.streak,
     best:s.best, hits:s.hits, used:s.used, removed:s.removed, index:s.index,
     remaining:Math.max(0,s.deadline-Date.now()), level:q.level, prompt:q[lang].prompt,
