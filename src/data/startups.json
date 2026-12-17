@@ -19138,7 +19138,8 @@
     },
     "category": "Beauty",
     "founders": [
-      "Ghada El Hindawy"
+      "Ghada El Hindawy",
+      "Zeina Ahmed"
     ],
     "website": "https://plumpyshop.com/",
     "links": {
@@ -19146,8 +19147,8 @@
       "instagram": "https://www.instagram.com/plumpy_co/"
     },
     "ask": {
-      "amountEGP": null,
-      "equityPct": null
+      "amountEGP": 4000000,
+      "equityPct": 10
     },
     "deal": {
       "made": true,
@@ -19159,8 +19160,22 @@
     },
     "checked": "2026-12-17",
     "pitch": {
-      "en": "In Season 5, Episode 11, Plumpy brought its curly-hair and skincare products to the sharks. What the company first asked for is not recorded here. Ahmed Tarek Khalil's final offer was EGP 4 million for 25%, and Plumpy took it. That puts the company's value at EGP 16 million.",
-      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، عرضت بلمبي منتجاتها للعناية بالشعر الكيرلي والبشرة على الشاركس. ولم يُسجَّل هنا المبلغ الذي طلبته الشركة في البداية. وكان العرض النهائي لأحمد طارق خليل 4 ملايين جنيه مقابل 25% من الشركة، فقبلته بلمبي، أي بتقييم 16 مليون جنيه."
+      "en": "In Season 5, Episode 11, Zeina Ahmed and her mother, Ghada, asked for EGP 4 million for 10% of Plumpy, valuing it at EGP 40 million. They said the brand started selling in 2023 and has sold about EGP 40 million in total, EGP 13 million of it this year, and that they want to double sales in 2027 and take the products abroad. The core range is seven products, including two shampoos and hair masks made for different hair types. Ahmed Tarek Khalil's final offer was EGP 4 million for 25%, and they took it. That puts Plumpy's value at EGP 16 million, well under half of what they asked.",
+      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، طلبت زينة أحمد ووالدتها غادة 4 ملايين جنيه مقابل 10% من بلمبي، أي بتقييم 40 مليون جنيه. وقالتا إن العلامة بدأت البيع في 2023، وبلغت مبيعاتها نحو 40 مليون جنيه إجمالًا، منها 13 مليونًا هذا العام، وإنهما تستهدفان مضاعفة المبيعات في 2027 والوصول بالمنتجات إلى الأسواق الخارجية. وتضم المجموعة الأساسية سبعة منتجات، منها نوعان من الشامبو وأقنعة للشعر بتركيبات لأنواع شعر مختلفة. وكان العرض النهائي لأحمد طارق خليل 4 ملايين جنيه مقابل 25% من الشركة، فقبلتاه، ليصبح تقييم بلمبي 16 مليون جنيه، أي أقل من نصف ما طلبتاه."
+    },
+    "about": {
+      "highlights": {
+        "en": [
+          "The founders said Plumpy has sold about EGP 40 million since it started selling in 2023.",
+          "This year's sales reached about EGP 13 million, according to the pitch.",
+          "The core range has seven products, including two shampoos."
+        ],
+        "ar": [
+          "قالت المؤسستان إن مبيعات بلمبي بلغت نحو 40 مليون جنيه منذ بدء البيع في 2023.",
+          "وبحسب العرض، وصلت مبيعات هذا العام إلى نحو 13 مليون جنيه.",
+          "وتضم المجموعة الأساسية سبعة منتجات، منها نوعان من الشامبو."
+        ]
+      }
     },
     "photo": {
       "url": "/startups/plumpy.jpg",
@@ -19168,12 +19183,14 @@
       "creditUrl": "https://www.facebook.com/photo/?fbid=1150889311039512"
     },
     "sources": [
+      "https://www.youm7.com/7658352",
       "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
       "https://www.facebook.com/photo/?fbid=1150889311039512",
       "https://plumpyshop.com/",
       "https://plumpyshop.com/pages/about-us",
       "https://www.facebook.com/Plumpy.Curls",
-      "https://www.cairo360.com/article/city-life/curly-hair-gems-in-cairo-5-salons-for-beautiful-bouncy-curls/"
+      "https://www.cairo360.com/article/city-life/curly-hair-gems-in-cairo-5-salons-for-beautiful-bouncy-curls/",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-11-2026-12-16.md"
     ],
     "services": {
       "en": [
@@ -19211,11 +19228,13 @@
       "ar": "تستخلص إليكسير الزيت من تفل قهوة أرابيكا باستخدام ثاني أكسيد الكربون. وتعرضه على مصنّعي مستحضرات التجميل ومنتجات العناية الشخصية لاستخدامه في تركيباتهم."
     },
     "category": "Manufacturing",
-    "founders": [],
+    "founders": [
+      "Abdelrahman Soltan"
+    ],
     "website": null,
     "ask": {
-      "amountEGP": null,
-      "equityPct": null
+      "amountEGP": 450000,
+      "equityPct": 25
     },
     "deal": {
       "made": true,
@@ -19227,8 +19246,22 @@
     },
     "checked": "2026-12-17",
     "pitch": {
-      "en": "In Season 5, Episode 11, Elixir pitched its oil extracted from spent Arabica coffee grounds, sold as an ingredient to cosmetics makers. The original ask is not on record here. Abdallah Sallam made a final offer of EGP 450,000 for 25%, which the company accepted, valuing Elixir at EGP 1.8 million.",
-      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، قدّمت إليكسير زيتها المستخلص من تفل قهوة أرابيكا، والذي تبيعه لمصنّعي مستحضرات التجميل. ولا يتضمن هذا السجل المبلغ الذي طلبته الشركة. وقدّم عبد الله سلام عرضًا نهائيًا بـ450 ألف جنيه مقابل 25% من الشركة، وقبلته إليكسير، ليصل تقييمها إلى 1.8 مليون جنيه."
+      "en": "In Season 5, Episode 11, founder Abdelrahman Soltan asked for EGP 450,000 for 25% of Elixir, valuing it at EGP 1.8 million. Elixir turns spent coffee grounds into oil using supercritical carbon dioxide, and sells it to manufacturers as a raw material for moisturisers, anti-wrinkle and hair-loss products, food such as ice cream and chocolate, and perfumes. He said the plant can make 150 to 200 litres a month, that he is aiming for EGP 6,000 a litre, and that tests at the National Research Centre back the oil's quality. The company had made no sales yet and was moving from research to a commercial launch, which is why he wanted a partner who could open markets and export routes. Abdallah Sallam's final offer matched the ask, EGP 450,000 for 25%, and Soltan accepted.",
+      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، طلب المؤسس عبد الرحمن سلطان 450 ألف جنيه مقابل 25% من إليكسير، أي بتقييم 1.8 مليون جنيه. وتحوّل الشركة تفل القهوة إلى زيت بثاني أكسيد الكربون في حالته فوق الحرجة، وتبيعه للمصانع مادةً خامًا تدخل في المرطبات ومنتجات التجاعيد وتساقط الشعر، وفي أغذية مثل الآيس كريم والشوكولاتة، وفي العطور. وقال إن طاقة الإنتاج تتراوح بين 150 و200 لتر شهريًا، وإنه يستهدف سعر 6,000 جنيه للتر، وإن تحاليل المركز القومي للبحوث تؤكد جودة الزيت. ولم تبع الشركة شيئًا بعد، فهي تنتقل من البحث والتطوير إلى الإطلاق التجاري، ولذلك أراد شريكًا يفتح لها الأسواق وقنوات التصدير. وجاء العرض النهائي لعبد الله سلام مطابقًا للطلب، 450 ألف جنيه مقابل 25%، فقبله سلطان."
+    },
+    "about": {
+      "highlights": {
+        "en": [
+          "The founder said Elixir can produce 150 to 200 litres of oil a month.",
+          "He is aiming for a price of EGP 6,000 a litre, according to the pitch.",
+          "The company had no sales yet at the time of the pitch, he said."
+        ],
+        "ar": [
+          "قال المؤسس إن إليكسير تستطيع إنتاج 150 إلى 200 لتر من الزيت شهريًا.",
+          "وبحسب العرض، يستهدف سعر 6,000 جنيه للتر.",
+          "وقال إن الشركة لم تحقق مبيعات حتى وقت العرض."
+        ]
+      }
     },
     "photo": {
       "url": "/startups/elixir.jpg",
@@ -19236,11 +19269,13 @@
       "creditUrl": "https://www.facebook.com/photo/?fbid=1150889317706178"
     },
     "sources": [
+      "https://www.youm7.com/7658359",
       "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
       "https://www.facebook.com/photo/?fbid=1150889317706178",
       "https://www.facebook.com/reel/1634688011290674/",
       "https://www.instagram.com/elixireg/",
-      "https://www.instagram.com/elixireg/p/Dg0Vs-7xJ0g/"
+      "https://www.instagram.com/elixireg/p/Dg0Vs-7xJ0g/",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-11-2026-12-16.md"
     ],
     "links": {
       "instagram": "https://www.instagram.com/elixireg/"
@@ -19285,8 +19320,8 @@
       "linkedin": "https://www.linkedin.com/company/vondera/"
     },
     "ask": {
-      "amountEGP": null,
-      "equityPct": null
+      "amountEGP": 4000000,
+      "equityPct": 10
     },
     "deal": {
       "made": true,
@@ -19299,8 +19334,22 @@
     },
     "checked": "2026-12-17",
     "pitch": {
-      "en": "In Season 5, Episode 11, Vondera pitched its platform for Egyptian merchants to build online stores and handle orders, payments and shipping. Its opening ask is not recorded here. Abdallah Sallam and Bishoy Azmy made a joint final offer of EGP 4 million for 25%, with their stake falling to 20% if the company hits agreed targets, and the founders accepted. At 25%, Vondera is valued at EGP 16 million; at 20%, the same money would value it at EGP 20 million.",
-      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، عرضت فونديرا منصتها التي ينشئ عليها التجار في مصر متاجرهم الإلكترونية ويديرون منها الطلبات والدفع والشحن. ولم يُسجَّل هنا المبلغ الذي طلبه المؤسسون في البداية. وقدّم عبد الله سلام وبيشوي عزمي عرضًا نهائيًا مشتركًا بـ4 ملايين جنيه مقابل 25% من الشركة، تنخفض إلى 20% إذا حققت الشركة الأرقام المتفق عليها، فقبله المؤسسون. وبنسبة 25% تُقيَّم فونديرا بـ16 مليون جنيه، وبنسبة 20% يرتفع التقييم إلى 20 مليون جنيه."
+      "en": "In Season 5, Episode 11, founder and CEO Mohamed Elshreef and co-founder Khaled Radwan asked for EGP 4 million for 10% of Vondera, valuing it at EGP 40 million. Radwan said he spent 15 years at Unilever before leaving to work on the company. They described Vondera as a full e-commerce system rather than a store builder, with AI that tracks orders, reads ad campaigns and suggests changes to marketing budgets. They said merchants on the platform handled 713,000 online orders worth EGP 1 billion in 2026, that one client sold EGP 7 million last month, and that the company had raised no outside money. Abdallah Sallam and Bishoy Azmy made a joint final offer of EGP 4 million for 25%, with their stake falling to 20% if the company hits agreed targets, and the founders accepted. At 25% that values Vondera at EGP 16 million, or EGP 20 million if the stake drops to 20%.",
+      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، طلب محمد الشريف، المؤسس والرئيس التنفيذي، والشريك المؤسس خالد رضوان 4 ملايين جنيه مقابل 10% من فونديرا، أي بتقييم 40 مليون جنيه. وقال رضوان إنه عمل 15 عامًا في يونيليفر قبل أن يتركها ليتفرغ للشركة. وقدّما فونديرا على أنها منظومة متكاملة للتجارة الإلكترونية لا مجرد أداة لإنشاء المتاجر، يتابع فيها الذكاء الاصطناعي الطلبات ويحلل الحملات الإعلانية ويقترح تعديل ميزانيات التسويق. وقالا إن التجار على المنصة نفذوا 713 ألف طلب بقيمة مليار جنيه في 2026، وإن أحد العملاء باع بـ7 ملايين جنيه الشهر الماضي، وإن الشركة لم تحصل على أي تمويل خارجي. وقدّم عبد الله سلام وبيشوي عزمي عرضًا نهائيًا مشتركًا بـ4 ملايين جنيه مقابل 25% من الشركة، تنخفض إلى 20% إذا حققت الأرقام المتفق عليها، فقبله المؤسسان. وبنسبة 25% تُقيَّم فونديرا بـ16 مليون جنيه، وبـ20 مليونًا إذا انخفضت الحصة إلى 20%."
+    },
+    "about": {
+      "highlights": {
+        "en": [
+          "The founders said merchants on Vondera handled 713,000 online orders worth EGP 1 billion in 2026.",
+          "They said the company had taken no outside investment before the show.",
+          "The platform uses AI to track orders and suggest ad budget changes, according to the pitch."
+        ],
+        "ar": [
+          "قال المؤسسان إن التجار على فونديرا نفذوا 713 ألف طلب بقيمة مليار جنيه في 2026.",
+          "وقالا إن الشركة لم تحصل على أي استثمار خارجي قبل البرنامج.",
+          "وبحسب العرض، تستخدم المنصة الذكاء الاصطناعي لمتابعة الطلبات واقتراح تعديلات على ميزانيات الإعلانات."
+        ]
+      }
     },
     "photo": {
       "url": "/startups/vondera.jpg",
@@ -19308,11 +19357,13 @@
       "creditUrl": "https://www.facebook.com/photo/?fbid=1150889314372845"
     },
     "sources": [
+      "https://www.youm7.com/7658388",
       "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
       "https://www.facebook.com/photo/?fbid=1150889314372845",
       "https://www.vondera.app/",
       "https://www.vondera.app/about",
-      "https://www.facebook.com/vondera.eg"
+      "https://www.facebook.com/vondera.eg",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-11-2026-12-16.md"
     ],
     "services": {
       "en": [
