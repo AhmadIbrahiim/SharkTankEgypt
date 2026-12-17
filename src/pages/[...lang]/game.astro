@@ -1,0 +1,681 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langs, seg, pre, type Lang } from '../../config';
+import { rules } from '../../game-rules.mjs';
+
+export const getStaticPaths = () => langs.map(lang => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '') + pre(lang);
+const title = ar ? 'تحدي الشارك' : 'Shark Challenge';
+const description = ar ? 'ما مدى معرفتك ببرنامج شارك تانك مصر؟ اختبر نفسك في 10 أسئلة عن المنتجات والمستثمرين والصفقات.' : 'How well do you know Shark Tank Egypt? Answer 10 questions about the products, the investors and the deals they made on air.';
+const levels = {
+  easy: { label: ar ? 'سهل' : 'Easy', ...rules.easy },
+  medium: { label: ar ? 'متوسط' : 'Medium', ...rules.medium },
+  hard: { label: ar ? 'صعب' : 'Hard', ...rules.hard },
+};
+const ranks = ar ? ['متدرّب','محلّل','مستثمر','شارك','خبير الشارك'] : ['Rookie','Analyst','Investor','Shark','Master Shark'];
+---
+<Base lang={lang} title={title} description={description} altPath={ar ? '/en/game/' : '/game/'}>
+  <div id="tank">
+    <div class="water" aria-hidden="true">
+      {Array.from({length: 36}, (_,i) => <i style={`left:${i*37%100}%;animation-delay:-${i*13%23}s;animation-duration:${9+i%12}s;width:${2+i%7}px`}/>)}
+    </div>
+    <div class="stage">
+      <noscript>{ar ? 'فعّل جافاسكريبت لتبدأ التحدي.' : 'Enable JavaScript to play.'}</noscript>
+      <form id="entry">
+        <div class="kicker">{ar ? 'شارك تانك مصر' : 'Shark Tank Egypt'}</div>
+        <h1>{ar ? 'تحدي' : 'Shark'} <span>{ar ? 'الشارك' : 'Challenge'}</span></h1>
+        <div class="tabs">
+          <button type="button" id="daily" aria-pressed="true">{ar ? 'تحدي اليوم' : 'Daily challenge'}</button>
+          <button type="button" id="practice" aria-pressed="false">{ar ? 'تدريب' : 'Practice'}</button>
+        </div>
+        <p id="rules">{ar ? '١٠ أسئلة ومحاولة واحدة يوميًا في هذا المتصفح. يظهر اسمك ونقاطك للجميع. يبدأ تحدٍّ جديد عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Your nickname and score are public. Resets at midnight in Cairo.'}</p>
+        <p id="practiceNote" hidden>{ar ? 'تدرّب بلا حدود. لن تُضاف نقاط التدريب إلى الترتيب.' : 'Unlimited rounds. Practice scores stay off the leaderboard.'}</p>
+        <label for="player">{ar ? 'بأي اسم تحب أن تلعب؟' : 'Your nickname'}</label>
+        <input id="player" dir="auto" required maxlength="24" pattern=".*\S.*" autocomplete="nickname" placeholder={ar ? 'اكتب اسمك' : 'Enter your name'} />
+        <label class="mode" hidden id="timerMode"><input type="checkbox" id="timed" checked /> {ar ? 'مؤقت ومكافأة سرعة تصل إلى ٥٠ نقطة' : 'Play against the clock for up to 50 extra points'}</label>
+        <button id="enter" class="action">{ar ? 'ابدأ التحدي' : 'Enter the Tank'} <span aria-hidden="true">→</span></button>
+        <button type="button" class="boardLink" id="openBoard">{ar ? '★ ترتيب اللاعبين' : '★ Leaderboard'}</button>
+      </form>
+      <dialog id="board" aria-labelledby="boardTitle">
+        <header><h2 id="boardTitle">{ar ? 'ترتيب اللاعبين' : 'Leaderboard'}</h2>
+          <button id="closeBoard" aria-label={ar ? 'إغلاق' : 'Close'}>×</button>
+        </header>
+        <div class="tabs">
+          <button data-period="today">{ar ? 'اليوم' : 'Today'}</button>
+          <button data-period="week">{ar ? 'آخر ٧ أيام' : 'Last 7 days'}</button>
+          <button data-period="all">{ar ? 'منذ البداية' : 'All time'}</button>
+        </div>
+        <p id="summary" role="status"></p>
+        <ol id="rows"></ol>
+        <p id="record"></p>
+        <p id="resetTime" hidden>{ar ? 'التحدي التالي بعد' : 'Next challenge in'} <bdi dir="ltr"></bdi></p>
+        <small>{ar ? 'نجمع نقاط التحديات اليومية المكتملة. يتساوى في الترتيب من يحققون المجموع نفسه.' : 'Scores add up across completed daily challenges. Equal scores share a rank.'}</small>
+      </dialog>
+      <div id="notice" role="alert" hidden>
+        <span></span><button id="dismiss" aria-label={ar ? 'إغلاق' : 'Close'}>×</button><button id="resume">{ar ? 'متابعة' : 'Resume'}</button>
+      </div>
+      <section id="round" hidden data-root={root} data-levels={JSON.stringify(levels)}>
+        <small id="dailyLabel" hidden>{ar ? 'تحدي اليوم' : 'Daily challenge'}</small>
+        <div class="stats">
+          <bdi id="nickname"></bdi>
+          <span>{ar ? 'إجابات متتالية' : 'Streak'} <b id="combo"></b></span>
+          <span>{ar ? 'النقاط' : 'Score'} <b id="score"></b></span>
+        </div>
+        <div class="track" aria-hidden="true">{Array.from({length:10}, () => <i/>)}</div>
+        <div class="hud">
+          <div>
+            <div class="kicker">{ar ? 'السؤال' : 'Question'} <bdi id="counter" dir="ltr"></bdi></div>
+            <div class="stakes">
+              <b id="level"></b>
+              <span><b id="value"></b> {ar ? 'نقطة' : 'pts'}</span>
+              <b id="boost" dir="ltr"></b>
+              <b id="final" hidden>{ar ? 'الأخير' : 'Final'} ×{ar ? '٢' : '2'}</b>
+            </div>
+          </div>
+          <div id="clock" role="timer" aria-label={ar ? 'الثواني المتبقية' : 'Seconds left'}><b id="seconds"></b></div>
+        </div>
+        <article hidden>
+            <h2 tabindex="-1"></h2>
+            <div class="choices">
+              {[...(ar ? 'أبجد' : 'ABCD')].map(letter => (
+                <button><b>{letter}</b><bdi></bdi></button>
+              ))}
+            </div>
+            <div class="reveal" hidden>
+              <div role="status">
+                <strong hidden>{ar ? 'إجابة صحيحة' : 'Correct'} <b class="gain" dir="ltr"></b></strong>
+                <span class="speed" hidden>{ar ? 'مكافأة السرعة' : 'Speed bonus'} <b dir="ltr"></b></span>
+                <div class="milestone" hidden>
+                  <span>{ar ? '٣ إجابات صحيحة متتالية' : 'Three in a row'} <b dir="ltr">×{ar ? '١٫٢' : '1.2'}</b></span>
+                  <span>{ar ? '٥ إجابات صحيحة متتالية' : 'Five in a row'} <b dir="ltr">×{ar ? '١٫٥' : '1.5'}</b></span>
+                </div>
+                <strong hidden><span class="timeout" hidden>{ar ? 'انتهى الوقت. ' : 'Time’s up. '}</span>{ar ? 'الإجابة الصحيحة هي' : 'The answer is'} <bdi id="answer"></bdi></strong>
+                <p id="detail"></p>
+              </div>
+              <a id="source" target="_blank" rel="noopener">{ar ? 'المصدر في الدليل' : 'View source in directory'} ↗</a>
+            </div>
+        </article>
+        <div id="tools">
+          <button id="half" aria-label={ar ? 'احذف إجابتين خاطئتين' : 'Remove two wrong answers'}><b dir="ltr">{ar ? '٥٠/٥٠' : '50/50'}</b></button>
+          <button id="extra"><b dir="ltr">+{ar ? '١٠' : '10'}</b> {ar ? 'ثوانٍ' : 'sec'}</button>
+          <button id="skip"><b aria-hidden="true">⇄</b> {ar ? 'تبديل' : 'Skip'}</button>
+        </div>
+        <p id="hint">{ar ? 'لكل وسيلة مساعدة استخدام واحد في الجولة.' : 'Use each lifeline once per round.'}</p>
+        <button class="action" id="next" hidden>
+          <span>{ar ? 'السؤال التالي' : 'Next question'}</span>
+          <span>{ar ? 'اعرض النتيجة' : 'See results'}</span>
+        </button>
+      </section>
+      <section id="result" hidden>
+        <div class="medal" aria-hidden="true">★</div>
+        <div class="kicker"><bdi id="winner"></bdi></div>
+        <h2 tabindex="-1">{ranks.map(rank => <span hidden>{rank}</span>)}</h2>
+        <strong id="perfect" hidden>{ar ? '١٠ من ١٠. حصلت على ٥٠٠ نقطة إضافية.' : 'Perfect round. You earned an extra 500 points.'}</strong>
+        <p><b id="total"></b> {ar ? 'نقطة' : 'points'}</p>
+        <div class="stats">
+          <span>{ar ? 'إجابات صحيحة' : 'Correct'} <b id="hits" dir="ltr"></b></span>
+          <span>{ar ? 'أطول سلسلة' : 'Best streak'} <b id="best"></b></span>
+        </div>
+        <button id="standing" class="boardLink" hidden></button>
+        <button class="action" id="replay">{ar ? 'العب مرة أخرى' : 'Play again'}</button>
+        <button id="change">{ar ? 'تغيير الاسم' : 'Change name'}</button>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { award, multiplier } from '../../game-rules.mjs';
+  const el = (id: string) => document.getElementById(id)!;
+  const player = el('player') as HTMLInputElement;
+  const timed = el('timed') as HTMLInputElement;
+  const tools = el('tools').querySelectorAll('button');
+  type Level = 'easy' | 'medium' | 'hard';
+  type Card = {level: Level; topic: string; source: string; correct: number; prompt: string; options: string[]; detail: string};
+  let bank: Card[] = [];
+  const levels: Record<Level,{label:string; seconds:number; points:number}> = JSON.parse(el('round').dataset.levels!);
+  const card = el('round').querySelector('article')!;
+  const choices = card.querySelectorAll('button');
+  const cards: Card[] = [];
+  let previous: Card[] = [];
+  let skipped: Card | undefined;
+  const pick = (items: Card[]) => items[Math.floor(Math.random()*items.length)];
+  const track = el('round').querySelectorAll('.track i');
+  const fmt = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-EG' : 'en', {useGrouping:false});
+  const fraction = (n: number) => fmt.format(n) + '\u200e / \u200e' + fmt.format(track.length);
+  let index = 0, correct = 0, streak = 0, best = 0;
+
+  function show(screen: string, focus: HTMLElement) {
+    for (const id of ['entry','round','result']) el(id).hidden = id !== screen;
+    focus.focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+
+  let score = 0, deadline = 0, timer = 0;
+  const ar = document.documentElement.lang === 'ar';
+  const api = ['localhost','127.0.0.1'].includes(location.hostname)
+    ? 'http://127.0.0.1:8787/' : 'https://shark-challenge-egypt.3lagnb.workers.dev/';
+  type Daily = {
+    name:string; day:string; revision:number; index:number; level:Level; prompt:string; options:string[];
+    best:number; hits:boolean[]; streak:number; score:number; total:number|null;
+    used:string[]; removed:number[]; remaining:number;
+    feedback:null | {choice:number|null; correct:number; detail:string; source:string; speed:number; points:number};
+  };
+  type Row = {place:number; points:number; total:number; mine:number; name:string};
+  let dailyState: Daily | undefined;
+  let ranked = true, busy = false;
+  const board = el('board') as HTMLDialogElement;
+  const offline = ar ? 'تعذر الاتصال. حاول مرة أخرى.' : 'Couldn’t connect. Please try again.';
+  const digits = (s:string) => ar ? s.replace(/\d/g,d => fmt.format(+d)) : s;
+
+  function chooseMode(dailyMode:boolean) {
+    if (busy) return;
+    ranked = dailyMode;
+    el('daily').setAttribute('aria-pressed',String(ranked));
+    el('practice').setAttribute('aria-pressed',String(!ranked));
+    el('timerMode').hidden = el('practiceNote').hidden = ranked;
+    el('rules').hidden = !ranked;
+    el('notice').hidden = true;
+  }
+  el('daily').onclick = () => chooseMode(true);
+  el('practice').onclick = () => chooseMode(false);
+  try { player.value = localStorage.getItem('shark-name') || ''; } catch {}
+
+  async function request(action:string, args:object) {
+    let token = localStorage.getItem('shark-key');
+    if (!token) {
+      token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,'0')).join('');
+      localStorage.setItem('shark-key',token);
+    }
+    const response = await fetch(api, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token, action, lang:ar?'ar':'en', ...args}),
+      signal:AbortSignal.timeout(12000),
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error);
+    return body;
+  }
+
+  let countdown = 0;
+  board.onclose = () => clearInterval(countdown);
+  async function loadBoard(period:string) {
+    clearInterval(countdown);
+    el('resetTime').hidden = true;
+    const tabs = board.querySelectorAll<HTMLButtonElement>('[data-period]');
+    tabs.forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.period === period)));
+    board.dataset.period = period;
+    el('rows').replaceChildren();
+    el('record').textContent = '';
+    el('summary').textContent = ar ? 'جارٍ تحميل الترتيب…' : 'Loading standings…';
+    try {
+      const data = await request('board',{period});
+      if (board.dataset.period !== period) return;
+      if (board.open) {
+        const remainingTime = () => {
+          const ms = data.resetAt - Date.now();
+          if (ms <= 0) { clearInterval(countdown); el('resetTime').hidden = true; return; }
+          el('resetTime').hidden = false;
+          el('resetTime').querySelector('bdi')!.textContent = digits(new Date(ms).toISOString().slice(11,19));
+        };
+        countdown = window.setInterval(remainingTime,1000);
+        remainingTime();
+      }
+      const rows: Row[] = data.rows;
+      const mine = rows.find(row => row.mine);
+      const place = mine ? (ar ? 'ترتيبك ' : 'Your rank ') + fmt.format(mine.place) +
+        (ar ? ' من ' : ' of ') + fmt.format(mine.total) : '';
+      el('summary').textContent = place || (rows.length
+        ? (ar ? 'عدد اللاعبين ' : 'Players ') + fmt.format(rows[0].total)
+        : (ar ? 'لم يُكمل أحد التحدي بعد.' : 'No completed rounds yet.'));
+      if (period === 'today' && mine && dailyState?.day === data.day) el('standing').textContent = '★ ' + place + ' ›';
+      for (const row of rows) {
+        const item = document.createElement('li');
+        if (row.mine) item.className = 'mine';
+        for (const value of ['#'+fmt.format(row.place),row.name,fmt.format(row.points)]) {
+          const field = document.createElement('bdi');
+          field.textContent = value;
+          item.append(field);
+        }
+        el('rows').append(item);
+      }
+      if (data.games) el('record').textContent = ar
+        ? `أفضل نتيجة لك ${fmt.format(data.best)} · تحديات مكتملة ${fmt.format(data.games)}`
+        : `Personal best ${fmt.format(data.best)} · Daily rounds ${fmt.format(data.games)}`;
+    } catch { el('summary').textContent = offline; }
+  }
+  el('openBoard').onclick = el('standing').onclick = () => { board.showModal(); loadBoard('today'); };
+  el('closeBoard').onclick = () => board.close();
+  board.querySelectorAll<HTMLButtonElement>('[data-period]').forEach(tab => tab.onclick = () => loadBoard(tab.dataset.period!));
+
+  function timeout() {
+    clearInterval(timer);
+    if (dailyState) {
+      const current = dailyState;
+      window.setTimeout(() => { if (current === dailyState) daily('answer',null); },60);
+    }
+    else finish();
+  }
+
+  async function daily(action:string, choice?:number|null) {
+    if (busy) return;
+    busy = true;
+    clearInterval(timer);
+    el('notice').hidden = true;
+    el('tank').setAttribute('aria-busy','true');
+    try {
+      const s: Daily = await request(action, {name:player.value.trim(), day:dailyState?.day,revision:dailyState?.revision,choice});
+      dailyState = s;
+      try { localStorage.setItem('shark-name',s.name); } catch {}
+      timed.checked = true;
+      el('dailyLabel').hidden = false;
+      el('winner').textContent = el('nickname').textContent = s.name;
+      index = s.index;
+      score = s.score;
+      best = s.best;
+      streak = s.streak;
+      correct = s.hits.filter(Boolean).length;
+      if (action === 'start' && s.total !== null) return results();
+      resetCard();
+      el('score').textContent = fmt.format(score);
+      el('combo').textContent = fmt.format(streak);
+      track.forEach((dot,i) => dot.className = i >= s.hits.length ? '' : s.hits[i] ? 'hit' : 'miss');
+      tools.forEach(tool => tool.disabled = s.used.includes(tool.id));
+      const f = s.feedback;
+      ask({
+        level:s.level,topic:'daily',correct:f?.correct ?? -1,prompt:digits(s.prompt),
+        options:s.options.map(digits),detail:f ? digits(f.detail) : '',source:f ? (el('round').dataset.root || '') + f.source : '',
+      }, s.remaining);
+      s.removed.forEach(i => { choices[i].disabled = true; choices[i].classList.add('removed'); });
+      if (f) finish(f.choice === null ? undefined : choices[f.choice],s);
+    } catch (error) {
+      const code = error instanceof Error ? error.message : '';
+      const text = code === 'name' ? (ar ? 'اختر اسمًا آخر يبدأ بحرف أو رقم.' : 'Choose another nickname starting with a letter or number.')
+        : code === 'reset' ? (ar ? 'بدأ تحدٍّ جديد. ارجع للبدء.' : 'A new day has started. Return to enter today’s round.')
+        : code === 'limit' ? (ar ? 'انتظر دقيقة ثم حاول مجددًا.' : 'Please wait a minute and try again.')
+        : ['fast','stale'].includes(code) ? (ar ? 'استأنف الجولة من آخر إجابة محفوظة.' : 'Resume from the last saved answer.')
+        : offline;
+      el('notice').querySelector('span')!.textContent = text;
+      el('notice').hidden = false;
+      el('resume').hidden = !el('entry').hidden;
+      el('dismiss').hidden = el('entry').hidden;
+      if (code === 'reset') {
+        dailyState = undefined;
+        show('entry',player);
+        el('dismiss').hidden = false;
+        el('resume').hidden = true;
+      }
+    } finally {
+      busy = false;
+      el('tank').removeAttribute('aria-busy');
+    }
+  }
+  el('dismiss').onclick = () => { el('notice').hidden = true; };
+  el('resume').onclick = () => daily('start');
+
+  const remaining = () => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+
+  function tick() {
+    const ms = deadline - Date.now();
+    if (ms <= 0) return timeout();
+    const seconds = Math.ceil(ms/1000);
+    el('seconds').textContent = fmt.format(seconds);
+    el('clock').classList.toggle('urgent',seconds <= 5);
+    el('clock').style.setProperty('--left', Math.min(1,ms / (1000 * levels[active.level].seconds)) + 'turn');
+  }
+
+  let active: Card;
+  function ask(q = cards[index], ms?: number) {
+    active = q;
+    const level = levels[q.level];
+    card.dataset.level = q.level;
+    card.querySelector('h2')!.textContent = q.prompt;
+    choices.forEach((button,i) => {
+      if (q.correct < 0) delete button.dataset.answer;
+      else button.dataset.answer = i === q.correct ? 'yes' : 'no';
+      button.querySelector('bdi')!.textContent = q.options[i];
+    });
+    el('answer').textContent = q.options[q.correct] ?? '';
+    el('detail').textContent = q.detail;
+    if (q.source) el('source').setAttribute('href',q.source);
+    else el('source').removeAttribute('href');
+    card.hidden = false;
+    track[index].className = 'current';
+    el('counter').textContent = fraction(index+1);
+    el('next').hidden = true;
+    el('tools').hidden = el('hint').hidden = false;
+    el('level').textContent = level.label;
+    el('level').className = q.level;
+    el('value').textContent = fmt.format(level.points);
+    el('boost').textContent = streak >= 2 ? '×' + fmt.format(multiplier(streak+1)) : '';
+    el('final').hidden = index !== track.length-1;
+    el('clock').hidden = el('extra').hidden = !timed.checked;
+    show('round',card.querySelector('h2')!);
+    if (timed.checked) {
+      deadline = Date.now() + (ms ?? level.seconds*1000);
+      if (!dailyState?.feedback) {
+        timer = window.setInterval(tick,100);
+        tick();
+      } else el('seconds').textContent = fmt.format(Math.ceil((ms ?? 0)/1000));
+    }
+  }
+
+  async function start() {
+    if (busy) return;
+    if (!bank.length) {
+      busy = true;
+      try {
+        const {questions} = await import('../../quiz');
+        bank = questions.map(q => {
+          const copy = ar ? q.ar : q.en;
+          return {level:q.level, topic:q.topic, correct:q.correct, source:(el('round').dataset.root || '') + q.source,
+            prompt:digits(copy.prompt), options:copy.options.map(digits), detail:digits(copy.detail)};
+        });
+      } catch {
+        el('notice').querySelector('span')!.textContent = offline;
+        el('notice').hidden = false;
+        el('resume').hidden = true;
+        return;
+      } finally { busy = false; }
+    }
+    el('notice').hidden = true;
+    dailyState = undefined;
+    el('dailyLabel').hidden = el('standing').hidden = true;
+    el('replay').textContent = ar ? 'العب مرة أخرى' : 'Play again';
+    index = correct = streak = best = score = 0;
+    el('nickname').textContent = el('winner').textContent = player.value.trim();
+    el('score').textContent = el('combo').textContent = fmt.format(0);
+    track.forEach(dot => dot.className = '');
+    tools.forEach(tool => tool.disabled = false);
+    previous = cards.splice(0);
+    if (skipped) previous.push(skipped);
+    skipped = undefined;
+    for (const difficulty of ['easy','medium','hard'] as const) {
+      const pool = bank.filter(q => q.level === difficulty && !previous.includes(q));
+      for (let i = 0; i < (difficulty === 'easy' ? 4 : 3); i++) {
+        const available = pool.filter(q => !cards.includes(q));
+        const limit = difficulty === 'easy' ? 2 : 1;
+        const fresh = available.filter(q => cards.filter(c => c.level === difficulty && c.topic === q.topic).length < limit);
+        cards.push(pick(fresh.length ? fresh : available));
+      }
+    }
+    ask();
+  }
+
+  el('entry').onsubmit = e => {
+    e.preventDefault();
+    if (ranked) daily('start');
+    else start();
+  };
+  el('replay').onclick = start;
+  el('change').onclick = () => {
+    chooseMode(!!dailyState);
+    show('entry',player);
+  };
+
+  function resetCard() {
+    clearInterval(timer);
+    card.hidden = true;
+    card.querySelector<HTMLElement>('.reveal')!.hidden = true;
+    choices.forEach(b => { b.disabled = false; b.classList.remove('picked','removed'); });
+  }
+
+  tools.forEach(tool => tool.onclick = () => {
+    if (tool.disabled || !el('next').hidden) return;
+    if (dailyState) return daily(tool.id);
+    if (timed.checked && !remaining()) return finish();
+    tool.disabled = true;
+    const current = cards[index];
+    if (tool.id === 'skip') {
+      resetCard();
+      skipped = current;
+      const unused = bank.filter(q => q.level === current.level && !cards.includes(q) && !previous.includes(q));
+      const similar = unused.filter(q => q.topic === current.topic);
+      cards[index] = pick(similar.length ? similar : unused);
+      ask();
+    } else if (tool.id === 'extra') {
+      deadline += 10000;
+      tick();
+    } else {
+      const wrong = [...card.querySelectorAll<HTMLButtonElement>('[data-answer=no]')];
+      wrong.splice(Math.floor(Math.random()*wrong.length),1);
+      wrong.forEach(b => { b.disabled = true; b.classList.add('removed'); });
+    }
+  });
+
+  function finish(button?: HTMLButtonElement, state?: Daily) {
+    if (!el('next').hidden) return;
+    clearInterval(timer);
+    const seconds = timed.checked ? remaining() : 0;
+    const expired = state ? state.feedback?.choice === null : timed.checked && seconds === 0;
+    const hit = !expired && button?.dataset.answer === 'yes';
+    const last = index === track.length-1;
+    const reveal = card.querySelector<HTMLElement>('.reveal')!;
+    choices.forEach(choice => choice.disabled = true);
+    if (expired) {
+      el('seconds').textContent = fmt.format(0);
+      el('clock').style.setProperty('--left','0turn');
+    } else button?.classList.add('picked');
+    track[index].className = hit ? 'hit' : 'miss';
+    streak = state ? state.streak : hit ? streak+1 : 0;
+    best = Math.max(streak,best);
+    const speedLabel = reveal.querySelector<HTMLElement>('.speed')!;
+    speedLabel.hidden = !hit || !timed.checked;
+    const milestone = reveal.querySelector<HTMLElement>('.milestone')!;
+    milestone.hidden = streak !== 3 && streak !== 5;
+    milestone.querySelectorAll('span').forEach((s,i) => s.hidden = streak !== (i ? 5 : 3));
+    if (hit) {
+      const {speed,points} = state?.feedback ?? award(active.level,seconds,streak,last);
+      if (!state) { correct++; score += points; }
+      const gain = reveal.querySelector<HTMLElement>('.gain')!;
+      gain.textContent = '+' + fmt.format(points);
+      speedLabel.querySelector('b')!.textContent = '+' + fmt.format(speed);
+    }
+    el('combo').textContent = fmt.format(streak);
+    el('score').textContent = fmt.format(score);
+    reveal.querySelector<HTMLElement>('.timeout')!.hidden = !expired;
+    reveal.querySelectorAll('strong').forEach((s,i) => s.hidden = i !== (hit ? 0 : 1));
+    reveal.hidden = false;
+    el('tools').hidden = el('hint').hidden = true;
+    el('next').querySelectorAll('span').forEach((s,i) => s.hidden = i !== Number(last));
+    el('next').hidden = false;
+    el('next').focus({preventScroll:true});
+    el('next').scrollIntoView({block:'nearest'});
+  }
+
+  choices.forEach((b,i) => b.onclick = () => dailyState ? daily('answer',i) : finish(b));
+  el('next').onclick = () => {
+    if (dailyState) {
+      if (dailyState.total !== null) results();
+      else daily('next');
+      return;
+    }
+    resetCard();
+    if (++index < cards.length) return ask();
+    results();
+  };
+  function results() {
+    const rank = correct === track.length ? 4 : correct >= 8 ? 3 : correct >= 6 ? 2 : correct >= 3 ? 1 : 0;
+    el('result').querySelectorAll('h2 span').forEach((s,i) => s.hidden = i !== rank);
+    el('perfect').hidden = correct !== track.length;
+    el('total').textContent = fmt.format(dailyState?.total ?? score + (correct === track.length ? 500 : 0));
+    el('hits').textContent = fraction(correct);
+    el('best').textContent = fmt.format(best);
+    show('result',el('result').querySelector('h2')!);
+    if (dailyState) {
+      el('replay').textContent = ar ? 'جولة تدريبية' : 'Play practice round';
+      el('standing').hidden = false;
+      el('standing').textContent = el('openBoard').textContent;
+      loadBoard('today');
+    }
+  };
+</script>
+
+<style>
+  #tank { --aqua:#5dfff3; --gold:#ffd15b; color:white; background:#001328; position:relative; isolation:isolate; overflow:hidden }
+  #tank [hidden] { display:none }
+  .water, .water::before { position:absolute; inset:0; z-index:-1 }
+  .water { background:linear-gradient(90deg,#00132899,transparent 55%),url('/tank.webp') 40% center/cover; transition:filter .5s }
+  .water::before { content:''; background:conic-gradient(from 185deg at 77% -10%,transparent, #6efffc22 15deg, transparent 20deg, #32fafa23 33deg,transparent 39deg); animation:light 6s ease-in-out infinite alternate }
+  .water i { position:absolute; bottom:-12px; aspect-ratio:1; border-radius:50%; border:1px solid #bcffff70; background:#83faff29; box-shadow:0 0 9px #67ffff66; animation-name:rise; animation-timing-function:linear; animation-iteration-count:infinite }
+  :lang(ar).water, :lang(ar) form button span { transform:scaleX(-1) }
+  .stage { max-width:1320px; padding:44px 6%; margin:auto; min-height:calc(100svh - var(--hdr,73px)); display:grid; align-items:center; grid-template-columns:100% }
+  form, #result { width:min(36vw,430px); animation:enter .65s both }
+  .kicker { display:flex; align-items:center; gap:12px; color:var(--gold); font-weight:800; font-size:.92rem; text-transform:uppercase }
+  .kicker:lang(en) { letter-spacing:.17em }
+  .kicker::before { content:''; width:35px; height:3px; background:currentColor }
+  h1 { font-size:min(11vw,9rem); line-height:.87; font-weight:950; text-transform:uppercase; margin:22px 0; transform:skewX(-6deg); filter:drop-shadow(0 6px 0 #003352) }
+  h1 span { display:block; font-size:.71em; color:var(--aqua); background:linear-gradient(white,#5dfff3 45%,#00bee8); background-clip:text; -webkit-text-fill-color:transparent }
+  #entry h1:lang(ar) { font-size:min(8vw,7rem); transform:none; line-height:1.15; font-weight:900 }
+  h1:lang(ar) span { font-size:1em; padding-bottom:.15em }
+  p { margin:10px 0; color:#d4ecff; font-size:1.08rem }
+  label { display:block; margin:32px 0 7px; font-weight:700 }
+  button,input { font:inherit; border-radius:15px; color:inherit; border:1px solid #95d8ff75; background:#052540ed; padding:14px 18px; width:100%; min-height:56px }
+  input::placeholder { color:#aac7de }
+  button { cursor:pointer; font-weight:750; transition:transform .18s, background .25s, border-color .25s }
+  #tank :is(button,input,a):focus-visible { outline:3px solid white; outline-offset:3px }
+  button:enabled:hover { transform:translateY(-3px); border-color:var(--aqua) }
+  button:enabled:active { transform:translateY(2px) }
+  .action { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:16px; color:#081e33; font-size:1.18rem; font-weight:900; background:linear-gradient(#ffe583,#ffbf33); border:1px solid #ffecb4; box-shadow:0 5px #c77a13,0 10px 30px #ffc53d29; overflow:hidden; position:relative }
+  #round:has(.picked[data-answer=yes]) #score { display:inline-block; animation:pop .45s }
+  .choices button:disabled[data-answer=yes] b, .choices .picked[data-answer=no] b { font-size:0 }
+  .choices button:disabled[data-answer=yes] b::before { content:'✓'; font-size:18px }
+  .choices .picked[data-answer=no] b::before { content:'×'; font-size:18px; color:#ffb4b4 }
+  .action::after { content:''; position:absolute; inset:0; background:linear-gradient(115deg,transparent 42%,#fff5,transparent 58%); animation:shine 4s infinite }
+  form button span { font-size:1.7rem; line-height:1 }
+  #tank:has(#round:not([hidden])) .water { filter:brightness(.52) }
+  #round { width:min(100%,740px); margin:auto; padding:clamp(18px,3vw,36px); background:#00152ce8; border:1px solid #86eaff60; border-radius:28px; box-shadow:0 30px 90px #0006; backdrop-filter:blur(12px) }
+  .stats,.track { display:flex; align-items:center; justify-content:space-between; gap:8px }
+  .stats { font-size:.94rem; color:#c1dbef; font-weight:700 }
+  .stats b { color:var(--gold); font-size:1.2em; margin-inline-start:4px }
+  #nickname { max-width:35%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:white }
+  .track { margin:14px 0 26px }
+  .track i { flex:1; height:6px; border-radius:9px; background:#26435e; transition:background .3s }
+  .track .current { background:var(--gold); box-shadow:0 0 10px #ffdf6977 }
+  .track .hit { background:var(--aqua) }
+  .track .miss { background:#ff8597 }
+  h2 { outline:none }
+  article h2 { font:800 clamp(1.35rem,3vw,2rem)/1.4 var(--font-body); margin:12px 0 24px }
+  article,.reveal,.choices button,.action { animation:enter .35s both }
+  .choices { display:grid; grid-template-columns:repeat(2,1fr); gap:12px }
+  .choices button { display:flex; gap:12px; align-items:center; text-align:start; min-height:78px; padding:12px; line-height:1.45 }
+  .choices button:nth-child(even) { animation-delay:.06s }
+  .choices b { flex:none; width:32px; text-align:center; line-height:32px; background:#ffffff17; border-radius:10px; color:var(--aqua) }
+  .choices button:enabled:hover { background:#10466a }
+  .choices button:disabled { cursor:default; opacity:.65 }
+  .choices button:disabled[data-answer=yes] { opacity:1; background:#065146; border-color:var(--aqua); animation:pop .4s }
+  .choices button:disabled.picked[data-answer=no] { opacity:1; background:#702336; border-color:#ff8597; animation:shake .32s }
+  .reveal { margin-top:18px }
+  strong,.reveal a { color:var(--aqua) }
+  strong:last-of-type { color:#ffacaf }
+  .reveal p { font-size:1rem; margin:5px 0 }
+  #result { text-align:center; overflow-wrap:anywhere }
+  #result .kicker { justify-content:center; margin:24px 0 10px }
+  #result .kicker::before { display:none }
+  #result h2 { font-size:clamp(2rem,5vw,5rem); text-transform:uppercase }
+  #total { font:900 3rem var(--display); color:var(--aqua) }
+  #result .stats { margin:24px 0 }
+  #change { margin-top:12px; background:none; border:none }
+  .medal { width:108px; margin:auto; border-radius:50%; background:linear-gradient(135deg,#fff8bf,#ffc12f 65%,#c57205); color:#9c5100; font-size:64px; line-height:100px; border:4px solid #fff2ab; box-shadow:0 0 55px #ffb22088,inset 0 0 0 5px #ba6f11; animation:pop .7s both }
+  @keyframes enter { from { opacity:0; translate:0 15px } }
+  @keyframes light { to { opacity:.25; transform:skew(-6deg) } }
+  @keyframes rise { to { transform:translate(32px,-115vh); opacity:0 } }
+  @keyframes shine { 0%,65% { translate:-100% } 90%,100% { translate:100% } }
+  @keyframes pop { 0% { scale:.85 } 60% { scale:1.06 } }
+  @keyframes shake { 25%,75% { translate:-5px } 50% { translate:5px } }
+  @media(max-width:760px), (max-aspect-ratio: 1/1) {
+    .water { background:linear-gradient(transparent 46%,#001328 98%),url('/tank.webp') 94% top/cover; height:min(85vw,480px) }
+    .stage { padding: min(58vw,330px) 5% 32px; justify-items:center }
+    form,#result { width:min(100%,430px) }
+    .kicker { justify-content:center }
+    .kicker::before { display:none }
+    form { text-align:center }
+    label { text-align:start; margin-top:18px }
+    h1,#entry h1:lang(ar) { font-size:clamp(2.4rem,12vw,4rem); margin:12px 0 }
+    h1 span,h1:lang(ar) span { display:inline; font-size:inherit }
+    form p { font-size:.96rem }
+    .stage:has(#round:not([hidden])) { padding:24px 3%; align-items:start }
+    .stats { font-size:.8rem }
+    #nickname { max-width:26% }
+    .track { gap:4px; margin-bottom:16px }
+  }
+  @media(max-width:560px) {
+    .choices { grid-template-columns:100%; gap:8px }
+    .choices button { min-height:54px; padding:10px }
+    article h2 { font-size:1.2rem; margin:12px 0 16px }
+  }
+  @media(min-width:761px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 4/3) {
+    .water { background-position:24% center }
+  }
+  .mode { display:flex; align-items:center; text-align:start; gap:10px; font-size:.88rem; margin:16px 0; cursor:pointer }
+  .mode input { width:19px; height:19px; min-height:0; margin:0; flex:none; accent-color:var(--aqua) }
+  .hud,.stakes,#tools { display:flex; align-items:center; gap:10px }
+  .hud { justify-content:space-between }
+  .hud .kicker { justify-content:start }
+  .stakes { margin-top:4px; font-size:.91rem; font-weight:700; flex-wrap:wrap; gap:4px 10px }
+  #level { padding:2px 10px; border-radius:7px; background:#ffffff12 }
+  .easy,#boost,#tools b { color:var(--aqua) }
+  .medium { color:var(--gold) }
+  .hard { color:#ff99a5 }
+  #clock { --ring:var(--aqua); background:conic-gradient(var(--ring) var(--left),#20425c 0); border-radius:50%; padding:4px; flex:none; box-shadow:0 0 20px #43e9ff33 }
+  #seconds { display:block; border-radius:50%; width:52px; line-height:52px; font-size:1.45rem; text-align:center; background:#041c33; color:var(--ring) }
+  #clock.urgent { --ring:#ff8293 }
+  #round:has(#next[hidden]) .urgent { animation:pulse 1s infinite }
+  @keyframes pulse { 50% { scale:1.07; box-shadow:0 0 25px #ff486566 } }
+  #tools { margin-top:20px; gap:8px }
+  #tools button { min-height:46px; padding:6px; font-size:.95rem; border-radius:30px; background:#03445a88; border-color:#49cfd699 }
+  #tools button:hover:enabled { background:#065269 }
+  #tools button:disabled { opacity:.45; cursor:default; text-decoration:line-through }
+  #hint { text-align:center; margin:8px 0 0; font-size:.82rem }
+  .choices .removed:disabled { opacity:.25; text-decoration:line-through }
+  .speed { color:#c1dbef; font-size:.88rem; margin-inline-start:10px; display:inline-block }
+  .gain { display:inline-block; animation:pop .45s; color:var(--gold) }
+  .milestone { font-weight:800; color:var(--gold); background:linear-gradient(100deg,#ffbc3829,transparent); border-inline-start:3px solid; padding:6px 12px; margin-top:8px; animation:enter .38s both }
+  .milestone b,#boost:not(:empty),#final { display:inline-block; background:var(--gold); color:#12213a; border-radius:7px; padding:2px 7px; animation:pop .45s }
+  #boost:not(:empty) { background:var(--aqua) }
+  #round:has(.reveal:not([hidden]) .milestone:not([hidden])), #round:has(#final:not([hidden])) { border-color:var(--gold); box-shadow:0 0 45px #ffc44845 }
+  #round:has(.urgent):has(#next[hidden]) .track .current { background:#ff8293 }
+
+  #perfect { display:block; margin-top:12px; color:var(--gold) }
+  @media(max-width:560px) {
+    #tools button,.stakes { font-size:.82rem }
+    #seconds { width:42px; line-height:42px; font-size:1.2rem }
+    #tools { margin-top:14px }
+    #round { padding:14px }
+  }
+  #entry h1 { font-size:min(9vw,7.6rem); margin:15px 0 22px }
+  #entry h1:lang(ar) { font-size:min(6vw,5.7rem); margin:10px 0 }
+  #entry p { font-size:.96rem; line-height:1.55; text-shadow:0 2px 4px #001328 }
+  #entry label { margin-top:12px }
+  .tabs { display:flex; padding:4px; background:#001429e6; border:1px solid #5496b5; border-radius:16px; gap:4px }
+  .tabs button,.boardLink,#closeBoard { min-height:44px; border:none; background:none; padding:6px; font-size:.95rem }
+  .tabs button[aria-pressed=true] { color:#002336; background:var(--aqua); border-radius:12px }
+  .boardLink { margin-top:16px; color:var(--gold); background:#021731cc; border:1px solid #ffc43c80 }
+  #board { width:min(94vw,480px); padding:22px; border-radius:24px; border:1px solid #49cfd699; background:#041c33; color:white; animation:enter .25s both }
+  #board::backdrop { background:#001127c9; backdrop-filter:blur(7px) }
+  #board header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px }
+  #board h2 { font-size:1.9rem; color:var(--gold) }
+  #closeBoard { width:44px; font-size:1.45rem; background:#ffffff17 }
+  #board p { font-size:.95rem }
+  #board small { color:#aac7de }
+  #rows { margin:12px 0; padding:0 }
+  #rows :global(li) { display:grid; grid-template-columns:auto 1fr auto; align-items:center; padding:10px; gap:15px; border-bottom:1px solid #ffffff1f; font-weight:700; overflow-wrap:anywhere }
+  #rows :global(li:nth-child(-n+3) bdi:first-child) { color:var(--gold) }
+  #rows :global(.mine) { background:#00fff01c; color:var(--aqua); border-radius:10px }
+  #dailyLabel { display:block; color:var(--aqua); margin-bottom:6px; font-weight:800 }
+  #notice { position:fixed; inset:auto 4vw 20px; margin:auto; z-index:50; max-width:410px; padding:14px; background:#062240; border:1px solid var(--gold); border-radius:14px; box-shadow:0 4px 30px #000a }
+  #dismiss { width:44px; min-height:44px; padding:0; margin-inline-start:10px }
+  #resume { margin-top:8px }
+  #tank[aria-busy] button { pointer-events:none; opacity:.6 }
+  #tank[aria-busy] { cursor:progress }
+  @media(max-width:760px), (max-aspect-ratio:1/1) {
+    #entry h1,#entry h1:lang(ar) { font-size:clamp(2.4rem,12vw,4rem); margin:8px 0 16px }
+    .tabs button { font-size:.84rem }
+    #board { padding:16px }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #tank *, #tank ::before, #tank ::after { animation:none!important; transition:none!important }
+  }
+</style>

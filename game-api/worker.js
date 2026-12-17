@@ -1,0 +1,171 @@
+import { questions } from '../src/quiz.ts';
+import { award, rules } from '../src/game-rules.mjs';
+
+const cairo = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+const dayOf = ms => cairo.format(ms);
+const pick = items => items[Math.floor(Math.random() * items.length)];
+const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
+
+function draw() {
+  const deck = [];
+  const reserves = {};
+  for (const [level, rule] of Object.entries(rules)) {
+    const pool = questions.filter(q => q.level === level);
+    const used = [];
+    for (let i = 0; i < rule.count; i++) {
+      const choices = pool.filter(q => !used.includes(q));
+      const fresh = choices.filter(q => used.filter(u => u.topic === q.topic).length < (level === 'easy' ? 2 : 1));
+      used.push(pick(fresh.length ? fresh : choices));
+    }
+    deck.push(...used);
+    reserves[level] = pick(pool.filter(q => !used.includes(q)));
+  }
+  // Freeze the day's bilingual wording and keys across deployments.
+  return {deck, reserves};
+}
+
+function begin(state, q, now) {
+  state.order = [0,1,2,3];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.order[i],state.order[j]] = [state.order[j],state.order[i]];
+  }
+  state.removed = [];
+  state.started = now;
+  state.deadline = now + rules[q.level].seconds * 1000;
+  state.feedback = null;
+}
+
+async function standings(db, day, player, period) {
+  const since = period === 'all' ? '0000-01-01' : period === 'week'
+    ? new Date(Date.parse(day) - 6*86400000).toISOString().slice(0,10) : day;
+  const {results} = await db.prepare(`
+    WITH totals AS (
+      SELECT player, name, MAX(day) AS latest, SUM(score) AS points, COUNT(*) AS games
+      FROM attempts WHERE day BETWEEN ? AND ? AND score IS NOT NULL GROUP BY player
+    ), ranked AS (
+      SELECT *, RANK() OVER (ORDER BY points DESC) AS place, COUNT(*) OVER () AS total,
+        ROW_NUMBER() OVER (ORDER BY points DESC, player) AS rownum FROM totals
+    )
+    SELECT name, points, place, games, total, player = ? AS mine FROM ranked
+    WHERE rownum <= 10 OR player = ? ORDER BY rownum
+  `).bind(since, day, player, player).all();
+  const stats = await db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games FROM attempts WHERE player=?').bind(player).first();
+  // Cairo switches between UTC+2 and UTC+3. Find the first hour of the next local date.
+  let resetAt = Date.parse(day) + 21*3600000;
+  while (dayOf(resetAt) === day) resetAt += 3600000;
+  return {day, resetAt, rows:results, ...stats};
+}
+
+async function play(request, env) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'local';
+  if (!(await env.REQUESTS.limit({key:ip})).success) fail('limit',429);
+  if (request.method !== 'POST' || request.headers.get('content-type') !== 'application/json') fail('request');
+  if (Number(request.headers.get('content-length') || Infinity) > 1024) fail('size',413);
+  const data = await request.json().catch(() => null);
+  if (!data || typeof data.token !== 'string' || !/^[a-f0-9]{64}$/.test(data.token)) fail('token');
+  const {action, lang} = data;
+  if (lang !== 'ar' && lang !== 'en') fail('lang');
+  const player = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data.token))),
+    b => b.toString(16).padStart(2,'0')).join('');
+  const db = env.DB;
+  const now = Date.now();
+  const day = dayOf(now);
+  if (action === 'board') return standings(db, day, player, data.period);
+  if (action !== 'start' && data.day !== day) fail('reset',409);
+  let row = await db.prepare('SELECT * FROM attempts WHERE day=? AND player=?').bind(day,player).first();
+  if (!row && action !== 'start') fail('missing',409);
+  const name = typeof data.name === 'string' ? data.name.normalize('NFKC').trim().replace(/ +/g,' ') : '';
+  if (!row) {
+    if (!/^[\p{L}\p{N}][\p{L}\p{N}\p{M} _-]{0,23}$/u.test(name) ||
+        /(?:admin|moderator|official|الادارة|مشرف|fuck|shit|كسم|شرموط)/iu.test(name.normalize('NFD').replace(/[\p{M}ـ _-]/gu,''))) fail('name');
+    if (!(await env.STARTS.limit({key:ip})).success) fail('limit',429);
+  }
+  let challenge = await db.prepare('SELECT deck FROM challenges WHERE day=?').bind(day).first();
+  if (!challenge) {
+    await db.prepare('INSERT OR IGNORE INTO challenges(day,deck) VALUES(?,?)').bind(day,JSON.stringify(draw())).run();
+    challenge = await db.prepare('SELECT deck FROM challenges WHERE day=?').bind(day).first();
+  }
+  const {deck,reserves} = JSON.parse(challenge.deck);
+  if (!row) {
+    const state = {index:0, score:0, streak:0, best:0, hits:[], used:[]};
+    begin(state,deck[0],Date.now());
+    await db.prepare('INSERT OR IGNORE INTO attempts(day,player,name,state) VALUES(?,?,?,?)')
+      .bind(day,player,name,JSON.stringify(state)).run();
+    row = await db.prepare('SELECT * FROM attempts WHERE day=? AND player=?').bind(day,player).first();
+  }
+  const s = JSON.parse(row.state);
+  let q = deck[s.index];
+  if (s.skip === s.index) q = reserves[q.level];
+  if (action !== 'start') {
+    if (row.score !== null || data.revision !== row.revision) fail('stale',409);
+    if (action === 'next' && s.feedback) {
+      q = deck[++s.index];
+      begin(s,q,Date.now());
+    } else if (s.feedback) fail('stale',409);
+    else if (action === 'answer' || now >= s.deadline) {
+      const expired = now >= s.deadline;
+      const choice = expired ? null : data.choice;
+      if (!expired && (!Number.isInteger(choice) || choice < 0 || choice > 3 || s.removed.includes(choice))) fail('choice');
+      if (now - s.started < 300) fail('fast',409);
+      const hit = !expired && s.order[choice] === q.correct;
+      s.streak = hit ? s.streak + 1 : 0;
+      s.best = Math.max(s.best,s.streak);
+      s.hits.push(hit);
+      const last = s.hits.length === deck.length;
+      const gain = hit ? award(q.level,Math.ceil((s.deadline-now)/1000),s.streak,last) : {speed:0,points:0};
+      s.score += gain.points;
+      s.feedback = {choice, ...gain};
+      if (last) row.score = s.score + (s.streak === deck.length ? 500 : 0);
+    } else if (['half','extra','skip'].includes(action) && !s.used.includes(action)) {
+      s.used.push(action);
+      if (action === 'extra') s.deadline += 10000;
+      if (action === 'half') {
+        const wrong = [0,1,2,3].filter(i => s.order[i] !== q.correct);
+        const keep = pick(wrong);
+        s.removed = wrong.filter(i => i !== keep);
+      }
+      if (action === 'skip') {
+        s.skip = s.index;
+        q = reserves[q.level];
+        begin(s,q,Date.now());
+      }
+    } else fail('action');
+    // Only one request for this revision can commit, including concurrent tabs.
+    const change = await db.prepare('UPDATE attempts SET state=?, revision=revision+1, score=? WHERE day=? AND player=? AND revision=? AND score IS NULL')
+      .bind(JSON.stringify(s),row.score,day,player,row.revision).run();
+    if (change.meta.changes !== 1) fail('stale',409);
+    row.revision++;
+  }
+  return {
+    day, name:row.name, revision:row.revision, total:row.score, score:s.score, streak:s.streak,
+    best:s.best, hits:s.hits, used:s.used, removed:s.removed, index:s.index,
+    remaining:Math.max(0,s.deadline-Date.now()), level:q.level, prompt:q[lang].prompt,
+    options:s.order.map(i => q[lang].options[i]),
+    feedback:s.feedback && {...s.feedback,correct:s.order.indexOf(q.correct),detail:q[lang].detail,source:q.source},
+  };
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get('Origin');
+    const local = ['127.0.0.1','localhost'].includes(new URL(request.url).hostname);
+    if (origin !== 'https://shark-tank-egypt.directory' && !(local && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin))) return new Response(null,{status:403});
+    let response;
+    try {
+      response = request.method === 'OPTIONS' ? new Response(null,{status:204}) : Response.json(await play(request,env));
+    } catch (error) {
+      if (!(error instanceof Response)) console.error(error);
+      response = error instanceof Response ? error : Response.json({error:'server'},{status:500});
+    }
+    response.headers.set('Access-Control-Allow-Origin',origin);
+    response.headers.set('Access-Control-Allow-Methods','POST, OPTIONS');
+    response.headers.set('Access-Control-Allow-Headers','Content-Type');
+    response.headers.set('Access-Control-Max-Age','3600');
+    response.headers.set('Cache-Control','no-store');
+    response.headers.set('Vary','Origin');
+    return response;
+  }
+};

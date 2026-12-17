@@ -75,7 +75,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [
   ...(crumbs.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) }] : []),
   ...(jsonld && !isPage ? [{ '@id': `${url}#main`, ...entity, mainEntityOfPage: { '@id': `${url}#webpage` } }] : []),
 ] };
-const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map)\//.exec(Astro.url.pathname)?.[1] ?? 'startups';
+const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map|game)\//.exec(Astro.url.pathname)?.[1] ?? 'startups';
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -134,6 +134,7 @@ const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map)\//
         <nav class="nav" aria-label={s.navMain}>
           <a href={`${base}${pre(lang)}/`} aria-current={section === 'startups' ? 'page' : undefined}>{s.navStartups}</a>
           <a href={`${base}${pre(lang)}/sharks/`} aria-current={section === 'sharks' ? 'page' : undefined}>{s.navSharks}</a>
+          <a href={`${base}${pre(lang)}/game/`} aria-current={section === 'game' ? 'page' : undefined}>{lang === 'ar' ? 'التحدي' : 'Play'}</a>
           <a href={`${base}${pre(lang)}/founders/`} aria-current={section === 'founders' ? 'page' : undefined}>{s.navFounders}</a>
           <a href={`${base}${pre(lang)}/deals/`} aria-current={section === 'deals' ? 'page' : undefined}>{s.navDeals}</a>
           <a href={`${base}${pre(lang)}/analysis/`} aria-current={section === 'analysis' ? 'page' : undefined}>{s.navAnalysis}</a>
@@ -293,7 +294,7 @@ const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map)\//
   .lang { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 99px; font-weight: 600; font-size: .92rem; }
   .search-btn:hover, .lang:hover { background: var(--yellow); }
   @media (max-width: 640px) { .site-header.away { transform: translateY(-100%); } }
-  @media (max-width: 860px) {
+  @media (max-width: 1050px) {
     .bar { flex-wrap: wrap; height: auto; padding-block: 6px 0; gap: 6px; } .brand { margin-inline-end: auto; }
     .site-header .mark { width: 34px; height: 34px; }
     .nav { order: 3; width: 100%; gap: 2px; justify-content: safe center; margin: 0; padding-block: 4px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid rgb(255 255 255 / .12); }

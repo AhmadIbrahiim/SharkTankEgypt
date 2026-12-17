@@ -1,0 +1,16 @@
+{
+  "name": "shark-challenge-egypt",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "shark-challenge-egypt",
+    "database_id": "5a384a43-158f-4072-bed9-005b5edf0abe"
+  }],
+  "ratelimits": [
+    {"name":"REQUESTS","namespace_id":"51431","simple":{"limit":120,"period":60}},
+    {"name":"STARTS","namespace_id":"51432","simple":{"limit":8,"period":60}}
+  ]
+}

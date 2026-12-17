@@ -379,5 +379,85 @@ await test('founder profiles distinguish personal and company links in both lang
     await p.close();
   }
 });
+await test('200 bilingual questions have distinct prompts, answers, explanations and working sources', async () => {
+  const p = await page();
+  let keys;
+  for (const prefix of ['', 'en/']) {
+    await p.goto(`${U}/${prefix}game/`);
+    assert.equal(await p.getAttribute('#round','data-bank'), null);
+    const { questions } = await import('../src/quiz.ts');
+    const bank = questions.map(q => ({ ...q, ...q[prefix ? 'en' : 'ar'], source: BASE + '/' + prefix + q.source.slice(1) }));
+    assert.equal(bank.length, 200);
+    for (const field of ['prompt', 'source', 'detail']) assert.equal(new Set(bank.map(q => q[field])).size, 200, field);
+    assert.deepEqual(['easy','medium','hard'].map(level => bank.filter(q => q.level === level).length), [80,80,40]);
+    const current = bank.map(q => {
+      assert.equal(q.options.length, 4);
+      assert.equal(new Set(q.options).size, 4);
+      assert.ok(q.options[q.correct] && q.options.every(o => o.trim()) && q.prompt.trim() && q.detail.trim());
+      assert.ok(q.source.startsWith(BASE + '/' + prefix) && existsSync(join('dist', q.source.slice(BASE.length), 'index.html')), q.source);
+      return [q.level, q.topic, q.correct, q.source.slice(BASE.length + prefix.length + 1)];
+    });
+    if (keys) assert.deepEqual(current, keys);
+    keys = current;
+  }
+  await p.close();
+});
+await test('Shark Challenge scores all ten questions and resets on replay in both languages', async () => {
+  for (const ar of [false, true]) {
+    const p = await page({ viewport: { width: ar ? 360 : 1280, height: 800 }, reducedMotion: 'reduce' });
+    await p.clock.install({time: new Date('2026-01-01T00:00:00Z')});
+    await p.clock.pauseAt(new Date('2026-01-01T00:00:02Z'));
+    await p.goto(`${U}/${ar ? '' : 'en/'}game/`);
+    await p.click('#practice');
+    await p.fill('#player', '   ');
+    await p.click('#enter');
+    assert.ok(await p.isVisible('#entry'));
+    await p.fill('#player', ar ? 'أحمد' : 'Ahmed');
+    await p.click('#enter');
+    const prompts = new Set();
+    const sources = new Set();
+    const card = p.locator('#round article:visible');
+    for (let i = 0; i < 10; i++) {
+      assert.equal(await card.getAttribute('data-level'), i < 4 ? 'easy' : i < 7 ? 'medium' : 'hard');
+      if (i === 0) {
+        await p.click('#half');
+        assert.equal(await card.locator('button:enabled').count(), 2);
+        await p.clock.fastForward(16000);
+        assert.ok(await p.isVisible('#clock.urgent'));
+        await p.click('#extra');
+        assert.equal(await p.textContent('#seconds'), ar ? '١٤' : '14');
+        const original = await card.locator('h2').textContent();
+        await p.click('#skip');
+        assert.notEqual(await card.locator('h2').textContent(), original);
+        assert.equal(await card.getAttribute('data-level'), 'easy');
+        assert.equal(await p.locator('#tools button:disabled').count(), 3);
+      }
+      prompts.add(await card.locator('h2').textContent());
+      await card.locator(ar && i === 4 ? '[data-answer=no]' : '[data-answer=yes]').first().click();
+      assert.equal(await card.locator('button:disabled').count(), 4);
+      assert.ok(await card.locator('.reveal').isVisible());
+      sources.add(await card.locator('#source').getAttribute('href'));
+      await p.click('#next');
+    }
+    assert.equal(prompts.size, 10);
+    assert.equal(sources.size, 10);
+    assert.equal(await p.textContent('#total'), ar ? '٣٠٥٠' : '4385');
+    assert.equal(await p.textContent('#best'), ar ? '٥' : '10');
+    await p.click('#replay');
+    assert.ok(!prompts.has(await card.locator('h2').textContent()));
+    assert.equal(await p.textContent('#score'), ar ? '٠' : '0');
+    assert.equal(await card.locator('button:enabled').count(), 4);
+    assert.equal(await p.locator('#tools button:enabled').count(), 3);
+    await p.clock.fastForward(10000);
+    await card.locator('[data-answer=yes]').click();
+    assert.equal(await p.textContent('#score'), ar ? '١٢٥' : '125');
+    await p.click('#next');
+    await p.clock.fastForward(20000);
+    assert.ok(await card.locator('.timeout').isVisible());
+    assert.equal(await p.textContent('#combo'), ar ? '٠' : '0');
+    assert.equal(await p.textContent('#score'), ar ? '١٢٥' : '125');
+    await p.close();
+  }
+});
 await browser.close(); server.close();
 console.log(`e2e: ${passed} passed${process.exitCode ? ', some FAILED' : ''}`);
