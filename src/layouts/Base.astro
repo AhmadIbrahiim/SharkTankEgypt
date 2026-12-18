@@ -132,6 +132,13 @@ const gamePath = `${base}${pre(lang)}/game/`;
           <img class="mark" src={`${base}/favicon.svg`} alt="" width="40" height="40" />
           <span class="word"><b>{s.brandName}</b><small>{s.brandSub}</small></span>
         </a>
+        <a class="search-btn" href={`${base}${pre(lang)}/#q`} aria-label={s.search} title={s.search}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-4.2-4.2M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"/></svg>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label={lang === 'ar' ? 'القائمة' : 'Menu'}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="menu" id="site-menu">
         <nav class="nav" aria-label={s.navMain}>
           <a href={`${base}${pre(lang)}/`} aria-current={section === 'startups' ? 'page' : undefined}>{s.navStartups}</a>
           <a href={`${base}${pre(lang)}/sharks/`} aria-current={section === 'sharks' ? 'page' : undefined}>{s.navSharks}</a>
@@ -142,13 +149,11 @@ const gamePath = `${base}${pre(lang)}/game/`;
           <a href={`${base}${pre(lang)}/learn/`} aria-current={section === 'learn' ? 'page' : undefined}>{s.navLearn}</a>
           <a href={`${base}${pre(lang)}/faq/`} aria-current={section === 'faq' ? 'page' : undefined}>{s.navFaqTab}</a>
         </nav>
-        <a class="search-btn" href={`${base}${pre(lang)}/#q`} aria-label={s.search} title={s.search}>
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-4.2-4.2M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"/></svg>
-        </a>
         <a class="lang" href={`${base}${altPath}`} hreflang={other} lang={other}>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
           {s.switchLang}
         </a>
+        </div>
       </div>
     </header>
     <script>
@@ -160,20 +165,12 @@ const gamePath = `${base}${pre(lang)}/game/`;
       const setH = () => document.documentElement.style.setProperty('--hdr', `${phone.matches && h.classList.contains('away') ? 0 : h.offsetHeight}px`);
       addEventListener('scroll', () => { const y = scrollY; const away = y > last && y > 120; if (away !== h.classList.contains('away')) { h.classList.toggle('away', away); setH(); } last = y; }, { passive: true });
       addEventListener('resize', setH); setH();
-      // Phones: bring the current page's pill into view and mark which edges have more pills to scroll to.
-      const nav = h.querySelector('.nav') as HTMLElement;
-      const edges = () => {
-        const pos = Math.abs(nav.scrollLeft), max = nav.scrollWidth - nav.clientWidth;
-        nav.classList.toggle('more-start', pos > 1);
-        nav.classList.toggle('more-end', pos < max - 1);
-      };
-      const here = nav.querySelector('[aria-current="page"]') as HTMLElement | null;
-      if (here && nav.scrollWidth > nav.clientWidth) {
-        const n = nav.getBoundingClientRect(), a = here.getBoundingClientRect();
-        nav.scrollLeft += a.left + a.width / 2 - (n.left + n.width / 2);
-      }
-      nav.addEventListener('scroll', edges, { passive: true });
-      addEventListener('resize', edges); edges();
+      // Below desktop the links sit behind a menu button.
+      const btn = h.querySelector('.menu-btn') as HTMLButtonElement;
+      const setOpen = (open: boolean) => { h.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+      btn.addEventListener('click', () => setOpen(!h.classList.contains('open')));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && h.classList.contains('open')) { setOpen(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (h.classList.contains('open') && !h.contains(e.target as Node)) setOpen(false); });
     </script>
 
     {section !== 'game' && <a class="btn btn-primary game-launcher" href={gamePath}>
@@ -298,37 +295,48 @@ const gamePath = `${base}${pre(lang)}/game/`;
   .skip { position: absolute; inset-inline-start: 12px; top: -60px; background: var(--yellow); color: var(--pop-ink); padding: 8px 14px; z-index: 50; font-weight: 700; border-radius: 99px; }
   .skip:focus { top: 12px; }
 
-  /* Masthead on the stage: pill navigation, the current page lit in yellow. */
-  .site-header { position: sticky; top: 0; z-index: 20; background: rgb(11 10 42 / .92); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(255 255 255 / .12); transition: transform .25s ease; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 72px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+  /* Masthead on the stage: the show's red badge, plain-text links with a yellow underline on the current page. */
+  .site-header { position: sticky; top: 0; z-index: 20; background: rgb(11 10 42 / .94); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(255 255 255 / .12); transition: transform .25s ease; }
+  .bar { position: relative; display: flex; align-items: center; gap: 8px; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; margin-inline-end: auto; }
   .mark { width: 40px; height: 40px; display: block; }
-  .word { display: flex; flex-direction: column; line-height: 1.1; }
-  .word b { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: .02em; text-transform: uppercase; }
-  [dir='rtl'] .word b { letter-spacing: 0; font-size: 1.05rem; text-transform: none; }
-  .word small { font-size: .74rem; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
-  .nav { display: flex; gap: 2px; margin-inline: auto 12px; }
-  .nav a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 14px; border-radius: 99px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap; }
-  .nav a:hover { background: rgb(255 255 255 / .1); }
-  .nav a[aria-current='page'] { background: var(--yellow); color: var(--pop-ink); }
-  .search-btn, .lang { color: var(--pop-ink); background: #fff; border: var(--edge); text-decoration: none; }
-  .search-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
-  .lang { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 99px; font-weight: 600; font-size: .92rem; }
-  .search-btn:hover, .lang:hover { background: var(--yellow); }
-  @media (max-width: 640px) { .site-header.away { transform: translateY(-100%); } }
+  .word { display: flex; flex-direction: column; line-height: 1; }
+  .word b { font-family: var(--display); font-weight: 900; font-size: 1.5rem; letter-spacing: .02em; text-transform: uppercase; color: var(--yellow); }
+  [dir='rtl'] .word b { letter-spacing: 0; font-size: 1.12rem; font-weight: 800; text-transform: none; line-height: 1.3; }
+  .word small { font-size: .66rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); margin-top: 3px; }
+  [dir='rtl'] .word small { font-size: .72rem; letter-spacing: 0; margin-top: 0; }
+  .menu { display: contents; }
+  .nav { order: 1; display: flex; align-self: stretch; }
+  .nav a { display: inline-flex; align-items: center; padding: 0 12px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap; transition: color .15s, box-shadow .15s; }
+  .nav a:hover { color: var(--ink); box-shadow: inset 0 -3px 0 rgb(255 255 255 / .35); }
+  .nav a[aria-current='page'] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -4px 0 var(--yellow); }
+  .search-btn, .lang, .menu-btn { color: var(--ink); background: none; border: 0; text-decoration: none; }
+  .search-btn { order: 2; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; margin-inline-start: 8px; }
+  .lang { order: 3; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 700; font-size: .92rem; }
+  .lang::before { content: ''; width: 1px; height: 22px; margin-inline-end: 8px; background: rgb(255 255 255 / .2); }
+  .lang svg { display: none; }
+  .search-btn:hover, .lang:hover, .menu-btn:hover { background: rgb(255 255 255 / .1); }
+  .menu-btn { display: none; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgb(255 255 255 / .08); cursor: pointer; }
+  @media (max-width: 640px) { .site-header.away:not(.open) { transform: translateY(-100%); } }
+  /* Below desktop: one slim row (badge, search, menu) and the links open as a sheet, so nothing scrolls sideways or gets cut off. */
   @media (max-width: 1050px) {
-    .bar { flex-wrap: wrap; height: auto; padding-block: 6px 0; gap: 6px; } .brand { margin-inline-end: auto; }
+    .bar { height: 60px; gap: 4px; }
     .site-header .mark { width: 34px; height: 34px; }
-    .nav { order: 3; width: 100%; gap: 2px; justify-content: safe center; margin: 0; padding-block: 4px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid rgb(255 255 255 / .12); }
-    .nav a { flex: 0 0 auto; justify-content: center; min-height: 36px; padding: 0 12px; font-size: .86rem; }
-    /* The pill row scrolls sideways: fade whichever edge has more pills behind it, so a cut-off word reads as "more" instead of broken. */
-    .nav { --to: right; --fs: 0px; --fe: 0px; mask-image: linear-gradient(to var(--to), transparent, #000 var(--fs), #000 calc(100% - var(--fe)), transparent); }
-    [dir='rtl'] .nav { --to: left; }
-    .nav.more-start { --fs: 36px; } .nav.more-end { --fe: 36px; }
-    .site-header .word small { display: none; }
-    .lang { padding: 5px 12px; } .lang svg { display: none; } .search-btn { width: 36px; height: 36px; }
+    .word b { font-size: 1.3rem; } [dir='rtl'] .word b { font-size: 1.02rem; }
+    .search-btn { margin: 0; }
+    .menu-btn { display: inline-grid; order: 3; }
+    .site-header.open .menu-btn { background: var(--yellow); color: var(--pop-ink); }
+    .menu { display: none; position: absolute; inset: 100% 0 auto; padding: 12px 20px 18px; background: var(--stage); border-bottom: 1px solid rgb(255 255 255 / .12); box-shadow: 0 24px 40px rgb(0 0 0 / .45); }
+    .site-header.open .menu { display: grid; gap: 8px; }
+    .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .nav a { min-height: 48px; padding: 0 14px; border-radius: 12px; font-size: 1rem; font-weight: 700; color: var(--ink); background: rgb(255 255 255 / .06); }
+    .nav a:hover { box-shadow: none; background: rgb(255 255 255 / .12); }
+    .nav a[aria-current='page'] { background: var(--yellow); color: var(--pop-ink); box-shadow: none; }
+    .lang { justify-content: center; min-height: 48px; border: 1px solid rgb(255 255 255 / .2); }
+    .lang::before { display: none; } .lang svg { display: block; }
   }
-  @media (max-width: 370px) { .bar { column-gap: 4px; } .brand { gap: 6px; } .nav a { padding: 0 9px; font-size: .8rem; } .site-header .word b { font-size: .9rem; } [dir='rtl'] .site-header .word b { font-size: .8rem; } .site-header .mark { width: 30px; height: 30px; } .site-header .lang { padding-inline: 9px; font-size: .82rem; } .site-header .search-btn { width: 32px; height: 32px; } }
+  .word b { white-space: nowrap; }
+  @media (max-width: 400px) { .site-header .word small { display: none; } .site-header .word b { font-size: 1.15rem; } [dir='rtl'] .site-header .word b { font-size: .98rem; } }
 
   /* Buttons: yellow pills with an ink edge and a hard shadow. */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border-radius: 99px; font: inherit; font-weight: 700; text-decoration: none; border: var(--edge); cursor: pointer; white-space: nowrap; transition: transform .15s, box-shadow .15s, background .15s; }
