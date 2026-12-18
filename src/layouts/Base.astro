@@ -160,6 +160,20 @@ const gamePath = `${base}${pre(lang)}/game/`;
       const setH = () => document.documentElement.style.setProperty('--hdr', `${phone.matches && h.classList.contains('away') ? 0 : h.offsetHeight}px`);
       addEventListener('scroll', () => { const y = scrollY; const away = y > last && y > 120; if (away !== h.classList.contains('away')) { h.classList.toggle('away', away); setH(); } last = y; }, { passive: true });
       addEventListener('resize', setH); setH();
+      // Phones: bring the current page's pill into view and mark which edges have more pills to scroll to.
+      const nav = h.querySelector('.nav') as HTMLElement;
+      const edges = () => {
+        const pos = Math.abs(nav.scrollLeft), max = nav.scrollWidth - nav.clientWidth;
+        nav.classList.toggle('more-start', pos > 1);
+        nav.classList.toggle('more-end', pos < max - 1);
+      };
+      const here = nav.querySelector('[aria-current="page"]') as HTMLElement | null;
+      if (here && nav.scrollWidth > nav.clientWidth) {
+        const n = nav.getBoundingClientRect(), a = here.getBoundingClientRect();
+        nav.scrollLeft += a.left + a.width / 2 - (n.left + n.width / 2);
+      }
+      nav.addEventListener('scroll', edges, { passive: true });
+      addEventListener('resize', edges); edges();
     </script>
 
     {section !== 'game' && <a class="btn btn-primary game-launcher" href={gamePath}>
@@ -307,6 +321,10 @@ const gamePath = `${base}${pre(lang)}/game/`;
     .site-header .mark { width: 34px; height: 34px; }
     .nav { order: 3; width: 100%; gap: 2px; justify-content: safe center; margin: 0; padding-block: 4px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid rgb(255 255 255 / .12); }
     .nav a { flex: 0 0 auto; justify-content: center; min-height: 36px; padding: 0 12px; font-size: .86rem; }
+    /* The pill row scrolls sideways: fade whichever edge has more pills behind it, so a cut-off word reads as "more" instead of broken. */
+    .nav { --to: right; --fs: 0px; --fe: 0px; mask-image: linear-gradient(to var(--to), transparent, #000 var(--fs), #000 calc(100% - var(--fe)), transparent); }
+    [dir='rtl'] .nav { --to: left; }
+    .nav.more-start { --fs: 36px; } .nav.more-end { --fe: 36px; }
     .site-header .word small { display: none; }
     .lang { padding: 5px 12px; } .lang svg { display: none; } .search-btn { width: 36px; height: 36px; }
   }
