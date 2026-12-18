@@ -1,10 +1,10 @@
 // Search matching shared by the build (index text) and the browser (query), so both normalise the same way.
+import { digits } from './locale.mjs';
 
 /** Lower-case, strip Arabic diacritics/tatweel and Latin accents, unify common Arabic letter variants, Arabic-Indic digits to 0-9. */
-export const norm = (s) => (s ?? '').toLowerCase().normalize('NFKD')
+export const norm = (s) => digits(s ?? '').toLowerCase().normalize('NFKD')
   .replace(/[̀-ًͯ-ٰٟـ]/g, '')
   .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
-  .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 /** True when a and b differ by at most one insertion, deletion or substitution. */

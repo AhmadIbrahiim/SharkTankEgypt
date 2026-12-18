@@ -44,12 +44,12 @@ const starters = ['equity', 'valuation', 'dilution'].map((s) => articles.find((a
       {articles.map((a, i) => (
         <li data-topic={a.topic}>
           <a class="art" href={href(a.slug)}>
-            <span class={`band ${tones[a.topic]}`}><b>{a.title[lang]}</b><i aria-hidden="true">{digits(String(i + 1), lang)}</i></span>
+            <span class={`band ${tones[a.topic]}`}><b>{a.title[lang]}</b><i aria-hidden="true">{digits(String(i + 1))}</i></span>
             <span class="in">
               <strong>{a.sub[lang]}</strong>
-              <span class="d">{digits(a.lede[lang], lang)}</span>
-              <span class="ex"><b>{L('On the show:', 'من البرنامج:')}</b> {digits(a.example[lang], lang)}</span>
-              <small>{topics[a.topic][lang]} · {L(`${readMinutes(a, lang)} min read`, digits(`قراءة في ${arCount(readMinutes(a, lang), AR.minute)}`, lang))}</small>
+              <span class="d">{digits(a.lede[lang])}</span>
+              <span class="ex"><b>{L('On the show:', 'من البرنامج:')}</b> {digits(a.example[lang])}</span>
+              <small>{topics[a.topic][lang]} · {L(`${readMinutes(a, lang)} min read`, digits(`قراءة في ${arCount(readMinutes(a, lang), AR.minute)}`))}</small>
             </span>
           </a>
         </li>

@@ -6,8 +6,6 @@ import { siteNodes, ownImage, ID } from '../schema';
 import '@fontsource-variable/big-shoulders-display/wght';
 import '@fontsource-variable/figtree/wght';
 import '@fontsource-variable/alexandria/wght';
-// Alexandria's Arabic digits are proportional; tables and figures in Arabic use Noto Naskh's tabular digits.
-import '@fontsource-variable/noto-naskh-arabic/wght.css';
 import displayLatin from '@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2?url';
 import bodyLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import arabic from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
@@ -177,7 +175,7 @@ const gamePath = `${base}${pre(lang)}/game/`;
       <span class="game-launcher-art"><img src={`${base}/game-launcher.webp`} width="44" height="44" alt="" /></span>
       <span class="game-launcher-label">
         <strong>{lang === 'ar' ? 'العب التحدي' : 'Play the challenge'}</strong>
-        <small>{lang === 'ar' ? '١٠ أسئلة كل يوم' : '10 questions daily'}</small>
+        <small>{lang === 'ar' ? '10 أسئلة كل يوم' : '10 questions daily'}</small>
       </span>
     </a>}
     <main id="main"><slot /></main>
@@ -263,7 +261,7 @@ const gamePath = `${base}${pre(lang)}/game/`;
     --num: 'Figtree Variable', system-ui, sans-serif;
     color-scheme: dark;
   }
-  [dir='rtl'] { --hx: 1; --num: 'Noto Naskh Arabic Variable', 'Alexandria Variable', serif; --display: 'Alexandria Variable', system-ui, sans-serif; --serif: var(--display); --font-body: 'Alexandria Variable', system-ui, sans-serif; }
+  [dir='rtl'] { --hx: 1; --num: 'Figtree Variable', 'Alexandria Variable', sans-serif; --display: 'Alexandria Variable', system-ui, sans-serif; --serif: var(--display); --font-body: 'Alexandria Variable', system-ui, sans-serif; }
 
 
   *, *::before, *::after { box-sizing: border-box; }

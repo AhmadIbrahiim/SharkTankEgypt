@@ -2,7 +2,7 @@
 // Usage: npm run build && node scripts/e2e.mjs   (CHROMIUM_PATH=… to use a preinstalled browser)
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, globSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import assert from 'node:assert/strict';
 
@@ -22,7 +22,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 const page = async (opts = {}) => { const p = await browser.newPage(opts); await p.route(/^https?:\/\/(?!localhost)/, (r) => r.abort()); return p; };
 let passed = 0;
 const test = async (name, fn) => { try { await fn(); passed++; console.log('  ✓', name); } catch (e) { console.log('  ✗', name, '\n   ', e.message); process.exitCode = 1; } };
-const count = (p) => p.evaluate(() => +document.getElementById('count').textContent.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).replace(/\D/g, ''));
+const count = (p) => p.evaluate(() => +document.getElementById('count').textContent.replace(/\D/g, ''));
 const visibleNames = (p) => p.$$eval('#grid > li:not([hidden]) h3', (hs) => hs.map((h) => h.textContent.trim()));
 
 await test('home lists startups, 24 per page, show more adds more', async () => {
@@ -39,9 +39,8 @@ await test('episode comparisons separate asks, agreements, missing terms and no-
     const row = (id) => p.locator(`.pitch-results tbody tr:has(a[href="${BASE}/${prefix}${id}/"])`);
     assert.equal(await p.locator('.pitch-results tbody tr').count(), 3);
     assert.equal(await row('gutty').locator('td').nth(1).innerText(), ar ? 'بلا اتفاق' : 'No deal');
-    const digits = (s) => s.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660);
-    assert.match(digits(await row('sahahly').locator('td').nth(0).innerText()), /10[%٪]/);
-    assert.match(digits(await row('sahahly').locator('td').nth(1).innerText()), /30[%٪]/);
+    assert.match(await row('sahahly').locator('td').nth(0).innerText(), /10\u200e?%/);
+    assert.match(await row('sahahly').locator('td').nth(1).innerText(), /30\u200e?%/);
     assert.equal(await row('gutty').locator('a[href="https://www.youtube.com/watch?v=cXPw8IH4yGw"]').count(), 1);
     assert.equal(await row('gutty').locator('details').count(), 0);
     assert.ok(await p.locator('.pitch-results .scroll').evaluate((el) => el.scrollWidth > el.clientWidth && el.getBoundingClientRect().right <= innerWidth), 'comparison scrolls within the phone');
@@ -314,13 +313,28 @@ await test('keyboard focus contrasts with both dark and crimson panels', async (
     await p.close();
   }
 });
+await test('published text and Arabic calculators use Latin digits', async () => {
+  const nativeDigits = /[\u0660-\u0669\u06f0-\u06f9]/u;
+  const files = globSync('**/*.{html,json,xml,txt}', {cwd:'dist'});
+  assert.ok(files.includes('game/index.html'));
+  assert.deepEqual(files.filter(file=>nativeDigits.test(readFileSync(join('dist',file),'utf8'))), []);
+  const p = await page();
+  await p.goto(`${U}/compare/?ids=bar-and-jar,tutoro`);
+  assert.match(await p.locator('#cmp tbody').innerText(), /[0-9]/);
+  assert.doesNotMatch(await p.locator('#cmp tbody').innerText(),nativeDigits);
+  await p.goto(`${U}/deals/`);
+  await p.fill('#ca','1000000');
+  await p.fill('#ce','20');
+  assert.match(await p.textContent('#co'), /5,000,000.*4,000,000/);
+  await p.close();
+});
 await test('financial figures use equal-width digits and aligned columns in both languages', async () => {
   for (const prefix of ['en/', '']) {
     const p = await page(); await p.goto(`${U}/${prefix}deals/`); await p.evaluate(() => document.fonts.ready);
     const result = await p.locator('table.all td:nth-child(4)').first().evaluate((e) => {
       const span = document.createElement('span'); e.append(span);
       const widths = (digits) => [...digits].map((digit) => { span.textContent = digit.repeat(5); return span.getBoundingClientRect().width; });
-      const values = widths(document.documentElement.lang === 'ar' ? '٠١٢٣٤٥٦٧٨٩' : '0123456789');
+      const values = widths('0123456789');
       span.remove();
       return { spread: Math.max(...values) - Math.min(...values), alignment: getComputedStyle(e).textAlign };
     });
@@ -384,7 +398,7 @@ await test('The floating game link stays in the bottom corner and opens the game
   for (const ar of [true,false]) {
     const prefix = ar ? '' : 'en/';
     await p.goto(`${U}/${prefix}sharks/`);
-    const link = p.getByRole('link',{name:ar?'العب التحدي ١٠ أسئلة كل يوم':'Play the challenge 10 questions daily',exact:true});
+    const link = p.getByRole('link',{name:ar?'العب التحدي 10 أسئلة كل يوم':'Play the challenge 10 questions daily',exact:true});
     const artwork = link.locator('img');
     await artwork.evaluate(image => image.decode());
     assert.equal(await artwork.evaluate(image => getComputedStyle(image).animationName),'none');
@@ -474,7 +488,7 @@ await test('Arabic founder titles wrap and ranked scores line up at 320px', asyn
   }));
   await p.route('http://127.0.0.1:8787/**', r => r.fulfill({json:{
     rows:[
-      {place:1,points:3650,total:2,xp:15000,name:'نور Mahmoud 123 عبد الله'},
+      {place:1,points:3650,total:2,xp:15000,name:'نور Mahmoud \u0661\u06f2\u0663 عبد الله'},
       {place:2,points:150,total:2,name:'ليلى علي'},
     ],
     resetAt:Date.now()+3600000,
@@ -483,7 +497,8 @@ await test('Arabic founder titles wrap and ranked scores line up at 320px', asyn
   await p.click('#openBoard');
   const scores = p.locator('#rows li > bdi:last-child');
   await scores.last().waitFor();
-  assert.equal(await scores.count(),2);
+  assert.deepEqual(await scores.allTextContents(),['3650','150']);
+  assert.match(await p.locator('#rows li').first().textContent(),/Mahmoud 123/);
   assert.ok(await p.locator('#board').evaluate(dialog=>dialog.scrollWidth<=dialog.clientWidth));
   const left = await scores.evaluateAll(items=>items.map(el=>el.getBoundingClientRect().left));
   assert.ok(Math.abs(left[0]-left[1])<1);
@@ -492,6 +507,14 @@ await test('Arabic founder titles wrap and ranked scores line up at 320px', asyn
 await test('Shark Challenge scores all ten questions and resets on replay in both languages', async () => {
   for (const ar of [false, true]) {
     const p = await page({ viewport: { width: ar ? 320 : 1280, height: 800 }, reducedMotion: 'reduce' });
+    if (ar) await p.addInitScript(() => {
+      const original = CanvasRenderingContext2D.prototype.fillText;
+      window.cardText = [];
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+        window.cardText.push(text);
+        return original.call(this, text, ...args);
+      };
+    });
     await p.clock.install({time: new Date('2026-01-01T00:00:00Z')});
     await p.clock.pauseAt(new Date('2026-01-01T00:00:02Z'));
     await p.goto(`${U}/${ar ? '' : 'en/'}game/`);
@@ -499,7 +522,7 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
     await p.fill('#player', '   ');
     await p.click('#enter');
     assert.ok(await p.isVisible('#entry'));
-    await p.fill('#player', ar ? 'أحمد Mahmoud 123' : 'Ahmed');
+    await p.fill('#player', ar ? 'أحمد Mahmoud \u0661\u06f2\u0663' : 'Ahmed');
     await p.click('#enter');
     const prompts = new Set();
     const sources = new Set();
@@ -508,12 +531,13 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
       assert.equal(await card.getAttribute('data-level'), i < 4 ? 'easy' : i < 7 ? 'medium' : 'hard');
       assert.ok(await p.locator('#round').evaluate(round => round.scrollWidth <= round.clientWidth));
       if (i === 0) {
+        assert.equal(await p.textContent('#nickname'), ar ? 'أحمد Mahmoud 123' : 'Ahmed');
         await p.click('#half');
         assert.equal(await card.locator('button:enabled').count(), 2);
         await p.clock.fastForward(16000);
         assert.ok(await p.isVisible('#clock.urgent'));
         await p.click('#extra');
-        assert.equal(await p.textContent('#seconds'), ar ? '١٤' : '14');
+        assert.equal(await p.textContent('#seconds'), '14');
         const original = await card.locator('h2').textContent();
         await p.click('#skip');
         assert.notEqual(await card.locator('h2').textContent(), original);
@@ -529,8 +553,8 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
     }
     assert.equal(prompts.size, 10);
     assert.equal(sources.size, 10);
-    assert.equal(await p.textContent('#total'), ar ? '٣٠٥٠' : '4385');
-    assert.equal(await p.textContent('#best'), ar ? '٥' : '10');
+    assert.equal(await p.textContent('#total'), ar ? '3050' : '4385');
+    assert.equal(await p.textContent('#best'), ar ? '5' : '10');
     assert.ok(await p.locator('#result').evaluate(result => result.scrollWidth <= result.clientWidth));
     await p.click('#shareScore');
     await p.waitForFunction(() => document.querySelector('#previewCard').naturalHeight === 1350);
@@ -543,6 +567,11 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
       return image.naturalWidth === 1080 && image.naturalHeight === 1920;
     });
     assert.equal(await p.getAttribute('#saveCard','download'),'shark-story.png');
+    if (ar) {
+      const text = await p.evaluate(() => window.cardText.join(' '));
+      assert.match(text,/3,050/);
+      assert.doesNotMatch(text,/[\u0660-\u0669\u06f0-\u06f9]/u);
+    }
     assert.ok(await p.locator('#shareBox').evaluate(d => d.scrollWidth <= d.clientWidth));
     assert.equal(await p.inputValue('#manualLink'),link);
     await p.keyboard.press('Escape');
@@ -575,17 +604,17 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
 
     await p.click('#replay');
     assert.ok(!prompts.has(await card.locator('h2').textContent()));
-    assert.equal(await p.textContent('#score'), ar ? '٠' : '0');
+    assert.equal(await p.textContent('#score'), '0');
     assert.equal(await card.locator('button:enabled').count(), 4);
     assert.equal(await p.locator('#tools button:enabled').count(), 3);
     await p.clock.fastForward(10000);
     await card.locator('[data-answer=yes]').click();
-    assert.equal(await p.textContent('#score'), ar ? '١٢٥' : '125');
+    assert.equal(await p.textContent('#score'), '125');
     await p.click('#next');
     await p.clock.fastForward(20000);
     assert.ok(await card.locator('.timeout').isVisible());
-    assert.equal(await p.textContent('#combo'), ar ? '٠' : '0');
-    assert.equal(await p.textContent('#score'), ar ? '١٢٥' : '125');
+    assert.equal(await p.textContent('#combo'), '0');
+    assert.equal(await p.textContent('#score'), '125');
     await p.close();
   }
 });

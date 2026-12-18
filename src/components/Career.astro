@@ -1,9 +1,8 @@
 ---
 import { achievements, tiers } from '../career.mjs';
-import { digits, type Lang } from '../config';
+import { digits, num, type Lang } from '../config';
 const {lang} = Astro.props as {lang: Lang};
 const ar = lang === 'ar';
-const number = (n:number) => n.toLocaleString(ar?'ar-EG':'en');
 ---
 <dialog id="career" aria-labelledby="careerTitle">
   <header>
@@ -22,7 +21,7 @@ const number = (n:number) => n.toLocaleString(ar?'ar-EG':'en');
         <small id="remainingXP"></small>
       </div>
     </div>
-    <p class="note">{ar ? 'عند إكمال تحدي اليوم، تُضاف نتيجتك إلى رصيد الخبرة ومعها ١٠٠ نقطة إضافية. تقدّمك مرتبط بهذا المتصفح.' : 'Each daily finish earns 100 XP plus one XP per point scored. Your progress is tied to this browser.'}</p>
+    <p class="note">{ar ? 'عند إكمال تحدي اليوم، تُضاف نتيجتك إلى رصيد الخبرة ومعها 100 نقطة إضافية. تقدّمك مرتبط بهذا المتصفح.' : 'Each daily finish earns 100 XP plus one XP per point scored. Your progress is tied to this browser.'}</p>
     <div class="tabs">
       <button aria-controls="trophies" aria-pressed="true">{ar ? 'الإنجازات' : 'Badges'} <bdi id="badgeCount" dir="ltr"></bdi></button>
       <button aria-controls="ladder" aria-pressed="false">{ar ? 'الرتب' : 'Ranks'}</button>
@@ -33,7 +32,7 @@ const number = (n:number) => n.toLocaleString(ar?'ar-EG':'en');
           <i class="insignia" aria-hidden="true" data-index={i+8}></i>
           <div>
             <h4>{ar ? arabic : en}</h4>
-            <small>{digits(ar ? translation : text,lang)}</small>
+            <small>{digits(ar ? translation : text)}</small>
             <div class="meter"><span></span></div>
             <bdi dir="ltr"></bdi>
           </div>
@@ -45,7 +44,7 @@ const number = (n:number) => n.toLocaleString(ar?'ar-EG':'en');
         <li>
           <i class="insignia" aria-hidden="true" data-index={i}></i>
           <b>{ar ? arabic : en}</b>
-          <small>{number(xp)} {ar ? 'نقطة خبرة' : 'XP'}</small>
+          <small><bdi dir="ltr">{num(xp, lang)}</bdi> {ar ? 'نقطة خبرة' : 'XP'}</small>
         </li>
       ))}
     </ol>
@@ -101,5 +100,6 @@ const number = (n:number) => n.toLocaleString(ar?'ar-EG':'en');
   }
   @media(max-width:400px) {
     li i { --badge-size:44px }
+    li small { white-space:normal; text-align:end }
   }
 </style>

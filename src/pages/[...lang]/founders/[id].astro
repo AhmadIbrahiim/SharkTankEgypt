@@ -46,7 +46,7 @@ const jsonld = {
       <figure class="pic"><Avatar name={p.name.en} seed={p.id} photo={p.photo} size={112} loading="eager" />{p.photo?.credit && <figcaption><a href={p.photo.creditUrl} rel="nofollow noopener" target="_blank">{p.photo.credit}</a></figcaption>}</figure>
       <p class="ep">{ar ? 'مؤسس' : 'Founder'} · {where}</p>
       <h1>{p.name[lang]}</h1>
-      <p class="lead">{digits(title, lang)}</p>
+      <p class="lead">{digits(title)}</p>
     </div>
   </header>
 
@@ -77,7 +77,7 @@ const jsonld = {
       <div class="main">
         <section class="sec">
           <h2>{ar ? 'نبذة' : 'About'}</h2>
-          {p.bio ? <p>{digits(p.bio[lang], lang)}</p> : <p class="ask-help">{s.profileThin} <a href={suggestUrl} target="_blank" rel="noopener">{s.helpBtn}</a></p>}
+          {p.bio ? <p>{digits(p.bio[lang])}</p> : <p class="ask-help">{s.profileThin} <a href={suggestUrl} target="_blank" rel="noopener">{s.helpBtn}</a></p>}
         </section>
         <section class="sec">
           <h2>{s.theirStartups}</h2>

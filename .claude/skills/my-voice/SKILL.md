@@ -36,7 +36,7 @@ Write the Arabic as if no English version existed. Use clear Modern Standard Ara
 - Use the formal place name: «القاهرة الجديدة», not «التجمع». Write «بحلول 2030» for a target date.
 - Spell people and companies as they appear in `src/data/names.json` and `people.json`. Check there before writing a name. If the records disagree with each other (for example «عبد الله» and «عبدالله»), keep the record's spelling and mention the mismatch to the user rather than fixing it in copy. A name that is in neither file, like a CTO named only in a highlight, gets flagged as unchecked.
 - Job titles: المؤسس / المؤسسة, شريك مؤسس or الشريك المؤسس (الشريكة المؤسسة), الرئيس التنفيذي / الرئيسة التنفيذية, الرئيس التنفيذي للتكنولوجيا (CTO), الرئيس التنفيذي للعمليات (COO), المدير المالي (CFO), العضو المنتدب (managing director).
-- Keep Western digits and `%` (the site converts digits for display), the thousands comma (1,500), and «جنيه» after the amount.
+- Keep Western digits and `%` (the site displays 0–9 in both languages), the thousands comma (1,500), and «جنيه» after the amount.
 - Avoid stock phrases that read as translated or promotional: «يُعد/تُعد», «رائدة», «حلول متكاملة», «فريدة من نوعها», «رحلة», «تمكين», «علاوة على ذلك», «بالإضافة إلى ذلك». Don't string sentences together with «حيث».
 - An Arabic idiom is better than a literal rendering: «التجربة والخطأ», «بعنا الهوا في إزازة».
 

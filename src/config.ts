@@ -7,6 +7,9 @@ import namesAr from './data/names.json';
 import previews from './data/episode-previews.json';
 import siteStatus from './data/website-status.json';
 import brandsData from './data/brands.json';
+import { digits, locale } from './locale.mjs';
+
+export { digits, locale };
 
 export type Lang = 'ar' | 'en';
 export const langs: Lang[] = ['ar', 'en'];
@@ -312,9 +315,8 @@ export const t = {
   },
 } as const;
 
-export const locale = (lang: Lang) => (lang === 'ar' ? 'ar-EG' : 'en-US');
 export const num = (n: number, lang: Lang) => n.toLocaleString(locale(lang));
-/** 2,000,000 → "2M EGP" / "٢ مليون ج.م" */
+/** 2,000,000 → "2M EGP" / "2 مليون ج.م" */
 export const money = (n: number | null | undefined, lang: Lang) =>
   n == null ? null : `${new Intl.NumberFormat(locale(lang), { notation: 'compact', maximumFractionDigits: 1 }).format(n)} ${t[lang].egp}`;
 export const pct = (n: number, lang: Lang) => new Intl.NumberFormat(locale(lang), { style: 'percent', maximumFractionDigits: 1 }).format(n / 100);
@@ -354,8 +356,6 @@ const sharkAr: Record<string, string> = {
 // sharkByKey is keyed by the name the data uses, which can differ from the profile's display name ("Nour Swid" is Noor Sweid).
 // Pages always show the profile's name, so each shark is spelled one way everywhere; the table covers sharks without a profile.
 export const shark = (n: string, lang: Lang) => sharkByKey.get(n)?.name[lang] ?? (lang === 'ar' ? sharkAr[n] ?? n : n);
-/** Arabic pages show Arabic-Indic digits in prose too (data text is stored with 0-9). */
-export const digits = (text: string, lang: Lang) => (lang === 'ar' ? text.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]) : text);
 
 /** URL slug for a person's name. */
 export const slug = (name: string) => name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

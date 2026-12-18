@@ -1,3 +1,5 @@
+import { locale } from './locale.mjs';
+
 export type Result = {
   name:string; score:number; hits:number; streak:number; title:string;
   badge:number; day?:string;
@@ -12,7 +14,7 @@ const artwork = async (url:string) => {
 
 export async function drawCard(result:Result, story:boolean, ar:boolean) {
   const [sea,medals] = await Promise.all([artwork('/tank.webp'),artwork('/medals.webp'),
-    document.fonts.load('800 48px "Alexandria Variable"','تحدي شارك تانك ١٢٣ ' + result.name),
+    document.fonts.load('800 48px "Alexandria Variable"','تحدي شارك تانك 123 ' + result.name),
     document.fonts.load('800 48px "Big Shoulders Display Variable"','SHARK 123'),
     document.fonts.load('800 48px "Figtree Variable"','Shark ' + result.name)]);
   const canvas = document.createElement('canvas');
@@ -20,7 +22,8 @@ export async function drawCard(result:Result, story:boolean, ar:boolean) {
   canvas.width = 1080;
   const c = canvas.getContext('2d')!;
   const gold = '#ffda66', aqua = '#63fff1', white = '#f4faff';
-  const num = (v:number) => v.toLocaleString(ar?'ar-EG':'en');
+  const loc = locale(ar ? 'ar' : 'en');
+  const num = (v:number) => v.toLocaleString(loc);
   function text(value:string,y:number,size:number,color=white,x=540,width=930,display=false) {
     c.direction = ar ? 'rtl':'ltr';
     c.textAlign = 'center';
@@ -66,7 +69,7 @@ export async function drawCard(result:Result, story:boolean, ar:boolean) {
   text(ar?'أطول سلسلة '+num(result.streak):'Best streak '+num(result.streak),stats,37,white,ar?325:755,380);
   const foot=story?h-260:h-75;
   text(ar?'هل تتخطى نتيجتي؟':'Can you beat my score?',foot-80,50,gold);
-  const date = result.day ? new Intl.DateTimeFormat(ar?'ar-EG':'en',{dateStyle:'medium',timeZone:'Africa/Cairo'}).format(new Date(result.day)) : '';
+  const date = result.day ? new Intl.DateTimeFormat(loc,{dateStyle:'medium',timeZone:'Africa/Cairo'}).format(new Date(result.day)) : '';
   text(date || (ar?'تدريب':'Practice'),foot-23,32,'#bde9ff');
   text('shark-tank-egypt.directory',foot+20,29,'#bde9ff');
   const blob = await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(),'image/png'));

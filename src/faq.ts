@@ -22,7 +22,7 @@ const terms = (amount: number | null | undefined, equity: number | null | undefi
 const biggest = (xs: Startup[]) => [...xs].filter((x) => x.deal?.made && x.deal.amountEGP != null).sort((a, b) => b.deal!.amountEGP! - a.deal!.amountEGP!)[0];
 const dealLine = (x: Startup, lang: Lang) =>
   `${x.name[lang]} (${terms(x.deal?.amountEGP, x.deal?.equityPct, lang) || L(lang, 'terms not disclosed', 'الشروط غير معلنة')}${L(lang, ', ', '، ')}${seasonLabel(x.season, lang)})`;
-/** Arabic counted noun: ١ صفقة واحدة، ٢ صفقتان، ٣–١٠ صفقات، ١١+ صفقة */
+/** Arabic counted noun: 1 صفقة واحدة، 2 صفقتان، 3–10 صفقات، 11+ صفقة */
 const nAr = (n: number, one: string, two: string, few: string) =>
   n === 1 ? `${one} واحدة` : n === 2 ? two : n <= 10 ? `${num(n, 'ar')} ${few}` : `${num(n, 'ar')} ${one}`;
 const dealsAr = (n: number) => nAr(n, 'صفقة', 'صفقتين', 'صفقات'); // oblique dual: most uses follow a preposition (عبر، في)
@@ -115,7 +115,7 @@ const cutOf = (x: Startup) => { const a = askValuation(x), d = dealValuation(x);
 const allCuts = startups.map(cutOf).filter((v): v is number => v != null);
 const allAskVals = startups.map(askValuation).filter((v): v is number => v != null);
 const closed = (xs: Startup[]) => { const known = xs.filter((y) => y.deal?.made === true || y.deal?.made === false); return { won: known.filter((y) => y.deal!.made).length, known: known.length }; };
-/** Arabic counted noun for pitches with its adjective: ٣–١٠ عروض معلنة الطلب، ١١+ عرضاً معلن الطلب (never fewer than three). */
+/** Arabic counted noun for pitches with its adjective: 3–10 عروض معلنة الطلب، 11+ عرضاً معلن الطلب (never fewer than three). */
 const pitchesAr = (n: number, adj: string) => `${num(n, 'ar')} ${n <= 10 ? `عروض ${adj.replace(' ', 'ة ')}` : `عرضاً ${adj}`}`;
 /** Sentences that place this pitch against its sector, the whole show and its shark's record. Each needs enough
  *  comparable records to mean something; otherwise it is left out. */
@@ -355,7 +355,7 @@ export const rankings: Ranking[] = [
     intro: { en: 'Every Shark Tank Egypt deal with a disclosed amount, from the largest down.', ar: 'كل صفقات شارك تانك مصر المعلنة القيمة، مرتبة من الأكبر إلى الأصغر.' }, items: bigDeals,
     faq: (lang) => [
       { q: L(lang, `What are the biggest deals in ${ST.en} history?`, `ما أكبر الصفقات في تاريخ ${ST.ar}؟`), a: top10(bigDeals, (x) => terms(x.deal!.amountEGP, x.deal!.equityPct, lang), lang) },
-      { q: L(lang, `How many ${ST.en} deals were worth EGP 5 million or more?`, `كم صفقة في ${ST.ar} بلغت قيمتها ٥ ملايين جنيه أو أكثر؟`), a: L(lang, `${bigDeals.filter((x) => x.deal!.amountEGP! >= 5e6).length} of ${bigDeals.length} disclosed deals.`, `${num(bigDeals.filter((x) => x.deal!.amountEGP! >= 5e6).length, lang)} من ${num(bigDeals.length, lang)} صفقة معلنة.`) },
+      { q: L(lang, `How many ${ST.en} deals were worth EGP 5 million or more?`, `كم صفقة في ${ST.ar} بلغت قيمتها 5 ملايين جنيه أو أكثر؟`), a: L(lang, `${bigDeals.filter((x) => x.deal!.amountEGP! >= 5e6).length} of ${bigDeals.length} disclosed deals.`, `${num(bigDeals.filter((x) => x.deal!.amountEGP! >= 5e6).length, lang)} من ${num(bigDeals.length, lang)} صفقة معلنة.`) },
       { q: L(lang, `What is the typical deal size on ${ST.en}?`, `ما متوسط قيمة الصفقة في ${ST.ar}؟`), a: L(lang, `The median disclosed deal is ${money(median(bigDeals.map((x) => x.deal!.amountEGP!)), lang)}.`, `الوسيط ${money(median(bigDeals.map((x) => x.deal!.amountEGP!)), lang)} للصفقات المعلنة.`) },
       { q: L(lang, `Which sharks made the biggest deals?`, `أي المستثمرين أبرموا أكبر الصفقات؟`), a: list([...new Set(bigDeals.slice(0, 5).flatMap((x) => x.deal!.sharks ?? []))].map((k) => sharkName(k, lang)), lang) + '.' },
     ] },

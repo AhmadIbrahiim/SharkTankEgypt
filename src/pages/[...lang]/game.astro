@@ -33,12 +33,12 @@ const levels = {
           <button type="button" id="daily" aria-pressed="true">{ar ? 'تحدي اليوم' : 'Daily challenge'}</button>
           <button type="button" id="practice" aria-pressed="false">{ar ? 'جولة تدريبية' : 'Practice'}</button>
         </div>
-        <p id="rules">{ar ? 'أمامك ١٠ أسئلة ومحاولة واحدة يوميًا من هذا المتصفح. تظهر نتيجتك باسمك في ترتيب اللاعبين. يتجدّد التحدي عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Your nickname and score are public. Resets at midnight in Cairo.'}</p>
+        <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة يوميًا من هذا المتصفح. تظهر نتيجتك باسمك في ترتيب اللاعبين. يتجدّد التحدي عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Your nickname and score are public. Resets at midnight in Cairo.'}</p>
         <p id="practiceNote" hidden>{ar ? 'تدرّب كما تشاء. الترتيب للتحدي اليومي.' : 'Unlimited rounds. Practice scores stay off the leaderboard.'}</p>
         <p id="invite" class="challengeNote" role="status" hidden></p>
         <label for="player">{ar ? 'اسمك في اللعبة' : 'Your nickname'}</label>
         <input id="player" dir="auto" required maxlength="24" pattern=".*\S.*" autocomplete="nickname" placeholder={ar ? undefined : 'Enter your name'} />
-        <label class="mode" hidden id="timerMode"><input type="checkbox" id="timed" checked /> {ar ? 'مع المؤقت، كل إجابة صحيحة تمنحك حتى ٥٠ نقطة إضافية حسب سرعتك.' : 'Play against the clock for up to 50 extra points'}</label>
+        <label class="mode" hidden id="timerMode"><input type="checkbox" id="timed" checked /> {ar ? 'مع المؤقت، كل إجابة صحيحة تمنحك حتى 50 نقطة إضافية حسب سرعتك.' : 'Play against the clock for up to 50 extra points'}</label>
         <button id="enter" class="action">{ar ? 'ابدأ التحدي' : 'Enter the Tank'} <span aria-hidden="true">→</span></button>
         <div class="destinations">
           <button type="button" class="boardLink" id="openCareer"><i class="insignia" aria-hidden="true"></i>{ar ? 'مسيرتي' : 'My career'}</button>
@@ -53,7 +53,7 @@ const levels = {
         </header>
         <div class="tabs">
           <button data-period="today">{ar ? 'اليوم' : 'Today'}</button>
-          <button data-period="week">{ar ? 'آخر ٧ أيام' : 'Last 7 days'}</button>
+          <button data-period="week">{ar ? 'آخر 7 أيام' : 'Last 7 days'}</button>
           <button data-period="all">{ar ? 'منذ البداية' : 'All time'}</button>
         </div>
         <p id="summary" role="status"></p>
@@ -80,7 +80,7 @@ const levels = {
               <b id="level"></b>
               <span><b id="value"></b> {ar ? 'نقطة' : 'pts'}</span>
               <b id="boost" dir="ltr"></b>
-              <b id="final" hidden>{ar ? 'السؤال الأخير' : 'Final'} <bdi dir="ltr">×{ar ? '٢' : '2'}</bdi></b>
+              <b id="final" hidden>{ar ? 'السؤال الأخير' : 'Final'} <bdi dir="ltr">×2</bdi></b>
             </div>
           </div>
           <div id="clock" role="timer" aria-label={ar ? 'الوقت المتبقي بالثواني' : 'Seconds left'}><b id="seconds"></b></div>
@@ -97,8 +97,8 @@ const levels = {
                 <strong hidden>{ar ? 'إجابة صحيحة' : 'Correct'} <b class="gain" dir="ltr"></b></strong>
                 <span class="speed" hidden>{ar ? 'مكافأة السرعة' : 'Speed bonus'} <b dir="ltr"></b></span>
                 <div class="milestone" hidden>
-                  <span>{ar ? '٣ إجابات صحيحة متتالية' : 'Three in a row'} <b dir="ltr">×{ar ? '١٫٢' : '1.2'}</b></span>
-                  <span>{ar ? '٥ إجابات صحيحة متتالية' : 'Five in a row'} <b dir="ltr">×{ar ? '١٫٥' : '1.5'}</b></span>
+                  <span>{ar ? '3 إجابات صحيحة متتالية' : 'Three in a row'} <b dir="ltr">×1.2</b></span>
+                  <span>{ar ? '5 إجابات صحيحة متتالية' : 'Five in a row'} <b dir="ltr">×1.5</b></span>
                 </div>
                 <strong hidden><span class="timeout" hidden>{ar ? 'انتهى الوقت. ' : 'Time’s up. '}</span>{ar ? 'الإجابة الصحيحة هي' : 'The answer is'} <bdi id="answer"></bdi></strong>
                 <p id="detail"></p>
@@ -107,8 +107,8 @@ const levels = {
             </div>
         </article>
         <div id="tools">
-          <button id="half" aria-label={ar ? 'احذف إجابتين خاطئتين' : 'Remove two wrong answers'}><b dir="ltr">{ar ? '٥٠/٥٠' : '50/50'}</b></button>
-          <button id="extra"><b dir="ltr">+{ar ? '١٠' : '10'}</b> {ar ? 'ثوانٍ' : 'sec'}</button>
+          <button id="half" aria-label={ar ? 'احذف إجابتين خاطئتين' : 'Remove two wrong answers'}><b dir="ltr">50/50</b></button>
+          <button id="extra"><b dir="ltr">+10</b> {ar ? 'ثوانٍ' : 'sec'}</button>
           <button id="skip"><b aria-hidden="true">⇄</b> {ar ? 'تبديل' : 'Skip'}</button>
         </div>
         <p id="hint">{ar ? 'كل مساعدة متاحة مرة واحدة في الجولة.' : 'Use each lifeline once per round.'}</p>
@@ -122,7 +122,7 @@ const levels = {
         <div class="kicker"><bdi id="winner"></bdi></div>
         <small id="promotion"></small>
         <h2 tabindex="-1" id="rankTitle"></h2>
-        <strong id="perfect" hidden>{ar ? 'كل إجاباتك صحيحة. حصلت على ٥٠٠ نقطة إضافية.' : 'Perfect round. You earned an extra 500 points.'}</strong>
+        <strong id="perfect" hidden>{ar ? 'كل إجاباتك صحيحة. حصلت على 500 نقطة إضافية.' : 'Perfect round. You earned an extra 500 points.'}</strong>
         <p><b id="total"></b> {ar ? 'نقطة' : 'points'}</p>
         <div class="stats">
           <span>{ar ? 'إجابات صحيحة' : 'Correct'} <b id="hits" dir="ltr"></b></span>
@@ -147,6 +147,7 @@ const levels = {
 <script>
   import { tiers, achievements, tierFor } from '../../career.mjs';
   import { gameAudio } from '../../game-audio';
+  import { digits, locale } from '../../locale.mjs';
   import { award, multiplier, rules } from '../../game-rules.mjs';
   const el = (id: string) => document.getElementById(id)!;
   const sound = gameAudio(el('soundToggle') as HTMLButtonElement);
@@ -169,7 +170,7 @@ const levels = {
   let skipped: Card | undefined;
   const pick = (items: Card[]) => items[Math.floor(Math.random()*items.length)];
   const track = el('round').querySelectorAll('.track i');
-  const fmt = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-EG' : 'en', {useGrouping:false});
+  const fmt = new Intl.NumberFormat(locale(document.documentElement.lang), {useGrouping:false});
   const fraction = (n: number) => fmt.format(n) + '\u200e / \u200e' + fmt.format(track.length);
   let index = 0, correct = 0, streak = 0, best = 0;
 
@@ -194,7 +195,6 @@ const levels = {
   let ranked = true, busy = false;
   const board = el('board') as HTMLDialogElement;
   const offline = ar ? 'تعذّر الاتصال. حاول من جديد.' : 'Couldn’t connect. Please try again.';
-  const digits = (s:string) => ar ? s.replace(/\d/g,d => fmt.format(+d)) : s;
 
   function chooseMode(dailyMode:boolean) {
     if (busy) return;
@@ -210,7 +210,7 @@ const levels = {
   }
   el('daily').onclick = () => chooseMode(true);
   el('practice').onclick = () => chooseMode(false);
-  try { player.value = localStorage.getItem('shark-name') || ''; } catch {}
+  try { player.value = digits(localStorage.getItem('shark-name') || ''); } catch {}
 
   async function request(action:string, args:object) {
     let token = localStorage.getItem('shark-key');
@@ -331,7 +331,7 @@ const levels = {
           const ms = data.resetAt - Date.now();
           if (ms <= 0) { clearInterval(countdown); el('resetTime').hidden = true; return; }
           el('resetTime').hidden = false;
-          el('resetTime').querySelector('bdi')!.textContent = digits(new Date(ms).toISOString().slice(11,19));
+          el('resetTime').querySelector('bdi')!.textContent = new Date(ms).toISOString().slice(11,19);
         };
         countdown = window.setInterval(remainingTime,1000);
         remainingTime();
@@ -347,7 +347,7 @@ const levels = {
       for (const row of rows) {
         const item = document.createElement('li');
         if (row.mine) item.className = 'mine';
-        for (const [column,value] of ['#'+fmt.format(row.place),row.name,fmt.format(row.points)].entries()) {
+        for (const [column,value] of ['#'+fmt.format(row.place),digits(row.name),fmt.format(row.points)].entries()) {
           const field = document.createElement('bdi');
           field.textContent = value;
           if (column !== 1) field.dir = 'ltr';
@@ -389,10 +389,11 @@ const levels = {
     try {
       const s: Daily = await request(action, {name:player.value.trim(), day:dailyState?.day,revision:dailyState?.revision,choice});
       dailyState = s;
-      try { localStorage.setItem('shark-name',s.name); } catch {}
+      const name = digits(s.name);
+      try { localStorage.setItem('shark-name',name); } catch {}
       timed.checked = true;
       el('dailyLabel').hidden = false;
-      el('winner').textContent = el('nickname').textContent = s.name;
+      el('winner').textContent = el('nickname').textContent = name;
       index = s.index;
       score = s.score;
       best = s.best;
@@ -542,6 +543,7 @@ const levels = {
   el('entry').onsubmit = e => {
     e.preventDefault();
     if (busy) return;
+    player.value = digits(player.value);
     sound.unlock();
     if (ranked) {
       roundInvite = invite && 'day' in invite ? invite : undefined;
@@ -678,7 +680,7 @@ const levels = {
     }
   }
 
-  const isolate = (name: string) => '\u2068' + name + '\u2069';
+  const isolate = (name: string) => '\u2068' + digits(name) + '\u2069';
   const nameControls = /[\p{Cc}\p{Bidi_Control}]/u;
   async function openInvite() {
     const hash = location.hash.slice(1);

@@ -143,7 +143,7 @@ const jsonld = {
             <div class="body">
               <p class="meta">{seasonLabel(x.season, lang, true)}{x.episode != null && ` · ${s.episode} ${num(x.episode, lang)}`}{x.category && ` · ${category(x.category, lang)}`}</p>
               <h3>{x.name[lang]}</h3>
-              <p class="desc">{digits(first(x.description[lang]), lang)}</p>
+              <p class="desc">{digits(first(x.description[lang]))}</p>
             </div>
             <dl class="nums">
               <div><dt>{s.asked}</dt><dd>{x.ask?.amountEGP != null ? <>{money(x.ask.amountEGP, lang)}{x.ask.equityPct != null && <small> · {pct(x.ask.equityPct, lang)}</small>}</> : '—'}</dd></div>
@@ -200,7 +200,7 @@ const jsonld = {
         {seasonTiles.map((x) => (
           <li><a class="tile" href={`${base}${pre(lang)}/season/${x.n}/`}>
             <span class="tn">{seasonLabel(x.n, lang)}</span>
-            <span class="ty">{digits(x.year, lang)}</span>
+            <span class="ty">{digits(x.year)}</span>
             <span class="tc"><b>{num(x.count, lang)}</b> {ar ? 'شركة' : 'startups'} · <b>{num(x.deals, lang)}</b> {ar ? 'صفقة' : 'deals'}</span>
             {x.invested > 0 && <span class="ti">{money(x.invested, lang)}</span>}
           </a></li>
@@ -231,6 +231,7 @@ const jsonld = {
 
 <script>
   import { matches } from '../../search.mjs';
+  import { locale } from '../../locale.mjs';
   // Filters live in the URL (?q=&s=&d=&c=&sh=&sort=) so any view can be shared or bookmarked, and survive the back button.
   const grid = document.getElementById('grid')!;
   const items = [...grid.children] as HTMLElement[];
@@ -242,7 +243,7 @@ const jsonld = {
   let order = '';
   let zeroTimer: ReturnType<typeof setTimeout>;
   const groups = [...document.querySelectorAll<HTMLElement>('.chips')];
-  const fmt = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-EG' : 'en-US');
+  const fmt = new Intl.NumberFormat(locale(document.documentElement.lang));
   const collator = new Intl.Collator(document.documentElement.lang);
   const params = new URLSearchParams(location.search);
   const PAGE = 24;

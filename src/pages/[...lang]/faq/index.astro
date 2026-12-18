@@ -62,6 +62,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguag
   </div>
 </Base>
 <script>
+  import { locale } from '../../../locale.mjs';
   // Filters the accordions as you type; matching answers open so the answer is visible.
   const q = document.getElementById('fq') as HTMLInputElement;
   const count = document.getElementById('fcount')!;
@@ -74,7 +75,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguag
     items.forEach((d, i) => { const hit = !v || text[i].includes(v); d.hidden = !hit; d.open = !!v && hit; if (hit) n++; });
     for (const b of blocks) b.hidden = !!v && !b.querySelector('details:not([hidden])');
     count.hidden = !v;
-    count.textContent = document.documentElement.lang === 'ar' ? `${n.toLocaleString('ar-EG')} سؤال` : `${n} questions`;
+    count.textContent = document.documentElement.lang === 'ar' ? `${n.toLocaleString(locale('ar'))} سؤال` : `${n} questions`;
   });
 </script>
 <style>

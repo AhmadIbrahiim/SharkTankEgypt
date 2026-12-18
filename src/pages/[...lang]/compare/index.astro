@@ -1,7 +1,7 @@
 ---
 // Compare two or more startups side by side. The selection lives in the URL (?ids=a,b,c) so a comparison can be shared.
 import Base from '../../../layouts/Base.astro';
-import { langs, seg, pre, startups, verification, category, seasonLabel, shark, type Lang } from '../../../config';
+import { langs, seg, pre, startups, verification, category, seasonLabel, shark, locale, type Lang } from '../../../config';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
@@ -31,12 +31,12 @@ const L = ar
     <p id="none" class="note">{L.empty}</p>
   </div>
 </Base>
-<script is:inline define:vars={{ data, L, base, lang }}>
+<script is:inline define:vars={{ data, L, base, lang, loc: locale(lang) }}>
   const byId = new Map(data.map((x) => [x.id, x]));
   const byName = new Map(data.map((x) => [x.n.toLowerCase(), x]));
-  const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 });
+  const nf = new Intl.NumberFormat(loc, { notation: 'compact', maximumFractionDigits: 1 });
   const money = (n) => (n == null ? null : `${nf.format(n)} ${L.egp}`);
-  const loc = lang === 'ar' ? 'ar-EG' : 'en-US', pf = new Intl.NumberFormat(loc, { style: 'percent', maximumFractionDigits: 1 }), inf = new Intl.NumberFormat(loc);
+  const pf = new Intl.NumberFormat(loc, { style: 'percent', maximumFractionDigits: 1 }), inf = new Intl.NumberFormat(loc);
   const pct = (n) => (n == null ? null : pf.format(n / 100));
   const post = (a, e) => (a && e ? a / (e / 100) : null);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

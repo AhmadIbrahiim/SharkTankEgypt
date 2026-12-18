@@ -46,9 +46,9 @@ const jsonld = {
       </figure>
       <div>
         <h1>{p.name[lang]}</h1>
-        {p.title && <p class="title">{digits(p.title[lang], lang)}</p>}
+        {p.title && <p class="title">{digits(p.title[lang])}</p>}
         <p class="seasons">{s.appearedIn}: {p.seasons.map((n) => <a href={`${base}${pre(lang)}/season/${n}/`}>{seasonLabel(n, lang)}</a>)}</p>
-        {p.bio ? <p class="bio">{digits(p.bio[lang], lang)}</p> : <p class="bio muted">{s.profileThin} <a href={suggestUrl}>{s.helpBtn}</a></p>}
+        {p.bio ? <p class="bio">{digits(p.bio[lang])}</p> : <p class="bio muted">{s.profileThin} <a href={suggestUrl}>{s.helpBtn}</a></p>}
         <Links website={website} links={{ ...social, other }} lang={lang} label={s.online} />
       </div>
     </article>
@@ -62,7 +62,7 @@ const jsonld = {
     <p class="muted">{lang === 'ar' ? 'الأرقام تخص الاتفاقات المسجلة في البرنامج، ولا تؤكد اكتمال الاستثمار لاحقًا. الصفقات المشتركة تُحسب بقيمتها الكاملة، والمبالغ غير المعروفة لا تدخل في المجموع.' : 'These figures cover recorded on-air agreements and do not confirm completed investments. Joint deals count at their full value; unknown amounts are left out of the total.'} <a href={`${base}${pre(lang)}/deals/#method`}>{lang === 'ar' ? 'طريقة الحساب' : 'Calculation method'}</a>.</p>
     {(p as any).profile && <section class="profile" aria-labelledby="profile">
       <h2 class="h2" id="profile">{lang === 'ar' ? `مسيرة ${p.name.ar}` : `${p.name.en}'s career`}</h2>
-      {(p as any).profile[lang].map((para: string) => <p>{digits(para, lang)}</p>)}
+      {(p as any).profile[lang].map((para: string) => <p>{digits(para)}</p>)}
     </section>}
 
     {(sectors.length > 0 || partners.length > 0) && (

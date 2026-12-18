@@ -27,9 +27,9 @@ type Node = { href: string; label: string; meta?: string };
 type Branch = { key: string; title: string; href?: string; tone: string; nodes: Node[] };
 const branches: Branch[] = [
   { key: 'seasons', title: L('Seasons', 'المواسم'), tone: 'yellow',
-    nodes: ordered.map((s) => ({ href: p(`season/${s}/`), label: seasonLabel(s, lang), meta: ar ? digits(arCount(count(s), AR.startup), lang) : enCount(count(s), 'startup') })) },
+    nodes: ordered.map((s) => ({ href: p(`season/${s}/`), label: seasonLabel(s, lang), meta: ar ? digits(arCount(count(s), AR.startup)) : enCount(count(s), 'startup') })) },
   { key: 'sharks', title: L('Sharks', 'المستثمرون'), href: p('sharks/'), tone: 'red',
-    nodes: [...sharks.slice(0, 8).map((s) => ({ href: p(`sharks/${s.id}/`), label: s.name[lang], meta: ar ? digits(arCount(s.deals.length, AR.deal), lang) : enCount(s.deals.length, 'deal') })),
+    nodes: [...sharks.slice(0, 8).map((s) => ({ href: p(`sharks/${s.id}/`), label: s.name[lang], meta: ar ? digits(arCount(s.deals.length, AR.deal)) : enCount(s.deals.length, 'deal') })),
       { href: p('sharks/'), label: L(`All ${sharks.length} sharks`, `كل المستثمرين (${n(sharks.length)})`) }] },
   { key: 'sectors', title: L('Sectors', 'القطاعات'), tone: 'aqua',
     nodes: bySector.map(({ c, k }) => ({ href: p(`category/${catSlug(c)}/`), label: category(c, lang), meta: n(k) })) },
@@ -67,9 +67,9 @@ const left = branches.slice(0, 3), right = branches.slice(3);
       </div>
       <a class="hub" href={p('')}>
         <b>{L('Shark Tank Egypt', 'شارك تانك مصر')}</b>
-        <span>{ar ? digits(arCount(startups.length, AR.startup), lang) : enCount(startups.length, 'startup')}</span>
-        <span>{ar ? digits(arCount(deals.length, AR.deal), lang) : enCount(deals.length, 'deal')}</span>
-        <span>{ar ? digits(arCount(sharks.length, AR.shark), lang) : enCount(sharks.length, 'shark')}</span>
+        <span>{ar ? digits(arCount(startups.length, AR.startup)) : enCount(startups.length, 'startup')}</span>
+        <span>{ar ? digits(arCount(deals.length, AR.deal)) : enCount(deals.length, 'deal')}</span>
+        <span>{ar ? digits(arCount(sharks.length, AR.shark)) : enCount(sharks.length, 'shark')}</span>
       </a>
       <div class="side r">
         {right.map((b) => (

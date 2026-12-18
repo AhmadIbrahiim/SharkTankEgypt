@@ -19,7 +19,7 @@ export const topics: Record<Topic, Bi> = {
   numbers: { en: 'Business numbers', ar: 'أرقام النشاط' },
 };
 
-// Prose money: "EGP 36 million" / "36 مليون جنيه". Arabic digits are converted on display.
+// Prose money: "EGP 36 million" / "36 مليون جنيه".
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const mEn = (n: number) => (n >= 1e6 ? `EGP ${r1(n / 1e6)} million` : `EGP ${Math.round(n / 1e3)},000`);
 const mAr = (n: number) => (n >= 1e6 ? `${r1(n / 1e6)} مليون جنيه` : `${Math.round(n / 1e3)} ألف جنيه`);

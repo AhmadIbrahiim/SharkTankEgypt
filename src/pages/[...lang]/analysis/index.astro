@@ -10,7 +10,6 @@ export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(l
 const lang = (Astro.params.lang ?? 'ar') as Lang;
 const ar = lang === 'ar';
 const L = (en: string, a: string) => (ar ? a : en);
-const d = (t: string) => digits(t, lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const p = (path: string) => `${base}${pre(lang)}/${path}`;
 const title = L('Shark Tank Egypt by the numbers: analysis', 'شارك تانك مصر بالأرقام: تحليلات');
@@ -31,17 +30,17 @@ const top = bySeason.reduce((a, b) => (b.amount > a.amount ? b : a));
   <div class="container">
     <header class="top">
       <h1>{L('The show by the numbers', 'البرنامج بالأرقام')}</h1>
-      <p class="lede">{d(L(
+      <p class="lede">{digits(L(
         `Short reads built from the directory's own records: ${decided.length} pitches with a recorded outcome, ${deals.length} of them deals. Each chart says how many pitches it covers, and values we don't know are left out rather than guessed.`,
         `قراءات قصيرة من سجلات الدليل نفسه: ${arCount(decided.length, AR.pitch)} نعرف نتيجتها، منها ${arCount(deals.length, AR.deal)}. يذكر كل رسم عدد العروض التي يغطيها، وما لا نعرفه نتركه ولا نقدّره.`))}</p>
     </header>
 
     <a class="feature" href={p('analysis/valuation-cuts/')}>
-      <span class="big" aria-hidden="true">{d(`${medianCut}%`)}</span>
+      <span class="big" aria-hidden="true">{digits(`${medianCut}%`)}</span>
       <span class="txt">
         <small>{L('Featured analysis', 'التحليل الرئيسي')}</small>
         <b>{L('How much do the sharks cut valuations?', 'كم يخفّض المستثمرون تقييم الشركات؟')}</b>
-        <span>{d(L(
+        <span>{digits(L(
           `Across ${cutRows.length} deals where both valuations are known, the agreed valuation was a median ${medianCut}% below the founders' ask. ${keptValuation} deals kept or beat the founders' valuation.`,
           `في ${arCount(cutRows.length, AR.deal)} نعرف فيها التقييمين، جاء التقييم المتفق عليه أقل من تقييم المؤسسين بنسبة وسيطة ${medianCut}%. وحافظت ${arCount(keptValuation, AR.deal)} على تقييم المؤسسين أو تجاوزته.`))}</span>
         <em>{L('Read the full analysis', 'اقرأ التحليل كاملًا')}</em>
@@ -51,35 +50,35 @@ const top = bySeason.reduce((a, b) => (b.amount > a.amount ? b : a));
     <div class="grid">
       <section class="card" id="ask-size">
         <h2>{L('Deal rate by ask size', 'نسبة الصفقات حسب المبلغ المطلوب')}</h2>
-        <p>{d(L(
+        <p>{digits(L(
           `Deal rate by the amount founders asked for, over ${askN} pitches with a known ask and outcome. The highest rate was in the band "${ba.en}" (${ba.rate}%), the lowest in "${wa.en}" (${wa.rate}%).`,
           `نسبة الصفقات حسب المبلغ المطلوب، في ${arCount(askN, AR.pitch)} نعرف مبلغها ونتيجتها. وكانت أعلى نسبة في فئة «${ba.ar}» (${ba.rate}%)، وأدناها في فئة «${wa.ar}» (${wa.rate}%).`))}</p>
         <table class="bars">
           <caption class="sr">{L('Deal rate by ask size', 'نسبة الصفقات حسب المبلغ المطلوب')}</caption>
           <thead><tr><th scope="col">{L('Ask', 'المبلغ المطلوب')}</th><th scope="col">{L('Deals / pitches', 'صفقات / عروض')}</th><th scope="col">{L('Deal rate', 'نسبة الصفقات')}</th></tr></thead>
           <tbody>{rateByAsk.map((r) => (
-            <tr><th scope="row">{d(r[lang])}</th><td class="n">{d(`${r.deals} / ${r.pitches}`)}</td><td><span class="bar" style={`--w:${r.rate}%`}><b>{d(`${r.rate}%`)}</b></span></td></tr>
+            <tr><th scope="row">{digits(r[lang])}</th><td class="n">{digits(`${r.deals} / ${r.pitches}`)}</td><td><span class="bar" style={`--w:${r.rate}%`}><b>{digits(`${r.rate}%`)}</b></span></td></tr>
           ))}</tbody>
         </table>
       </section>
 
       <section class="card" id="equity-offered">
         <h2>{L('Deal rate by share offered', 'نسبة الصفقات حسب النسبة المعروضة')}</h2>
-        <p>{d(L(
+        <p>{digits(L(
           `Deal rate by the share of the company founders offered, over ${eqN} pitches. The highest rate was in the band "${be.en}" (${be.rate}%), the lowest in "${we.en}" (${we.rate}%).`,
           `نسبة الصفقات حسب النسبة التي عرضها المؤسسون من شركتهم، في ${arCount(eqN, AR.pitch)}. وكانت أعلى نسبة في فئة «${be.ar}» (${be.rate}%)، وأدناها في فئة «${we.ar}» (${we.rate}%).`))}</p>
         <table class="bars">
           <caption class="sr">{L('Deal rate by equity offered', 'نسبة الصفقات حسب النسبة المعروضة')}</caption>
           <thead><tr><th scope="col">{L('Share offered', 'النسبة المعروضة')}</th><th scope="col">{L('Deals / pitches', 'صفقات / عروض')}</th><th scope="col">{L('Deal rate', 'نسبة الصفقات')}</th></tr></thead>
           <tbody>{rateByEquity.map((r) => (
-            <tr><th scope="row">{d(r[lang])}</th><td class="n">{d(`${r.deals} / ${r.pitches}`)}</td><td><span class="bar red" style={`--w:${r.rate}%`}><b>{d(`${r.rate}%`)}</b></span></td></tr>
+            <tr><th scope="row">{digits(r[lang])}</th><td class="n">{digits(`${r.deals} / ${r.pitches}`)}</td><td><span class="bar red" style={`--w:${r.rate}%`}><b>{digits(`${r.rate}%`)}</b></span></td></tr>
           ))}</tbody>
         </table>
       </section>
 
       <section class="card" id="deal-size">
         <h2>{L('Deal size by season', 'حجم الصفقة في كل موسم')}</h2>
-        <p>{d(L(
+        <p>{digits(L(
           `Median disclosed deal amount in each season. ${seasonLabel(top.n, lang)} had the largest, at ${money(top.amount, lang)}.`,
           `المبلغ الوسيط للصفقات المعلنة في كل موسم. وكان الأكبر في ${seasonLabel(top.n, lang)}، إذ بلغ ${money(top.amount, lang)}.`))}</p>
         <table class="bars">
@@ -93,14 +92,14 @@ const top = bySeason.reduce((a, b) => (b.amount > a.amount ? b : a));
 
       <section class="card" id="equity-season">
         <h2>{L('Equity given up by season', 'النسبة المتنازل عنها في كل موسم')}</h2>
-        <p>{d(L(
+        <p>{digits(L(
           `Median share of the company that founders gave up in each season's deals. Across all ${equity.n} deals where both figures are known, founders offered a median ${equity.offered}% and agreed to ${equity.agreed}%.`,
           `النسبة الوسيطة من الشركة التي تنازل عنها المؤسسون في صفقات كل موسم. وفي ${arCount(equity.n, AR.deal)} نعرف فيها الرقمين، عرض المؤسسون نسبة وسيطة ${equity.offered}% واتفقوا على ${equity.agreed}%.`))}</p>
         <table class="bars">
           <caption class="sr">{L('Median equity agreed by season', 'النسبة الوسيطة المتفق عليها حسب الموسم')}</caption>
           <thead><tr><th scope="col">{L('Season', 'الموسم')}</th><th scope="col">{L('Deals counted', 'صفقات محسوبة')}</th><th scope="col">{L('Median equity', 'النسبة الوسيطة')}</th></tr></thead>
           <tbody>{bySeason.map((s) => (
-            <tr><th scope="row"><a href={p(`season/${s.n}/`)}>{seasonLabel(s.n, lang)}</a></th><td class="n">{num(s.equityN, lang)}</td><td><span class="bar yellow" style={`--w:${s.equity}%`}><b>{d(`${s.equity}%`)}</b></span></td></tr>
+            <tr><th scope="row"><a href={p(`season/${s.n}/`)}>{seasonLabel(s.n, lang)}</a></th><td class="n">{num(s.equityN, lang)}</td><td><span class="bar yellow" style={`--w:${s.equity}%`}><b>{digits(`${s.equity}%`)}</b></span></td></tr>
           ))}</tbody>
         </table>
       </section>

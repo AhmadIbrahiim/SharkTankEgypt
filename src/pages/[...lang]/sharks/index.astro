@@ -33,7 +33,7 @@ const sharkQs = programFaq(lang).general.filter((q) => /shark|مستثمر/i.tes
           <a href={`${base}${pre(lang)}/sharks/${p.id}/`}>
             <Avatar name={p.name.en} seed={p.id} photo={p.photo} size={132} />
             <strong>{p.name[lang]}</strong>
-            {p.title && <small>{digits(p.title[lang], lang)}</small>}
+            {p.title && <small>{digits(p.title[lang])}</small>}
             <span class="stats">
               <b>{num(p.deals.length, lang)}</b> {lang === 'en' && p.deals.length === 1 ? 'deal' : s.dealsCount}
               {total(p.deals) > 0 && <> · {money(total(p.deals), lang)}</>}

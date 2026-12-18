@@ -10,7 +10,6 @@ export const getStaticPaths = () => langs.flatMap((lang) => articles.map((a) => 
 const lang = (Astro.params.lang ?? 'ar') as Lang;
 const ar = lang === 'ar';
 const L = (en: string, a: string) => (ar ? a : en);
-const d = (t: string) => digits(t, lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const a = article(Astro.params.slug!);
 const i = articles.indexOf(a);
@@ -18,7 +17,7 @@ const prev = articles[i - 1], next = articles[i + 1];
 const href = (slug: string) => `${base}${pre(lang)}/learn/${slug}/`;
 const src = (url: string) => (/^https?:/.test(url) ? url : `${base}${pre(lang)}/${url}`);
 const title = ar ? `${a.title.ar}: ${a.sub.ar}` : `${a.title.en}: ${a.sub.en}`;
-const description = d(a.lede[lang]);
+const description = digits(a.lede[lang]);
 const url = new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}learn/${a.slug}/`, ROOT).href;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Article', headline: title, description: a.lede[lang], inLanguage: lang, url,
@@ -33,25 +32,25 @@ const related = a.related.map(article);
     <nav class="crumbs" aria-label={L('Breadcrumb', 'مسار التنقل')}>
       <a href={`${base}${pre(lang)}/learn/`}>{L('Learn', 'تعلّم')}</a>
       <span class="pill">{topics[a.topic][lang]}</span>
-      <span class="mins">{L(`${readMinutes(a, lang)} min read`, d(`قراءة في ${arCount(readMinutes(a, lang), AR.minute)}`))}</span>
+      <span class="mins">{L(`${readMinutes(a, lang)} min read`, digits(`قراءة في ${arCount(readMinutes(a, lang), AR.minute)}`))}</span>
     </nav>
 
     <div class="layout">
       <article>
         <h1>{a.title[lang]}</h1>
         <p class="sub">{a.sub[lang]}</p>
-        <p class="lede">{d(a.lede[lang])}</p>
+        <p class="lede">{digits(a.lede[lang])}</p>
 
         {a.sections.map((s) => (
           <section>
             <h2>{s.h[lang]}</h2>
-            {s.p.map((p) => <p>{d(p[lang])}</p>)}
+            {s.p.map((p) => <p>{digits(p[lang])}</p>)}
           </section>
         ))}
 
         <aside class="show">
           <h2>{L('On the show', 'من البرنامج')}</h2>
-          <p>{d(a.example[lang])}</p>
+          <p>{digits(a.example[lang])}</p>
         </aside>
 
         <section class="sources">
@@ -68,7 +67,7 @@ const related = a.related.map(article);
       <aside class="side">
         <div class="short">
           <h2>{L('In short', 'باختصار')}</h2>
-          <ul>{a.short.map((t) => <li>{d(t[lang])}</li>)}</ul>
+          <ul>{a.short.map((t) => <li>{digits(t[lang])}</li>)}</ul>
         </div>
         <div class="rel">
           <h2>{L('Read next', 'اقرأ أيضًا')}</h2>
