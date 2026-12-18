@@ -824,7 +824,7 @@ const levels = {
   .water::before { content:''; background:conic-gradient(from 185deg at 77% -10%,transparent, #6efffc22 15deg, transparent 20deg, #32fafa23 33deg,transparent 39deg); animation:light 6s ease-in-out infinite alternate }
   .water i { position:absolute; bottom:-12px; aspect-ratio:1; border-radius:50%; border:1px solid #bcffff70; background:#83faff29; box-shadow:0 0 9px #67ffff66; animation-name:rise; animation-timing-function:linear; animation-iteration-count:infinite }
   :lang(ar).water, :lang(ar) form button span { transform:scaleX(-1) }
-  .stage { max-width:1320px; padding:44px 6%; margin:auto; min-height:calc(100svh - var(--hdr,73px)); display:grid; align-items:center; grid-template-columns:100% }
+  .stage { max-width:1240px; padding:44px 20px; margin:auto; min-height:calc(100svh - var(--hdr,73px)); display:grid; align-items:center; grid-template-columns:100% }
   .stage:has(#round:not([hidden])) { padding-block-start:64px }
   form, #result { width:min(36vw,430px); animation:enter .65s both }
   .kicker { display:flex; align-items:center; gap:12px; color:var(--gold); font-weight:800; font-size:.92rem; text-transform:uppercase }
@@ -844,7 +844,7 @@ const levels = {
   #tank :is(button,input,a):focus-visible { outline:3px solid white; outline-offset:3px }
   button:enabled:hover { transform:translateY(-3px); border-color:var(--aqua) }
   button:enabled:active { transform:translateY(2px) }
-  #soundToggle { position:absolute; z-index:1; inset-block-start:12px; inset-inline-end:clamp(12px,4vw,48px); display:flex; align-items:center; gap:7px; width:auto; min-height:44px; padding:6px 12px; border-radius:99px; font-size:.85rem; background:#052540; }
+  #soundToggle { position:absolute; z-index:1; inset-block-start:12px; inset-inline-end:max(20px,(100% - 1200px) / 2); display:flex; align-items:center; gap:7px; width:auto; min-height:44px; padding:6px 12px; border-radius:99px; font-size:.85rem; background:#052540; }
   #soundToggle span { position:relative; font-size:1.15rem; color:#adcde4; line-height:1; }
   #soundToggle[aria-pressed=false] span::after { content:''; position:absolute; inset:50% -2px auto; border-block-start:1px solid; transform:rotate(-42deg); }
   #soundToggle[aria-pressed=true] { color:var(--aqua); border-color:var(--aqua); }
@@ -938,11 +938,11 @@ const levels = {
   }
   @media(max-width:760px), (max-aspect-ratio: 1/1) {
     .water { background:linear-gradient(transparent 46%,#001328 98%),var(--tank-art) 94% top/cover; height:min(85vw,480px) }
-    .stage { padding: min(58vw,330px) 5% 32px; justify-items:center }
+    .stage { padding: min(58vw,330px) 20px 32px; justify-items:center }
     form,#result { width:min(100%,430px) }
     .kicker { justify-content:center }
     .kicker::before { display:none }
-    #entry:lang(en) { text-align:center }
+    #entry { text-align:center }
     label { text-align:start; margin-top:18px }
     #entry h1:lang(en) { font-size:clamp(2.4rem,12vw,4rem); margin:8px 0 16px }
     #entry h1:lang(en) span { display:inline; font-size:inherit }
