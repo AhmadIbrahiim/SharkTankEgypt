@@ -23,7 +23,7 @@ const levels = {
     <div class="water" aria-hidden="true">
       {Array.from({length: 24}, (_,i) => <i style={`left:${i*37%100}%;animation-delay:-${i*13%23}s;animation-duration:${9+i%12}s;width:${2+i%7}px`}/>)}
     </div>
-    <button id="soundToggle" type="button" aria-pressed="false" hidden><span aria-hidden="true">♪</span> {ar ? 'الصوت' : 'Sound'}</button>
+    <button id="soundToggle" type="button" aria-pressed="false" hidden><span aria-hidden="true">♪</span> <b class="soundLabel">{ar ? 'الصوت' : 'Sound'}</b></button>
     <div class="stage">
       <noscript>{ar ? 'فعّل جافاسكريبت لتبدأ التحدي.' : 'Enable JavaScript to play.'}</noscript>
       <form id="entry">
@@ -42,7 +42,7 @@ const levels = {
         <button id="enter" class="action">{ar ? 'ابدأ التحدي' : 'Enter the Tank'} <span aria-hidden="true">→</span></button>
         <div class="destinations">
           <button type="button" class="boardLink" id="openCareer"><i class="insignia" aria-hidden="true"></i>{ar ? 'مسيرتي' : 'My career'}</button>
-          <button type="button" class="boardLink" id="openBoard">{ar ? '★ ترتيب اللاعبين' : '★ Leaderboard'}</button>
+          <button type="button" class="boardLink" id="openBoard"><svg class="podium" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6h6v15H9zM2 12h6v9H2zM16 9h6v12h-6z"/></svg>{ar ? 'ترتيب اللاعبين' : 'Leaderboard'}</button>
         </div>
       </form>
       <Career lang={lang}/>
@@ -898,7 +898,10 @@ const levels = {
   #change { margin-top:12px; background:none; border:none }
   #tank :global(.insignia) { display:inline-block; flex:none; width:var(--badge-size,40px); aspect-ratio:1; background:url('/medals.webp') 0 0/400% 400% no-repeat; clip-path:circle(50%) }
   .destinations { display:flex; gap:8px }
-  .destinations button { display:flex; align-items:center; justify-content:center; gap:6px; font-size:.88rem }
+  .destinations { margin-top:14px }
+  .destinations button { display:flex; align-items:center; justify-content:center; gap:8px; margin:0; font-size:.9rem; color:white; background:#ffffff0d; border:1px solid #ffffff2b }
+  .destinations button:enabled:hover { background:#ffffff1a; border-color:var(--gold) }
+  .podium { width:26px; height:26px; color:var(--gold); flex:none }
   #tank #openCareer i { width:31px; background:url('/career-entry.webp') center/cover }
   #tank .emblem #rankMedal { width:128px; animation:revealRank .85s both }
   .emblem { position:relative; display:grid; place-items:center; isolation:isolate; filter:drop-shadow(0 0 18px #43d8ff70) }
@@ -937,16 +940,18 @@ const levels = {
     .water i:nth-child(n+11) { display:none }
   }
   @media(max-width:760px), (max-aspect-ratio: 1/1) {
-    .water { background:linear-gradient(transparent 46%,#001328 98%),var(--tank-art) 94% top/cover; height:min(85vw,480px) }
-    .stage { padding: min(58vw,330px) 20px 32px; justify-items:center }
+    .water { background:linear-gradient(transparent 40%,#001328 96%),var(--tank-art) 94% top/cover; height:min(74vw,360px) }
+    .stage { padding: min(46vw,230px) 20px 32px; justify-items:center; min-height:0 }
     form,#result { width:min(100%,430px) }
-    .kicker { justify-content:center }
-    .kicker::before { display:none }
-    #entry:lang(en) { text-align:center }
     label { text-align:start; margin-top:18px }
-    #entry h1:lang(en) { font-size:clamp(2.4rem,12vw,4rem); margin:8px 0 16px }
+    #entry h1:lang(en) { font-size:clamp(2.4rem,12vw,4rem); margin:8px 0 18px }
     #entry h1:lang(en) span { display:inline; font-size:inherit }
-    form p { font-size:.96rem }
+    #entry h1:lang(ar) { margin-bottom:18px }
+    #entry p { font-size:.92rem; color:#b9d3e8 }
+    #soundToggle { width:44px; padding:0; justify-content:center }
+    #soundToggle span { font-size:1.35rem; color:white }
+    .soundLabel { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    .action { min-height:58px; font-size:1.1rem; box-shadow:0 4px #c77a13,0 8px 24px #ffc53d29 }
     .stage:has(#round:not([hidden])) { padding:64px 3% 24px; align-items:start }
     #round { backdrop-filter:none; background:#00152cf5 }
     .stats { font-size:.8rem }
