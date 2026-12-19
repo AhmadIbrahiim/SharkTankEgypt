@@ -45,8 +45,13 @@ const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?title=
       ? 'بعد تسجيل الدخول وجمع 1,000 نقطة خبرة يمكنك إضافة شركة: اسمها وموقعها وسطر عنها ودورك فيها. نحفظ هذه البيانات ونراجعها قبل أن تظهر. بعد الموافقة يظهر اسم الشركة ورابطها بجانب اسمك في الترتيب وفي قائمة شركات الأوائل في الموقع، وأي شخص يمكنه رؤيتها. يمكنك تعديلها أو إزالتها من صفحة مسيرتي في أي وقت.'
       : 'Once you sign in and reach 1,000 XP, you can add a company: its name, website, a one-line description and your role there. We store these details and review them before they show. After approval, the company name and link appear next to your name on the leaderboard and in the site\'s list of top companies, where anyone can see them. You can edit or remove the company from My career at any time.'}</p>
     <p>{ar
-      ? 'الرابط يمر عبر خادم اللعبة ليُحسب عدد الضغطات عليه في كل يوم وحسب مكان ظهوره، ولا نحفظ من ضغط. المسؤولون عن مراجعة الشركات يرون اسمك وبريدك بجانب الشركة التي أضفتها.'
-      : 'The link goes through the game server, which counts clicks per day and by where the link was shown. It doesn\'t record who clicked. The people who review companies see your name and email next to the company you added.'}</p>
+      ? 'الرابط يمر عبر خادم اللعبة ليُحسب عدد الضغطات عليه في كل يوم وحسب مكان ظهوره، ولا نحفظ من ضغط.'
+      : 'The link goes through the game server, which counts clicks per day and by where the link was shown. It doesn\'t record who clicked.'}</p>
+
+    <h2 id="admins">{ar ? 'من يدير اللعبة' : 'Who runs the game'}</h2>
+    <p>{ar
+      ? 'مشرفو الدليل يدخلون صفحة إدارة خاصة لمراجعة الشركات ومتابعة اللاعبين. فيها يرون، لكل لاعب سجّل دخوله، اسمه وبريده في جوجل ونقاط خبرته وعدد جولاته وآخر يوم لعب فيه والشركة التي أضافها. لا يرون شيئًا عن الضيوف، ولا يدخل الصفحة إلا حساب أضفناه بأنفسنا.'
+      : "The directory's admins use a private page to review companies and look after players. For each signed-in player it shows their Google name and email, XP, number of rounds, the last day they played and any company they added. It shows nothing about guests, and only accounts we add ourselves can open it."}</p>
 
     <h2>{ar ? 'مع من نشارك بياناتك' : 'Who we share it with'}</h2>
     <p>{ar
