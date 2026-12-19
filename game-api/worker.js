@@ -80,7 +80,10 @@ async function standings(db, day, player, period) {
   // Cairo switches between UTC+2 and UTC+3. Find the first hour of the next local date.
   let resetAt = Date.parse(day) + 21*3600000;
   while (dayOf(resetAt) === day) resetAt += 3600000;
-  return {day, resetAt, rows, guest, companies:await strip(db, weekStart(day), day), ...stats};
+  // Lets the board skip its "add your company" button for a player whose company is waiting for review.
+  const ownsCompany = player.startsWith('account:') ? !!(await db.prepare(`SELECT 1 FROM profiles p JOIN accounts a ON a.id = p.account_id
+    WHERE a.player = ? AND p.company_id IS NOT NULL`).bind(player).first()) : false;
+  return {day, resetAt, rows, guest, ownsCompany, companies:await strip(db, weekStart(day), day), ...stats};
 }
 
 async function play(request, env) {
@@ -218,7 +221,9 @@ async function publicRoute(request, env, url) {
   const link = /^\/go\/([a-z0-9\u0600-\u06ff-]{1,60})$/.exec(path);
   if (link) {
     // Over the limit, the visitor still reaches the site; the click just isn't counted.
-    const counted = (await env.REQUESTS.limit({key:'go:' + ip})).success;
+    // A separate, tighter limit: clicks can't eat into the game's budget, and one visitor can't pump the count.
+    const counted = request.method === 'GET' && !/bot|preview|crawler|spider|facebookexternalhit|whatsapp|telegram|slack|discord/i
+      .test(request.headers.get('User-Agent') || '') && (await (env.CLICKS || env.REQUESTS).limit({key:'go:' + ip})).success;
     const site = counted ? await go(env.DB, link[1], url.searchParams.get('from'), day)
       : (await env.DB.prepare(`SELECT site FROM companies WHERE slug=? AND status='live'`).bind(link[1]).first())?.site;
     if (!site) return new Response('Not found', {status:404, headers:{'X-Robots-Tag':'noindex', 'Cache-Control':'no-store'}});

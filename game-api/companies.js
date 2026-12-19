@@ -3,7 +3,8 @@ const fail = (error, status = 400) => { throw Response.json({error}, {status}); 
 
 export const UNLOCK_XP = 1000;
 export const PLACEMENTS = ['board', 'strip', 'start', 'home', 'profile', 'hall'];
-const banned = /(?:casino|poker|bet(?:ting)?|1xbet|gambl|porn|xxx|sex|escort|onlyfans|loan-?shark|crack|keygen|warez)/i;
+// Only marks an entry for a closer look in the review queue; it never blocks one.
+const banned = /(?:\b(?:casino|poker|bet|betting|porn|xxx|sex|escort|crack|keygen|warez)\b|1xbet|gambl|onlyfans|loan-?shark)/i;
 
 const clean = (value, max) => typeof value === 'string'
   ? value.normalize('NFKC').replace(/[\p{Cc}\p{Cf}]/gu, '').replace(/\s+/g, ' ').trim().slice(0, max + 1) : '';
@@ -14,7 +15,8 @@ export function website(value) {
   let url;
   try { url = new URL(text); } catch { return null; }
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.port) return null;
-  if (!/^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(url.hostname)) return null;
+  // Allows punycode TLDs such as .مصر (xn--wgbh1c).
+  if (!/^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i.test(url.hostname)) return null;
   url.hash = '';
   return url.href.length <= 200 ? url.href : null;
 }
@@ -60,13 +62,14 @@ export async function saveCompany(db, account, data) {
     const id = crypto.randomUUID();
     let slug = slugify(name);
     if (await db.prepare('SELECT 1 FROM companies WHERE slug = ?').bind(slug).first()) slug = `${slug}-${id.slice(0, 6)}`;
+    // Two first submissions racing on one slug or owner hit a UNIQUE constraint; the client can just try again.
     await db.batch([
       db.prepare(`INSERT INTO companies(id, slug, owner, name, site, pitch, status, note, submitted)
         VALUES(?,?,?,?,?,?,'pending',?,?)`).bind(id, slug, account.id, name, site, pitch, flagged ? 'auto-flag' : null, now),
       db.prepare(`INSERT INTO profiles(account_id, company_id, role, updated) VALUES(?,?,?,?)
         ON CONFLICT(account_id) DO UPDATE SET company_id=excluded.company_id, role=excluded.role, updated=excluded.updated`)
         .bind(account.id, id, role || null, now),
-    ]);
+    ]).catch(error => { if (/UNIQUE/i.test(String(error?.message))) fail('stale', 409); throw error; });
   }
   return mine(db, account);
 }
@@ -132,10 +135,12 @@ export async function adminOverview(db) {
 }
 
 export async function review(db, account, data) {
-  if (typeof data.id !== 'string' || !['live', 'refused', 'pending'].includes(data.status)) fail('review');
+  if (typeof data.id !== 'string' || !['live', 'refused', 'pending'].includes(data.status) || !Number.isInteger(data.submitted)) fail('review');
   const note = clean(data.note, 200) || null;
-  const change = await db.prepare(`UPDATE companies SET status = ?, note = ?, reviewed = ?, reviewer = ? WHERE id = ? AND status != 'removed'`)
-    .bind(data.status, note, Date.now(), account.email, data.id).run();
-  if (change.meta.changes !== 1) fail('missing', 404);
+  // `submitted` pins the version the admin saw: an owner's edit since then makes this decision stale.
+  const change = await db.prepare(`UPDATE companies SET status = ?, note = ?, reviewed = ?, reviewer = ?
+    WHERE id = ? AND submitted = ? AND status != 'removed'`)
+    .bind(data.status, note, Date.now(), account.email, data.id, data.submitted).run();
+  if (change.meta.changes !== 1) fail('stale', 409);
   return adminOverview(db);
 }

@@ -94,6 +94,9 @@ try {
   }
   await call(phone, 'saveCompany', {...company, site:'javascript:alert(1)'}, 400);
   await call(phone, 'saveCompany', {...company, site:'https://user:pw@example.com'}, 400);
+  const {website} = await import('./companies.js');
+  assert.equal(website('شركة.مصر'), 'https://xn--ogbpi5d.xn--wgbh1c/');
+  assert.equal(website('localhost'), null);
   await call(phone, 'saveCompany', {...company, pitch:'x'.repeat(91)}, 400);
   await call(phone, 'saveCompany', {...company, name:'A'}, 400);
   const saved = await call(phone, 'saveCompany', company);
@@ -113,8 +116,10 @@ try {
   const entry = queue.companies.find(row => row.slug === slug);
   assert.equal(entry.status, 'pending');
   assert.ok(queue.players.some(row => row.email === email));
-  await call(phone, 'review', {id:entry.id, status:'deleted'}, 400);
-  await call(phone, 'review', {id:entry.id, status:'live'});
+  await call(phone, 'review', {id:entry.id, submitted:entry.submitted, status:'deleted'}, 400);
+  await call(phone, 'review', {id:entry.id, submitted:entry.submitted - 1, status:'live'}, 409);
+  await call(phone, 'review', {id:entry.id, submitted:entry.submitted, status:'live'});
+  assert.equal((await call(laptop, 'board', {period:'all'})).ownsCompany, true);
   const live = await call(laptop, 'board', {period:'all'});
   assert.deepEqual(live.rows.find(row => row.mine).company, {slug, name:company.name});
   const jump = await fetch(`${api}/go/${slug}?from=board`, {redirect:'manual'});

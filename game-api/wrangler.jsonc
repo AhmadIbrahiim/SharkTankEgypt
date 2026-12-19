@@ -17,6 +17,7 @@
   }],
   "ratelimits": [
     {"name":"REQUESTS","namespace_id":"51431","simple":{"limit":120,"period":60}},
-    {"name":"STARTS","namespace_id":"51432","simple":{"limit":8,"period":60}}
+    {"name":"STARTS","namespace_id":"51432","simple":{"limit":8,"period":60}},
+    {"name":"CLICKS","namespace_id":"51433","simple":{"limit":10,"period":60}}
   ]
 }

@@ -16,6 +16,7 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
   };
   let state: Mine | undefined;
   let busy = false;
+  let loads = 0;
 
   const text = {
     guest: ar ? 'سجّل دخولك واجمع 1,000 نقطة خبرة لتضيف شركتك بجانب اسمك في الترتيب.'
@@ -52,7 +53,8 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
   // Mirrors the Worker's checks so a mistake shows on blur, before anything is sent.
   const checks: Record<string, () => string> = {
     name: () => { const v = fields.name.value.trim(); return v.length >= 2 && v.length <= 40 ? '' : 'company-name'; },
-    site: () => /^(https?:\/\/)?([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(\/\S*)?$/i.test(fields.site.value.trim()) ? '' : 'company-site',
+    // Loose on purpose (Arabic domains, query strings); the Worker does the strict check.
+    site: () => /^(https?:\/\/)?[^\s/?#.]+(\.[^\s/?#.]+)+([/?#]\S*)?$/iu.test(fields.site.value.trim()) ? '' : 'company-site',
     pitch: () => { const v = fields.pitch.value.trim(); return v.length >= 10 && v.length <= 90 ? '' : 'company-pitch'; },
   };
   const errorBox = (key: string) => el('company' + key[0].toUpperCase() + key.slice(1) + 'Error');
@@ -166,12 +168,20 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
   return {
     // Signed-out players see what unlocks the panel; signed-in players get their own state from the Worker.
     async load(signedIn: boolean) {
-      state = undefined;
+      // A sign-in or sign-out while this runs starts a newer load; only the newest may draw.
+      const gen = ++loads;
+      let next: Mine | undefined;
       if (signedIn) {
-        try { state = await request('company', {}); } catch { el('company').hidden = true; return; }
+        try { next = await request('company', {}); } catch { if (gen === loads) el('company').hidden = true; return; }
       }
+      if (gen !== loads) return;
+      state = next;
       draw();
     },
-    open() { el('company').scrollIntoView({block: 'center'}); },
+    open() {
+      el('company').scrollIntoView({block: 'center'});
+      const target = [el('addCompany'), el('editCompany')].find(button => button.offsetParent);
+      target?.focus({preventScroll: true});
+    },
   };
 }

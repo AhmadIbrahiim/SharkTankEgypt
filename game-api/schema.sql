@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS account_players (
   linked INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS account_keys ON account_players(account_id);
+CREATE UNIQUE INDEX IF NOT EXISTS account_player ON accounts(player);
 -- Company links on the leaderboard. A link shows only while its status is 'live'.
 CREATE TABLE IF NOT EXISTS companies (
   id TEXT PRIMARY KEY,

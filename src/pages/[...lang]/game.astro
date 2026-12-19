@@ -384,7 +384,7 @@ const levels = {
           : `You’d be #${fmt.format(guest.place)}. Only signed-in players appear on the board.`) : '';
       el('boardCompanies').hidden = !fillStrip(el('boardCompanies').querySelector('ol')!,
         Array.isArray(data.companies) ? data.companies : [], 'strip', fmt);
-      el('boardCompany').hidden = !(account.enabled && mine && !mine.company);
+      el('boardCompany').hidden = !(account.enabled && mine && !mine.company && (mine.xp ?? 0) >= 1000 && !data.ownsCompany);
       el('summary').textContent = place || (rows.length
         ? (ar ? 'عدد اللاعبين ' : 'Players ') + fmt.format(rows[0].total)
         : (ar ? 'لم يكمل أي لاعب التحدي بعد.' : 'No completed rounds yet.'));
@@ -708,8 +708,8 @@ const levels = {
     el('result').classList.remove('celebrate');
     el('resultAccount').hidden = true;
     if ((dailyState?.career?.xp ?? 0) >= tiers[1][0]) void account.show(el('resultAccount'), ar
-      ? 'تخطّيت 1000 نقطة خبرة. سجّل دخولك لتحتفظ بتقدّمك، وقريبًا يمكنك إضافة شركتك.'
-      : 'You’ve passed 1,000 XP. Sign in to keep your progress, and soon you can add your company.');
+      ? 'تخطّيت 1,000 نقطة خبرة. سجّل دخولك لتحتفظ بتقدّمك وتضيف شركتك بجانب اسمك في الترتيب.'
+      : 'You’ve passed 1,000 XP. Sign in to keep your progress and put your company next to your name on the leaderboard.');
     if (dailyState?.career) rewards(dailyState.career,dailyState.total!);
     else {
       el('promotion').textContent = '';

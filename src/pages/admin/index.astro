@@ -177,10 +177,17 @@ import { googleClientId } from '../../config';
   async function decide(company: Company, status: string, note: string | null, item: HTMLElement) {
     item.querySelectorAll('button').forEach(b => b.disabled = true);
     try {
-      data = await request('review', {id:company.id, status, note});
+      data = await request('review', {id:company.id, submitted:company.submitted, status, note});
       render();
       el('status').textContent = `${company.name}: ${labels[status]}.`;
     } catch (error) {
+      if ((error as Error).message === 'stale') {
+        // The owner changed it, or someone else decided first. Show the current version instead.
+        data = await request('admin', {}).catch(() => data);
+        render();
+        el('status').textContent = `${company.name} changed since you loaded it. Check the new version before deciding.`;
+        return;
+      }
       item.querySelectorAll('button').forEach(b => b.disabled = false);
       item.querySelector('.error')!.textContent = 'Couldn’t save that decision. Try again.';
     }
