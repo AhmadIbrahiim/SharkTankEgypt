@@ -660,11 +660,11 @@ const levels = {
     if (completed) void sound.play(correct === track.length ? 'perfect' : 'finish');
     el('viewRewards').hidden = !dailyState?.career;
     el('result').classList.remove('celebrate');
-    if (dailyState?.career) rewards(dailyState.career,dailyState.total!);
     el('resultAccount').hidden = true;
     if ((dailyState?.career?.xp ?? 0) >= tiers[1][0]) void account.show(el('resultAccount'), ar
       ? 'تخطّيت 1000 نقطة خبرة. سجّل دخولك لتحتفظ بتقدّمك، وقريبًا يمكنك إضافة شركتك.'
       : 'You’ve passed 1,000 XP. Sign in to keep your progress, and soon you can add your company.');
+    if (dailyState?.career) rewards(dailyState.career,dailyState.total!);
     else {
       el('promotion').textContent = '';
       el('rankTitle').textContent = dailyState ? (ar ? 'نتيجة اليوم' : 'Daily score') : (ar ? 'نتيجة التدريب' : 'Practice score');

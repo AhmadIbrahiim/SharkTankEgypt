@@ -32,7 +32,7 @@ The game asks players to sign in from their career, when they reach the top 100 
 
 1. In Google Cloud, create an OAuth client of type Web application. Add `https://shark-tank-egypt.directory` and `http://localhost:4337` as authorized JavaScript origins.
 2. Put its client ID in `googleClientId` in `src/config.ts` and in `GOOGLE_CLIENT_ID` in `game-api/wrangler.jsonc`. The ID is public.
-3. Apply the new tables to the remote database, then deploy the Worker.
+3. Apply the new tables to the remote database before deploying the Worker. The Worker reads them on every request, so deploying first breaks all play.
 
 ```sh
 npx wrangler@4.176.0 d1 execute DB -c game-api/wrangler.jsonc --remote --file game-api/schema.sql

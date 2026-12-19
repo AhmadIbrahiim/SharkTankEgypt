@@ -53,6 +53,7 @@ try {
   await call(phone, 'signin', {credential:credential({sub, aud:'someone-else'})}, 400);
   await call(phone, 'signin', {credential:credential({sub, exp:1})}, 400);
   await call(phone, 'signin', {credential:credential({sub}, {kid:'unknown'})}, 400);
+  await call(phone, 'signin', {credential:credential({sub}).replace(/\.[^.]+$/, '.%%%')}, 400);
   await call(phone, 'signin', {credential:credential({sub}, {key:generateKeyPairSync('rsa', {modulusLength:2048}).privateKey})}, 400);
   console.log('Forged, expired and foreign sign-in tokens are refused');
 
@@ -69,12 +70,12 @@ try {
   await call(laptop, 'signin', {credential:person});
   const merged = await call(laptop, 'career');
   assert.deepEqual(await call(phone, 'career'), merged);
-  assert.equal(merged.xp >= before.xp, true);
+  assert.equal(merged.xp, before.xp);
   const board = await call(laptop, 'board', {period:'today'});
   assert.equal(board.rows.filter(row => row.mine).length, 1);
   assert.equal(board.games, 1);
   const kept = await call(phone, 'start');
-  assert.ok(kept.total >= guest.total);
+  assert.equal(kept.total, guest.total);
   assert.equal((await call(stranger, 'career')).xp, 0);
   console.log('Devices on one account share one career and one leaderboard row');
 

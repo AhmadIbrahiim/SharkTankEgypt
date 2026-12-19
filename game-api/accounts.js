@@ -20,15 +20,16 @@ export async function verifyGoogle(credential, env) {
   if (!env.GOOGLE_CLIENT_ID) fail('auth', 503);
   const parts = typeof credential === 'string' ? credential.split('.') : [];
   if (parts.length !== 3) fail('credential');
-  let header, claims;
+  let header, claims, signature;
   try {
     header = JSON.parse(text(base64url(parts[0])));
     claims = JSON.parse(text(base64url(parts[1])));
+    signature = base64url(parts[2]);
   } catch { fail('credential'); }
   const jwk = (await googleKeys(env)).find(k => k.kid === header.kid);
   if (header.alg !== 'RS256' || !jwk) fail('credential');
   const key = await crypto.subtle.importKey('jwk', jwk, {name:'RSASSA-PKCS1-v1_5', hash:'SHA-256'}, false, ['verify']);
-  const signed = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, base64url(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+  const signed = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, signature, new TextEncoder().encode(parts[0] + '.' + parts[1]));
   if (!signed || claims.aud !== env.GOOGLE_CLIENT_ID || !['accounts.google.com','https://accounts.google.com'].includes(claims.iss)
     || !(claims.exp * 1000 > Date.now()) || typeof claims.sub !== 'string' || !claims.sub) fail('credential');
   return claims;
@@ -50,23 +51,22 @@ export async function signIn(db, key, linked, claims) {
   const name = typeof claims.name === 'string' ? claims.name.slice(0, 80) : null;
   const email = claims.email_verified && typeof claims.email === 'string' ? claims.email.slice(0, 254) : null;
   const now = Date.now();
-  await db.prepare(`INSERT INTO accounts(id, google_sub, player, name, email, created) VALUES(?,?,?,?,?,?)
+  // The account plays under its own id, which no browser token can hash to, so an unlinked browser can't write to it.
+  await db.prepare(`INSERT INTO accounts(id, google_sub, player, name, email, created) VALUES(?1,?2,'account:'||?1,?3,?4,?5)
     ON CONFLICT(google_sub) DO UPDATE SET name = excluded.name, email = excluded.email`)
-    .bind(crypto.randomUUID(), claims.sub, key, name, email, now).run();
-  const account = await db.prepare('SELECT id, player, name, email, google_sub FROM accounts WHERE google_sub = ?').bind(claims.sub).first();
-  const main = account.player;
-  const steps = [db.prepare('INSERT OR IGNORE INTO account_players(player, account_id, linked) VALUES(?,?,?)').bind(key, account.id, now)];
-  if (main !== key) {
-    // Carry this browser's guest rounds into the account. When both played the same day, the better result stays.
-    steps.unshift(
-      db.prepare(`DELETE FROM attempts WHERE player = ?1 AND EXISTS (SELECT 1 FROM attempts b WHERE b.player = ?2
-        AND b.day = attempts.day AND COALESCE(b.score, -1) > COALESCE(attempts.score, -1))`).bind(main, key),
-      db.prepare('DELETE FROM attempts WHERE player = ?1 AND EXISTS (SELECT 1 FROM attempts b WHERE b.player = ?2 AND b.day = attempts.day)').bind(key, main),
-      db.prepare('UPDATE attempts SET player = ? WHERE player = ?').bind(main, key),
-    );
-  }
-  await db.batch(steps);
-  return account;
+    .bind(crypto.randomUUID(), claims.sub, name, email, now).run();
+  const account = await db.prepare('SELECT id, player FROM accounts WHERE google_sub = ?').bind(claims.sub).first();
+  await db.batch([
+    // Carry this browser's guest rounds into the account. On a day both played, the account's round stays,
+    // so replaying on a fresh browser and signing in can't replace a score.
+    db.prepare('DELETE FROM attempts WHERE player = ?1 AND EXISTS (SELECT 1 FROM attempts b WHERE b.player = ?2 AND b.day = attempts.day)').bind(key, account.player),
+    db.prepare('UPDATE attempts SET player = ? WHERE player = ?').bind(account.player, key),
+    db.prepare('INSERT OR IGNORE INTO account_players(player, account_id, linked) VALUES(?,?,?)').bind(key, account.id, now),
+  ]);
+  // Two sign-ins racing from one browser: only the link that landed counts.
+  const result = await resolve(db, key);
+  if (result?.google_sub !== claims.sub) fail('linked', 409);
+  return result;
 }
 
 // The browser forgets its key after this, so the next round starts a fresh guest.
