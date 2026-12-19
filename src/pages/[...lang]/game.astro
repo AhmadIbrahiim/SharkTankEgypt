@@ -33,12 +33,12 @@ const levels = {
           <button type="button" id="daily" aria-pressed="true">{ar ? 'تحدي اليوم' : 'Daily challenge'}</button>
           <button type="button" id="practice" aria-pressed="false">{ar ? 'جولة تدريبية' : 'Practice'}</button>
         </div>
-        <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة يوميًا من هذا المتصفح. تظهر نتيجتك باسمك في ترتيب اللاعبين. يتجدّد التحدي عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Your nickname and score are public. Resets at midnight in Cairo.'}</p>
-        <p id="practiceNote" hidden>{ar ? 'تدرّب كما تشاء. الترتيب للتحدي اليومي.' : 'Unlimited rounds. Practice scores stay off the leaderboard.'}</p>
+        <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة في اليوم من هذا المتصفح. يظهر اسمك ونتيجتك في ترتيب اللاعبين، ويبدأ تحدٍّ جديد عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Your nickname and score are public. Resets at midnight in Cairo.'}</p>
+        <p id="practiceNote" hidden>{ar ? 'العب جولات تدريبية بلا حدود. نقاط التدريب لا تدخل الترتيب.' : 'Unlimited rounds. Practice scores stay off the leaderboard.'}</p>
         <p id="invite" class="challengeNote" role="status" hidden></p>
         <label for="player">{ar ? 'اسمك في اللعبة' : 'Your nickname'}</label>
         <input id="player" dir="auto" required maxlength="24" pattern=".*\S.*" autocomplete="nickname" placeholder={ar ? undefined : 'Enter your name'} />
-        <label class="mode" hidden id="timerMode"><input type="checkbox" id="timed" checked /> {ar ? 'مع المؤقت، كل إجابة صحيحة تمنحك حتى 50 نقطة إضافية حسب سرعتك.' : 'Play against the clock for up to 50 extra points'}</label>
+        <label class="mode" hidden id="timerMode"><input type="checkbox" id="timed" checked /> {ar ? 'العب بالمؤقت: كل إجابة صحيحة تكسبك حتى 50 نقطة إضافية حسب سرعتك.' : 'Play against the clock for up to 50 extra points'}</label>
         <button id="enter" class="action">{ar ? 'ابدأ التحدي' : 'Enter the Tank'} <span aria-hidden="true">→</span></button>
         <div class="destinations">
           <button type="button" class="boardLink" id="openCareer"><i class="insignia" aria-hidden="true"></i>{ar ? 'مسيرتي' : 'My career'}</button>
@@ -60,7 +60,7 @@ const levels = {
         <ol id="rows"></ol>
         <p id="record"></p>
         <p id="resetTime" hidden>{ar ? 'التحدي التالي بعد' : 'Next challenge in'} <bdi dir="ltr"></bdi></p>
-        <small>{ar ? 'نجمع نقاط التحديات التي أكملتها في الفترة المختارة. إذا تعادل لاعبان، يظهران في المركز نفسه.' : 'Scores add up across completed daily challenges. Equal scores share a rank.'}</small>
+        <small>{ar ? 'نجمع نقاط التحديات اليومية التي أكملتها خلال الفترة المختارة، واللاعبون المتساوون في النقاط يتقاسمون المركز نفسه.' : 'Scores add up across completed daily challenges. Equal scores share a rank.'}</small>
       </dialog>
       <div id="notice" role="alert" hidden>
         <span></span><button id="dismiss" aria-label={ar ? 'إغلاق' : 'Close'}>×</button><button id="resume">{ar ? 'متابعة' : 'Resume'}</button>
@@ -107,11 +107,11 @@ const levels = {
             </div>
         </article>
         <div id="tools">
-          <button id="half" aria-label={ar ? 'احذف إجابتين خاطئتين' : 'Remove two wrong answers'}><b dir="ltr">50/50</b></button>
+          <button id="half" aria-label={ar ? 'حذف إجابتين خاطئتين' : 'Remove two wrong answers'}><b dir="ltr">50/50</b></button>
           <button id="extra"><b dir="ltr">+10</b> {ar ? 'ثوانٍ' : 'sec'}</button>
-          <button id="skip"><b aria-hidden="true">⇄</b> {ar ? 'تبديل' : 'Skip'}</button>
+          <button id="skip"><b aria-hidden="true">⇄</b> {ar ? 'سؤال آخر' : 'Skip'}</button>
         </div>
-        <p id="hint">{ar ? 'كل مساعدة متاحة مرة واحدة في الجولة.' : 'Use each lifeline once per round.'}</p>
+        <p id="hint">{ar ? 'لكل مساعدة استخدام واحد في الجولة.' : 'Use each lifeline once per round.'}</p>
         <button class="action" id="next" hidden>
           <span>{ar ? 'السؤال التالي' : 'Next question'}</span>
           <span>{ar ? 'اعرض النتيجة' : 'See results'}</span>
@@ -133,7 +133,7 @@ const levels = {
           <strong id="xpGain" dir="auto"></strong>
           <small id="nextTier"></small>
           <span id="unlocks"></span>
-          <small>{ar ? 'شاهد مسيرتك وإنجازاتك' : 'View career and badges'} ›</small>
+          <small>{ar ? 'شاهد مسيرتك وشاراتك' : 'View career and badges'} ›</small>
         </button>
         <button id="standing" class="boardLink" hidden></button>
         <button class="action" id="shareScore">{ar ? 'شارك نتيجتك' : 'Share your score'}</button>
@@ -258,7 +258,7 @@ const levels = {
   el('closeCareer').onclick = () => career.close();
   async function openCareer() {
     el('collection').hidden = true;
-    el('careerStatus').textContent = ar ? 'نحمّل إنجازاتك…' : 'Loading your badges…';
+    el('careerStatus').textContent = ar ? 'جارٍ تحميل شاراتك…' : 'Loading your badges…';
     career.showModal();
     career.scrollTop = 0;
     careerTabs[0].click();
@@ -300,7 +300,7 @@ const levels = {
     el('result').classList.toggle('celebrate',promoted || unlocked.length > 0);
     el('rankTitle').textContent = rankName(tier);
     illustrate(el('rankMedal'),tier);
-    el('promotion').textContent = promoted ? (ar ? 'ترقّيت إلى رتبة جديدة' : 'Rank up') : (ar ? 'رتبتك الحالية' : 'Career rank');
+    el('promotion').textContent = promoted ? (ar ? 'وصلت إلى رتبة جديدة' : 'Rank up') : (ar ? 'رتبتك الحالية' : 'Career rank');
     el('xpGain').textContent = '+' + xpText(points+100);
     el('nextTier').textContent = nextRank(xp);
     el('unlocks').replaceChildren();
@@ -322,7 +322,7 @@ const levels = {
     board.dataset.period = period;
     el('rows').replaceChildren();
     el('record').textContent = '';
-    el('summary').textContent = ar ? 'نحمّل ترتيب اللاعبين…' : 'Loading standings…';
+    el('summary').textContent = ar ? 'جارٍ تحميل الترتيب…' : 'Loading standings…';
     try {
       const data = await request('board',{period});
       if (board.dataset.period !== period) return;
@@ -363,7 +363,7 @@ const levels = {
         el('rows').append(item);
       }
       if (data.games) el('record').textContent = ar
-        ? `أفضل نتيجة لك ${fmt.format(data.best)} · عدد التحديات التي أكملتها ${fmt.format(data.games)}`
+        ? `أفضل نتيجة لك ${fmt.format(data.best)} · التحديات المكتملة ${fmt.format(data.games)}`
         : `Personal best ${fmt.format(data.best)} · Daily rounds ${fmt.format(data.games)}`;
     } catch { el('summary').textContent = offline; }
   }
@@ -415,7 +415,7 @@ const levels = {
     } catch (error) {
       const code = error instanceof Error ? error.message : '';
       const text = code === 'name' ? (ar ? 'جرّب اسمًا آخر يبدأ بحرف أو رقم.' : 'Choose another nickname starting with a letter or number.')
-        : code === 'reset' ? (ar ? 'بدأ تحدي يوم جديد. يمكنك بدء جولة جديدة.' : 'A new day has started. Return to enter today’s round.')
+        : code === 'reset' ? (ar ? 'بدأ تحدي يوم جديد. ارجع وابدأ جولة اليوم.' : 'A new day has started. Return to enter today’s round.')
         : code === 'limit' ? (ar ? 'انتظر دقيقة ثم حاول من جديد.' : 'Please wait a minute and try again.')
         : ['fast','stale'].includes(code) ? (ar ? 'اضغط على «متابعة» لتكمل من آخر إجابة حفظناها.' : 'Resume from the last saved answer.')
         : offline;
@@ -690,7 +690,7 @@ const levels = {
     const enter = el('enter') as HTMLButtonElement;
     chooseMode(isDaily);
     banner.hidden = false;
-    banner.textContent = ar ? 'نفتح رابط التحدي…' : 'Opening challenge…';
+    banner.textContent = ar ? 'جارٍ فتح رابط التحدي…' : 'Opening challenge…';
     document.querySelectorAll<HTMLAnchorElement>('a[hreflang]').forEach(link => link.hash = hash);
     busy = enter.disabled = true;
     try {
@@ -780,7 +780,7 @@ const levels = {
       (day
         ? (ar ? 'ينتهي التحدي عند منتصف الليل بتوقيت القاهرة.' : 'This challenge ends at midnight in Cairo.')
         : (ar ? 'من يفتح رابط التدريب سيرى اسمك ونتيجتك.' : 'Anyone who opens the practice link can see your nickname and score.'));
-    shareStatus.textContent = ar ? 'نجهّز بطاقتك…' : 'Creating your card…';
+    shareStatus.textContent = ar ? 'جارٍ تجهيز بطاقتك…' : 'Creating your card…';
     try {
       const {drawCard} = await import('../../score-card');
       const file = await drawCard({name,score:total,hits:correct,streak:best,title:el('rankTitle').textContent!,

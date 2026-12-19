@@ -21,9 +21,9 @@ const ar = lang === 'ar';
         <small id="remainingXP"></small>
       </div>
     </div>
-    <p class="note">{ar ? 'عند إكمال تحدي اليوم، تُضاف نتيجتك إلى رصيد الخبرة ومعها 100 نقطة إضافية. تقدّمك مرتبط بهذا المتصفح.' : 'Each daily finish earns 100 XP plus one XP per point scored. Your progress is tied to this browser.'}</p>
+    <p class="note">{ar ? 'كل تحدٍّ يومي تكمله يمنحك 100 نقطة خبرة، ونقطة خبرة عن كل نقطة تحرزها. تقدّمك محفوظ على هذا المتصفح.' : 'Each daily finish earns 100 XP plus one XP per point scored. Your progress is tied to this browser.'}</p>
     <div class="tabs">
-      <button aria-controls="trophies" aria-pressed="true">{ar ? 'الإنجازات' : 'Badges'} <bdi id="badgeCount" dir="ltr"></bdi></button>
+      <button aria-controls="trophies" aria-pressed="true">{ar ? 'الشارات' : 'Badges'} <bdi id="badgeCount" dir="ltr"></bdi></button>
       <button aria-controls="ladder" aria-pressed="false">{ar ? 'الرتب' : 'Ranks'}</button>
     </div>
     <div id="trophies">
