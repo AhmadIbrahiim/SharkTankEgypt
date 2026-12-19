@@ -1,4 +1,5 @@
 import { progress } from './career.js';
+import { publicAccount, resolve, signIn, signOut, verifyGoogle } from './accounts.js';
 import { questions } from '../src/quiz.ts';
 import { award, rules } from '../src/game-rules.mjs';
 
@@ -66,14 +67,22 @@ async function play(request, env) {
   const ip = request.headers.get('CF-Connecting-IP') || 'local';
   if (!(await env.REQUESTS.limit({key:ip})).success) fail('limit',429);
   if (request.method !== 'POST' || request.headers.get('content-type') !== 'application/json') fail('request');
-  if (Number(request.headers.get('content-length') || Infinity) > 1024) fail('size',413);
+  if (Number(request.headers.get('content-length') || Infinity) > 4096) fail('size',413);
   const data = await request.json().catch(() => null);
   if (!data || typeof data.token !== 'string' || !/^[a-f0-9]{64}$/.test(data.token)) fail('token');
   const {action, lang} = data;
   if (lang !== 'ar' && lang !== 'en') fail('lang');
-  const player = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data.token))),
+  const key = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data.token))),
     b => b.toString(16).padStart(2,'0')).join('');
   const db = env.DB;
+  const account = await resolve(db, key);
+  if (action === 'account') return {account:publicAccount(account)};
+  if (action === 'signin') return {account:publicAccount(await signIn(db, key, account, await verifyGoogle(data.credential, env)))};
+  if (action === 'signout') {
+    if (account) await signOut(db, key);
+    return {account:null};
+  }
+  const player = account ? account.player : key;
   const now = Date.now();
   const day = dayOf(now);
   if (action === 'invite') {

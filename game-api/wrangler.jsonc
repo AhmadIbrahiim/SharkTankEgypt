@@ -4,6 +4,8 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
+  // Public OAuth client ID from Google Cloud. Leave empty to keep sign-in off.
+  "vars": {"GOOGLE_CLIENT_ID": ""},
   "d1_databases": [{
     "binding": "DB",
     "database_name": "shark-challenge-egypt",
