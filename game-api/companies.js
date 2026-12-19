@@ -154,8 +154,9 @@ export async function review(db, account, data) {
   const note = clean(data.note, 200) || null;
   // `submitted` and `reviewed` pin the version the admin saw: an owner's edit or another admin's decision since
   // then makes this one stale.
-  const change = await db.prepare(`UPDATE companies SET status = ?, note = ?, reviewed = ?, reviewer = ?
-    WHERE id = ? AND submitted = ? AND reviewed IS ? AND status != 'removed'`)
+  // The new `reviewed` is always above the old one, even within the same millisecond, so every decision changes it.
+  const change = await db.prepare(`UPDATE companies SET status = ?1, note = ?2, reviewed = MAX(?3, COALESCE(reviewed, 0) + 1),
+    reviewer = ?4 WHERE id = ?5 AND submitted = ?6 AND reviewed IS ?7 AND status != 'removed'`)
     .bind(data.status, note, Date.now(), account.email, data.id, data.submitted, data.reviewed).run();
   if (change.meta.changes !== 1) fail('stale', 409);
   return adminOverview(db);

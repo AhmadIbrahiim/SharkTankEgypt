@@ -122,7 +122,14 @@ try {
   await call(phone, 'review', {...seen, status:'refused', note:'Checking'});
   // A second admin deciding on the same snapshot is stale.
   await call(phone, 'review', {...seen, status:'live'}, 409);
+  // Even when the clock gives the same (or an older) time as the last decision, each decision moves `reviewed` on.
+  const ahead = Date.now() + 86400000;
+  sql(`UPDATE companies SET reviewed = ${ahead} WHERE slug = '${slug}'`);
+  const pinned = {id:entry.id, submitted:entry.submitted, reviewed:ahead};
+  await call(phone, 'review', {...pinned, status:'pending'});
+  await call(phone, 'review', {...pinned, status:'refused', note:'Second admin'}, 409);
   const fresh = (await call(phone, 'admin')).companies.find(row => row.slug === slug);
+  assert.equal(fresh.reviewed, ahead + 1);
   await call(phone, 'review', {id:fresh.id, submitted:fresh.submitted, reviewed:fresh.reviewed, status:'live'});
   assert.equal((await call(laptop, 'board', {period:'all'})).ownsCompany, true);
   const live = await call(laptop, 'board', {period:'all'});

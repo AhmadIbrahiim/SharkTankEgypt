@@ -178,18 +178,25 @@ import { googleClientId } from '../../config';
 
   async function decide(company: Company, status: string, note: string | null, item: HTMLElement) {
     item.querySelectorAll('button').forEach(b => b.disabled = true);
+    // A sign-in or sign-out while this is in flight bumps `loads`: drop the answer so it can't redraw the data.
+    const gen = loads;
     try {
-      data = await request('review', {id:company.id, submitted:company.submitted, reviewed:company.reviewed, status, note});
+      const next = await request('review', {id:company.id, submitted:company.submitted, reviewed:company.reviewed, status, note});
+      if (gen !== loads) return;
+      data = next;
       render();
       el('status').textContent = `${company.name}: ${labels[status]}.`;
     } catch (error) {
       if ((error as Error).message === 'stale') {
         // The owner changed it, or someone else decided first. Show the current version instead.
-        data = await request('admin', {}).catch(() => data);
+        const next = await request('admin', {}).catch(() => data);
+        if (gen !== loads) return;
+        data = next;
         render();
         el('status').textContent = `${company.name} changed since you loaded it. Check the new version before deciding.`;
         return;
       }
+      if (gen !== loads) return;
       item.querySelectorAll('button').forEach(b => b.disabled = false);
       item.querySelector('.error')!.textContent = 'Couldn’t save that decision. Try again.';
     }
