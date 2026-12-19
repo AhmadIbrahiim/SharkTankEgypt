@@ -14,8 +14,10 @@ const artwork = async (url:string) => {
 
 // Positions for the two formats: a Story (1080×1920) and a feed post (1080×1350).
 const layouts = {
-  story: { h:1920, art:1080, title:175, titleSize:[92,132], medal:[975,230], name:[1140,66], rank:[1218,36,62], score:[1355,220], points:[1478,40], stats:[1588,112,38], foot:1694, cta:54, small:30 },
-  post: { h:1350, art:700, title:105, titleSize:[70,104], medal:[560,170], name:[690,54], rank:[754,30,52], score:[880,160], points:[975,34], stats:[1068,96,33], foot:1150, cta:46, small:26 },
+  // Story apps draw their own bars over the top and bottom ~250px, so the Story keeps its words between those
+  // and gives the bottom band to the rank ladder, which can be covered without losing anything.
+  story: { h:1920, art:1060, title:290, titleSize:[88,124], medal:[885,200], name:[1035,62], rank:[1105,34,58], score:[1235,200], points:[1350,38], stats:[1440,100,36], foot:[1515,165,1], cta:52, small:28, ladder:1790 },
+  post: { h:1350, art:700, title:105, titleSize:[70,104], medal:[560,170], name:[690,54], rank:[754,30,52], score:[880,160], points:[975,34], stats:[1068,96,33], foot:[1150,170,0], cta:46, small:26, ladder:0 },
 };
 
 export async function drawCard(result:Result, story:boolean, ar:boolean) {
@@ -84,13 +86,27 @@ export async function drawCard(result:Result, story:boolean, ar:boolean) {
   text(ar ? num(result.hits)+' من '+num(10)+' صحيحة' : num(result.hits)+' / 10 correct',sy,ss,white,ar ? 757 : 323,380);
   text(ar ? 'أطول سلسلة '+num(result.streak) : 'Best streak '+num(result.streak),sy,ss,white,ar ? 323 : 757,380);
 
-  // Yellow footer: the dare, then the date and the address on their own lines.
-  const fh = h-30-L.foot;
-  c.fillStyle = sun; c.beginPath(); c.roundRect(30,L.foot,1020,fh,[0,0,48,48]); c.fill();
+  // Yellow panel with the dare, then the date and the address on their own lines: a floating card on the
+  // Story, the card's footer on the post.
+  const [fy,fh,floating] = L.foot;
+  c.fillStyle = sun; c.beginPath();
+  if (floating) c.roundRect(105,fy,870,fh,30); else c.roundRect(30,fy,1020,fh,[0,0,48,48]);
+  c.fill();
   const date = result.day ? new Intl.DateTimeFormat(loc,{dateStyle:'medium',timeZone:'Africa/Cairo'}).format(new Date(result.day)) : '';
-  text(ar ? 'هل تتخطى نتيجتي؟' : 'Can you beat my score?',L.foot+fh*.32,L.cta,ink);
-  text(date || (ar ? 'تدريب' : 'Practice'),L.foot+fh*.62,L.small,ink);
-  text('shark-tank-egypt.directory',L.foot+fh*.81,L.small,ink);
+  text(ar ? 'هل تتخطى نتيجتي؟' : 'Can you beat my score?',fy+fh*.32,L.cta,ink);
+  text(date || (ar ? 'تدريب' : 'Practice'),fy+fh*.62,L.small,ink);
+  text('shark-tank-egypt.directory',fy+fh*.82,L.small,ink);
+
+  // Story only: the eight career ranks, the player's own lit and the rest dimmed (all lit for a practice card).
+  if (L.ladder) {
+    const size = 84, gap = 18, start = 540-(8*size+7*gap)/2;
+    for (let i = 0; i < 8; i++) {
+      const x = ar ? 1080-start-size-i*(size+gap) : start+i*(size+gap);
+      c.globalAlpha = result.badge > 7 || i === result.badge ? 1 : .35;
+      c.drawImage(medals,i%4*cell,Math.floor(i/4)*cell,cell,cell,x,L.ladder-size/2,size,size);
+    }
+    c.globalAlpha = 1;
+  }
   const blob = await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(),'image/png'));
   return new File([blob],story?'shark-story.png':'shark-score.png',{type:blob.type});
 }
