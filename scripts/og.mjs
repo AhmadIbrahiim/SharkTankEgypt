@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { dirname, join, extname } from 'node:path';
 import { coverHtml } from './cover.mjs';
+import { gameHtml } from './game-og.mjs';
 
 const DIST = 'dist', FONTS = 'node_modules/@fontsource-variable', FONTS2 = 'node_modules/@fontsource';
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
@@ -124,7 +125,7 @@ for (const file of pages) {
   const lang = /<html lang="en"/.test(html) ? 'en' : 'ar', card = JSON.parse(m[1]);
   const out = join(DIST, 'og', `${rel}.jpg`);
   mkdirSync(dirname(out), { recursive: true });
-  current = card.cover ? coverHtml(card.cover, lang, { logoSvg: logo }) : page(card, lang);
+  current = card.cover ? coverHtml(card.cover, lang, { logoSvg: logo }) : card.kind === 'game' ? gameHtml(card, lang, siteLabel) : page(card, lang);
   await tab.goto(`${origin}/__card`);
   // Images that fail (offline remote thumbnails) are hidden rather than left as broken icons.
   await tab.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0
@@ -136,7 +137,7 @@ for (const file of pages) {
   const broken = await tab.evaluate(() => { const b = [...document.images].filter((i) => !i.naturalWidth); b.forEach((i) => (i.style.visibility = 'hidden')); return b.length; });
   if (card.kind === 'startup' && !card.cover && (!card.shot || broken)) defaults++;
   if (card.cover) await fitName(tab);
-  writeFileSync(out, await tab.screenshot({ type: 'jpeg', quality: card.cover ? 84 : 72 }));
+  writeFileSync(out, await tab.screenshot({ type: 'jpeg', quality: card.cover || card.kind === 'game' ? 84 : 72 }));
   // Cover posters also get their text-light cover art (the page's image for search): same scene, logo and name only.
   if (card.cover) {
     current = coverHtml(card.cover, lang, { art: true, logoSvg: logo });

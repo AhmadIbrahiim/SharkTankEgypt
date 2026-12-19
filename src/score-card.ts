@@ -12,66 +12,85 @@ const artwork = async (url:string) => {
   return image;
 };
 
+// Positions for the two formats: a Story (1080×1920) and a feed post (1080×1350).
+const layouts = {
+  story: { h:1920, art:1080, title:175, titleSize:[92,132], medal:[975,230], name:[1140,66], rank:[1218,36,62], score:[1355,220], points:[1478,40], stats:[1588,112,38], foot:1694, cta:54, small:30 },
+  post: { h:1350, art:700, title:105, titleSize:[70,104], medal:[560,170], name:[690,54], rank:[754,30,52], score:[880,160], points:[975,34], stats:[1068,96,33], foot:1150, cta:46, small:26 },
+};
+
 export async function drawCard(result:Result, story:boolean, ar:boolean) {
   const [sea,medals] = await Promise.all([artwork('/tank.webp'),artwork('/medals.webp'),
-    document.fonts.load('800 48px "Alexandria Variable"','تحدي شارك تانك 123 ' + result.name),
+    document.fonts.load('800 48px "Alexandria Variable"','تحدي شارك تانك 123 ' + result.name + result.title),
     document.fonts.load('800 48px "Big Shoulders Display Variable"','SHARK 123'),
-    document.fonts.load('800 48px "Figtree Variable"','Shark ' + result.name)]);
+    document.fonts.load('800 48px "Figtree Variable"','Shark ' + result.name + result.title)]);
+  const L = story ? layouts.story : layouts.post;
   const canvas = document.createElement('canvas');
-  const h = canvas.height = story ? 1920 : 1350;
+  const h = canvas.height = L.h;
   canvas.width = 1080;
   const c = canvas.getContext('2d')!;
-  const gold = '#ffda66', aqua = '#63fff1', white = '#f4faff';
+  const gold = '#ffd15b', sun = '#fff200', aqua = '#5dfff3', ink = '#160f2e', white = '#f4faff';
   const loc = locale(ar ? 'ar' : 'en');
   const num = (v:number) => v.toLocaleString(loc);
+  const font = (size:number, display=false) => `${display ? 900 : 800} ${size}px "${display && !ar ? 'Big Shoulders Display' : ar ? 'Alexandria' : 'Figtree'} Variable","Alexandria Variable",sans-serif`;
   function text(value:string,y:number,size:number,color=white,x=540,width=930,display=false) {
     c.direction = ar ? 'rtl':'ltr';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillStyle = color;
-    c.font = `800 ${size}px "${ar?'Alexandria':display?'Big Shoulders Display':'Figtree'} Variable","Alexandria Variable",sans-serif`;
+    c.font = font(size,display);
     c.fillText(value,x,y,width);
   }
-  c.fillStyle='#02152b';
+
+  // The shark art fills the top, fading into the dark sea behind the score.
+  c.fillStyle = '#02152b';
   c.fillRect(0,0,1080,h);
-  const horizon = story?925:595;
-  const w = story?1710:1300;
+  const w = L.art*sea.width/sea.height;
   c.save();
-  if(ar){c.translate(1080,0);c.scale(-1,1)}
-  c.drawImage(sea,1080-w,horizon-w*sea.height/sea.width,w,w*sea.height/sea.width);
+  if (ar) { c.translate(1080,0); c.scale(-1,1); }
+  c.drawImage(sea,(1080-w)*.78,0,w,L.art);
   c.restore();
-  const fade=c.createLinearGradient(0,0,0,horizon);
-  fade.addColorStop(0,'#001229ee');
-  fade.addColorStop(.42,'#00122900');
-  fade.addColorStop(.62,'#02152b22');
+  const fade = c.createLinearGradient(0,0,0,L.art);
+  fade.addColorStop(0,'#020f24ee');
+  fade.addColorStop(.3,'#020f2400');
+  fade.addColorStop(.6,'#020f2400');
   fade.addColorStop(1,'#02152b');
-  c.fillStyle=fade;c.fillRect(0,0,1080,horizon);
-  const glow=c.createRadialGradient(540,horizon,10,540,horizon,640);
-  glow.addColorStop(0,'#00a7be40');glow.addColorStop(1,'#00a7be00');
-  c.fillStyle=glow;c.fillRect(0,0,1080,h);
-  c.lineWidth=3;c.strokeStyle='#64ffee65';
-  c.beginPath();c.roundRect(30,30,1020,h-60,48);c.stroke();
-  const top=story?215:93;
-  c.shadowColor='#00152e';c.shadowBlur=18;
-  text(ar?'تحدي شارك تانك':'SHARK CHALLENGE',top,ar?68:86,gold,540,940,true);
-  const y=horizon-100;
-  const cell=medals.width/4;
-  c.drawImage(medals,result.badge%4*cell,Math.floor(result.badge/4)*cell,cell,cell,430,y-110,220,220);
-  text(result.name,y+163,62);
-  text(result.title,y+231,37,gold);
-  text(num(result.score),y+365,ar?150:182,aqua,540,900,true);
-  text(ar?'النقاط':'POINTS',y+485,38);
-  c.shadowBlur=0;
-  const stats=y+(story?630:580);
-  c.fillStyle='#13406099';c.beginPath();c.roundRect(105,stats-56,870,112,30);c.fill();
-  c.fillStyle='#7ed9f877';c.fillRect(539,stats-30,2,60);
-  text(ar?num(result.hits)+' من '+num(10)+' صحيحة':num(result.hits)+' / 10 correct',stats,37,white,ar?755:325,380);
-  text(ar?'أطول سلسلة '+num(result.streak):'Best streak '+num(result.streak),stats,37,white,ar?325:755,380);
-  const foot=story?h-260:h-75;
-  text(ar?'هل تتخطى نتيجتي؟':'Can you beat my score?',foot-80,50,gold);
+  c.fillStyle = fade; c.fillRect(0,0,1080,L.art);
+  c.lineWidth = 3; c.strokeStyle = '#64ffee55';
+  c.beginPath(); c.roundRect(30,30,1020,h-60,48); c.stroke();
+
+  c.shadowColor = '#0a3a6a'; c.shadowOffsetY = 6;
+  text(ar ? 'تحدي شارك تانك' : 'SHARK CHALLENGE',L.title,L.titleSize[ar ? 0 : 1],sun,540,940,true);
+  c.shadowColor = '#000c'; c.shadowOffsetY = 12; c.shadowBlur = 24;
+  const [my,ms] = L.medal, cell = medals.width/4;
+  c.drawImage(medals,result.badge%4*cell,Math.floor(result.badge/4)*cell,cell,cell,540-ms/2,my-ms/2,ms,ms);
+  c.shadowColor = 'transparent'; c.shadowOffsetY = 0; c.shadowBlur = 0;
+
+  text(result.name,L.name[0],L.name[1]);
+  // Rank in a gold pill sized to its text.
+  const [ry,rs,rh] = L.rank;
+  c.font = font(rs);
+  const rw = Math.min(c.measureText(result.title).width+64,900);
+  c.fillStyle = gold; c.beginPath(); c.roundRect(540-rw/2,ry-rh/2,rw,rh,rh/2); c.fill();
+  text(result.title,ry+2,rs,ink,540,rw-40);
+
+  c.shadowColor = '#5dfff355'; c.shadowBlur = 60;
+  text(num(result.score),L.score[0],L.score[1],aqua,540,900,true);
+  c.shadowColor = 'transparent'; c.shadowBlur = 0;
+  text(ar ? 'نقطة' : 'POINTS',L.points[0],L.points[1]);
+
+  const [sy,sh,ss] = L.stats;
+  c.fillStyle = '#13406099'; c.beginPath(); c.roundRect(105,sy-sh/2,870,sh,30); c.fill();
+  c.fillStyle = '#7ed9f855'; c.fillRect(539,sy-sh/4,2,sh/2);
+  text(ar ? num(result.hits)+' من '+num(10)+' صحيحة' : num(result.hits)+' / 10 correct',sy,ss,white,ar ? 757 : 323,380);
+  text(ar ? 'أطول سلسلة '+num(result.streak) : 'Best streak '+num(result.streak),sy,ss,white,ar ? 323 : 757,380);
+
+  // Yellow footer: the dare, then the date and the address on their own lines.
+  const fh = h-30-L.foot;
+  c.fillStyle = sun; c.beginPath(); c.roundRect(30,L.foot,1020,fh,[0,0,48,48]); c.fill();
   const date = result.day ? new Intl.DateTimeFormat(loc,{dateStyle:'medium',timeZone:'Africa/Cairo'}).format(new Date(result.day)) : '';
-  text(date || (ar?'تدريب':'Practice'),foot-23,32,'#bde9ff');
-  text('shark-tank-egypt.directory',foot+20,29,'#bde9ff');
+  text(ar ? 'هل تتخطى نتيجتي؟' : 'Can you beat my score?',L.foot+fh*.32,L.cta,ink);
+  text(date || (ar ? 'تدريب' : 'Practice'),L.foot+fh*.62,L.small,ink);
+  text('shark-tank-egypt.directory',L.foot+fh*.81,L.small,ink);
   const blob = await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(),'image/png'));
   return new File([blob],story?'shark-story.png':'shark-score.png',{type:blob.type});
 }
