@@ -3,6 +3,8 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // The site calls the API here. Some networks in Egypt time out on one of the workers.dev IPs.
+  "routes": [{"pattern": "api.shark-tank-egypt.directory", "custom_domain": true}],
   "preview_urls": false,
   // Public OAuth client ID from Google Cloud. Leave empty to keep sign-in off.
   "vars": {"GOOGLE_CLIENT_ID": "936477104425-bcigr819go0v1emp28l22q4hjr2uh9l8.apps.googleusercontent.com"},

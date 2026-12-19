@@ -115,6 +115,7 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
   });
 
   function render() {
+    document.documentElement.toggleAttribute('data-signed-in', !!account);
     for (const [box, pitch] of mounts) if (box.isConnected) draw(box, pitch);
   }
 
@@ -126,6 +127,7 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
       if (!clientId) return false;
       let who: Account;
       try { who = await current(); } catch { return false; }
+      document.documentElement.toggleAttribute('data-signed-in', !!who);
       if (who && !always) return false;
       mounts.set(box, pitch);
       draw(box, pitch);

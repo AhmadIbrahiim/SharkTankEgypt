@@ -21,7 +21,7 @@ const ar = lang === 'ar';
         <small id="remainingXP"></small>
       </div>
     </div>
-    <p class="note">{ar ? 'كل تحدٍّ يومي تكمله يمنحك 100 نقطة خبرة، ونقطة خبرة عن كل نقطة تحرزها. تقدّمك محفوظ على هذا المتصفح.' : 'Each daily finish earns 100 XP plus one XP per point scored. Your progress is tied to this browser.'}</p>
+    <p class="note">{ar ? 'كل تحدٍّ يومي تكمله يمنحك 100 نقطة خبرة، ونقطة خبرة عن كل نقطة تحرزها. ' : 'Each daily finish earns 100 XP plus one XP per point scored. '}<span class="guest-only">{ar ? 'تقدّمك محفوظ على هذا المتصفح.' : 'Your progress is tied to this browser.'}</span><span class="member-only">{ar ? 'تقدّمك محفوظ في حسابك على جوجل.' : 'Your progress is saved to your Google account.'}</span></p>
     <div id="careerAccount" class="account" hidden></div>
     <div class="tabs">
       <button aria-controls="trophies" aria-pressed="true">{ar ? 'الشارات' : 'Badges'} <bdi id="badgeCount" dir="ltr"></bdi></button>
