@@ -34,7 +34,7 @@ export async function xpOf(db, player) {
 
 // What the owner sees about their own company, including why it was refused.
 export async function mine(db, account) {
-  const company = await db.prepare(`SELECT c.id, c.slug, c.name, c.site, c.pitch, c.status, c.note, p.role
+  const company = await db.prepare(`SELECT c.id, c.slug, c.name, c.site, c.pitch, c.status, c.note, c.submitted AS version, p.role
     FROM profiles p JOIN companies c ON c.id = p.company_id WHERE p.account_id = ?`).bind(account.id).first();
   return {xp: await xpOf(db, account.player), unlock: UNLOCK_XP, company: company || null};
 }
@@ -52,12 +52,20 @@ export async function saveCompany(db, account, data) {
   const flagged = banned.test(site) || banned.test(name) || banned.test(pitch);
   const owned = await db.prepare('SELECT id FROM companies WHERE owner = ?').bind(account.id).first();
   if (owned) {
-    // Any change goes back to review, and the link stays hidden until it is approved again.
-    await db.prepare(`UPDATE companies SET name=?, site=?, pitch=?, status='pending', note=?, submitted=?, reviewed=NULL
-      WHERE id=?`).bind(name, site, pitch, flagged ? 'auto-flag' : null, now, owned.id).run();
-    await db.prepare(`INSERT INTO profiles(account_id, company_id, role, updated) VALUES(?,?,?,?)
-      ON CONFLICT(account_id) DO UPDATE SET company_id=excluded.company_id, role=excluded.role, updated=excluded.updated`)
-      .bind(account.id, owned.id, role || null, now).run();
+    // Any change goes back to review, and the link stays hidden until it is approved again. `version` is the
+    // `submitted` time the form was opened on (null for a removed company), so a form left open in another tab,
+    // or under an account that has since changed, can't overwrite a newer save or bring back a removed company.
+    const version = Number.isInteger(data.version) ? data.version : null;
+    const [change] = await db.batch([
+      db.prepare(`UPDATE companies SET name=?, site=?, pitch=?, status='pending', note=?, submitted=?, reviewed=NULL
+        WHERE id=? AND (CASE WHEN status='removed' THEN NULL ELSE submitted END) IS ?`)
+        .bind(name, site, pitch, flagged ? 'auto-flag' : null, now, owned.id, version),
+      db.prepare(`INSERT INTO profiles(account_id, company_id, role, updated)
+        SELECT ?1, ?2, ?3, ?4 WHERE EXISTS (SELECT 1 FROM companies WHERE id = ?2 AND submitted = ?4 AND status = 'pending')
+        ON CONFLICT(account_id) DO UPDATE SET company_id=excluded.company_id, role=excluded.role, updated=excluded.updated`)
+        .bind(account.id, owned.id, role || null, now),
+    ]);
+    if (change.meta.changes !== 1) fail('stale', 409);
   } else {
     const id = crypto.randomUUID();
     let slug = slugify(name);
@@ -74,12 +82,16 @@ export async function saveCompany(db, account, data) {
   return mine(db, account);
 }
 
-export async function removeCompany(db, account) {
-  const owned = await db.prepare('SELECT id FROM companies WHERE owner = ?').bind(account.id).first();
-  await db.batch([
-    db.prepare('UPDATE profiles SET company_id = NULL WHERE account_id = ?').bind(account.id),
-    ...(owned ? [db.prepare(`UPDATE companies SET status='removed' WHERE id = ?`).bind(owned.id)] : []),
+// Removes only the version the owner confirmed, so a stale confirmation can't withdraw a newer submission.
+export async function removeCompany(db, account, data) {
+  const owned = await db.prepare(`SELECT id FROM companies WHERE owner = ? AND status != 'removed'`).bind(account.id).first();
+  if (!owned) return mine(db, account);
+  const [change] = await db.batch([
+    db.prepare(`UPDATE companies SET status='removed' WHERE id = ? AND submitted = ? AND status != 'removed'`).bind(owned.id, data.version),
+    db.prepare(`UPDATE profiles SET company_id = NULL WHERE account_id = ? AND EXISTS (SELECT 1 FROM companies WHERE id = ? AND status = 'removed')`)
+      .bind(account.id, owned.id),
   ]);
+  if (change.meta.changes !== 1) fail('stale', 409);
   return mine(db, account);
 }
 
@@ -103,8 +115,10 @@ export async function go(db, slug, placement, day) {
   const company = await db.prepare(`SELECT id, site FROM companies WHERE slug = ? AND status = 'live'`).bind(slug).first();
   if (!company) return null;
   const from = PLACEMENTS.includes(placement) ? placement : 'other';
+  // A failed count must not stop the visitor from reaching the site.
   await db.prepare(`INSERT INTO link_clicks(day, company_id, placement, count) VALUES(?,?,?,1)
-    ON CONFLICT(day, company_id, placement) DO UPDATE SET count = count + 1`).bind(day, company.id, from).run();
+    ON CONFLICT(day, company_id, placement) DO UPDATE SET count = count + 1`).bind(day, company.id, from).run()
+    .catch(error => console.error('click count', error));
   return company.site;
 }
 
@@ -135,12 +149,14 @@ export async function adminOverview(db) {
 }
 
 export async function review(db, account, data) {
-  if (typeof data.id !== 'string' || !['live', 'refused', 'pending'].includes(data.status) || !Number.isInteger(data.submitted)) fail('review');
+  if (typeof data.id !== 'string' || !['live', 'refused', 'pending'].includes(data.status) || !Number.isInteger(data.submitted)
+    || !(data.reviewed === null || Number.isInteger(data.reviewed))) fail('review');
   const note = clean(data.note, 200) || null;
-  // `submitted` pins the version the admin saw: an owner's edit since then makes this decision stale.
+  // `submitted` and `reviewed` pin the version the admin saw: an owner's edit or another admin's decision since
+  // then makes this one stale.
   const change = await db.prepare(`UPDATE companies SET status = ?, note = ?, reviewed = ?, reviewer = ?
-    WHERE id = ? AND submitted = ? AND status != 'removed'`)
-    .bind(data.status, note, Date.now(), account.email, data.id, data.submitted).run();
+    WHERE id = ? AND submitted = ? AND reviewed IS ? AND status != 'removed'`)
+    .bind(data.status, note, Date.now(), account.email, data.id, data.submitted, data.reviewed).run();
   if (change.meta.changes !== 1) fail('stale', 409);
   return adminOverview(db);
 }

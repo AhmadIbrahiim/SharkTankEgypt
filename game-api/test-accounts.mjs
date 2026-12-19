@@ -116,9 +116,14 @@ try {
   const entry = queue.companies.find(row => row.slug === slug);
   assert.equal(entry.status, 'pending');
   assert.ok(queue.players.some(row => row.email === email));
-  await call(phone, 'review', {id:entry.id, submitted:entry.submitted, status:'deleted'}, 400);
-  await call(phone, 'review', {id:entry.id, submitted:entry.submitted - 1, status:'live'}, 409);
-  await call(phone, 'review', {id:entry.id, submitted:entry.submitted, status:'live'});
+  const seen = {id:entry.id, submitted:entry.submitted, reviewed:entry.reviewed};
+  await call(phone, 'review', {...seen, status:'deleted'}, 400);
+  await call(phone, 'review', {...seen, submitted:entry.submitted - 1, status:'live'}, 409);
+  await call(phone, 'review', {...seen, status:'refused', note:'Checking'});
+  // A second admin deciding on the same snapshot is stale.
+  await call(phone, 'review', {...seen, status:'live'}, 409);
+  const fresh = (await call(phone, 'admin')).companies.find(row => row.slug === slug);
+  await call(phone, 'review', {id:fresh.id, submitted:fresh.submitted, reviewed:fresh.reviewed, status:'live'});
   assert.equal((await call(laptop, 'board', {period:'all'})).ownsCompany, true);
   const live = await call(laptop, 'board', {period:'all'});
   assert.deepEqual(live.rows.find(row => row.mine).company, {slug, name:company.name});
@@ -134,10 +139,16 @@ try {
   assert.ok(counted.clicks.some(row => row.placement === 'other'));
   console.log('Admins approve links, approved links show on the board and every click is counted');
 
-  await call(phone, 'saveCompany', {...company, pitch:'Hand tools and repairs for Cairo workshops.'});
+  const current = (await call(phone, 'company')).company;
+  await call(phone, 'saveCompany', {...company, pitch:'Hand tools and repairs for Cairo workshops.', version:current.version - 1}, 409);
+  await call(phone, 'saveCompany', {...company, pitch:'Hand tools and repairs for Cairo workshops.', version:current.version});
   assert.equal((await call(phone, 'company')).company.status, 'pending');
   assert.equal((await fetch(`${api}/go/${slug}`, {redirect:'manual'})).status, 404);
-  const removed = await call(phone, 'removeCompany');
+  const edited = (await call(phone, 'company')).company;
+  await call(phone, 'removeCompany', {version:current.version}, 409);
+  const removed = await call(phone, 'removeCompany', {version:edited.version});
+  // A form left open on the old version can't bring a removed company back.
+  await call(phone, 'saveCompany', {...company, version:edited.version}, 409);
   assert.equal(removed.company, null);
   console.log('Edits go back to review and owners can remove their company');
 

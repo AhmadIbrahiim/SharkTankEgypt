@@ -9,7 +9,7 @@ type GoogleId = {
 };
 declare global { interface Window { google?: {accounts: {id: GoogleId}} } }
 
-export function accounts(clientId: string, request: Request, ar: boolean, changed: () => void) {
+export function accounts(clientId: string, request: Request, ar: boolean, changed: () => void, elsewhere?: () => void) {
   const mounts = new Map<HTMLElement, string>();
   let account: Account | undefined;
   let loading: Promise<Account> | undefined;
@@ -112,6 +112,7 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
     account = undefined;
     loading = undefined;
     current().then(render, () => {});
+    elsewhere?.();
   });
 
   function render() {

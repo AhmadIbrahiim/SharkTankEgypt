@@ -120,7 +120,7 @@ async function play(request, env) {
     if (!account) fail('signin', 401);
     if (action === 'company') return mine(db, account);
     if (action === 'saveCompany') return saveCompany(db, account, data);
-    if (action === 'removeCompany') return removeCompany(db, account);
+    if (action === 'removeCompany') return removeCompany(db, account, data);
     await requireAdmin(db, account);
     return action === 'admin' ? adminOverview(db) : review(db, account, data);
   }

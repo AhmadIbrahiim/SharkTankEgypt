@@ -1,7 +1,7 @@
 // The "Your company on the board" panel in My career: locked until sign-in and 1,000 XP, then a short form
 // whose entry stays hidden from the board until it is reviewed.
 type Request = (action: string, args: object) => Promise<any>;
-type Company = {slug: string; name: string; site: string; pitch: string; status: string; note: string | null; role: string | null};
+type Company = {slug: string; name: string; site: string; pitch: string; status: string; note: string | null; role: string | null; version: number};
 type Mine = {xp: number; unlock: number; company: Company | null};
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -47,6 +47,7 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       locked: ar ? 'تحتاج إلى 1,000 نقطة خبرة أولًا.' : 'You need 1,000 XP first.',
       signin: ar ? 'سجّل دخولك أولًا.' : 'Sign in first.',
       other: ar ? 'تعذّر الحفظ. حاول من جديد.' : 'Couldn’t save. Please try again.',
+      stale: ar ? 'تغيّرت شركتك من مكان آخر، فعرضنا آخر نسخة منها.' : 'Your company changed somewhere else, so this shows the latest version.',
     } as Record<string, string>,
   };
 
@@ -63,9 +64,9 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
     field.setAttribute('aria-invalid', String(!!code));
     errorBox(key).textContent = code ? text.errors[code] : '';
   }
-  for (const key of Object.keys(checks)) {
+  for (const key of Object.keys(fields)) {
     const field = fields[key as keyof typeof fields];
-    field.addEventListener('blur', () => { if (field.value.trim()) mark(key, checks[key]()); });
+    if (checks[key]) field.addEventListener('blur', () => { if (field.value.trim()) mark(key, checks[key]()); });
     field.addEventListener('input', () => { mark(key, ''); el('companyError').textContent = ''; });
   }
   const count = () => { el('companyPitchCount').textContent = `${fmt.format(fields.pitch.value.length)} / ${fmt.format(90)}`; };
@@ -110,7 +111,7 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
     fields.role.value = company?.role || '';
     fields.site.value = company?.site.replace(/^https:\/\//, '') || '';
     fields.pitch.value = company?.pitch || '';
-    for (const key of Object.keys(checks)) mark(key, '');
+    for (const key of Object.keys(fields)) mark(key, '');
     el('companyError').textContent = '';
     count();
     el('companyCard').hidden = el('addCompany').hidden = true;
@@ -132,8 +133,19 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
   el('confirmRemoveYes').onclick = async () => {
     if (busy) return;
     busy = true;
-    try { state = await request('removeCompany', {}); draw(); el('addCompany').focus(); }
-    catch { el('companyNote').textContent = text.errors.other; }
+    // Only the newest panel load may draw: a sign-out while this runs must not bring the old company back.
+    const gen = loads;
+    try {
+      const next = await request('removeCompany', {version: state?.company?.version});
+      if (gen !== loads) return;
+      state = next;
+      draw();
+      el('addCompany').focus();
+    } catch (error) {
+      if (gen !== loads) return;
+      if ((error as Error).message === 'stale') return void reload();
+      el('companyNote').textContent = text.errors.other;
+    }
     finally { busy = false; }
   };
 
@@ -150,12 +162,19 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
     busy = true;
     const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
     submit.setAttribute('aria-busy', 'true');
+    const gen = loads;
     try {
-      state = await request('saveCompany', {name: fields.name.value, role: fields.role.value, site: fields.site.value, pitch: fields.pitch.value});
+      // `version` is what this form was opened on, so a stale form can't overwrite a newer save or a removal.
+      const next = await request('saveCompany', {name: fields.name.value, role: fields.role.value, site: fields.site.value,
+        pitch: fields.pitch.value, version: state?.company?.version ?? null});
+      if (gen !== loads) return;
+      state = next;
       draw();
       el('editCompany').focus();
     } catch (error) {
+      if (gen !== loads) return;
       const code = (error as Error).message;
+      if (code === 'stale') return void reload();
       const key = code.replace('company-', '');
       if (key in fields && code !== key) { mark(key, code); fields[key as keyof typeof fields].focus(); }
       else el('companyError').textContent = text.errors[code] || text.errors.other;
@@ -165,7 +184,13 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
     }
   };
 
-  return {
+  // The company changed somewhere else (another tab, or another account on this browser): show what is there now.
+  async function reload() {
+    await panel.load(document.documentElement.hasAttribute('data-signed-in'));
+    (el('companyCard').hidden ? el('companyIntro') : el('companyNote')).textContent = text.errors.stale;
+  }
+
+  const panel = {
     // Signed-out players see what unlocks the panel; signed-in players get their own state from the Worker.
     async load(signedIn: boolean) {
       // A sign-in or sign-out while this runs starts a newer load; only the newest may draw.
@@ -184,4 +209,5 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       target?.focus({preventScroll: true});
     },
   };
+  return panel;
 }

@@ -105,7 +105,9 @@ import { googleClientId } from '../../config';
     return body;
   }
 
-  const account = accounts(document.body.dataset.google || '', request, false, () => load());
+  // A sign-in or sign-out here or in another tab reloads the page's data, so emails never outlive the session.
+  const account = accounts(document.body.dataset.google || '', request, false, () => load(), () => load());
+  let loads = 0;
 
   function make<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') {
     const node = document.createElement(tag);
@@ -177,7 +179,7 @@ import { googleClientId } from '../../config';
   async function decide(company: Company, status: string, note: string | null, item: HTMLElement) {
     item.querySelectorAll('button').forEach(b => b.disabled = true);
     try {
-      data = await request('review', {id:company.id, submitted:company.submitted, status, note});
+      data = await request('review', {id:company.id, submitted:company.submitted, reviewed:company.reviewed, status, note});
       render();
       el('status').textContent = `${company.name}: ${labels[status]}.`;
     } catch (error) {
@@ -227,6 +229,9 @@ import { googleClientId } from '../../config';
   }
 
   async function load() {
+    const gen = ++loads;
+    data = undefined;
+    for (const id of ['queueList', 'companyList', 'playerRows', 'clickRows']) el(id).replaceChildren();
     el('app').hidden = true;
     el('status').textContent = 'Checking your access…';
     if (!account.enabled) { el('status').textContent = 'Sign-in is switched off on this build.'; return; }
@@ -236,11 +241,14 @@ import { googleClientId } from '../../config';
       return;
     }
     try {
-      data = await request('admin', {});
+      const next = await request('admin', {});
+      if (gen !== loads) return;
+      data = next;
       el('status').textContent = '';
       el('app').hidden = false;
       render();
     } catch (error) {
+      if (gen !== loads) return;
       el('status').textContent = (error as Error).message === 'admin'
         ? 'This Google account isn’t an admin. Add its email to the admins table in the D1 console, then reload.'
         : 'Couldn’t load the admin data. Reload to try again.';
