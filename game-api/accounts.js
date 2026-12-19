@@ -26,6 +26,7 @@ export async function verifyGoogle(credential, env) {
     claims = JSON.parse(text(base64url(parts[1])));
     signature = base64url(parts[2]);
   } catch { fail('credential'); }
+  if (!header || typeof header !== 'object' || !claims || typeof claims !== 'object') fail('credential');
   const jwk = (await googleKeys(env)).find(k => k.kid === header.kid);
   if (header.alg !== 'RS256' || !jwk) fail('credential');
   const key = await crypto.subtle.importKey('jwk', jwk, {name:'RSASSA-PKCS1-v1_5', hash:'SHA-256'}, false, ['verify']);
@@ -57,8 +58,11 @@ export async function signIn(db, key, linked, claims) {
     .bind(crypto.randomUUID(), claims.sub, name, email, now).run();
   const account = await db.prepare('SELECT id, player FROM accounts WHERE google_sub = ?').bind(claims.sub).first();
   await db.batch([
-    // Carry this browser's guest rounds into the account. On a day both played, the account's round stays,
-    // so replaying on a fresh browser and signing in can't replace a score.
+    // Carry this browser's guest rounds into the account. On a day both played, the account's finished round stays,
+    // so replaying on a fresh browser and signing in can't replace a score. A finished guest round replaces an
+    // unfinished account round.
+    db.prepare(`DELETE FROM attempts WHERE player = ?1 AND score IS NULL AND EXISTS (SELECT 1 FROM attempts b
+      WHERE b.player = ?2 AND b.day = attempts.day AND b.score IS NOT NULL)`).bind(account.player, key),
     db.prepare('DELETE FROM attempts WHERE player = ?1 AND EXISTS (SELECT 1 FROM attempts b WHERE b.player = ?2 AND b.day = attempts.day)').bind(key, account.player),
     db.prepare('UPDATE attempts SET player = ? WHERE player = ?').bind(account.player, key),
     db.prepare('INSERT OR IGNORE INTO account_players(player, account_id, linked) VALUES(?,?,?)').bind(key, account.id, now),

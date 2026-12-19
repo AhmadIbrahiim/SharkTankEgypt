@@ -234,6 +234,8 @@ const levels = {
 
   type Career = {xp:number; counts:Record<string,number>; unlocked:string[]};
   const account = accounts(el('tank').dataset.google || '', request, ar, () => {
+    // Signing in can replace today's round with the account's own, so start from what the server now holds.
+    if (dailyState) return location.reload();
     if (career.open) openCareer();
     if (board.open) loadBoard(board.dataset.period || 'today');
   });
@@ -355,7 +357,8 @@ const levels = {
       if (period === 'today' && mine && dailyState?.day === data.day) el('standing').textContent = '★ ' + place + ' ›';
       if (mine && mine.place <= 100) void account.show(el('boardAccount'), ar
         ? 'أنت ضمن أول 100 لاعب. سجّل دخولك لتحتفظ بترتيبك، وقريبًا يمكنك إضافة اسم شركتك بجانب اسمك.'
-        : 'You’re in the top 100. Sign in to keep your rank, and soon you can put your company next to your name.');
+        : 'You’re in the top 100. Sign in to keep your rank, and soon you can put your company next to your name.')
+        .then(() => { if (board.dataset.period !== period) el('boardAccount').hidden = true; });
       else el('boardAccount').hidden = true;
       for (const row of rows) {
         const item = document.createElement('li');

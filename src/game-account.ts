@@ -91,6 +91,13 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
     })).catch(() => { text.textContent = ar ? 'تسجيل الدخول غير متاح الآن.' : 'Sign-in is unavailable right now.'; });
   }
 
+  // Another tab signing in or out changes this browser's key, so ask again who is signed in.
+  window.addEventListener('storage', event => {
+    if (event.key !== 'shark-key') return;
+    account = undefined;
+    current().then(render, () => {});
+  });
+
   function render() {
     for (const [box, pitch] of mounts) if (box.isConnected) draw(box, pitch);
   }

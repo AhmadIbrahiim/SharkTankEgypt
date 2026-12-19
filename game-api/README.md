@@ -26,13 +26,13 @@ Career XP equals the sum of completed daily scores plus 100 per completed day. T
 
 ## Google sign-in
 
-Guests can play without an account. Sign-in links a browser's key to a Google account, so the career, badges and rank follow the player to any device. When a second device signs in to the same account, its guest rounds move into the account. If both devices played on the same day, the higher score stays. Signing out detaches only that browser, which then starts as a new guest.
+Guests can play without an account. Sign-in links a browser's key to a Google account, so the career, badges and rank follow the player to any device. When a second device signs in to the same account, its guest rounds move into the account. If both played on the same day, the account's finished round stays, even when the guest scored more, so replaying on a fresh browser can't replace a score. A finished guest round does replace an unfinished account round. Signing out detaches only that browser, which then starts as a new guest.
 
 The game asks players to sign in from their career, when they reach the top 100 on the board, and when they pass 1,000 XP. Sign-in stays hidden until a client ID is set.
 
 1. In Google Cloud, create an OAuth client of type Web application. Add `https://shark-tank-egypt.directory` and `http://localhost:4337` as authorized JavaScript origins.
 2. Put its client ID in `googleClientId` in `src/config.ts` and in `GOOGLE_CLIENT_ID` in `game-api/wrangler.jsonc`. The ID is public.
-3. Apply the new tables to the remote database before deploying the Worker. The Worker reads them on every request, so deploying first breaks all play.
+3. Apply the new tables to the remote database before deploying the Worker. The Worker reads them on every request, so deploying first breaks all play. Rolling the Worker back after players have linked accounts hides their account history until it is redeployed, because older Worker code reads rounds by browser key only.
 
 ```sh
 npx wrangler@4.176.0 d1 execute DB -c game-api/wrangler.jsonc --remote --file game-api/schema.sql

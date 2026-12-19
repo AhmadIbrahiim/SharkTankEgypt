@@ -17,13 +17,12 @@ function credential(claims, {kid = 'test', key = privateKey} = {}) {
 
 const wrangler = spawn('npx', ['-y', 'wrangler@4.176.0', 'dev', '-c', 'game-api/wrangler.jsonc', '--local', '--port', String(port),
   '--var', 'GOOGLE_CLIENT_ID:' + client, '--var', 'GOOGLE_JWKS:' + jwks], {stdio:'ignore'});
-for (let tries = 0; ; tries++) {
-  if (wrangler.exitCode !== null || tries > 120) throw new Error('Wrangler did not start');
-  if (await fetch(`http://127.0.0.1:${port}/`, {method:'OPTIONS'}).then(() => true, () => false)) break;
-  await wait(500);
-}
-
 try {
+  for (let tries = 0; ; tries++) {
+    if (wrangler.exitCode !== null || tries > 120) throw new Error('Wrangler did not start');
+    if (await fetch(`http://127.0.0.1:${port}/`, {method:'OPTIONS'}).then(() => true, () => false)) break;
+    await wait(500);
+  }
   async function call(token, action, args = {}, status = 200) {
     const res = await fetch(`http://127.0.0.1:${port}/`, {
       method:'POST', headers:{'Content-Type':'application/json', Origin:'http://localhost:4337'},
@@ -53,6 +52,7 @@ try {
   await call(phone, 'signin', {credential:credential({sub, aud:'someone-else'})}, 400);
   await call(phone, 'signin', {credential:credential({sub, exp:1})}, 400);
   await call(phone, 'signin', {credential:credential({sub}, {kid:'unknown'})}, 400);
+  await call(phone, 'signin', {credential:'bnVsbA.e30.'}, 400);
   await call(phone, 'signin', {credential:credential({sub}).replace(/\.[^.]+$/, '.%%%')}, 400);
   await call(phone, 'signin', {credential:credential({sub}, {key:generateKeyPairSync('rsa', {modulusLength:2048}).privateKey})}, 400);
   console.log('Forged, expired and foreign sign-in tokens are refused');
