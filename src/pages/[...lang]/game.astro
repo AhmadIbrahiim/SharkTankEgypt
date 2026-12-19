@@ -4,6 +4,7 @@ import Share from '../../components/Share.astro';
 import Base from '../../layouts/Base.astro';
 import { langs, seg, pre, type Lang } from '../../config';
 import { rules } from '../../game-rules.mjs';
+import { questions } from '../../quiz';
 
 export const getStaticPaths = () => langs.map(lang => ({ params: { lang: seg(lang) } }));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
@@ -18,7 +19,7 @@ const levels = {
 };
 
 ---
-<Base lang={lang} title={title} description={description} altPath={ar ? '/en/game/' : '/game/'}>
+<Base lang={lang} title={title} description={description} card={{ kind: 'game', title, sub: description, count: questions.length }} altPath={ar ? '/en/game/' : '/game/'}>
   <div id="tank">
     <div class="water" aria-hidden="true">
       {Array.from({length: 24}, (_,i) => <i style={`left:${i*37%100}%;animation-delay:-${i*13%23}s;animation-duration:${9+i%12}s;width:${2+i%7}px`}/>)}

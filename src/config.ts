@@ -428,12 +428,14 @@ export const stats = (xs: Startup[]) => {
 
 /** Data for a page's generated share image (rendered after the build by scripts/og.mjs). */
 export type Card = {
-  kind: 'page' | 'startup' | 'person' | 'vs' | 'list';
+  kind: 'page' | 'startup' | 'person' | 'vs' | 'list' | 'game';
   title: string; alt?: string; eyebrow?: string; sub?: string;
   photo?: string; shot?: string; play?: boolean; faces?: string[]; thumbs?: string[];
   stats?: [string, string][]; badge?: { text: string; tone: 'ok' | 'no' | 'ask' };
   vs?: { name: string; photo?: string; stats: string[] }[];
   cover?: Cover;
+  /** Shark Challenge only: how many questions the game draws from. */
+  count?: number;
 };
 /** Brand kit for a startup's cover poster (src/data/brands.json): its own logo, checked by hand, and colours taken from it. */
 export type Brand = { logo: string | null; logoKind: 'icon' | 'mark' | null; logoLight?: boolean; colors: string[]; source?: string; checked: string };
