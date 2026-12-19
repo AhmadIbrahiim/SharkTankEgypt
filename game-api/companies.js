@@ -58,12 +58,15 @@ export async function saveCompany(db, account, data) {
     const version = Number.isInteger(data.version) ? data.version : null;
     // `submitted` doubles as the admin's review token, so it must move on every save, even within one millisecond.
     const next = Math.max(now, owned.submitted + 1);
+    // The profile row changes only when the company update just above it did (`changes()`), so a losing save
+    // can't slip its role in under the winner's version.
     const [change] = await db.batch([
       db.prepare(`UPDATE companies SET name=?, site=?, pitch=?, status='pending', note=?, submitted=?, reviewed=NULL
         WHERE id=? AND (CASE WHEN status='removed' THEN NULL ELSE submitted END) IS ?`)
         .bind(name, site, pitch, flagged ? 'auto-flag' : null, next, owned.id, version),
       db.prepare(`INSERT INTO profiles(account_id, company_id, role, updated)
-        SELECT ?1, ?2, ?3, ?4 WHERE EXISTS (SELECT 1 FROM companies WHERE id = ?2 AND submitted = ?4 AND status = 'pending')
+        SELECT ?1, ?2, ?3, ?4 WHERE changes() = 1
+          AND EXISTS (SELECT 1 FROM companies WHERE id = ?2 AND submitted = ?4 AND status = 'pending')
         ON CONFLICT(account_id) DO UPDATE SET company_id=excluded.company_id, role=excluded.role, updated=excluded.updated`)
         .bind(account.id, owned.id, role || null, next),
     ]);

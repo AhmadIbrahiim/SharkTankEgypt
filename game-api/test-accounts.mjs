@@ -155,8 +155,10 @@ try {
   assert.equal((await call(phone, 'company')).company.version, later + 1);
   await call(phone, 'review', {id:snapshot.id, submitted:snapshot.submitted, reviewed:snapshot.reviewed, status:'live'}, 409);
   const current = (await call(phone, 'company')).company;
-  await call(phone, 'saveCompany', {...company, pitch:'Hand tools and repairs for Cairo workshops.', version:current.version - 1}, 409);
-  await call(phone, 'saveCompany', {...company, pitch:'Hand tools and repairs for Cairo workshops.', version:current.version});
+  await call(phone, 'saveCompany', {...company, role:'Stale role', version:current.version - 1}, 409);
+  assert.equal((await call(phone, 'company')).company.role, 'Founder');
+  await call(phone, 'saveCompany', {...company, role:'CEO', pitch:'Hand tools and repairs for Cairo workshops.', version:current.version});
+  assert.equal((await call(phone, 'company')).company.role, 'CEO');
   assert.equal((await call(phone, 'company')).company.status, 'pending');
   assert.equal((await fetch(`${api}/go/${slug}`, {redirect:'manual'})).status, 404);
   const edited = (await call(phone, 'company')).company;
