@@ -13,6 +13,8 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
   const mounts = new Map<HTMLElement, string>();
   let account: Account | undefined;
   let loading: Promise<Account> | undefined;
+  // Bumped whenever this browser's identity changes, so older lookups can't restore it.
+  let generation = 0;
   let library: Promise<GoogleId> | undefined;
   let status = '';
 
@@ -31,7 +33,15 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
 
   async function current() {
     if (account !== undefined) return account;
-    loading ??= request('account', {}).then(body => account = body.account as Account).finally(() => loading = undefined);
+    if (!loading) {
+      const asked = generation;
+      const pending: Promise<Account> = request('account', {}).then(body => {
+        // A key change while this lookup ran makes its answer stale, so ask again.
+        if (asked !== generation) return current();
+        return account = body.account as Account;
+      }).finally(() => { if (loading === pending) loading = undefined; });
+      loading = pending;
+    }
     return loading;
   }
 
@@ -40,6 +50,8 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
     render();
     try {
       account = (await request('signin', {credential})).account;
+      generation++;
+      loading = undefined;
       status = '';
       changed();
     } catch (error) {
@@ -55,6 +67,8 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
     // A fresh key makes this browser a new guest; the account keeps everything played so far.
     try { localStorage.removeItem('shark-key'); } catch {}
     window.google?.accounts.id.disableAutoSelect();
+    generation++;
+    loading = undefined;
     account = null;
     changed();
     render();
@@ -94,7 +108,9 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
   // Another tab signing in or out changes this browser's key, so ask again who is signed in.
   window.addEventListener('storage', event => {
     if (event.key !== 'shark-key') return;
+    generation++;
     account = undefined;
+    loading = undefined;
     current().then(render, () => {});
   });
 
