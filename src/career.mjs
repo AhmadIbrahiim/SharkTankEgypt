@@ -6,7 +6,7 @@ export const tiers = [
   [15000, 'Venture Capitalist', 'مستثمر رأس مال مخاطر'],
   [30000, 'Shark', 'شارك'],
   [60000, 'Master Shark', 'شارك محترف'],
-  [100000, 'Shark Legend', 'أسطورة شارك تانك'],
+  [100000, 'Shark Legend', 'شارك أسطوري'],
 ];
 export const tierFor = xp => tiers.findLastIndex(([min]) => xp >= min);
 
@@ -17,6 +17,6 @@ export const achievements = [
   ['chain', 10, 'On Fire', 'عشرة على التوالي', 'Get 10 right in a row, even across rounds.', 'أجب 10 إجابات صحيحة متتالية، حتى لو امتدت السلسلة إلى الجولة التالية.'],
   ['days', 7, 'Regular Investor', 'أسبوع بلا انقطاع', 'Finish 7 daily challenges on consecutive days.', 'أكمل التحدي اليومي 7 أيام متتالية.'],
   ['investor', 25, 'Shark Expert', 'خبير المستثمرين', 'Get 25 investor questions right.', 'اجمع 25 إجابة صحيحة في أسئلة المستثمرين.'],
-  ['wins', 1, 'Top of the Tank', 'صدارة اليوم', 'Finish first with a positive score at Cairo midnight. Ties count.', 'كن في المركز الأول عند منتصف الليل بتوقيت القاهرة، بنقاط أكثر من صفر. التعادل على المركز الأول يكفي.'],
+  ['wins', 1, 'Top of the Tank', 'صدارة اليوم', 'Finish first with a positive score at Cairo midnight. Ties count.', 'كن في المركز الأول عند منتصف الليل بتوقيت القاهرة، بنتيجة أكبر من صفر. التعادل على المركز الأول يكفي.'],
   ['hits', 100, 'Century Club', 'نادي المئة', 'Reach 100 correct answers.', 'اجمع 100 إجابة صحيحة.'],
 ];

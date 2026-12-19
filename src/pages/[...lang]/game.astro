@@ -34,14 +34,14 @@ const levels = {
           <button type="button" id="practice" aria-pressed="false">{ar ? 'جولة تدريبية' : 'Practice'}</button>
         </div>
         <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة في اليوم من هذا المتصفح. يظهر اسمك ونتيجتك في ترتيب اللاعبين، ويبدأ تحدٍّ جديد عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Your nickname and score are public. Resets at midnight in Cairo.'}</p>
-        <p id="practiceNote" hidden>{ar ? 'العب جولات تدريبية بلا حد. نقاط التدريب لا تدخل الترتيب.' : 'Unlimited rounds. Practice scores stay off the leaderboard.'}</p>
+        <p id="practiceNote" hidden>{ar ? 'العب جولات تدريبية بلا حدود. نقاط التدريب لا تدخل الترتيب.' : 'Unlimited rounds. Practice scores stay off the leaderboard.'}</p>
         <p id="invite" class="challengeNote" role="status" hidden></p>
         <label for="player">{ar ? 'اسمك في اللعبة' : 'Your nickname'}</label>
         <input id="player" dir="auto" required maxlength="24" pattern=".*\S.*" autocomplete="nickname" placeholder={ar ? undefined : 'Enter your name'} />
-        <label class="mode" hidden id="timerMode"><input type="checkbox" id="timed" checked /> {ar ? 'العب ضد الوقت: كل إجابة صحيحة تكسبك حتى 50 نقطة إضافية حسب سرعتك.' : 'Play against the clock for up to 50 extra points'}</label>
+        <label class="mode" hidden id="timerMode"><input type="checkbox" id="timed" checked /> {ar ? 'العب بالمؤقت: كل إجابة صحيحة تكسبك حتى 50 نقطة إضافية حسب سرعتك.' : 'Play against the clock for up to 50 extra points'}</label>
         <button id="enter" class="action">{ar ? 'ابدأ التحدي' : 'Enter the Tank'} <span aria-hidden="true">→</span></button>
         <div class="destinations">
-          <button type="button" class="boardLink" id="openCareer"><i class="insignia" aria-hidden="true"></i>{ar ? 'رتبتي' : 'My career'}</button>
+          <button type="button" class="boardLink" id="openCareer"><i class="insignia" aria-hidden="true"></i>{ar ? 'مسيرتي' : 'My career'}</button>
           <button type="button" class="boardLink" id="openBoard"><svg class="podium" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6h6v15H9zM2 12h6v9H2zM16 9h6v12h-6z"/></svg>{ar ? 'ترتيب اللاعبين' : 'Leaderboard'}</button>
         </div>
       </form>
@@ -60,7 +60,7 @@ const levels = {
         <ol id="rows"></ol>
         <p id="record"></p>
         <p id="resetTime" hidden>{ar ? 'التحدي التالي بعد' : 'Next challenge in'} <bdi dir="ltr"></bdi></p>
-        <small>{ar ? 'نجمع نقاط التحديات اليومية التي أكملتها خلال الفترة المختارة، ومن يتساوون في النقاط يتقاسمون المركز نفسه.' : 'Scores add up across completed daily challenges. Equal scores share a rank.'}</small>
+        <small>{ar ? 'نجمع نقاط التحديات اليومية التي أكملتها خلال الفترة المختارة، واللاعبون المتساوون في النقاط يتقاسمون المركز نفسه.' : 'Scores add up across completed daily challenges. Equal scores share a rank.'}</small>
       </dialog>
       <div id="notice" role="alert" hidden>
         <span></span><button id="dismiss" aria-label={ar ? 'إغلاق' : 'Close'}>×</button><button id="resume">{ar ? 'متابعة' : 'Resume'}</button>
@@ -111,7 +111,7 @@ const levels = {
           <button id="extra"><b dir="ltr">+10</b> {ar ? 'ثوانٍ' : 'sec'}</button>
           <button id="skip"><b aria-hidden="true">⇄</b> {ar ? 'سؤال آخر' : 'Skip'}</button>
         </div>
-        <p id="hint">{ar ? 'تُستخدم كل مساعدة مرة واحدة في الجولة.' : 'Use each lifeline once per round.'}</p>
+        <p id="hint">{ar ? 'لكل مساعدة استخدام واحد في الجولة.' : 'Use each lifeline once per round.'}</p>
         <button class="action" id="next" hidden>
           <span>{ar ? 'السؤال التالي' : 'Next question'}</span>
           <span>{ar ? 'اعرض النتيجة' : 'See results'}</span>
@@ -133,7 +133,7 @@ const levels = {
           <strong id="xpGain" dir="auto"></strong>
           <small id="nextTier"></small>
           <span id="unlocks"></span>
-          <small>{ar ? 'شاهد رتبتك وشاراتك' : 'View career and badges'} ›</small>
+          <small>{ar ? 'شاهد مسيرتك وشاراتك' : 'View career and badges'} ›</small>
         </button>
         <button id="standing" class="boardLink" hidden></button>
         <button class="action" id="shareScore">{ar ? 'شارك نتيجتك' : 'Share your score'}</button>
