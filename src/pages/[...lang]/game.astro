@@ -324,6 +324,8 @@ const levels = {
   }
 
   let countdown = 0;
+  let boardPrompt = 0;
+  let boardPromptWanted = false;
   board.onclose = () => clearInterval(countdown);
   async function loadBoard(period:string) {
     clearInterval(countdown);
@@ -355,10 +357,13 @@ const levels = {
         ? (ar ? 'عدد اللاعبين ' : 'Players ') + fmt.format(rows[0].total)
         : (ar ? 'لم يكمل أي لاعب التحدي بعد.' : 'No completed rounds yet.'));
       if (period === 'today' && mine && dailyState?.day === data.day) el('standing').textContent = '★ ' + place + ' ›';
-      if (mine && mine.place <= 100) void account.show(el('boardAccount'), ar
+      // The latest board load decides the prompt; an older one finishing late must not undo it.
+      const prompt = ++boardPrompt;
+      boardPromptWanted = !!mine && mine.place <= 100;
+      if (boardPromptWanted) void account.show(el('boardAccount'), ar
         ? 'أنت ضمن أول 100 لاعب. سجّل دخولك لتحتفظ بترتيبك، وقريبًا يمكنك إضافة اسم شركتك بجانب اسمك.'
         : 'You’re in the top 100. Sign in to keep your rank, and soon you can put your company next to your name.')
-        .then(() => { if (board.dataset.period !== period) el('boardAccount').hidden = true; });
+        .then(() => { if (prompt !== boardPrompt && !boardPromptWanted) el('boardAccount').hidden = true; });
       else el('boardAccount').hidden = true;
       for (const row of rows) {
         const item = document.createElement('li');
