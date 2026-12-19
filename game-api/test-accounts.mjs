@@ -167,6 +167,25 @@ try {
   // A form left open on the old version can't bring a removed company back.
   await call(phone, 'saveCompany', {...company, version:edited.version}, 409);
   assert.equal(removed.company, null);
+  // Two saves opened on the same version compute the same next version. The loser's company update matches no row,
+  // and its role must not land either. Replayed on plain SQLite, since the timing can't be forced through the Worker.
+  const {EDIT_COMPANY, EDIT_PROFILE} = await import('./companies.js');
+  const {DatabaseSync} = await import('node:sqlite');
+  const replay = new DatabaseSync(':memory:');
+  replay.exec(`CREATE TABLE companies (id TEXT PRIMARY KEY, name TEXT, site TEXT, pitch TEXT, status TEXT, note TEXT, submitted INTEGER, reviewed INTEGER);
+    CREATE TABLE profiles (account_id TEXT PRIMARY KEY, company_id TEXT, role TEXT, updated INTEGER);
+    INSERT INTO companies VALUES ('c', 'Old', 'https://a.example/', 'Old pitch', 'pending', NULL, 100, NULL);
+    INSERT INTO profiles VALUES ('a', 'c', 'Old role', 100);`);
+  const save = (name, role) => {
+    replay.exec('BEGIN');
+    const rows = [replay.prepare(EDIT_COMPANY).run(name, 'https://a.example/', 'Pitch', null, 101, 'c', 100).changes,
+      replay.prepare(EDIT_PROFILE).run('a', 'c', role, 101).changes];
+    replay.exec('COMMIT');
+    return rows;
+  };
+  assert.deepEqual(save('Winner', 'Winner role'), [1, 1]);
+  assert.deepEqual(save('Loser', 'Loser role'), [0, 0]);
+  assert.equal(replay.prepare('SELECT role FROM profiles').get().role, 'Winner role');
   console.log('Edits go back to review and owners can remove their company');
 
   assert.deepEqual(await call(laptop, 'signout'), {account:null});

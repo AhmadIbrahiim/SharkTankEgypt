@@ -39,6 +39,14 @@ export async function mine(db, account) {
   return {xp: await xpOf(db, account.player), unlock: UNLOCK_XP, company: company || null};
 }
 
+// An owner's edit, run as one batch. Exported so the tests can replay a race between two saves on plain SQLite.
+export const EDIT_COMPANY = `UPDATE companies SET name=?, site=?, pitch=?, status='pending', note=?, submitted=?, reviewed=NULL
+  WHERE id=? AND (CASE WHEN status='removed' THEN NULL ELSE submitted END) IS ?`;
+export const EDIT_PROFILE = `INSERT INTO profiles(account_id, company_id, role, updated)
+  SELECT ?1, ?2, ?3, ?4 WHERE changes() = 1
+    AND EXISTS (SELECT 1 FROM companies WHERE id = ?2 AND submitted = ?4 AND status = 'pending')
+  ON CONFLICT(account_id) DO UPDATE SET company_id=excluded.company_id, role=excluded.role, updated=excluded.updated`;
+
 export async function saveCompany(db, account, data) {
   const {xp} = await mine(db, account);
   if (xp < UNLOCK_XP) fail('locked', 403);
@@ -61,14 +69,8 @@ export async function saveCompany(db, account, data) {
     // The profile row changes only when the company update just above it did (`changes()`), so a losing save
     // can't slip its role in under the winner's version.
     const [change] = await db.batch([
-      db.prepare(`UPDATE companies SET name=?, site=?, pitch=?, status='pending', note=?, submitted=?, reviewed=NULL
-        WHERE id=? AND (CASE WHEN status='removed' THEN NULL ELSE submitted END) IS ?`)
-        .bind(name, site, pitch, flagged ? 'auto-flag' : null, next, owned.id, version),
-      db.prepare(`INSERT INTO profiles(account_id, company_id, role, updated)
-        SELECT ?1, ?2, ?3, ?4 WHERE changes() = 1
-          AND EXISTS (SELECT 1 FROM companies WHERE id = ?2 AND submitted = ?4 AND status = 'pending')
-        ON CONFLICT(account_id) DO UPDATE SET company_id=excluded.company_id, role=excluded.role, updated=excluded.updated`)
-        .bind(account.id, owned.id, role || null, next),
+      db.prepare(EDIT_COMPANY).bind(name, site, pitch, flagged ? 'auto-flag' : null, next, owned.id, version),
+      db.prepare(EDIT_PROFILE).bind(account.id, owned.id, role || null, next),
     ]);
     if (change.meta.changes !== 1) fail('stale', 409);
   } else {
