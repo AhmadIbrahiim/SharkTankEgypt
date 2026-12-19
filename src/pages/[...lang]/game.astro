@@ -187,7 +187,7 @@ const levels = {
   let score = 0, deadline = 0, timer = 0;
   const ar = document.documentElement.lang === 'ar';
   const api = ['localhost','127.0.0.1'].includes(location.hostname)
-    ? 'http://127.0.0.1:8787/' : 'https://shark-challenge-egypt.3lagnb.workers.dev/';
+    ? 'http://127.0.0.1:8787/' : 'https://api.shark-tank-egypt.directory/';
   type Daily = {
     name:string; day:string; revision:number; index:number; level:Level; prompt:string; options:string[];
     invite?:string; career?:Career; best:number; hits:boolean[]; streak:number; score:number; total:number|null;
@@ -850,7 +850,11 @@ const levels = {
   #tank [hidden] { display:none }
   :global(.account:not([hidden])) { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:14px 0; padding:14px; border:1px solid #5dfff366; border-radius:16px; background:#04294a }
   :global(.account p) { flex:1 1 220px; margin:0; font-size:.92rem; line-height:1.5; color:#d8ecff }
-  :global(.account .gsi) { min-height:44px; display:flex; align-items:center }
+  /* Google's button iframe paints an opaque white box under a dark color-scheme. */
+  :global(.account .gsi) { min-height:44px; display:flex; align-items:center; color-scheme:light }
+  :global(.account p bdi) { font-weight:700; color:white }
+  :global(.member-only), :global([data-signed-in] .guest-only) { display:none }
+  :global([data-signed-in] .member-only) { display:inline }
   :global(.account small) { flex-basis:100%; color:#ffd15b }
   :global(.account .signout) { min-height:44px; padding:0 16px; color:white; font:700 .95rem var(--font-body); border:1px solid #ffffff40; border-radius:12px; background:none; cursor:pointer }
   .water, .water::before { position:absolute; inset:0; z-index:-1 }
