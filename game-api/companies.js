@@ -50,20 +50,22 @@ export async function saveCompany(db, account, data) {
   if (!site) fail('company-site');
   const now = Date.now();
   const flagged = banned.test(site) || banned.test(name) || banned.test(pitch);
-  const owned = await db.prepare('SELECT id FROM companies WHERE owner = ?').bind(account.id).first();
+  const owned = await db.prepare('SELECT id, submitted FROM companies WHERE owner = ?').bind(account.id).first();
   if (owned) {
     // Any change goes back to review, and the link stays hidden until it is approved again. `version` is the
     // `submitted` time the form was opened on (null for a removed company), so a form left open in another tab,
     // or under an account that has since changed, can't overwrite a newer save or bring back a removed company.
     const version = Number.isInteger(data.version) ? data.version : null;
+    // `submitted` doubles as the admin's review token, so it must move on every save, even within one millisecond.
+    const next = Math.max(now, owned.submitted + 1);
     const [change] = await db.batch([
       db.prepare(`UPDATE companies SET name=?, site=?, pitch=?, status='pending', note=?, submitted=?, reviewed=NULL
         WHERE id=? AND (CASE WHEN status='removed' THEN NULL ELSE submitted END) IS ?`)
-        .bind(name, site, pitch, flagged ? 'auto-flag' : null, now, owned.id, version),
+        .bind(name, site, pitch, flagged ? 'auto-flag' : null, next, owned.id, version),
       db.prepare(`INSERT INTO profiles(account_id, company_id, role, updated)
         SELECT ?1, ?2, ?3, ?4 WHERE EXISTS (SELECT 1 FROM companies WHERE id = ?2 AND submitted = ?4 AND status = 'pending')
         ON CONFLICT(account_id) DO UPDATE SET company_id=excluded.company_id, role=excluded.role, updated=excluded.updated`)
-        .bind(account.id, owned.id, role || null, now),
+        .bind(account.id, owned.id, role || null, next),
     ]);
     if (change.meta.changes !== 1) fail('stale', 409);
   } else {

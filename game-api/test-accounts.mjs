@@ -146,6 +146,14 @@ try {
   assert.ok(counted.clicks.some(row => row.placement === 'other'));
   console.log('Admins approve links, approved links show on the board and every click is counted');
 
+  // An edit in the same millisecond as the last save still moves the version, so an admin's older snapshot is stale.
+  const later = Date.now() + 86400000;
+  sql(`UPDATE companies SET submitted = ${later}, reviewed = NULL WHERE slug = '${slug}'`);
+  const snapshot = (await call(phone, 'admin')).companies.find(row => row.slug === slug);
+  assert.equal(snapshot.submitted, later);
+  await call(phone, 'saveCompany', {...company, version:later});
+  assert.equal((await call(phone, 'company')).company.version, later + 1);
+  await call(phone, 'review', {id:snapshot.id, submitted:snapshot.submitted, reviewed:snapshot.reviewed, status:'live'}, 409);
   const current = (await call(phone, 'company')).company;
   await call(phone, 'saveCompany', {...company, pitch:'Hand tools and repairs for Cairo workshops.', version:current.version - 1}, 409);
   await call(phone, 'saveCompany', {...company, pitch:'Hand tools and repairs for Cairo workshops.', version:current.version});
