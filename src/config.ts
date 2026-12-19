@@ -41,6 +41,10 @@ export const dataModified = (() => {
 /** The same as YYYY-MM-DD, for sitemap lastmod and the visible "data updated" dates. */
 export const dataUpdated = dataModified.slice(0, 10);
 
+// Public OAuth client ID for Google sign-in in the Shark Challenge. The game-api Worker needs the same value.
+// Sign-in stays hidden while it is empty.
+export const googleClientId = '';
+
 // Fill these from https://giscus.app after enabling Discussions on the repo.
 // Comments stay hidden until repoId and categoryId are set.
 export const giscus = {
