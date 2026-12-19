@@ -73,7 +73,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [
   ...(crumbs.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) }] : []),
   ...(jsonld && !isPage ? [{ '@id': `${url}#main`, ...entity, mainEntityOfPage: { '@id': `${url}#webpage` } }] : []),
 ] };
-const section = /\/(sharks|founders|faq|deals|image-usage|analysis|learn|map|game)\//.exec(Astro.url.pathname)?.[1] ?? 'startups';
+const section = /\/(sharks|founders|faq|deals|image-usage|privacy|analysis|learn|map|game)\//.exec(Astro.url.pathname)?.[1] ?? 'startups';
 const gamePath = `${base}${pre(lang)}/game/`;
 ---
 <!doctype html>
@@ -214,6 +214,7 @@ const gamePath = `${base}${pre(lang)}/game/`;
             <a href={`${base}${pre(lang)}/faq/`}>{s.navFaq}</a>
             <a href={`${base}${pre(lang)}/for-founders/`}>{lang === 'ar' ? 'للمؤسسين' : 'For founders'}</a>
             <a href={`${base}${pre(lang)}/image-usage/`}>{lang === 'ar' ? 'استخدام الصور' : 'Image usage'}</a>
+            <a href={`${base}${pre(lang)}/privacy/`}>{lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy'}</a>
             <a href={`${base}${altPath}`} hreflang={other} lang={other}>{s.switchLang}</a>
           </nav>
           <nav aria-label={s.browseSeasons}>

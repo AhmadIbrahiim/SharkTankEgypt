@@ -43,7 +43,7 @@ export const dataUpdated = dataModified.slice(0, 10);
 
 // Public OAuth client ID for Google sign-in in the Shark Challenge. The game-api Worker needs the same value.
 // Sign-in stays hidden while it is empty.
-export const googleClientId = '';
+export const googleClientId = '936477104425-bcigr819go0v1emp28l22q4hjr2uh9l8.apps.googleusercontent.com';
 
 // Fill these from https://giscus.app after enabling Discussions on the repo.
 // Comments stay hidden until repoId and categoryId are set.

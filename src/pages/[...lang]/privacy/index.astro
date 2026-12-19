@@ -1,0 +1,55 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { langs, seg, pre, type Lang } from '../../../config';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const title = ar ? 'سياسة الخصوصية' : 'Privacy policy';
+const description = ar
+  ? 'ما يحفظه دليل شارك تانك مصر عنك عند تصفّح الموقع ولعب تحدي الشارك، وما يصله من جوجل عند تسجيل الدخول، وكيف تطلب حذفه.'
+  : 'What the Shark Tank Egypt Directory keeps when you browse or play the Shark Challenge, what it receives from Google when you sign in, and how to have it deleted.';
+const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?title=Privacy%20request';
+---
+<Base lang={lang} title={title} description={description} altPath={`${pre(ar ? 'en' : 'ar')}/privacy/`}>
+  <article class="container privacy">
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <p><small>{ar ? 'آخر تحديث: 19 ديسمبر 2026' : 'Last updated: 19 December 2026'}</small></p>
+
+    <h2>{ar ? 'تصفّح الدليل' : 'Browsing the directory'}</h2>
+    <p>{ar
+      ? 'لا يستخدم الدليل إعلانات ولا أدوات تتبّع أو تحليلات، ولا يطلب منك إنشاء حساب للتصفّح. الموقع مستضاف على GitHub Pages، وقد تحتفظ GitHub بسجلات طلبات عادية مثل عنوان IP وفق سياستها.'
+      : "The directory runs no ads, trackers or analytics, and you don't need an account to browse it. The site is hosted on GitHub Pages, and GitHub may keep standard request logs, such as your IP address, under its own policy."}</p>
+
+    <h2>{ar ? 'لعب تحدي الشارك كضيف' : 'Playing the Shark Challenge as a guest'}</h2>
+    <p>{ar
+      ? 'عند اللعب يحفظ متصفحك مفتاحًا عشوائيًا والاسم الذي تكتبه للعب. يحفظ خادم اللعبة، وهو مستضاف على Cloudflare، نسخة مشفّرة (hash) من هذا المفتاح، مع الاسم وجولاتك اليومية ونتائجها. يظهر الاسم الذي اخترته ونتيجتك في لوحة الترتيب. قد تحتفظ Cloudflare بسجلات طلبات عادية وفق سياستها.'
+      : 'When you play, your browser keeps a random key and the player name you type. The game server, hosted on Cloudflare, stores a hash of that key with your player name, your daily rounds and their scores. The name you chose and your score appear on the leaderboard. Cloudflare may keep standard request logs under its own policy.'}</p>
+
+    <h2>{ar ? 'تسجيل الدخول بحساب جوجل' : 'Signing in with Google'}</h2>
+    <p>{ar
+      ? 'تسجيل الدخول اختياري. عندما تسجّل الدخول ترسل لنا جوجل اسمك وبريدك الإلكتروني ومعرّف حسابك في جوجل. نحفظها لنتعرّف عليك ونربط تقدّمك في اللعبة بين أجهزتك فقط. لا نعرض بريدك أو اسمك في جوجل للاعبين الآخرين، ولا نطلب أي صلاحية أخرى على حسابك.'
+      : "Signing in is optional. When you sign in, Google sends us your name, email address and Google account ID. We keep them only to recognise you and to carry your game progress across your devices. We don't show your email or Google name to other players, and we ask for no other access to your Google account."}</p>
+    <p>{ar
+      ? 'تسجيل الخروج يفصل المتصفح عن حسابك، ويبقى تقدّمك محفوظًا في الحساب.'
+      : 'Signing out detaches that browser from your account. Your progress stays with the account.'}</p>
+
+    <h2>{ar ? 'مع من نشارك بياناتك' : 'Who we share it with'}</h2>
+    <p>{ar
+      ? 'لا نبيع بياناتك ولا نشاركها مع أحد. تصل إليها فقط الخدمات التي تشغّل الموقع واللعبة: GitHub وCloudflare وجوجل لتسجيل الدخول.'
+      : "We don't sell or share your data. Only the services that run the site and the game can reach it: GitHub, Cloudflare, and Google for sign-in."}</p>
+
+    <h2 id="delete">{ar ? 'طلب الحذف أو الاستفسار' : 'Deletion and questions'}</h2>
+    <p>{ar
+      ? 'لحذف حسابك ونتائجك، أو لأي سؤال عن الخصوصية، افتح طلبًا على GitHub واذكر اسم اللاعب. لا تكتب بريدك في الطلب لأنه يظهر للعامة، وسنطلبه منك بطريقة خاصة إن احتجنا إليه.'
+      : "To delete your account and scores, or to ask about privacy, open a GitHub issue with your player name. Don't put your email in the issue, because issues are public. We'll ask for it privately if we need it."}</p>
+    <p><a class="btn btn-primary" href={issue}>{ar ? 'افتح طلب خصوصية على GitHub' : 'Open a privacy request on GitHub'}</a></p>
+  </article>
+</Base>
+<style>
+  .privacy { max-width: 760px; padding-block: 36px; }
+  h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+  h2 { margin-top: 32px; font-size: calc(1.4rem * var(--hx)); }
+  p { margin-top: 12px; }
+</style>

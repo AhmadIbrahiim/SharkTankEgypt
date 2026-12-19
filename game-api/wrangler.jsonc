@@ -5,7 +5,7 @@
   "workers_dev": true,
   "preview_urls": false,
   // Public OAuth client ID from Google Cloud. Leave empty to keep sign-in off.
-  "vars": {"GOOGLE_CLIENT_ID": ""},
+  "vars": {"GOOGLE_CLIENT_ID": "936477104425-bcigr819go0v1emp28l22q4hjr2uh9l8.apps.googleusercontent.com"},
   "d1_databases": [{
     "binding": "DB",
     "database_name": "shark-challenge-egypt",
