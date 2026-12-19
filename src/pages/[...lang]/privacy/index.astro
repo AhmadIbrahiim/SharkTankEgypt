@@ -29,16 +29,24 @@ const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?title=
 
     <h2>{ar ? 'لعب تحدي الشارك كضيف' : 'Playing the Shark Challenge as a guest'}</h2>
     <p>{ar
-      ? 'عند اللعب يحفظ متصفحك مفتاحًا عشوائيًا والاسم الذي تكتبه للعب. يحفظ خادم اللعبة، وهو مستضاف على Cloudflare، نسخة مشفّرة (hash) من هذا المفتاح، مع الاسم وجولاتك اليومية ونتائجها. يظهر الاسم الذي اخترته ونتيجتك في لوحة الترتيب. قد تحتفظ Cloudflare بسجلات طلبات عادية وفق سياستها.'
-      : 'When you play, your browser keeps a random key and the player name you type. The game server, hosted on Cloudflare, stores a hash of that key with your player name, your daily rounds and their scores. The name you chose and your score appear on the leaderboard. Cloudflare may keep standard request logs under its own policy.'}</p>
+      ? 'عند اللعب يحفظ متصفحك مفتاحًا عشوائيًا والاسم الذي تكتبه للعب. يحفظ خادم اللعبة، وهو مستضاف على Cloudflare، نسخة مشفّرة (hash) من هذا المفتاح، مع الاسم وجولاتك اليومية ونتائجها. لوحة الترتيب تعرض اللاعبين المسجّلين فقط، أما الضيف فيرى المركز الذي كان سيأخذه. قد تحتفظ Cloudflare بسجلات طلبات عادية وفق سياستها.'
+      : 'When you play, your browser keeps a random key and the player name you type. The game server, hosted on Cloudflare, stores a hash of that key with your player name, your daily rounds and their scores. The leaderboard lists signed-in players only; a guest sees the place they would take. Cloudflare may keep standard request logs under its own policy.'}</p>
 
     <h2>{ar ? 'تسجيل الدخول بحساب جوجل' : 'Signing in with Google'}</h2>
     <p>{ar
-      ? 'تسجيل الدخول اختياري. عندما تسجّل الدخول ترسل لنا جوجل اسمك وبريدك الإلكتروني ومعرّف حسابك في جوجل. نحفظها لنتعرّف عليك ونربط تقدّمك في اللعبة بين أجهزتك فقط. لا نعرض بريدك أو اسمك في جوجل للاعبين الآخرين، ولا نطلب أي صلاحية أخرى على حسابك.'
-      : "Signing in is optional. When you sign in, Google sends us your name, email address and Google account ID. We keep them only to recognise you and to carry your game progress across your devices. We don't show your email or Google name to other players, and we ask for no other access to your Google account."}</p>
+      ? 'تسجيل الدخول اختياري. عندما تسجّل الدخول ترسل لنا جوجل اسمك وبريدك الإلكتروني ومعرّف حسابك في جوجل. نحفظها لنتعرّف عليك ونربط تقدّمك في اللعبة بين أجهزتك فقط. لا نعرض بريدك أو اسمك في جوجل للاعبين الآخرين، ولا نطلب أي صلاحية أخرى على حسابك. بعد تسجيل الدخول يظهر في لوحة الترتيب الاسم الذي تلعب به ونتيجتك.'
+      : "Signing in is optional. When you sign in, Google sends us your name, email address and Google account ID. We keep them only to recognise you and to carry your game progress across your devices. We don't show your email or Google name to other players, and we ask for no other access to your Google account. Once you sign in, your player name and score appear on the leaderboard."}</p>
     <p>{ar
       ? 'تسجيل الخروج يفصل المتصفح عن حسابك، ويبقى تقدّمك محفوظًا في الحساب.'
       : 'Signing out detaches that browser from your account. Your progress stays with the account.'}</p>
+
+    <h2 id="company">{ar ? 'إضافة شركتك إلى الترتيب' : 'Adding your company to the leaderboard'}</h2>
+    <p>{ar
+      ? 'بعد تسجيل الدخول وجمع 1,000 نقطة خبرة يمكنك إضافة شركة: اسمها وموقعها وسطر عنها ودورك فيها. نحفظ هذه البيانات ونراجعها قبل أن تظهر. بعد الموافقة يظهر اسم الشركة ورابطها بجانب اسمك في الترتيب وفي قائمة شركات الأوائل في الموقع، وأي شخص يمكنه رؤيتها. يمكنك تعديلها أو إزالتها من صفحة مسيرتي في أي وقت.'
+      : 'Once you sign in and reach 1,000 XP, you can add a company: its name, website, a one-line description and your role there. We store these details and review them before they show. After approval, the company name and link appear next to your name on the leaderboard and in the site\'s list of top companies, where anyone can see them. You can edit or remove the company from My career at any time.'}</p>
+    <p>{ar
+      ? 'الرابط يمر عبر خادم اللعبة ليُحسب عدد الضغطات عليه في كل يوم وحسب مكان ظهوره، ولا نحفظ من ضغط. المسؤولون عن مراجعة الشركات يرون اسمك وبريدك بجانب الشركة التي أضفتها.'
+      : 'The link goes through the game server, which counts clicks per day and by where the link was shown. It doesn\'t record who clicked. The people who review companies see your name and email next to the company you added.'}</p>
 
     <h2>{ar ? 'مع من نشارك بياناتك' : 'Who we share it with'}</h2>
     <p>{ar

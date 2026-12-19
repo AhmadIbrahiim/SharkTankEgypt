@@ -660,7 +660,7 @@ await test('Ranked friend links open verified results and recover after expiry',
   const day = '2026-12-18';
   const invite = 'dceb184b-0f69-4a66-8650-cedc392d34de';
   await p.route('http://127.0.0.1:8787/**', route => {
-    const data = route.request().postDataJSON();
+    const data = route.request().postDataJSON() ?? {}; // GET /strip has no body
     if (data.action === 'invite') {
       if (data.day !== day) return route.fulfill({status:409,json:{error:'reset'}});
       assert.equal(data.id,invite);

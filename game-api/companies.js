@@ -1,0 +1,141 @@
+// Company links on the leaderboard: the unlock rule, the form, the review queue and the click-counting redirect.
+const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
+
+export const UNLOCK_XP = 1000;
+export const PLACEMENTS = ['board', 'strip', 'start', 'home', 'profile', 'hall'];
+const banned = /(?:casino|poker|bet(?:ting)?|1xbet|gambl|porn|xxx|sex|escort|onlyfans|loan-?shark|crack|keygen|warez)/i;
+
+const clean = (value, max) => typeof value === 'string'
+  ? value.normalize('NFKC').replace(/[\p{Cc}\p{Cf}]/gu, '').replace(/\s+/g, ' ').trim().slice(0, max + 1) : '';
+
+export function website(value) {
+  let text = clean(value, 200);
+  if (text && !/^https?:\/\//i.test(text)) text = 'https://' + text;
+  let url;
+  try { url = new URL(text); } catch { return null; }
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.port) return null;
+  if (!/^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(url.hostname)) return null;
+  url.hash = '';
+  return url.href.length <= 200 ? url.href : null;
+}
+
+export function slugify(name) {
+  const base = name.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  return base || 'company';
+}
+
+export async function xpOf(db, player) {
+  const row = await db.prepare('SELECT COALESCE(SUM(score + 100), 0) AS xp FROM attempts WHERE player = ? AND score IS NOT NULL').bind(player).first();
+  return row.xp;
+}
+
+// What the owner sees about their own company, including why it was refused.
+export async function mine(db, account) {
+  const company = await db.prepare(`SELECT c.id, c.slug, c.name, c.site, c.pitch, c.status, c.note, p.role
+    FROM profiles p JOIN companies c ON c.id = p.company_id WHERE p.account_id = ?`).bind(account.id).first();
+  return {xp: await xpOf(db, account.player), unlock: UNLOCK_XP, company: company || null};
+}
+
+export async function saveCompany(db, account, data) {
+  const {xp} = await mine(db, account);
+  if (xp < UNLOCK_XP) fail('locked', 403);
+  const name = clean(data.name, 40), role = clean(data.role, 40), pitch = clean(data.pitch, 90);
+  const site = website(data.site);
+  if (name.length < 2 || name.length > 40) fail('company-name');
+  if (role.length > 40) fail('company-role');
+  if (pitch.length < 10 || pitch.length > 90) fail('company-pitch');
+  if (!site) fail('company-site');
+  const now = Date.now();
+  const flagged = banned.test(site) || banned.test(name) || banned.test(pitch);
+  const owned = await db.prepare('SELECT id FROM companies WHERE owner = ?').bind(account.id).first();
+  if (owned) {
+    // Any change goes back to review, and the link stays hidden until it is approved again.
+    await db.prepare(`UPDATE companies SET name=?, site=?, pitch=?, status='pending', note=?, submitted=?, reviewed=NULL
+      WHERE id=?`).bind(name, site, pitch, flagged ? 'auto-flag' : null, now, owned.id).run();
+    await db.prepare(`INSERT INTO profiles(account_id, company_id, role, updated) VALUES(?,?,?,?)
+      ON CONFLICT(account_id) DO UPDATE SET company_id=excluded.company_id, role=excluded.role, updated=excluded.updated`)
+      .bind(account.id, owned.id, role || null, now).run();
+  } else {
+    const id = crypto.randomUUID();
+    let slug = slugify(name);
+    if (await db.prepare('SELECT 1 FROM companies WHERE slug = ?').bind(slug).first()) slug = `${slug}-${id.slice(0, 6)}`;
+    await db.batch([
+      db.prepare(`INSERT INTO companies(id, slug, owner, name, site, pitch, status, note, submitted)
+        VALUES(?,?,?,?,?,?,'pending',?,?)`).bind(id, slug, account.id, name, site, pitch, flagged ? 'auto-flag' : null, now),
+      db.prepare(`INSERT INTO profiles(account_id, company_id, role, updated) VALUES(?,?,?,?)
+        ON CONFLICT(account_id) DO UPDATE SET company_id=excluded.company_id, role=excluded.role, updated=excluded.updated`)
+        .bind(account.id, id, role || null, now),
+    ]);
+  }
+  return mine(db, account);
+}
+
+export async function removeCompany(db, account) {
+  const owned = await db.prepare('SELECT id FROM companies WHERE owner = ?').bind(account.id).first();
+  await db.batch([
+    db.prepare('UPDATE profiles SET company_id = NULL WHERE account_id = ?').bind(account.id),
+    ...(owned ? [db.prepare(`UPDATE companies SET status='removed' WHERE id = ?`).bind(owned.id)] : []),
+  ]);
+  return mine(db, account);
+}
+
+// Top companies on this week's board: each live company once, at its best player's place.
+export async function strip(db, since, until) {
+  const {results} = await db.prepare(`
+    WITH totals AS (
+      SELECT a.player, SUM(a.score) AS points FROM attempts a
+      WHERE a.day BETWEEN ? AND ? AND a.score IS NOT NULL AND a.player LIKE 'account:%' GROUP BY a.player
+    ), ranked AS (SELECT player, RANK() OVER (ORDER BY points DESC) AS place FROM totals)
+    SELECT c.slug, c.name, MIN(r.place) AS place FROM ranked r
+    JOIN accounts acc ON acc.player = r.player
+    JOIN profiles p ON p.account_id = acc.id
+    JOIN companies c ON c.id = p.company_id AND c.status = 'live'
+    WHERE r.place <= 10 GROUP BY c.id ORDER BY place, c.name LIMIT 10
+  `).bind(since, until).all();
+  return results;
+}
+
+export async function go(db, slug, placement, day) {
+  const company = await db.prepare(`SELECT id, site FROM companies WHERE slug = ? AND status = 'live'`).bind(slug).first();
+  if (!company) return null;
+  const from = PLACEMENTS.includes(placement) ? placement : 'other';
+  await db.prepare(`INSERT INTO link_clicks(day, company_id, placement, count) VALUES(?,?,?,1)
+    ON CONFLICT(day, company_id, placement) DO UPDATE SET count = count + 1`).bind(day, company.id, from).run();
+  return company.site;
+}
+
+// Admin: the person's verified Google email must be in the admins table.
+export async function requireAdmin(db, account) {
+  if (!account?.email) fail('admin', 403);
+  const row = await db.prepare('SELECT 1 FROM admins WHERE email = ? COLLATE NOCASE').bind(account.email).first();
+  if (!row) fail('admin', 403);
+}
+
+export async function adminOverview(db) {
+  const [companies, players, clicks] = await Promise.all([
+    db.prepare(`SELECT c.id, c.slug, c.name, c.site, c.pitch, c.status, c.note, c.submitted, c.reviewed,
+      a.name AS owner_name, a.email AS owner_email, p.role,
+      (SELECT COUNT(*) FROM profiles q WHERE q.company_id = c.id) AS members,
+      (SELECT COALESCE(SUM(count), 0) FROM link_clicks l WHERE l.company_id = c.id) AS clicks
+      FROM companies c JOIN accounts a ON a.id = c.owner LEFT JOIN profiles p ON p.account_id = a.id
+      ORDER BY c.status = 'pending' DESC, c.submitted DESC LIMIT 500`).all(),
+    db.prepare(`SELECT a.id, a.name, a.email, a.created, c.name AS company, c.status AS company_status,
+      (SELECT COALESCE(SUM(score + 100), 0) FROM attempts t WHERE t.player = a.player AND t.score IS NOT NULL) AS xp,
+      (SELECT COUNT(*) FROM attempts t WHERE t.player = a.player AND t.score IS NOT NULL) AS games,
+      (SELECT MAX(day) FROM attempts t WHERE t.player = a.player) AS last_played
+      FROM accounts a LEFT JOIN profiles p ON p.account_id = a.id LEFT JOIN companies c ON c.id = p.company_id
+      ORDER BY a.created DESC LIMIT 1000`).all(),
+    db.prepare(`SELECT placement, SUM(count) AS count FROM link_clicks GROUP BY placement`).all(),
+  ]);
+  return {companies: companies.results, players: players.results, clicks: clicks.results};
+}
+
+export async function review(db, account, data) {
+  if (typeof data.id !== 'string' || !['live', 'refused', 'pending'].includes(data.status)) fail('review');
+  const note = clean(data.note, 200) || null;
+  const change = await db.prepare(`UPDATE companies SET status = ?, note = ?, reviewed = ?, reviewer = ? WHERE id = ? AND status != 'removed'`)
+    .bind(data.status, note, Date.now(), account.email, data.id).run();
+  if (change.meta.changes !== 1) fail('missing', 404);
+  return adminOverview(db);
+}

@@ -20,7 +20,7 @@ The test writes only to local D1. Deploy the Worker separately when the API, que
 npx wrangler@4.176.0 deploy -c game-api/wrangler.jsonc
 ```
 
-Each browser keeps a random key. D1 stores its hash, nickname, round state and final score. The board shows each player's latest nickname in the selected period. Tied totals share a rank. Practice never submits results. Rate limits, server deadlines and conditional writes deter abuse, but anyone can read the public question bank or create a new browser identity. Avoid using this guest ranking to award prizes.
+Each browser keeps a random key. D1 stores its hash, nickname, round state and final score. The board lists signed-in players only, with each player's latest nickname in the selected period. A guest gets the place they would take (`guest` in the board response) and a prompt to sign in. Tied totals share a rank. Practice never submits results. Rate limits, server deadlines and conditional writes deter abuse, but anyone can read the public question bank or create a new browser identity. Avoid using this guest ranking to award prizes.
 
 Career XP equals the sum of completed daily scores plus 100 per completed day. The Worker calculates progress from saved attempts and tracks quick answers, valuation questions and investor questions as part of each server-validated answer. A first-place finish counts after the Cairo date changes, including positive ties. Stored guest keys remain browser-specific.
 
@@ -40,3 +40,17 @@ npx wrangler@4.176.0 deploy -c game-api/wrangler.jsonc
 ```
 
 `node game-api/test-accounts.mjs` starts its own local Worker on port 8788 with a throwaway signing key and checks sign-in, merging and sign-out. Run it after applying the schema locally.
+
+## Company links
+
+A signed-in player with at least 1,000 XP can add one company from My career: name, website, a one-line pitch of up to 90 characters and an optional role. Every new or edited company starts as `pending` and shows nowhere until an admin approves it. Approved companies appear under their player's name on the board, in the board's "Top 10 companies this week" strip, on the game's start screen and on the homepage.
+
+Every company link points at the Worker, not at the site: `GET /go/<slug>?from=<placement>` counts the click in `link_clicks` (per day, company and placement) and answers with a 302 to the site. Links carry `rel="ugc nofollow noopener"`. `GET /strip` returns this week's live companies in the top 10 and is cached for five minutes. Both GET routes skip the Origin check, because people open them from anywhere.
+
+The admin page lives at `/admin/` on the site. It is noindex and not linked anywhere. The Worker allows the `admin` and `review` actions only for a signed-in account whose verified Google email is in the `admins` table. Add admins by hand in the D1 console, and keep their emails out of the repository:
+
+```sql
+INSERT INTO admins(email) VALUES('someone@example.com');
+```
+
+As before, apply `schema.sql` to the remote database before deploying a Worker that reads the new tables. `node game-api/test-accounts.mjs` also covers the unlock rule, review, the redirect and click counts.

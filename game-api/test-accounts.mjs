@@ -1,7 +1,7 @@
 // Starts its own local Worker with a throwaway signing key, so it never touches Google or the public standings.
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, randomBytes, sign } from 'node:crypto';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { setTimeout as wait } from 'node:timers/promises';
 
 const port = 8788;
@@ -15,8 +15,10 @@ function credential(claims, {kid = 'test', key = privateKey} = {}) {
   return head + '.' + sign('sha256', Buffer.from(head), key).toString('base64url');
 }
 
+const sql = command => execFileSync('npx', ['-y', 'wrangler@4.176.0', 'd1', 'execute', 'DB', '-c', 'game-api/wrangler.jsonc', '--local',
+  '--command', command], {stdio:'ignore'});
 const wrangler = spawn('npx', ['-y', 'wrangler@4.176.0', 'dev', '-c', 'game-api/wrangler.jsonc', '--local', '--port', String(port),
-  '--var', 'GOOGLE_CLIENT_ID:' + client, '--var', 'GOOGLE_JWKS:' + jwks], {stdio:'ignore'});
+  '--var', 'GOOGLE_CLIENT_ID:' + client, '--var', 'GOOGLE_JWKS:' + jwks], {stdio:'ignore', detached:true});
 try {
   for (let tries = 0; ; tries++) {
     if (wrangler.exitCode !== null || tries > 120) throw new Error('Wrangler did not start');
@@ -45,7 +47,8 @@ try {
   const laptop = randomBytes(32).toString('hex');
   const stranger = randomBytes(32).toString('hex');
   const sub = 'sub-' + phone.slice(0, 12);
-  const person = credential({sub, email:'player@example.com', name:'Test Player'});
+  const email = sub + '@example.com';
+  const person = credential({sub, email, name:'Test Player'});
 
   assert.deepEqual(await call(phone, 'account'), {account:null});
   await call(phone, 'signin', {credential:'not-a-token'}, 400);
@@ -59,9 +62,9 @@ try {
 
   const guest = await finish(phone, 'Phone ' + phone.slice(0, 4));
   const before = await call(phone, 'career');
-  assert.deepEqual(await call(phone, 'signin', {credential:person}), {account:{name:'Test Player', email:'player@example.com'}});
+  assert.deepEqual(await call(phone, 'signin', {credential:person}), {account:{name:'Test Player', email}});
   assert.deepEqual(await call(phone, 'career'), before);
-  assert.deepEqual(await call(phone, 'signin', {credential:person}), {account:{name:'Test Player', email:'player@example.com'}});
+  assert.deepEqual(await call(phone, 'signin', {credential:person}), {account:{name:'Test Player', email}});
   await call(phone, 'signin', {credential:credential({sub:'someone-else'})}, 409);
   console.log('Signing in keeps the guest career and a signed-in browser cannot switch accounts silently');
 
@@ -73,17 +76,73 @@ try {
   assert.equal(merged.xp, before.xp);
   const board = await call(laptop, 'board', {period:'today'});
   assert.equal(board.rows.filter(row => row.mine).length, 1);
+  assert.equal(board.guest, undefined);
   assert.equal(board.games, 1);
   const kept = await call(phone, 'start');
   assert.equal(kept.total, guest.total);
   assert.equal((await call(stranger, 'career')).xp, 0);
   console.log('Devices on one account share one career and one leaderboard row');
 
+  // Company links: locked below 1,000 XP, reviewed before they show, and counted through /go/.
+  const company = {name:'Acme Tools ' + sub.slice(-4), role:'Founder', site:'acme-' + sub.slice(-6) + '.example.com/shop', pitch:'Hand tools for Cairo workshops.'};
+  const start = await call(phone, 'company');
+  assert.equal(start.company, null);
+  assert.equal(start.unlock, 1000);
+  if (start.xp < 1000) {
+    await call(phone, 'saveCompany', company, 403);
+    sql(`INSERT OR IGNORE INTO attempts(day, player, name, state, score) SELECT '2000-01-01', player, 'Seed', '{"hits":[]}', 1000 FROM accounts WHERE google_sub = '${sub}'`);
+  }
+  await call(phone, 'saveCompany', {...company, site:'javascript:alert(1)'}, 400);
+  await call(phone, 'saveCompany', {...company, site:'https://user:pw@example.com'}, 400);
+  await call(phone, 'saveCompany', {...company, pitch:'x'.repeat(91)}, 400);
+  await call(phone, 'saveCompany', {...company, name:'A'}, 400);
+  const saved = await call(phone, 'saveCompany', company);
+  assert.equal(saved.company.status, 'pending');
+  assert.equal(saved.company.site, 'https://' + company.site);
+  const hidden = await call(laptop, 'board', {period:'all'});
+  assert.equal(hidden.rows.find(row => row.mine).company, undefined);
+  const slug = saved.company.slug;
+  const api = `http://127.0.0.1:${port}`;
+  assert.equal((await fetch(`${api}/go/${slug}?from=board`, {redirect:'manual'})).status, 404);
+  console.log('Company links unlock at 1,000 XP, validate their fields and stay hidden while pending');
+
+  await call(phone, 'admin', {}, 403);
+  await call(stranger, 'admin', {}, 401);
+  sql(`INSERT OR IGNORE INTO admins(email) VALUES('${email.toUpperCase()}')`);
+  const queue = await call(phone, 'admin');
+  const entry = queue.companies.find(row => row.slug === slug);
+  assert.equal(entry.status, 'pending');
+  assert.ok(queue.players.some(row => row.email === email));
+  await call(phone, 'review', {id:entry.id, status:'deleted'}, 400);
+  await call(phone, 'review', {id:entry.id, status:'live'});
+  const live = await call(laptop, 'board', {period:'all'});
+  assert.deepEqual(live.rows.find(row => row.mine).company, {slug, name:company.name});
+  const jump = await fetch(`${api}/go/${slug}?from=board`, {redirect:'manual'});
+  assert.equal(jump.status, 302);
+  assert.equal(jump.headers.get('location'), 'https://' + company.site);
+  assert.equal(jump.headers.get('x-robots-tag'), 'noindex');
+  await fetch(`${api}/go/${slug}?from=nowhere`, {redirect:'manual'});
+  const strip = await (await fetch(`${api}/strip`)).json();
+  assert.ok(Array.isArray(strip.companies));
+  const counted = await call(phone, 'admin');
+  assert.equal(counted.companies.find(row => row.slug === slug).clicks, 2);
+  assert.ok(counted.clicks.some(row => row.placement === 'other'));
+  console.log('Admins approve links, approved links show on the board and every click is counted');
+
+  await call(phone, 'saveCompany', {...company, pitch:'Hand tools and repairs for Cairo workshops.'});
+  assert.equal((await call(phone, 'company')).company.status, 'pending');
+  assert.equal((await fetch(`${api}/go/${slug}`, {redirect:'manual'})).status, 404);
+  const removed = await call(phone, 'removeCompany');
+  assert.equal(removed.company, null);
+  console.log('Edits go back to review and owners can remove their company');
+
   assert.deepEqual(await call(laptop, 'signout'), {account:null});
   assert.deepEqual(await call(laptop, 'account'), {account:null});
   assert.equal((await call(laptop, 'career')).xp, 0);
-  assert.deepEqual(await call(phone, 'career'), merged);
+  const after = await call(phone, 'career');
+  assert.equal(after.xp, merged.xp + (start.xp < 1000 ? 1100 : 0));
   console.log('Signing out detaches only that browser');
 } finally {
-  wrangler.kill();
+  // Wrangler runs workerd as a child, so stop the whole process group.
+  try { process.kill(-wrangler.pid); } catch { wrangler.kill(); }
 }

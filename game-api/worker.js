@@ -2,6 +2,7 @@ import { progress } from './career.js';
 import { publicAccount, resolve, signIn, signOut, verifyGoogle } from './accounts.js';
 import { questions } from '../src/quiz.ts';
 import { award, rules } from '../src/game-rules.mjs';
+import { adminOverview, go, mine, removeCompany, requireAdmin, review, saveCompany, strip } from './companies.js';
 
 const cairo = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -40,27 +41,46 @@ function begin(state, q, now) {
   state.feedback = null;
 }
 
+const weekStart = day => new Date(Date.parse(day) - 6*86400000).toISOString().slice(0,10);
+
+// Only signed-in players appear on the public board. A guest sees the place they would take, as a reason to sign in.
 async function standings(db, day, player, period) {
-  const since = period === 'all' ? '0000-01-01' : period === 'week'
-    ? new Date(Date.parse(day) - 6*86400000).toISOString().slice(0,10) : day;
+  const since = period === 'all' ? '0000-01-01' : period === 'week' ? weekStart(day) : day;
   const {results} = await db.prepare(`
     WITH totals AS (
-      SELECT player, name, MAX(day) AS latest, SUM(score) AS points, COUNT(*) AS games
-      FROM attempts WHERE day BETWEEN ? AND ? AND score IS NOT NULL GROUP BY player
+      SELECT player, SUM(score) AS points, COUNT(*) AS games
+      FROM attempts WHERE day BETWEEN ?1 AND ?2 AND score IS NOT NULL AND player LIKE 'account:%' GROUP BY player
     ), ranked AS (
       SELECT *, RANK() OVER (ORDER BY points DESC) AS place, COUNT(*) OVER () AS total,
         ROW_NUMBER() OVER (ORDER BY points DESC, player) AS rownum FROM totals
     )
-    SELECT name, points, place, games, total, player = ? AS mine,
-      (SELECT SUM(score + 100) FROM attempts WHERE player=ranked.player AND score IS NOT NULL) AS xp
-    FROM ranked
-    WHERE rownum <= 10 OR player = ? ORDER BY rownum
-  `).bind(since, day, player, player).all();
+    SELECT (SELECT name FROM attempts WHERE player = r.player AND day BETWEEN ?1 AND ?2 ORDER BY day DESC LIMIT 1) AS name,
+      r.points, r.place, r.games, r.total, r.player = ?3 AS mine,
+      (SELECT SUM(score + 100) FROM attempts WHERE player = r.player AND score IS NOT NULL) AS xp,
+      c.slug AS company_slug, c.name AS company
+    FROM ranked r
+    LEFT JOIN accounts acc ON acc.player = r.player
+    LEFT JOIN profiles p ON p.account_id = acc.id
+    LEFT JOIN companies c ON c.id = p.company_id AND c.status = 'live'
+    WHERE r.rownum <= 10 OR r.player = ?3 ORDER BY r.rownum
+  `).bind(since, day, player).all();
+  const rows = results.map(({company_slug, company, ...row}) => company_slug ? {...row, company:{slug:company_slug, name:company}} : row);
   const stats = await db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games FROM attempts WHERE player=?').bind(player).first();
+  let guest;
+  if (!player.startsWith('account:')) {
+    const own = await db.prepare('SELECT SUM(score) AS points FROM attempts WHERE player=? AND day BETWEEN ? AND ? AND score IS NOT NULL')
+      .bind(player, since, day).first();
+    if (own.points !== null) {
+      const ahead = await db.prepare(`SELECT COUNT(*) AS n FROM (SELECT SUM(score) AS points FROM attempts
+        WHERE day BETWEEN ? AND ? AND score IS NOT NULL AND player LIKE 'account:%' GROUP BY player) WHERE points > ?`)
+        .bind(since, day, own.points).first();
+      guest = {points:own.points, place:ahead.n + 1};
+    }
+  }
   // Cairo switches between UTC+2 and UTC+3. Find the first hour of the next local date.
   let resetAt = Date.parse(day) + 21*3600000;
   while (dayOf(resetAt) === day) resetAt += 3600000;
-  return {day, resetAt, rows:results, ...stats};
+  return {day, resetAt, rows, guest, companies:await strip(db, weekStart(day), day), ...stats};
 }
 
 async function play(request, env) {
@@ -93,6 +113,14 @@ async function play(request, env) {
     return target || fail('missing',404);
   }
   if (action === 'career') return progress(db, player, day);
+  if (['company','saveCompany','removeCompany','admin','review'].includes(action)) {
+    if (!account) fail('signin', 401);
+    if (action === 'company') return mine(db, account);
+    if (action === 'saveCompany') return saveCompany(db, account, data);
+    if (action === 'removeCompany') return removeCompany(db, account);
+    await requireAdmin(db, account);
+    return action === 'admin' ? adminOverview(db) : review(db, account, data);
+  }
   if (action === 'board') return standings(db, day, player, data.period);
   if (action !== 'start' && data.day !== day) fail('reset',409);
   let row = await db.prepare('SELECT * FROM attempts WHERE day=? AND player=?').bind(day,player).first();
@@ -181,10 +209,49 @@ async function play(request, env) {
   };
 }
 
+// Public GET routes: the click-counting redirect behind every company link, and this week's top companies.
+async function publicRoute(request, env, url) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'local';
+  const day = dayOf(Date.now());
+  let path = '';
+  try { path = decodeURIComponent(url.pathname); } catch {}
+  const link = /^\/go\/([a-z0-9\u0600-\u06ff-]{1,60})$/.exec(path);
+  if (link) {
+    // Over the limit, the visitor still reaches the site; the click just isn't counted.
+    const counted = (await env.REQUESTS.limit({key:'go:' + ip})).success;
+    const site = counted ? await go(env.DB, link[1], url.searchParams.get('from'), day)
+      : (await env.DB.prepare(`SELECT site FROM companies WHERE slug=? AND status='live'`).bind(link[1]).first())?.site;
+    if (!site) return new Response('Not found', {status:404, headers:{'X-Robots-Tag':'noindex', 'Cache-Control':'no-store'}});
+    return new Response(null, {status:302, headers:{Location:site, 'X-Robots-Tag':'noindex', 'Cache-Control':'no-store',
+      'Referrer-Policy':'origin'}});
+  }
+  if (url.pathname === '/strip') {
+    const cache = globalThis.caches?.default;
+    const key = new Request(url.origin + '/strip?day=' + day);
+    const hit = await cache?.match(key);
+    if (hit) return hit;
+    const response = Response.json({companies:await strip(env.DB, weekStart(day), day)}, {headers:{
+      'Access-Control-Allow-Origin':'*', 'Cache-Control':'public, max-age=300'}});
+    await cache?.put(key, response.clone());
+    return response;
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === 'GET') {
+      try {
+        const routed = await publicRoute(request, env, url);
+        if (routed) return routed;
+      } catch (error) {
+        console.error(error);
+        return new Response('Server error', {status:500, headers:{'Cache-Control':'no-store'}});
+      }
+    }
     const origin = request.headers.get('Origin');
-    const local = ['127.0.0.1','localhost'].includes(new URL(request.url).hostname);
+    const local = ['127.0.0.1','localhost'].includes(url.hostname);
     if (origin !== 'https://shark-tank-egypt.directory' && !(local && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin))) return new Response(null,{status:403});
     let response;
     try {

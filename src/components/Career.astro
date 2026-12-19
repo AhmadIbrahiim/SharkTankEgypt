@@ -23,6 +23,50 @@ const ar = lang === 'ar';
     </div>
     <p class="note">{ar ? 'كل تحدٍّ يومي تكمله يمنحك 100 نقطة خبرة، ونقطة خبرة عن كل نقطة تحرزها. ' : 'Each daily finish earns 100 XP plus one XP per point scored. '}<span class="guest-only">{ar ? 'تقدّمك محفوظ على هذا المتصفح.' : 'Your progress is tied to this browser.'}</span><span class="member-only">{ar ? 'تقدّمك محفوظ في حسابك على جوجل.' : 'Your progress is saved to your Google account.'}</span></p>
     <div id="careerAccount" class="account" hidden></div>
+    <div id="company" class="company" hidden aria-labelledby="companyTitle" role="group">
+      <h3 id="companyTitle">{ar ? 'شركتك في الترتيب' : 'Your company on the board'}</h3>
+      <p id="companyIntro"></p>
+      <div class="meter" id="companyMeter" hidden><span></span></div>
+      <div id="companyCard" hidden>
+        <p class="companyHead"><bdi id="companyName"></bdi> <span id="companyStatus" class="status"></span></p>
+        <p id="companyPitch" dir="auto"></p>
+        <bdi id="companySite" dir="ltr"></bdi>
+        <p id="companyNote" role="status"></p>
+        <div class="companyActions" id="companyActions">
+          <button type="button" id="editCompany">{ar ? 'تعديل' : 'Edit'}</button>
+          <button type="button" id="removeCompany" class="quiet">{ar ? 'إزالة' : 'Remove'}</button>
+        </div>
+        <div id="confirmRemove" class="confirm" hidden role="alertdialog" aria-labelledby="confirmRemoveText">
+          <p id="confirmRemoveText"></p>
+          <div class="companyActions">
+            <button type="button" id="confirmRemoveYes" class="danger"></button>
+            <button type="button" id="cancelRemove">{ar ? 'إلغاء' : 'Keep it'}</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="addCompany" class="primary" hidden>{ar ? 'أضف شركتك' : 'Add your company'}</button>
+      <form id="companyForm" hidden novalidate>
+        <label for="companyNameInput">{ar ? 'اسم الشركة' : 'Company name'}</label>
+        <input id="companyNameInput" name="name" dir="auto" maxlength="40" required autocomplete="organization" aria-describedby="companyNameError" />
+        <small class="error" id="companyNameError"></small>
+        <label for="companyRoleInput">{ar ? 'دورك فيها (اختياري)' : 'Your role (optional)'}</label>
+        <input id="companyRoleInput" name="role" dir="auto" maxlength="40" autocomplete="organization-title" placeholder={ar ? 'مثال: مؤسس' : 'e.g. Founder'} aria-describedby="companyRoleError" />
+        <small class="error" id="companyRoleError"></small>
+        <label for="companySiteInput">{ar ? 'الموقع الإلكتروني' : 'Website'}</label>
+        <input id="companySiteInput" name="site" dir="ltr" inputmode="url" maxlength="200" required autocomplete="url" placeholder="example.com" aria-describedby="companySiteError" />
+        <small class="error" id="companySiteError"></small>
+        <label for="companyPitchInput">{ar ? 'سطر واحد عن الشركة' : 'One line about it'}</label>
+        <textarea id="companyPitchInput" name="pitch" dir="auto" rows="2" maxlength="90" required aria-describedby="companyPitchCount companyPitchError"></textarea>
+        <small class="count"><bdi id="companyPitchCount" dir="ltr">0 / 90</bdi></small>
+        <small class="error" id="companyPitchError"></small>
+        <p class="fine">{ar ? 'نراجع كل شركة قبل أن تظهر. يمر الرابط عبر عدّاد للضغطات، ويُعلَّم بأن لاعبًا أضافه (nofollow).' : 'We review every company before it shows. The link goes through a click counter and is marked as added by a player (nofollow).'}</p>
+        <small class="error" id="companyError" role="alert"></small>
+        <div class="companyActions">
+          <button type="submit" class="primary">{ar ? 'أرسل للمراجعة' : 'Send for review'}</button>
+          <button type="button" id="cancelCompany">{ar ? 'إلغاء' : 'Cancel'}</button>
+        </div>
+      </form>
+    </div>
     <div class="tabs">
       <button aria-controls="trophies" aria-pressed="true">{ar ? 'الشارات' : 'Badges'} <bdi id="badgeCount" dir="ltr"></bdi></button>
       <button aria-controls="ladder" aria-pressed="false">{ar ? 'الرتب' : 'Ranks'}</button>
@@ -86,6 +130,33 @@ const ar = lang === 'ar';
   .earned i { filter:drop-shadow(0 0 8px #ffc53455); animation:ascend .5s both }
   .earned h4,.earned b { color:var(--gold) }
   #ladder [aria-current=true] { border-color:var(--aqua); box-shadow:inset 0 0 28px #08d7f327 }
+  .company { margin:0 0 18px; padding:16px; border:1px solid #ffcd5d66; border-radius:16px; background:linear-gradient(115deg,#3b2f1a66,#0a2342) }
+  .company h3 { font:800 1.05rem/1.3 var(--font-body); color:var(--gold); margin:0 0 6px }
+  .company p { margin:0 0 10px; line-height:1.55 }
+  .company .meter { margin:0 0 12px }
+  .companyHead { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+  #companyName { font-weight:800; font-size:1.1rem }
+  #companySite { display:block; color:var(--aqua); font-size:.9rem; margin-bottom:10px; overflow-wrap:anywhere }
+  .status { font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:99px; background:#ffffff1f }
+  .status.live { background:#5ee69a; color:#04261a }
+  .status.pending { background:var(--gold); color:#2a1c00 }
+  .status.refused { background:#ff8a8a; color:#2e0606 }
+  #companyNote:empty { display:none }
+  .companyActions { display:flex; flex-wrap:wrap; gap:8px }
+  .companyActions button { padding-inline:18px }
+  .primary { background:var(--gold); color:#1d1400 }
+  .danger { background:#e50112 }
+  .quiet { background:none; box-shadow:inset 0 0 0 1px #ffffff40 }
+  .confirm { margin-top:12px; padding:12px; border-radius:12px; background:#2a0a12; border:1px solid #ff8a8a66 }
+  .company form { display:grid; gap:4px }
+  .company label { font-weight:700; font-size:.9rem; margin-top:8px }
+  .company input,.company textarea { font:1rem var(--font-body); color:white; background:#021228; border:1px solid #5e86ad; border-radius:10px; padding:10px 12px; min-height:44px; width:100%; box-sizing:border-box; resize:vertical }
+  .company input:focus-visible,.company textarea:focus-visible { outline:3px solid white; outline-offset:1px }
+  .company [aria-invalid=true] { border-color:#ff8a8a }
+  .company .error { color:#ffb0b0; font-weight:700 }
+  .company .error:empty { display:none }
+  .company .count { text-align:end }
+  .company .fine { font-size:.82rem; color:#c4d9eb; margin:10px 0; text-align:start }
   @keyframes ascend { from { opacity:0; translate:0 12px; scale:.74 } 65% { scale:1.07 } }
   @keyframes fill { from { width:0 } }
   @media(prefers-reduced-motion:reduce) {

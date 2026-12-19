@@ -34,7 +34,7 @@ const levels = {
           <button type="button" id="daily" aria-pressed="true">{ar ? 'تحدي اليوم' : 'Daily challenge'}</button>
           <button type="button" id="practice" aria-pressed="false">{ar ? 'جولة تدريبية' : 'Practice'}</button>
         </div>
-        <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة في اليوم من هذا المتصفح. يظهر اسمك ونتيجتك في ترتيب اللاعبين، ويبدأ تحدٍّ جديد عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Your nickname and score are public. Resets at midnight in Cairo.'}</p>
+        <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة في اليوم من هذا المتصفح. سجّل دخولك ليظهر اسمك ونتيجتك في ترتيب اللاعبين. يبدأ تحدٍّ جديد عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Sign in to show your nickname and score on the leaderboard. Resets at midnight in Cairo.'}</p>
         <p id="practiceNote" hidden>{ar ? 'العب جولات تدريبية بلا حدود. نقاط التدريب لا تدخل الترتيب.' : 'Unlimited rounds. Practice scores stay off the leaderboard.'}</p>
         <p id="invite" class="challengeNote" role="status" hidden></p>
         <label for="player">{ar ? 'اسمك في اللعبة' : 'Your nickname'}</label>
@@ -44,6 +44,10 @@ const levels = {
         <div class="destinations">
           <button type="button" class="boardLink" id="openCareer"><i class="insignia" aria-hidden="true"></i>{ar ? 'مسيرتي' : 'My career'}</button>
           <button type="button" class="boardLink" id="openBoard"><svg class="podium" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6h6v15H9zM2 12h6v9H2zM16 9h6v12h-6z"/></svg>{ar ? 'ترتيب اللاعبين' : 'Leaderboard'}</button>
+        </div>
+        <div id="startCompanies" class="companyStrip" hidden>
+          <h2 id="startCompaniesTitle">{ar ? 'شركات أول 10 هذا الأسبوع' : 'Top 10 companies this week'}</h2>
+          <ol aria-labelledby="startCompaniesTitle"></ol>
         </div>
       </form>
       <Career lang={lang}/>
@@ -59,6 +63,11 @@ const levels = {
         </div>
         <p id="summary" role="status"></p>
         <div id="boardAccount" class="account" hidden></div>
+        <button type="button" id="boardCompany" class="boardLink" hidden>{ar ? 'أضف شركتك بجانب اسمك' : 'Put your company next to your name'} ›</button>
+        <div id="boardCompanies" class="companyStrip" hidden>
+          <h3 id="boardCompaniesTitle">{ar ? 'شركات أول 10 هذا الأسبوع' : 'Top 10 companies this week'}</h3>
+          <ol aria-labelledby="boardCompaniesTitle"></ol>
+        </div>
         <ol id="rows"></ol>
         <p id="record"></p>
         <p id="resetTime" hidden>{ar ? 'التحدي التالي بعد' : 'Next challenge in'} <bdi dir="ltr"></bdi></p>
@@ -153,6 +162,8 @@ const levels = {
   import { digits, locale } from '../../locale.mjs';
   import { award, multiplier, rules } from '../../game-rules.mjs';
   import { accounts } from '../../game-account';
+  import { companyLink, fillStrip, topCompanies } from '../../company-links';
+  import { companyPanel } from '../../company-form';
   const el = (id: string) => document.getElementById(id)!;
   const sound = gameAudio(el('soundToggle') as HTMLButtonElement);
   const player = el('player') as HTMLInputElement;
@@ -194,7 +205,7 @@ const levels = {
     used:string[]; removed:number[]; remaining:number;
     feedback:null | {choice:number|null; correct:number; detail:string; source:string; speed:number; points:number};
   };
-  type Row = {xp:number;place:number; points:number; total:number; mine:number; name:string};
+  type Row = {xp:number;place:number; points:number; total:number; mine:number; name:string; company?:{slug:string; name:string}};
   let dailyState: Daily | undefined;
   let ranked = true, busy = false;
   const board = el('board') as HTMLDialogElement;
@@ -240,6 +251,11 @@ const levels = {
     if (board.open) loadBoard(board.dataset.period || 'today');
   });
   const career = el('career') as HTMLDialogElement;
+  const company = companyPanel(request, ar, fmt);
+  // Players in this week's top 10 who added a reviewed company. Empty until the first one is approved.
+  topCompanies().then(list => {
+    el('startCompanies').hidden = !fillStrip(el('startCompanies').querySelector('ol')!, list, 'start', fmt);
+  });
   const rankName = (tier:number) => tiers[tier][ar ? 2 : 1];
   const xpText = (xp:number) => fmt.format(xp) + (ar ? ' نقطة خبرة' : ' XP');
   function nextRank(xp:number) {
@@ -266,7 +282,7 @@ const levels = {
     }
   });
   el('closeCareer').onclick = () => career.close();
-  async function openCareer() {
+  async function openCareer(focusCompany?: unknown) {
     el('collection').hidden = true;
     el('careerStatus').textContent = ar ? 'جارٍ تحميل شاراتك…' : 'Loading your badges…';
     career.showModal();
@@ -299,10 +315,16 @@ const levels = {
       el('badgeCount').textContent = fmt.format(earned)+' / '+fmt.format(achievements.length);
       el('careerStatus').textContent = '';
       el('collection').hidden = false;
-      void account.show(el('careerAccount'), ar ? 'سجّل دخولك بحساب جوجل لتحتفظ بتقدّمك على أي جهاز.' : 'Sign in with Google to keep your progress on any device.', true);
+      el('company').hidden = true;
+      void account.show(el('careerAccount'), ar ? 'سجّل دخولك بحساب جوجل لتحتفظ بتقدّمك على أي جهاز.' : 'Sign in with Google to keep your progress on any device.', true)
+        .then(async () => {
+          if (!account.enabled) return;
+          await company.load(document.documentElement.hasAttribute('data-signed-in'));
+          if (focusCompany === true) company.open();
+        });
     } catch { el('careerStatus').textContent = offline; }
   }
-  el('openCareer').onclick = el('viewRewards').onclick = openCareer;
+  el('openCareer').onclick = el('viewRewards').onclick = () => openCareer();
 
   function rewards(data:Career, points:number) {
     const {xp,unlocked} = data;
@@ -355,16 +377,23 @@ const levels = {
       }
       const rows: Row[] = data.rows;
       const mine = rows.find(row => row.mine);
+      const guest: {place:number; points:number} | undefined = data.guest;
       const place = mine ? (ar ? 'ترتيبك ' : 'Your rank ') + fmt.format(mine.place) +
-        (ar ? ' من ' : ' of ') + fmt.format(mine.total) : '';
+        (ar ? ' من ' : ' of ') + fmt.format(mine.total)
+        : guest ? (ar ? `مكانك رقم ${fmt.format(guest.place)} لو سجّلت دخولك. الترتيب يعرض اللاعبين المسجّلين فقط.`
+          : `You’d be #${fmt.format(guest.place)}. Only signed-in players appear on the board.`) : '';
+      el('boardCompanies').hidden = !fillStrip(el('boardCompanies').querySelector('ol')!,
+        Array.isArray(data.companies) ? data.companies : [], 'strip', fmt);
+      el('boardCompany').hidden = !(account.enabled && mine && !mine.company);
       el('summary').textContent = place || (rows.length
         ? (ar ? 'عدد اللاعبين ' : 'Players ') + fmt.format(rows[0].total)
         : (ar ? 'لم يكمل أي لاعب التحدي بعد.' : 'No completed rounds yet.'));
-      if (period === 'today' && mine && dailyState?.day === data.day) el('standing').textContent = '★ ' + place + ' ›';
-      boardPromptWanted = !!mine && mine.place <= 100;
+      if (period === 'today' && (mine || guest) && dailyState?.day === data.day) el('standing').textContent = '★ ' + (mine ? place
+        : (ar ? `مكانك رقم ${fmt.format(guest!.place)}` : `You’d be #${fmt.format(guest!.place)}`)) + ' ›';
+      boardPromptWanted = !!guest && guest.place <= 100;
       if (boardPromptWanted) void account.show(el('boardAccount'), ar
-        ? 'أنت ضمن أول 100 لاعب. سجّل دخولك لتحتفظ بترتيبك، وقريبًا يمكنك إضافة اسم شركتك بجانب اسمك.'
-        : 'You’re in the top 100. Sign in to keep your rank, and soon you can put your company next to your name.')
+        ? 'سجّل دخولك بحساب جوجل لتأخذ مكانك في الترتيب. وعند 1,000 نقطة خبرة يمكنك إضافة شركتك بجانب اسمك.'
+        : 'Sign in with Google to take your place on the board. At 1,000 XP you can put your company next to your name.')
         .then(() => { if (prompt !== boardPrompt && !boardPromptWanted) el('boardAccount').hidden = true; });
       else el('boardAccount').hidden = true;
       for (const row of rows) {
@@ -380,6 +409,12 @@ const levels = {
             const label = document.createElement('small');
             label.textContent = rankName(tier);
             group.append(field,label);
+            if (row.company) {
+              const link = companyLink(row.company,'board');
+              link.className = 'rowCompany';
+              link.append(' ↗');
+              group.append(link);
+            }
             item.append(medal(tier),group);
           } else item.append(field);
         }
@@ -392,6 +427,7 @@ const levels = {
   }
   el('openBoard').onclick = el('standing').onclick = () => { board.showModal(); loadBoard('today'); };
   el('closeBoard').onclick = () => board.close();
+  el('boardCompany').onclick = () => { board.close(); openCareer(true); };
   board.querySelectorAll<HTMLButtonElement>('[data-period]').forEach(tab => tab.onclick = () => loadBoard(tab.dataset.period!));
 
   function timeout() {
@@ -940,6 +976,25 @@ const levels = {
   .destinations button { display:flex; align-items:center; justify-content:center; gap:8px; margin:0; font-size:.9rem; color:white; background:#ffffff0d; border:1px solid #ffffff2b }
   .destinations button:enabled:hover { background:#ffffff1a; border-color:var(--gold) }
   .podium { width:26px; height:26px; color:var(--gold); flex:none }
+  /* Reviewed company links from this week's top 10. Players added them, so they stay visually secondary. */
+  .companyStrip { margin-top:18px }
+  .companyStrip h2,.companyStrip h3 { font:800 .82rem/1.3 var(--font-body); letter-spacing:.06em; text-transform:uppercase; color:var(--gold); margin:0 0 8px }
+  .companyStrip h2:lang(ar),.companyStrip h3:lang(ar) { letter-spacing:0; font-size:.9rem }
+  .companyStrip ol { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none }
+  .companyStrip :global(a) { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:6px 12px; border:1px solid #ffd15b66; border-radius:99px; background:#ffd15b14; color:white; font-weight:700; font-size:.88rem; text-decoration:none; max-width:100% }
+  .companyStrip :global(a bdi) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .companyStrip :global(a b) { color:var(--gold); font-size:.8rem }
+  .companyStrip :global(a span) { color:#9fc3df; font-size:.8rem }
+  .companyStrip :global(a:hover) { border-color:var(--gold); background:#ffd15b26 }
+  .companyStrip :global(a:focus-visible),#rows :global(.rowCompany:focus-visible) { outline:3px solid white; outline-offset:2px }
+  /* On the board the rows already carry their links, so the strip stays one scrollable line above them. */
+  #boardCompanies { margin:4px 0 14px }
+  #boardCompanies ol { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; mask-image:linear-gradient(90deg,#000 88%,transparent) }
+  #boardCompanies ol:dir(rtl) { mask-image:linear-gradient(270deg,#000 88%,transparent) }
+  #boardCompanies li { flex:none }
+  #rows :global(.rowCompany) { display:inline-block; margin-top:2px; color:var(--gold); font-size:.82rem; font-weight:700; text-decoration:none; padding-block:4px }
+  #rows :global(.rowCompany:hover) { text-decoration:underline }
+  #boardCompany { width:100%; margin:0 0 12px }
   #tank #openCareer i { width:31px; background:url('/career-entry.webp') center/cover }
   #tank .emblem #rankMedal { width:128px; animation:revealRank .85s both }
   .emblem { position:relative; display:grid; place-items:center; isolation:isolate; filter:drop-shadow(0 0 18px #43d8ff70) }
