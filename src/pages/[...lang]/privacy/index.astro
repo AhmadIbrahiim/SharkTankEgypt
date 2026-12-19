@@ -22,6 +22,11 @@ const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?title=
       ? 'لا يستخدم الدليل إعلانات ولا أدوات تتبّع أو تحليلات، ولا يطلب منك إنشاء حساب للتصفّح. الموقع مستضاف على GitHub Pages، وقد تحتفظ GitHub بسجلات طلبات عادية مثل عنوان IP وفق سياستها.'
       : "The directory runs no ads, trackers or analytics, and you don't need an account to browse it. The site is hosted on GitHub Pages, and GitHub may keep standard request logs, such as your IP address, under its own policy."}</p>
 
+    <h2>{ar ? 'التعليقات والفيديو' : 'Comments and videos'}</h2>
+    <p>{ar
+      ? 'بعض الخدمات لا تُحمَّل إلا عندما تطلبها. عند الضغط على زر عرض التعليقات في صفحة شركة يحمّل المتصفح Giscus من giscus.app وخطوطًا من Google Fonts، وكتابة تعليق تحتاج إلى حساب GitHub. وعند تشغيل فيديو يحمّله المتصفح من youtube-nocookie.com التابع لجوجل. تخضع هذه الطلبات لسياسات تلك الخدمات.'
+      : 'Some services load only when you ask for them. Pressing the button to show comments on a company page loads Giscus from giscus.app and fonts from Google Fonts, and posting a comment needs a GitHub account. Playing a video loads it from Google\'s youtube-nocookie.com. Those requests fall under those services\' own policies.'}</p>
+
     <h2>{ar ? 'لعب تحدي الشارك كضيف' : 'Playing the Shark Challenge as a guest'}</h2>
     <p>{ar
       ? 'عند اللعب يحفظ متصفحك مفتاحًا عشوائيًا والاسم الذي تكتبه للعب. يحفظ خادم اللعبة، وهو مستضاف على Cloudflare، نسخة مشفّرة (hash) من هذا المفتاح، مع الاسم وجولاتك اليومية ونتائجها. يظهر الاسم الذي اخترته ونتيجتك في لوحة الترتيب. قد تحتفظ Cloudflare بسجلات طلبات عادية وفق سياستها.'
@@ -37,13 +42,13 @@ const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?title=
 
     <h2>{ar ? 'مع من نشارك بياناتك' : 'Who we share it with'}</h2>
     <p>{ar
-      ? 'لا نبيع بياناتك ولا نشاركها مع أحد. تصل إليها فقط الخدمات التي تشغّل الموقع واللعبة: GitHub وCloudflare وجوجل لتسجيل الدخول.'
-      : "We don't sell or share your data. Only the services that run the site and the game can reach it: GitHub, Cloudflare, and Google for sign-in."}</p>
+      ? 'لا نبيع بياناتك ولا نشاركها مع أحد. تصل إليها فقط الخدمات التي تشغّل الموقع واللعبة: GitHub وCloudflare، وجوجل لتسجيل الدخول، إلى جانب الخدمات الاختيارية المذكورة أعلاه عندما تستخدمها.'
+      : "We don't sell or share your data. Only the services that run the site and the game can reach it: GitHub, Cloudflare and Google for sign-in, plus the optional services above when you use them."}</p>
 
     <h2 id="delete">{ar ? 'طلب الحذف أو الاستفسار' : 'Deletion and questions'}</h2>
     <p>{ar
-      ? 'لحذف حسابك ونتائجك، أو لأي سؤال عن الخصوصية، افتح طلبًا على GitHub واذكر اسم اللاعب. لا تكتب بريدك في الطلب لأنه يظهر للعامة، وسنطلبه منك بطريقة خاصة إن احتجنا إليه.'
-      : "To delete your account and scores, or to ask about privacy, open a GitHub issue with your player name. Don't put your email in the issue, because issues are public. We'll ask for it privately if we need it."}</p>
+      ? 'لحذف حسابك ونتائجك، أو لأي سؤال عن الخصوصية، افتح طلبًا على GitHub واكتب فيه أنك تريد التواصل بشكل خاص، دون أي بيانات شخصية لأن الطلبات تظهر للعامة. سنرد عليك لنتفق على طريقة تواصل خاصة نتحقق بها من نتائجك. لا تنشر مفتاح المتصفح أو بريدك في الطلب.'
+      : "To delete your account and scores, or to ask about privacy, open a GitHub issue that says you'd like to talk privately. Leave out personal details, because issues are public. We'll reply to set up a private channel and work out which scores are yours. Don't post your browser key or email in the issue."}</p>
     <p><a class="btn btn-primary" href={issue}>{ar ? 'افتح طلب خصوصية على GitHub' : 'Open a privacy request on GitHub'}</a></p>
   </article>
 </Base>
