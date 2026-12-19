@@ -333,12 +333,16 @@ const levels = {
     const tabs = board.querySelectorAll<HTMLButtonElement>('[data-period]');
     tabs.forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.period === period)));
     board.dataset.period = period;
+    // The latest board load decides the sign-in prompt; an older one finishing late must not undo it.
+    const prompt = ++boardPrompt;
+    boardPromptWanted = false;
+    el('boardAccount').hidden = true;
     el('rows').replaceChildren();
     el('record').textContent = '';
     el('summary').textContent = ar ? 'جارٍ تحميل الترتيب…' : 'Loading standings…';
     try {
       const data = await request('board',{period});
-      if (board.dataset.period !== period) return;
+      if (prompt !== boardPrompt) return;
       if (board.open) {
         const remainingTime = () => {
           const ms = data.resetAt - Date.now();
@@ -357,8 +361,6 @@ const levels = {
         ? (ar ? 'عدد اللاعبين ' : 'Players ') + fmt.format(rows[0].total)
         : (ar ? 'لم يكمل أي لاعب التحدي بعد.' : 'No completed rounds yet.'));
       if (period === 'today' && mine && dailyState?.day === data.day) el('standing').textContent = '★ ' + place + ' ›';
-      // The latest board load decides the prompt; an older one finishing late must not undo it.
-      const prompt = ++boardPrompt;
       boardPromptWanted = !!mine && mine.place <= 100;
       if (boardPromptWanted) void account.show(el('boardAccount'), ar
         ? 'أنت ضمن أول 100 لاعب. سجّل دخولك لتحتفظ بترتيبك، وقريبًا يمكنك إضافة اسم شركتك بجانب اسمك.'
@@ -386,7 +388,7 @@ const levels = {
       if (data.games) el('record').textContent = ar
         ? `أفضل نتيجة لك ${fmt.format(data.best)} · التحديات المكتملة ${fmt.format(data.games)}`
         : `Personal best ${fmt.format(data.best)} · Daily rounds ${fmt.format(data.games)}`;
-    } catch { el('summary').textContent = offline; }
+    } catch { if (prompt === boardPrompt) el('summary').textContent = offline; }
   }
   el('openBoard').onclick = el('standing').onclick = () => { board.showModal(); loadBoard('today'); };
   el('closeBoard').onclick = () => board.close();
