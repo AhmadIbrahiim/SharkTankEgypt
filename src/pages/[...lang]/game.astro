@@ -254,7 +254,7 @@ const levels = {
 
 
   function timeout() {
-    clearInterval(timer); document.body.classList.remove('onClock');
+    clearInterval(timer);
     if (dailyState) {
       const current = dailyState;
       window.setTimeout(() => { if (current === dailyState) daily('answer',null); },60);
@@ -265,7 +265,7 @@ const levels = {
   async function daily(action:string, choice?:number|null) {
     if (busy) return;
     busy = true;
-    clearInterval(timer); document.body.classList.remove('onClock');
+    clearInterval(timer);
     el('notice').hidden = true;
     el('tank').setAttribute('aria-busy','true');
     try {
@@ -363,7 +363,7 @@ const levels = {
     if (timed.checked) {
       deadline = Date.now() + (ms ?? level.seconds*1000);
       if (!dailyState?.feedback) {
-        timer = window.setInterval(tick,100); document.body.classList.add('onClock');
+        timer = window.setInterval(tick,100);
         tick();
       } else el('seconds').textContent = fmt.format(Math.ceil((ms ?? 0)/1000));
     }
@@ -442,7 +442,7 @@ const levels = {
   };
 
   function resetCard() {
-    clearInterval(timer); document.body.classList.remove('onClock');
+    clearInterval(timer);
     card.hidden = true;
     card.querySelector<HTMLElement>('.reveal')!.hidden = true;
     choices.forEach(b => { b.disabled = false; b.classList.remove('picked','removed'); });
@@ -473,7 +473,7 @@ const levels = {
 
   function finish(button?: HTMLButtonElement, state?: Daily, restored = false) {
     if (!el('next').hidden) return;
-    clearInterval(timer); document.body.classList.remove('onClock');
+    clearInterval(timer);
     const seconds = timed.checked ? remaining() : 0;
     const expired = state ? state.feedback?.choice === null : timed.checked && seconds === 0;
     const hit = !expired && button?.dataset.answer === 'yes';
@@ -933,10 +933,10 @@ const levels = {
   /* The game bar sits along the bottom of phone screens, so notices stay above it. */
   @media(max-width:759px) {
     #notice { bottom:calc(84px + env(safe-area-inset-bottom)) }
-    /* A question on the clock gets the whole screen, so a stray tap can't leave it halfway. The bar comes back once
-       the clock stops, and stays in untimed practice. */
-    :global(body.onClock .gameBar) { display:none }
-    :global(body.onClock) #notice { bottom:20px }
+    /* A round gets the whole screen, as in most games: a stray tap can't leave it halfway, and the bar comes back on
+       the result screen. */
+    :global(body:has(#round:not([hidden])) .gameBar) { display:none }
+    :global(body:has(#round:not([hidden]))) #notice { bottom:20px }
   }
   @media(prefers-reduced-motion:reduce) {
     #tank *, #tank ::before, #tank ::after { animation:none!important; transition:none!important }
