@@ -310,10 +310,15 @@ try {
   console.log('Company leagues add up the best 5 players, count from the day after joining and keep the owner on their own team');
 
   // The Hall of Fame shortlist is for admins only and ranks the month's signed-in players.
-  await call(critic, 'hall', {month:today.slice(0, 7)}, 403);
+  // A month no earlier run of this file has used, so the local database holds only this run's rounds in it.
+  const month = `${2100 + Math.floor(Math.random() * 7000)}-03`;
+  for (const [who, score] of [[sub, 900], [sub + '-critic', 400]]) sql(`INSERT OR IGNORE INTO attempts(day, player, name, state, score)
+    SELECT '${month}-15', player, 'Hall', '{"hits":[]}', ${score} FROM accounts WHERE google_sub = '${who}'`);
+  await call(critic, 'hall', {month}, 403);
   await call(phone, 'hall', {month:'2026-13'}, 400);
-  const shortlist = await call(phone, 'hall', {month:today.slice(0, 7)});
-  assert.ok(shortlist.players >= 2);
+  const shortlist = await call(phone, 'hall', {month});
+  assert.equal(shortlist.players, 2);
+  assert.deepEqual(shortlist.top.map(row => [row.place, row.points]), [[1, 900], [2, 400]]);
   assert.ok(shortlist.top.some(row => row.email === email && row.profile === mySlug && row.company === company.name));
   console.log('The Hall of Fame shortlist ranks a month for admins only');
 
@@ -321,7 +326,7 @@ try {
   assert.deepEqual(await call(laptop, 'account'), {account:null});
   assert.equal((await call(laptop, 'career')).xp, 0);
   const after = await call(phone, 'career');
-  assert.equal(after.xp, merged.xp + (start.xp < 1000 ? 1100 : 0));
+  assert.equal(after.xp, merged.xp + (start.xp < 1000 ? 1100 : 0) + 1000);
   console.log('Signing out detaches only that browser');
 } finally {
   // Wrangler runs workerd as a child, so stop the whole process group.
