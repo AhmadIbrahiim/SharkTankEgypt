@@ -138,8 +138,8 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
   .rows :global(a.rowMain[href]:hover .name) { text-decoration:underline; text-decoration-color:var(--aqua) }
   .rows :global(.place) { color:var(--gold); font-size:.95rem }
   .rows :global(.chip) { width:40px; height:40px; display:grid; place-items:center; border-radius:10px; background:var(--gold); color:#0b0a2a; border:2px solid #0b0a2a; font:900 .9rem var(--font-body) }
-  .rows :global(.who) { min-width:0; display:flex; flex-direction:column }
-  .rows :global(.name) { font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .rows :global(.who) { min-width:0; display:flex; flex-direction:column; align-items:flex-start }
+  .rows :global(.name) { max-width:100%; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
   .rows :global(.who small) { color:#b9cbe6; font-size:.8rem }
   .rows :global(.points) { font-size:1.05rem; color:#fff }
   .rows :global(.site) { margin:-6px 0 8px; margin-inline-start:108px; padding:6px 0; color:var(--gold); font-weight:700; font-size:.85rem; text-decoration:none }

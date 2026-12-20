@@ -178,8 +178,8 @@ const description = ar ? 'لاعبو الفريق ونقاطهم في تحدي �
   #players { display:flex; flex-direction:column; gap:8px; margin:0 0 16px; padding:0; list-style:none }
   #players :global(.player) { display:grid; grid-template-columns:40px minmax(0,1fr) auto; align-items:center; gap:12px; min-height:56px; padding:8px 14px; border-radius:14px; background:var(--card); border:2px solid var(--line); color:#fff; text-decoration:none }
   #players :global(a.player:hover bdi) { text-decoration:underline; text-decoration-color:var(--aqua) }
-  #players :global(.who) { min-width:0; display:flex; flex-direction:column }
-  #players :global(.who bdi) { font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  #players :global(.who) { min-width:0; display:flex; flex-direction:column; align-items:flex-start }
+  #players :global(.who bdi) { max-width:100%; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
   #players :global(.who small) { color:var(--gold); font-size:.78rem; font-weight:700 }
   .actions { display:flex; flex-direction:column; gap:10px; margin-bottom:16px }
   #teamNote { margin:0; outline:none }
