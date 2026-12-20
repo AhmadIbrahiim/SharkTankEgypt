@@ -3,6 +3,7 @@
 // (game-api/worker.js, profilePage). Opened here directly, it reads ?p=<slug>. Thin by nature, so it's noindex
 // and not in the sitemap. The owner also sees their private stats on it.
 import Base from '../../../layouts/Base.astro';
+import GameBar from '../../../components/GameBar.astro';
 import { achievements, tiers } from '../../../career.mjs';
 import { langs, seg, pre, type Lang } from '../../../config';
 
@@ -11,19 +12,20 @@ const lang = (Astro.params.lang ?? 'ar') as Lang;
 const ar = lang === 'ar';
 const root = import.meta.env.BASE_URL.replace(/\/$/, '') + pre(lang);
 const title = ar ? 'بروفايل لاعب في تحدي شارك تانك' : 'Shark Challenge player profile';
-const description = ar ? 'رتبة اللاعب ونقاطه وشاراته في تحدي شارك تانك، والشركة التي يلعب لها.' : 'A player’s rank, points and badges in the Shark Challenge, and the company they play for.';
+const description = ar ? 'رتبة اللاعب ونقاطه وشاراته في تحدي شارك تانك، والفريق الذي يلعب له.' : 'A player’s rank, points and badges in the Shark Challenge, and the team they play for.';
 const text = {
   tiers: tiers.map(([, en, arabic]) => ar ? arabic : en),
   badges: Object.fromEntries(achievements.map(([key, , en, arabic]) => [key, ar ? arabic : en])),
   sources: ar
-    ? {board:'ترتيب اللاعبين', league:'دوري الشركات', share:'روابط شاركتها', hall:'قاعة المشاهير', search:'بحث جوجل', other:'أماكن أخرى'}
-    : {board:'The leaderboard', league:'Company league', share:'Links you shared', hall:'Hall of Fame', search:'Google search', other:'Other places'},
+    ? {board:'ترتيب اللاعبين', league:'دوري الشركات', team:'صفحات الفرق', share:'روابط شاركتها', hall:'قاعة المشاهير', search:'بحث جوجل', other:'أماكن أخرى'}
+    : {board:'The leaderboard', league:'Company league', team:'Team pages', share:'Links you shared', hall:'Hall of Fame', search:'Google search', other:'Other places'},
   placements: ar
-    ? {board:'صف الترتيب', strip:'شريط الشركات', start:'شاشة البداية', home:'الصفحة الرئيسية', profile:'البروفايل', league:'دوري الشركات', hall:'قاعة المشاهير', other:'أماكن أخرى'}
-    : {board:'Leaderboard row', strip:'Company strip', start:'Start screen', home:'Homepage', profile:'Profile', league:'Company league', hall:'Hall of Fame', other:'Other places'},
+    ? {board:'صف الترتيب', strip:'شريط الشركات', start:'شاشة البداية', home:'الصفحة الرئيسية', profile:'البروفايل', league:'دوري الشركات', team:'صفحة الفريق', hall:'قاعة المشاهير', other:'أماكن أخرى'}
+    : {board:'Leaderboard row', strip:'Company strip', start:'Start screen', home:'Homepage', profile:'Profile', league:'Company league', team:'Team page', hall:'Hall of Fame', other:'Other places'},
 };
 ---
 <Base lang={lang} title={title} description={description} altPath={`${pre(ar ? 'en' : 'ar')}/player/`} noindex>
+  <GameBar lang={lang} />
   <div id="player" data-root={root} data-lang={lang} data-text={JSON.stringify(text)}>
     <div class="wrap">
       <p id="status" class="status" role="status">{ar ? 'جارٍ تحميل البروفايل…' : 'Loading the profile…'}</p>
@@ -40,6 +42,7 @@ const text = {
           <h1 id="name"></h1>
           <p id="tierLine" class="tierLine"></p>
           <p id="since" class="since"></p>
+          <a id="teamLine" class="teamLine" hidden></a>
         </header>
 
         <section id="company" class="company" hidden aria-labelledby="companyName">
@@ -98,7 +101,7 @@ const text = {
             <h3>{ar ? 'من أين تأتي الضغطات' : 'Where your clicks come from'}</h3>
             <ul id="placements" class="bars"></ul>
           </div>
-          <a class="button" href={`${root}/game/#career`}>{ar ? 'عدّل شركتك' : 'Edit your company'}</a>
+          <a class="button" href={`${root}/game/me/`}>{ar ? 'عدّل فريقك وموقعه' : 'Edit your team and website'}</a>
           <p id="statsError" class="note" role="alert"></p>
         </section>
 
@@ -126,7 +129,7 @@ const text = {
   import { gameApi } from '../../../company-links';
   type Profile = {slug:string; name:string|null; xp:number; tier:number; week:number|null; place:number|null; best:number|null;
     games:number; since:string|null; streak:number; badges:string[];
-    company:{slug:string; name:string; pitch:string; role:string|null; host:string}|null};
+    company:{slug:string; name:string; pitch:string; role:string|null; host:string}|null; team?:{slug:string; name:string}|null};
   type Row = {name:string; count:number};
   type Stats = {slug:string; period:number|'all'; views:number; clicks:number; earlier:{views:number; clicks:number}|null;
     daily:Row[]; sources:Row[]; placements:Row[]; company:string|null};
@@ -184,6 +187,13 @@ const text = {
     el('best').textContent = data.best === null ? '0' : fmt.format(data.best);
     el('games').textContent = fmt.format(data.games);
     el('streak').textContent = fmt.format(data.streak);
+    // Every player plays for a team; a player with no team row plays solo, and the line stays hidden.
+    const team = data.team;
+    el('teamLine').hidden = !team;
+    if (team) {
+      (el('teamLine') as HTMLAnchorElement).href = `${root}/game/team/#${encodeURIComponent(team.slug)}`;
+      el('teamLine').replaceChildren(ar ? 'يلعب لفريق ' : 'Plays for ', Object.assign(document.createElement('bdi'), {textContent: team.name}), ' ›');
+    }
     const company = data.company;
     el('company').hidden = !company;
     if (company) {
@@ -221,7 +231,7 @@ const text = {
 
   function source() {
     const from = new URLSearchParams(location.search).get('from');
-    if (from && ['board', 'league', 'share', 'hall'].includes(from)) return from;
+    if (from && ['board', 'league', 'team', 'share', 'hall'].includes(from)) return from;
     try {
       const ref = new URL(document.referrer);
       if (/(^|\.)google\./.test(ref.hostname) || /(^|\.)bing\.com$/.test(ref.hostname)) return 'search';
@@ -305,7 +315,7 @@ const text = {
     el('clicks').textContent = fmt.format(data.clicks);
     el('viewsChange').textContent = change(data.views, data.earlier?.views);
     el('clicksChange').textContent = change(data.clicks, data.earlier?.clicks);
-    el('rate').textContent = !data.company ? (ar ? 'أضف شركتك ليتمكن الزوار من الوصول إلى موقعك من هنا.' : 'Add your company so people can visit your site from here.')
+    el('rate').textContent = !data.company ? (ar ? 'أضف موقع فريقك ليتمكن الزوار من الوصول إليه من هنا.' : 'Add your team’s website so people can visit it from here.')
       : data.views ? profileRate(data) : '';
     const top = Math.max(1, ...data.daily.map(d => d.count));
     el('daily').replaceChildren(...data.daily.map(day => {
@@ -396,6 +406,8 @@ const text = {
   .hero .medal { --size:120px; filter:drop-shadow(0 6px 18px #42cdf880); margin-top:8px }
   .tierLine { margin:0; color:var(--aqua); font-weight:700 }
   .since { margin:0; color:var(--soft); font-size:.88rem }
+  .teamLine:not([hidden]) { display:inline-flex; align-items:center; gap:4px; min-height:44px; margin-top:4px; padding:0 14px; border-radius:99px; color:#fff; font-weight:800; text-decoration:none; background:#ffffff14; border:2px solid #ffffff2b }
+  .teamLine:hover { border-color:var(--sun, #ffd15b) }
   .company { margin-top:22px; padding:16px; border-radius:18px; background:white; color:var(--ink); border:3px solid var(--ink); box-shadow:5px 5px 0 #2f8cff; display:flex; flex-direction:column; gap:12px }
   .company:dir(rtl) { box-shadow:-5px 5px 0 #2f8cff }
   .companyHead { display:flex; align-items:center; gap:12px; min-width:0 }

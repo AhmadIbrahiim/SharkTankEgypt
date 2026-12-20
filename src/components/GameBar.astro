@@ -1,0 +1,45 @@
+---
+// The Shark Challenge's own navigation: Play, Leaderboard and Profile, on every game page. A bar along the bottom
+// of the screen on phones, and a row under the site header on wider screens.
+import { pre, type Lang } from '../config';
+const { lang, active } = Astro.props as { lang: Lang; active?: 'play' | 'board' | 'me' };
+const ar = lang === 'ar';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '') + pre(lang);
+const items = [
+  { key: 'play', href: `${root}/game/`, label: ar ? 'العب' : 'Play', icon: 'M8 5.5v13l10.5-6.5z' },
+  { key: 'board', href: `${root}/game/leaderboard/`, label: ar ? 'الترتيب' : 'Leaderboard', icon: 'M9 6h6v15H9zM2 12h6v9H2zM16 9h6v12h-6z' },
+  { key: 'me', href: `${root}/game/me/`, label: ar ? 'بروفايلي' : 'Profile', icon: 'M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.5-8 5.5V21h16v-1.5c0-3-3.6-5.5-8-5.5z' },
+] as const;
+---
+<nav class="gameBar" aria-label={ar ? 'اللعبة' : 'Game'}>
+  <div>
+    <a class="gameBarTitle" href={`${root}/game/`}>{ar ? 'تحدي شارك تانك' : 'Shark Challenge'}</a>
+    {items.map(item => (
+      <a href={item.href} aria-current={item.key === active ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={item.icon} /></svg>
+        <span>{item.label}</span>
+      </a>
+    ))}
+  </div>
+</nav>
+
+<style>
+  .gameBar { position:sticky; top:var(--hdr,0px); z-index:20; background:#0b0a2af2; border-bottom:2px solid #ffffff24; transition:top .2s }
+  .gameBar div { max-width:1240px; margin:0 auto; padding:8px 20px; display:flex; align-items:center; gap:6px }
+  .gameBar a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border-radius:12px; border:2px solid transparent; color:#fff; font-weight:800; font-size:.95rem; text-decoration:none }
+  .gameBar .gameBarTitle { padding:0; margin-inline-end:auto; color:#ffd15b; font-family:var(--display); font-size:1.3rem; text-transform:uppercase; letter-spacing:.02em }
+  .gameBar .gameBarTitle:lang(ar) { font-family:inherit; font-size:1.05rem; text-transform:none; letter-spacing:0 }
+  .gameBar svg { width:20px; height:20px; flex:none }
+  .gameBar a:not(.gameBarTitle):hover { border-color:#ffffff40 }
+  .gameBar a[aria-current=page] { background:#ffd15b; color:#0b0a2a; border-color:#0b0a2a; box-shadow:3px 3px 0 #2f8cff }
+  .gameBar a:focus-visible { outline:3px solid #fff; outline-offset:2px }
+  @media (max-width:759px) {
+    .gameBar { position:fixed; top:auto; inset-inline:0; bottom:0; border-bottom:0; border-top:2px solid #ffffff24; padding-bottom:env(safe-area-inset-bottom) }
+    .gameBar div { padding:6px 10px 8px; gap:4px }
+    .gameBar .gameBarTitle { display:none }
+    .gameBar a { flex:1; flex-direction:column; justify-content:center; gap:2px; min-height:54px; padding:0 4px; font-size:.75rem; color:#c9d4f2 }
+    .gameBar a[aria-current=page] { box-shadow:none }
+    :global(body:has(.gameBar) .site-footer) { padding-block-end:calc(96px + env(safe-area-inset-bottom)) }
+  }
+  @media (prefers-reduced-motion:reduce) { .gameBar { transition:none } }
+</style>

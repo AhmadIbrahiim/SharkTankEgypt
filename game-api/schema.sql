@@ -103,3 +103,19 @@ CREATE TABLE IF NOT EXISTS league_joins (
   company_id TEXT NOT NULL REFERENCES companies(id),
   since TEXT NOT NULL
 );
+-- Teams: everyone on the board plays for one. A player with no row here (as owner) and none in team_members plays
+-- as a team of one under their nickname. A team's website is its owner's company link.
+CREATE TABLE IF NOT EXISTS teams (
+  id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  owner TEXT NOT NULL UNIQUE REFERENCES accounts(id),
+  name TEXT NOT NULL,
+  created INTEGER NOT NULL
+);
+-- Players on someone else's team, with the first day that counts for it. Owners have no row.
+CREATE TABLE IF NOT EXISTS team_members (
+  account_id TEXT PRIMARY KEY REFERENCES accounts(id),
+  team_id TEXT NOT NULL REFERENCES teams(id),
+  since TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS team_roster ON team_members(team_id);

@@ -3,8 +3,8 @@ import { publicAccount, resolve, signIn, signOut, verifyGoogle } from './account
 import { questions } from '../src/quiz.ts';
 import { award, rules } from '../src/game-rules.mjs';
 import { tiers } from '../src/career.mjs';
-import { adminOverview, go, hall, mine, removeCompany, requireAdmin, review, saveCompany, strip } from './companies.js';
-import { join, league, leave } from './leagues.js';
+import { adminOverview, go, hall, mine, removeCompany, requireAdmin, review, saveCompany } from './companies.js';
+import { board, invite, join, leave, linked, myTeam, rename, team, teamName } from './teams.js';
 import { dismiss, expireVisitors, profile, report, slugFor, slugsFor, stats, view } from './profiles.js';
 
 const cairo = new Intl.DateTimeFormat('en-CA', {
@@ -49,49 +49,21 @@ const weekStart = day => new Date(Date.parse(day) - 6*86400000).toISOString().sl
 // Only signed-in players appear on the public board. A guest sees the place they would take, as a reason to sign in.
 const sinceOf = (day, period) => period === 'all' ? '0000-01-01' : period === 'week' ? weekStart(day) : day;
 
-async function standings(db, day, player, period) {
-  const since = sinceOf(day, period);
-  const {results} = await db.prepare(`
-    WITH totals AS (
-      SELECT player, SUM(score) AS points, COUNT(*) AS games
-      FROM attempts WHERE day BETWEEN ?1 AND ?2 AND score IS NOT NULL AND player LIKE 'account:%' GROUP BY player
-    ), ranked AS (
-      SELECT *, RANK() OVER (ORDER BY points DESC) AS place, COUNT(*) OVER () AS total,
-        ROW_NUMBER() OVER (ORDER BY points DESC, player) AS rownum FROM totals
-    )
-    SELECT (SELECT name FROM attempts WHERE player = r.player AND day BETWEEN ?1 AND ?2 ORDER BY day DESC LIMIT 1) AS name,
-      r.points, r.place, r.games, r.total, r.player = ?3 AS mine,
-      (SELECT SUM(score + 100) FROM attempts WHERE player = r.player AND score IS NOT NULL) AS xp,
-      c.slug AS company_slug, c.name AS company, acc.id AS account_id, pp.slug
-    FROM ranked r
-    LEFT JOIN accounts acc ON acc.player = r.player
-    LEFT JOIN player_pages pp ON pp.account_id = acc.id
-    LEFT JOIN profiles p ON p.account_id = acc.id
-    -- Only the owner's row carries the company link; team members count in the league but don't show it.
-    LEFT JOIN companies c ON c.id = p.company_id AND c.status = 'live' AND c.owner = p.account_id
-    WHERE r.rownum <= 10 OR r.player = ?3 ORDER BY r.rownum
-  `).bind(since, day, player).all();
-  await slugsFor(db, results);
-  const rows = results.map(({company_slug, company, account_id, ...row}) => company_slug ? {...row, company:{slug:company_slug, name:company}} : row);
-  const stats = await db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games FROM attempts WHERE player=?').bind(player).first();
-  let guest;
-  if (!player.startsWith('account:')) {
-    const own = await db.prepare('SELECT SUM(score) AS points FROM attempts WHERE player=? AND day BETWEEN ? AND ? AND score IS NOT NULL')
-      .bind(player, since, day).first();
-    if (own.points !== null) {
-      const ahead = await db.prepare(`SELECT COUNT(*) AS n FROM (SELECT SUM(score) AS points FROM attempts
-        WHERE day BETWEEN ? AND ? AND score IS NOT NULL AND player LIKE 'account:%' GROUP BY player) WHERE points > ?`)
-        .bind(since, day, own.points).first();
-      guest = {points:own.points, place:ahead.n + 1};
-    }
-  }
-  // Cairo switches between UTC+2 and UTC+3. Find the first hour of the next local date.
+// When the next daily challenge starts: Cairo switches between UTC+2 and UTC+3, so find the first hour of the next
+// local date.
+function resetOf(day) {
   let resetAt = Date.parse(day) + 21*3600000;
   while (dayOf(resetAt) === day) resetAt += 3600000;
-  // Lets the board skip its "add your company" button for a player whose company is waiting for review.
-  const ownsCompany = player.startsWith('account:') ? !!(await db.prepare(`SELECT 1 FROM profiles p JOIN accounts a ON a.id = p.account_id
-    JOIN companies c ON c.id = p.company_id AND c.owner = p.account_id WHERE a.player = ?`).bind(player).first()) : false;
-  return {day, resetAt, rows, guest, ownsCompany, companies:await strip(db, weekStart(day), day), ...stats};
+  return resetAt;
+}
+
+// One board for everyone: teams, with solo players as teams of one. Guests see the place they would take.
+async function standings(db, day, account, player, period) {
+  const [teams, stats] = await Promise.all([
+    board(db, account, account ? null : player, sinceOf(day, period), day),
+    db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games FROM attempts WHERE player=?').bind(player).first(),
+  ]);
+  return {day, resetAt:resetOf(day), ...teams, ...stats};
 }
 
 async function play(request, env) {
@@ -133,10 +105,43 @@ async function play(request, env) {
     if (!(await env.STARTS.limit({key:'report:' + ip})).success) fail('limit', 429);
     return report(db, data, account, key);
   }
-  if (['company','saveCompany','removeCompany','stats','admin','review','dismiss','hall'].includes(action)) {
+  if (action === 'team') return team(db, account, data.slug, sinceOf(day, data.period || 'week'), day);
+  if (['company','saveCompany','removeCompany','stats','admin','review','dismiss','hall','myTeam','rename','teamInvite','join','leave'].includes(action)) {
     if (!account) fail('signin', 401);
+    if (action === 'myTeam') return myTeam(db, account);
+    if (action === 'rename') return rename(db, account, data);
+    if (action === 'teamInvite') return invite(db, account);
+    if (action === 'join') return join(db, account, data, day);
+    if (action === 'leave') return leave(db, account, data);
     if (action === 'company') return mine(db, account);
-    if (action === 'saveCompany') return saveCompany(db, account, data);
+    if (action === 'saveCompany') {
+      // The website belongs to the player's own team, and its name is the team's name. A player on someone else's
+      // team leaves it first.
+      const own = await myTeam(db, account);
+      if (own.team && !own.team.owner) fail('member', 409);
+      const current = await mine(db, account);
+      if (current.xp < current.unlock) fail('locked', 403);
+      // A name that isn't changing keeps working even if it predates the team-name rules.
+      const typed = typeof data.name === 'string' ? data.name.normalize('NFKC').replace(/\s+/g, ' ').trim() : '';
+      const name = typed === current.company?.name ? null : teamName(data.name);
+      // The team exists before the website is saved, so a failure there can't leave a saved website behind an error.
+      if (!own.team) await invite(db, account);
+      const saved = await saveCompany(db, account, data);
+      // Joining another team in another tab while this ran (and maybe leaving it again) can leave the player without
+      // their own team: the website can't stay. With the team still theirs, the rename below only updates it.
+      const after = await myTeam(db, account);
+      if (!after.team?.owner) {
+        // The profile link goes too, as in removeCompany, so a later save starts a fresh website instead of failing
+        // as stale on the removed one.
+        await db.batch([
+          db.prepare(`UPDATE companies SET status = 'removed' WHERE owner = ?`).bind(account.id),
+          db.prepare(`UPDATE profiles SET company_id = NULL WHERE account_id = ?`).bind(account.id),
+        ]);
+        fail('member', 409);
+      }
+      if (name) await rename(db, account, {name});
+      return saved;
+    }
     if (action === 'removeCompany') return removeCompany(db, account, data);
     if (action === 'stats') return stats(db, account, data, day);
     await requireAdmin(db, account);
@@ -144,12 +149,7 @@ async function play(request, env) {
     if (action === 'hall') return hall(db, data);
     return action === 'admin' ? adminOverview(db) : review(db, account, data);
   }
-  if (action === 'board') return standings(db, day, player, data.period);
-  if (action === 'league') return league(db, account, data, sinceOf(day, data.period), day);
-  if (action === 'join' || action === 'leave') {
-    if (!account) fail('signin', 401);
-    return (action === 'join' ? join : leave)(db, account, data, day, sinceOf(day, data.period));
-  }
+  if (action === 'board') return standings(db, day, account, player, data.period);
   if (action !== 'start' && data.day !== day) fail('reset',409);
   let row = await db.prepare('SELECT * FROM attempts WHERE day=? AND player=?').bind(day,player).first();
   if (!row && action !== 'start') fail('missing',409);
@@ -256,7 +256,7 @@ async function profilePage(env, lang, slug, day, url) {
   const description = data ? [
     `${tiersFor[lang][data.tier]} · ${fmt.format(data.xp)} ${ar ? 'نقطة خبرة' : 'XP'}`,
     data.week ? (ar ? `رقم ${fmt.format(data.week)} هذا الأسبوع` : `#${fmt.format(data.week)} this week`) : '',
-    data.company ? (ar ? `يلعب لـ ${data.company.name}` : `Plays for ${data.company.name}`) : '',
+    data.team ? (ar ? `يلعب مع فريق ${data.team.name}` : `Plays for ${data.team.name}`) : '',
   ].filter(Boolean).join(' · ') : '';
   const own = `${SITE}${ar ? '' : '/en'}/p/${encodeURIComponent(slug)}/`;
   const json = JSON.stringify(data ? {...data, lang} : null).replace(/</g, '\\u003c');
@@ -279,7 +279,7 @@ async function profilePage(env, lang, slug, day, url) {
   return new Response(rewritten.body, {status: data ? 200 : 404, headers});
 }
 
-// Public GET routes: the click-counting redirect behind every company link, and this week's top companies.
+// Public GET routes: the click-counting redirect behind every team website, and this week's top teams with one.
 async function publicRoute(request, env, url) {
   const ip = request.headers.get('CF-Connecting-IP') || 'local';
   const day = dayOf(Date.now());
@@ -309,7 +309,7 @@ async function publicRoute(request, env, url) {
     const key = new Request(url.origin + '/strip?day=' + day);
     const hit = await cache?.match(key);
     if (hit) return hit;
-    const response = Response.json({companies:await strip(env.DB, weekStart(day), day)}, {headers:{
+    const response = Response.json({companies:await linked(env.DB, weekStart(day), day)}, {headers:{
       'Access-Control-Allow-Origin':'*', 'Cache-Control':'public, max-age=300'}});
     await cache?.put(key, response.clone());
     return response;

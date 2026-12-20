@@ -113,7 +113,7 @@ try {
   assert.equal(saved.company.status, 'pending');
   assert.equal(saved.company.site, 'https://' + company.site);
   const hidden = await call(laptop, 'board', {period:'all'});
-  assert.equal(hidden.rows.find(row => row.mine).company, undefined);
+  assert.equal(hidden.mine.link ?? null, null);
   const slug = saved.company.slug;
   const api = `http://127.0.0.1:${port}`;
   assert.equal((await fetch(`${api}/go/${slug}?from=board`, {redirect:'manual'})).status, 404);
@@ -141,9 +141,10 @@ try {
   const fresh = (await call(phone, 'admin')).companies.find(row => row.slug === slug);
   assert.equal(fresh.reviewed, ahead + 1);
   await call(phone, 'review', {id:fresh.id, submitted:fresh.submitted, reviewed:fresh.reviewed, status:'live'});
-  assert.equal((await call(laptop, 'board', {period:'all'})).ownsCompany, true);
   const live = await call(laptop, 'board', {period:'all'});
-  assert.deepEqual(live.rows.find(row => row.mine).company, {slug, name:company.name});
+  assert.equal(live.mine.kind, 'team');
+  assert.equal(live.mine.link, slug);
+  assert.equal(live.mine.name, company.name);
   const jump = await fetch(`${api}/go/${slug}?from=board`, {redirect:'manual'});
   assert.equal(jump.status, 302);
   assert.equal(jump.headers.get('location'), 'https://' + company.site);
@@ -214,7 +215,9 @@ try {
   assert.equal(shown.company.name, company.name);
   assert.equal(shown.company.host, company.site.split('/')[0]);
   assert.equal(shown.views, undefined);
-  assert.equal((await call(laptop, 'board', {period:'all'})).rows.find(row => row.mine).slug, mySlug);
+  // The board row is the player's team; its page links each player's profile.
+  const myRow = (await call(laptop, 'board', {period:'all'})).mine;
+  assert.ok((await call(stranger, 'team', {slug:myRow.slug, period:'all'})).players.some(row => row.slug === mySlug && row.owner));
   assert.deepEqual(await call(stranger, 'view', {slug:mySlug, source:'board'}), {counted:true});
   assert.deepEqual(await call(stranger, 'view', {slug:mySlug, source:'board'}), {counted:false});
   assert.deepEqual(await call(phone, 'view', {slug:mySlug, source:'share'}), {counted:false});
@@ -262,7 +265,8 @@ try {
   assert.equal((await call(phone, 'dismiss', {account:open.account_id, before:open.last})).reports.some(row => row.slug === mySlug), false);
   console.log('Reports reach the admin page, and two signed-in reports hide the company link until review');
 
-  // Company leagues: best 5 players per company, joined through the invite link, scores counted from the join day.
+  // Teams: one board for everyone. A solo player is a team of one; others join through the invite link, their points
+  // count from the day after joining, and a team's score is its best 5 players.
   const back = (await call(phone, 'admin')).companies.find(row => row.slug === slug);
   await call(phone, 'review', {id:back.id, submitted:back.submitted, reviewed:back.reviewed, status:'live'});
   const today = board.day;
@@ -271,43 +275,79 @@ try {
     FROM accounts WHERE google_sub = '${sub}-critic'`);
   sql(`INSERT OR IGNORE INTO attempts(day, player, name, state, score) SELECT '${yesterday}', player, 'Critic', '{"hits":[]}', 700
     FROM accounts WHERE google_sub = '${sub}-critic'`);
-  const solo = await call(stranger, 'league', {period:'week', team:slug});
-  assert.equal(solo.team.players, 1);
-  assert.equal(solo.team.member, false);
-  await call(stranger, 'join', {team:slug, period:'week'}, 401);
-  await call(phone, 'join', {team:slug, period:'week'}, 409);
-  await call(critic, 'join', {team:'no-such-team', period:'week'}, 404);
-  const joined = await call(critic, 'join', {team:slug, period:'week'});
-  assert.equal(joined.team.member, true);
-  assert.equal(joined.team.owner, false);
-  assert.equal(joined.team.players, 2);
-  assert.deepEqual(joined.mine, {slug, name:company.name, owner:false});
-  // Scores count from the day after joining, so rounds already played (500 today, 700 yesterday) don't move with the player.
-  assert.equal(joined.team.points, solo.team.points);
-  assert.equal(joined.team.best.length, 1);
-  // Once that day has passed, both rounds after the join count.
-  sql(`UPDATE league_joins SET since = '${yesterday}' WHERE account_id = (SELECT id FROM accounts WHERE google_sub = '${sub}-critic')`);
-  const joinedLater = await call(critic, 'join', {team:slug, period:'week'});
-  assert.equal(joinedLater.team.points, solo.team.points + 1200);
-  assert.equal(joinedLater.rows.find(row => row.slug === slug).points, joinedLater.team.points);
-  assert.equal(joinedLater.team.best.length, 2);
-  assert.equal(joinedLater.team.best.some(row => 'account_id' in row || 'player' in row), false);
-  // A team member's profile and board row don't carry the owner's company link.
-  assert.equal((await call(stranger, 'profile', {slug:(await call(critic, 'account')).account.slug})).company, null);
-  // Joining again keeps the first join day, and the owner sees the team as theirs.
-  assert.equal((await call(critic, 'join', {team:slug, period:'week'})).team.points, joinedLater.team.points);
-  assert.equal((await call(phone, 'league', {period:'week'})).team.owner, true);
-  // A team member gets neither the owner's company form nor the owner's click counts.
+  const criticSlug = (await call(critic, 'account')).account.slug;
+  const alone = await call(critic, 'board', {period:'week'});
+  assert.equal(alone.mine.kind, 'solo');
+  assert.equal(alone.mine.profile, criticSlug);
+  assert.equal(alone.mine.players, 1);
+  assert.equal((await call(critic, 'myTeam')).team, null);
+  const owned = (await call(phone, 'myTeam')).team;
+  assert.deepEqual({...owned, slug:undefined}, {slug:undefined, name:company.name, owner:true, players:1});
+  const teamSlug = owned.slug;
+  const solo = await call(stranger, 'team', {period:'week', slug:teamSlug});
+  assert.equal(solo.players.length, 1);
+  assert.equal(solo.member, false);
+  assert.equal(solo.link, slug);
+  await call(stranger, 'team', {period:'week', slug:'no-such-team'}, 404);
+  await call(stranger, 'join', {team:teamSlug}, 401);
+  await call(critic, 'join', {team:'no-such-team'}, 404);
+  const joined = await call(critic, 'join', {team:teamSlug});
+  assert.deepEqual(joined.team, {slug:teamSlug, name:company.name, owner:false, players:2});
+  // Rounds already played (500 today, 700 yesterday) don't move with the player.
+  const fresh2 = await call(critic, 'team', {period:'week', slug:teamSlug});
+  assert.equal(fresh2.member, true);
+  assert.equal(fresh2.owner, false);
+  assert.equal(fresh2.points, solo.points);
+  assert.equal(fresh2.players.some(row => 'account_id' in row || 'player' in row), false);
+  // A member can't start a team, rename this one or give it a website.
+  await call(critic, 'teamInvite', {}, 409);
+  await call(critic, 'rename', {name:'Critics'}, 409);
+  await call(critic, 'saveCompany', {...company}, 409);
+  // Once the join day has passed, both rounds count.
+  sql(`UPDATE team_members SET since = '${yesterday}' WHERE account_id = (SELECT id FROM accounts WHERE google_sub = '${sub}-critic')`);
+  const counted2 = await call(critic, 'team', {period:'week', slug:teamSlug});
+  assert.equal(counted2.points, solo.points + 1200);
+  const row2 = await call(critic, 'board', {period:'week'});
+  assert.equal(row2.mine.slug, teamSlug);
+  assert.equal(row2.mine.points, counted2.points);
+  assert.equal(row2.mine.players, 2);
+  // Joining again keeps the first join day.
+  await call(critic, 'join', {team:teamSlug});
+  assert.equal((await call(critic, 'team', {period:'week', slug:teamSlug})).points, counted2.points);
+  // A member's profile names the team but doesn't carry the owner's website.
+  const memberPage = await call(stranger, 'profile', {slug:criticSlug});
+  assert.equal(memberPage.company, null);
+  assert.deepEqual(memberPage.team, {slug:teamSlug, name:company.name});
   const form = await call(critic, 'company');
   assert.equal(form.company, null);
-  assert.equal(form.team, company.name);
-  assert.equal((await call(critic, 'stats', {slug:(await call(critic, 'account')).account.slug, period:7})).clicks, 0);
-  await call(phone, 'leave', {period:'week'}, 409);
-  const left = await call(critic, 'leave', {period:'week', team:slug});
-  assert.equal(left.mine, null);
-  assert.equal(left.team.players, 1);
-  assert.equal(left.team.points, solo.team.points);
-  console.log('Company leagues add up the best 5 players, count from the day after joining and keep the owner on their own team');
+  assert.equal((await call(critic, 'stats', {slug:criticSlug, period:7})).clicks, 0);
+  // Renaming the team renames its website's label too.
+  await call(phone, 'rename', {name:'x'}, 400);
+  await call(phone, 'rename', {name:'Official team'}, 400);
+  await call(phone, 'rename', {name:'Acme Crew'});
+  assert.equal((await call(phone, 'company')).company.name, 'Acme Crew');
+  // A new name on a live website goes back to review.
+  assert.equal((await call(phone, 'company')).company.status, 'pending');
+  assert.equal((await call(stranger, 'team', {period:'week', slug:teamSlug})).name, 'Acme Crew');
+  await call(phone, 'rename', {name:company.name});
+  // An owner whose team has players can't join another; a player alone gives up their empty team to join one.
+  const fan = randomBytes(32).toString('hex');
+  await call(fan, 'signin', {credential:credential({sub:sub + '-fan', email:sub + '-fan@example.com', name:'Fan'})});
+  // A page that showed another team can't remove the player from this one.
+  assert.equal((await call(critic, 'leave', {team:'some-other-team'})).team.slug, teamSlug);
+  const left = await call(critic, 'leave', {team:teamSlug});
+  assert.equal(left.team, null);
+  assert.equal((await call(stranger, 'team', {period:'week', slug:teamSlug})).players.length, 1);
+  const started = await call(critic, 'teamInvite');
+  assert.equal(started.team.owner, true);
+  assert.equal(started.team.players, 1);
+  await call(fan, 'join', {team:teamSlug});
+  await call(phone, 'join', {team:started.team.slug}, 409);
+  assert.equal((await call(phone, 'leave')).team.owner, true);
+  await call(critic, 'join', {team:teamSlug});
+  await call(stranger, 'team', {period:'week', slug:started.team.slug}, 404);
+  assert.equal((await call(critic, 'myTeam')).team.players, 3);
+  console.log('Everyone plays for a team: solo players are teams of one, members count from the day after joining');
 
   // The Hall of Fame shortlist is for admins only and ranks the month's signed-in players.
   // A month no earlier run of this file has used, so the local database holds only this run's rounds in it.

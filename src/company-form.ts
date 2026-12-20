@@ -1,12 +1,12 @@
-// The "Your company on the board" panel in My career: locked until sign-in and 1,000 XP, then a short form
-// whose entry stays hidden from the board until it is reviewed.
+// The "Your team's website" panel on the Profile page: locked until sign-in and 1,000 XP, then a short form
+// whose link stays hidden from the leaderboard until it is reviewed. Saving it also names the player's team.
 type Request = (action: string, args: object) => Promise<any>;
 type Company = {slug: string; name: string; site: string; pitch: string; status: string; note: string | null; role: string | null; version: number};
-type Mine = {xp: number; unlock: number; company: Company | null; team?: string | null};
+type Mine = {xp: number; unlock: number; company: Company | null};
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
-export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberFormat) {
+export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberFormat, changed: () => void = () => {}) {
   const form = el<HTMLFormElement>('companyForm');
   const fields = {
     name: el<HTMLInputElement>('companyNameInput'),
@@ -19,16 +19,14 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
   let loads = 0;
 
   const text = {
-    guest: ar ? 'سجّل دخولك واجمع 1,000 نقطة خبرة لتضيف شركتك بجانب اسمك في الترتيب.'
-      : 'Sign in and reach 1,000 XP to add your company next to your name on the leaderboard.',
-    locked: (left: number) => ar ? `اجمع 1,000 نقطة خبرة لتضيف شركتك. باقي لك ${fmt.format(left)} نقطة.`
-      : `Reach 1,000 XP to add your company. ${fmt.format(left)} XP to go.`,
-    team: (name: string) => ar ? ` أنت الآن في فريق «${name}»، وإضافة شركتك تنقلك إلى فريقها.`
-      : ` You play for ${name} now; adding your own company moves you to its team.`,
-    open: ar ? 'أضف شركتك بجانب اسمك في الترتيب. من يضغط عليها يذهب إلى موقعك مباشرة.'
-      : 'Put your company next to your name on the leaderboard. Anyone who taps it goes straight to your site.',
+    guest: ar ? 'سجّل دخولك واجمع 1,000 نقطة خبرة لتضيف موقع فريقك إلى الترتيب.'
+      : 'Sign in and reach 1,000 XP to add your team’s website to the leaderboard.',
+    locked: (left: number) => ar ? `اجمع 1,000 نقطة خبرة لتضيف موقع فريقك. باقي لك ${fmt.format(left)} نقطة.`
+      : `Reach 1,000 XP to add your team’s website. ${fmt.format(left)} XP to go.`,
+    open: ar ? 'أضف موقعك إلى صف فريقك في الترتيب. من يضغط عليه يذهب إلى موقعك مباشرة.'
+      : 'Put your website on your team’s row on the leaderboard. Anyone who taps it goes straight to your site.',
     owned: {
-      live: ar ? 'تظهر شركتك بجانب اسمك كلما كنت ضمن أول 10.' : 'Your company shows next to your name whenever you make the top 10.',
+      live: ar ? 'يظهر موقعك في صف فريقك بالترتيب وفي صفحة الفريق.' : 'Your website shows on your team’s row on the leaderboard and on its team page.',
       pending: ar ? 'سنراجعها قريبًا، ولن تظهر في الترتيب قبل ذلك.' : 'We’ll check it soon. It stays off the board until then.',
       refused: ar ? 'عدّلها وأرسلها من جديد للمراجعة.' : 'Edit it and send it for review again.',
     } as Record<string, string>,
@@ -38,11 +36,13 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       refused: ar ? 'لم تُقبل' : 'Not approved',
     } as Record<string, string>,
     reason: ar ? 'السبب: ' : 'Reason: ',
-    confirm: (name: string) => ar ? `إزالة «${name}» من الترتيب؟ يمكنك إضافتها لاحقًا، لكنها ستحتاج إلى مراجعة جديدة.`
-      : `Remove ${name} from the leaderboard? You can add it again later, but it will need another review.`,
+    confirm: (name: string) => ar ? `إزالة موقع «${name}» من الترتيب؟ يبقى الفريق كما هو، ويمكنك إضافة الموقع لاحقًا بعد مراجعة جديدة.`
+      : `Remove ${name}’s website from the leaderboard? The team stays. You can add it again later, but it will need another review.`,
     remove: (name: string) => ar ? `إزالة ${name}` : `Remove ${name}`,
     errors: {
-      'company-name': ar ? 'اكتب اسم شركة من 2 إلى 40 حرفًا.' : 'Enter a company name of 2 to 40 characters.',
+      'company-name': ar ? 'اكتب اسمًا من 2 إلى 40 حرفًا.' : 'Enter a name of 2 to 40 characters.',
+      'team-name': ar ? 'استخدم في الاسم حروفًا وأرقامًا فقط، من 2 إلى 40.' : 'Use 2 to 40 letters or numbers in the name.',
+      member: ar ? 'أنت في فريق شخص آخر. غادره أولًا لتضيف موقعك.' : 'You’re on someone else’s team. Leave it first to add your own website.',
       'company-site': ar ? 'اكتب عنوان موقعك، مثل example.com.' : 'Enter your website address, like example.com.',
       'company-pitch': ar ? 'اكتب سطرًا من 10 إلى 90 حرفًا.' : 'Write one line of 10 to 90 characters.',
       'company-role': ar ? 'اكتب دورك في 40 حرفًا أو أقل.' : 'Keep your role to 40 characters.',
@@ -103,7 +103,7 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       el('companyMeter').querySelector('span')!.style.width = Math.min(100, xp / unlock * 100) + '%';
       return;
     }
-    el('companyIntro').textContent = text.open + (state.team ? text.team(state.team) : '');
+    el('companyIntro').textContent = text.open;
     el('addCompany').hidden = false;
   }
 
@@ -143,6 +143,7 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       state = next;
       draw();
       el('addCompany').focus();
+      changed();
     } catch (error) {
       if (gen !== loads) return;
       if ((error as Error).message === 'stale') return void reload();
@@ -173,11 +174,12 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       state = next;
       draw();
       el('editCompany').focus();
+      changed();
     } catch (error) {
       if (gen !== loads) return;
       const code = (error as Error).message;
       if (code === 'stale') return void reload();
-      const key = code.replace('company-', '');
+      const key = code === 'team-name' ? 'name' : code.replace('company-', '');
       if (key in fields && code !== key) { mark(key, code); fields[key as keyof typeof fields].focus(); }
       else el('companyError').textContent = text.errors[code] || text.errors.other;
     } finally {
@@ -204,6 +206,12 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       if (gen !== loads) return;
       state = next;
       draw();
+    },
+    // Drops what the panel showed and makes pending loads stale, e.g. when the player signs out.
+    reset() {
+      loads++;
+      state = undefined;
+      el('company').hidden = true;
     },
     open() {
       el('company').scrollIntoView({block: 'center'});

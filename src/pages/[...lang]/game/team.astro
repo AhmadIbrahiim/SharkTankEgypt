@@ -1,0 +1,189 @@
+---
+// One team's page, opened from the leaderboard or an invite link: /game/team/#<slug>. The slug sits in the hash,
+// so one static page serves every team and invite links never reach search.
+import GameShell from '../../../components/GameShell.astro';
+import { langs, seg, pre, type Lang } from '../../../config';
+
+export const getStaticPaths = () => langs.map(lang => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '') + pre(lang);
+const title = ar ? 'فريق في تحدي شارك تانك' : 'A Shark Challenge team';
+const description = ar ? 'لاعبو الفريق ونقاطهم في تحدي شارك تانك، مع رابط للانضمام.' : 'A Shark Challenge team, its players and their points, with a link to join.';
+---
+<GameShell lang={lang} title={title} description={description} altPath={ar ? '/en/game/team/' : '/game/team/'} active="board">
+  <p id="status" role="status">{ar ? 'جارٍ تحميل الفريق…' : 'Loading the team…'}</p>
+  <a id="back" class="btn" href={`${root}/game/leaderboard/`} hidden>{ar ? 'افتح الترتيب' : 'Open the leaderboard'}</a>
+  <article id="team" hidden aria-labelledby="teamName">
+    <header class="teamHead">
+      <span class="chip" aria-hidden="true"></span>
+      <h1 id="teamName"></h1>
+      <p id="teamLine"></p>
+    </header>
+    <p id="teamPitch" dir="auto"></p>
+    <span id="teamSite"></span>
+    <div class="tabs" id="periods">
+      <button type="button" data-period="today">{ar ? 'اليوم' : 'Today'}</button>
+      <button type="button" data-period="week">{ar ? 'آخر 7 أيام' : 'Last 7 days'}</button>
+      <button type="button" data-period="all">{ar ? 'منذ البداية' : 'All time'}</button>
+    </div>
+    <h2>{ar ? 'اللاعبون' : 'Players'}</h2>
+    <ol id="players"></ol>
+    <div class="actions">
+      <div id="teamAccount" class="account" hidden></div>
+      <p id="teamNote" role="status" tabindex="-1"></p>
+      <button type="button" id="join" class="btn primary" hidden></button>
+      <button type="button" id="leave" class="btn quiet" hidden>{ar ? 'مغادرة الفريق' : 'Leave the team'}</button>
+    </div>
+    <section class="card invite" aria-labelledby="inviteTitle">
+      <h2 id="inviteTitle">{ar ? 'شارك الفريق' : 'Share the team'}</h2>
+      <p class="muted">{ar ? 'كل من يفتح هذا الرابط يستطيع الانضمام، وتُحسب نقاطه للفريق بدءًا من اليوم التالي لانضمامه.' : 'Anyone with this link can join. Their points count for the team from the day after they join.'}</p>
+      <div class="copyRow">
+        <input id="teamLink" readonly dir="ltr" aria-label={ar ? 'رابط الفريق' : 'Team link'} />
+        <button type="button" id="copy" class="btn">{ar ? 'نسخ' : 'Copy'}</button>
+      </div>
+    </section>
+    <p class="muted">{ar ? 'نتيجة الفريق هي مجموع نقاط أفضل 5 لاعبين فيه خلال الفترة المختارة.' : 'A team’s score is the total of its best 5 players in the chosen period.'}</p>
+  </article>
+</GameShell>
+
+<script>
+  import { accounts } from '../../../game-account';
+  import { companyLink } from '../../../company-links';
+  import { ar, fmt, offline, request, medal, tierFor, initials, playerCount, points, profileHref, text, periodTabs, copyLink, root, type Period } from '../../../game-client';
+
+  type Team = {slug:string; name:string; points:number; place:number|null; link:string|null; pitch:string|null; member:boolean; owner:boolean;
+    players:{name:string|null; slug?:string; points:number; xp:number|null; owner:boolean}[]};
+  const el = (id:string) => document.getElementById(id)!;
+  const google = document.querySelector<HTMLElement>('.gameShell')!.dataset.google || '';
+  const account = accounts(google, request, ar, () => load());
+  let period: Period = 'week';
+  let loads = 0;
+  const errors: Record<string,string> = {
+    owner: ar ? 'لديك فريق فيه لاعبون آخرون. يبقى فريقك معك، فلا يمكنك الانضمام إلى فريق آخر.'
+      : 'You have your own team with other players on it, so you stay with it rather than join another.',
+    website: ar ? 'لفريقك موقع. أزِله من «بروفايلي» أولًا إذا أردت الانضمام إلى فريق آخر.'
+      : 'Your team has a website. Remove it from your Profile first to join another team.',
+    team: ar ? 'لم نجد هذا الفريق. ربما غيّر صاحبه اسمه أو تركه.' : 'We couldn’t find this team. Its owner may have renamed or left it.',
+    signin: ar ? 'سجّل دخولك أولًا.' : 'Sign in first.',
+  };
+  const slug = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } };
+
+  function missing(message:string) {
+    el('team').hidden = true;
+    el('status').textContent = message;
+    el('back').hidden = false;
+  }
+
+  async function load(action?:'join'|'leave') {
+    const team = slug();
+    const gen = ++loads;
+    // The language switch keeps the team.
+    document.querySelectorAll<HTMLAnchorElement>('a[hreflang]').forEach(link => link.hash = location.hash);
+    if (!/^[a-z0-9\u0600-\u06ff-]{1,48}$/.test(team)) return missing(ar ? 'رابط الفريق ناقص. افتح الفريق من الترتيب.' : 'This team link is incomplete. Open the team from the leaderboard.');
+    let data: Team;
+    try {
+      if (action) {
+        (['join','leave'] as const).forEach(id => (el(id) as HTMLButtonElement).disabled = true);
+        await request(action, {team});
+      }
+      data = await request('team', {slug:team, period});
+    } catch (error) {
+      if (gen !== loads) return;
+      const code = (error as Error).message;
+      (['join','leave'] as const).forEach(id => (el(id) as HTMLButtonElement).disabled = false);
+      if (action) { el('teamNote').textContent = errors[code] || offline; el('teamNote').focus(); return; }
+      return missing(errors[code] || offline);
+    }
+    if (gen !== loads) return;
+    draw(data);
+    (['join','leave'] as const).forEach(id => (el(id) as HTMLButtonElement).disabled = false);
+    if (action) el('teamNote').focus();
+  }
+
+  function draw(team:Team) {
+    el('status').textContent = '';
+    el('back').hidden = true;
+    el('team').hidden = false;
+    document.title = `${team.name} · ${ar ? 'تحدي شارك تانك' : 'Shark Challenge'}`;
+    el('team').querySelector('.chip')!.textContent = initials(team.name);
+    el('teamName').replaceChildren(text('bdi', team.name));
+    const parts = [team.place ? (ar ? 'المركز ' : 'Place ') + fmt.format(team.place) : '', points(team.points), playerCount(team.players.length)].filter(Boolean);
+    el('teamLine').replaceChildren(...parts.flatMap((part, i) => [...(i ? [' · '] : []), text('span', part)]));
+    el('teamPitch').textContent = team.pitch || '';
+    el('teamSite').replaceChildren();
+    if (team.link) {
+      const site = companyLink({slug:team.link, name:ar ? 'زيارة موقع الفريق' : 'Visit the team’s website'}, 'team');
+      site.className = 'btn primary site';
+      site.append(text('span', ' ↗', {ariaHidden:'true'}));
+      el('teamSite').append(site);
+    }
+    el('players').replaceChildren(...team.players.map(player => {
+      const item = document.createElement('li');
+      const name: HTMLElement = player.slug ? Object.assign(document.createElement('a'), {href:profileHref(player.slug, 'team')}) : document.createElement('span');
+      name.className = 'player';
+      const who = document.createElement('span');
+      who.className = 'who';
+      who.append(text('bdi', player.name || (ar ? 'لاعب' : 'Player')));
+      if (player.owner) who.append(text('small', ar ? 'صاحب الفريق' : 'Team owner'));
+      const score = text('b', fmt.format(player.points), {dir:'ltr'});
+      name.append(medal(tierFor(player.xp ?? 0)), who, score);
+      item.append(name);
+      return item;
+    }));
+    (el('teamLink') as HTMLInputElement).value = `${location.origin}${root}/game/team/#${encodeURIComponent(team.slug)}`;
+    el('teamNote').textContent = '';
+    el('join').hidden = el('leave').hidden = true;
+    el('teamAccount').hidden = true;
+    if (!account.enabled) return;
+    if (team.owner) { el('teamNote').textContent = ar ? 'هذا فريقك. غيّر اسمه أو أضف موقعه من «بروفايلي».' : 'This is your team. Rename it or add its website from your Profile.'; return; }
+    if (team.member) {
+      el('teamNote').textContent = ar ? 'أنت تلعب لهذا الفريق.' : 'You play for this team.';
+      el('leave').hidden = false;
+      return;
+    }
+    void account.show(el('teamAccount'), ar ? `سجّل دخولك بحساب جوجل لتلعب لفريق ${team.name}.` : `Sign in with Google to play for ${team.name}.`).then(prompted => {
+      if (prompted || slug() !== team.slug) return;
+      el('join').textContent = ar ? `العب لفريق ${team.name}` : `Play for ${team.name}`;
+      el('join').hidden = false;
+      el('teamNote').textContent = ar ? 'تُحسب نقاطك للفريق بدءًا من الغد. إن كنت في فريق آخر فستغادره.'
+        : 'Your points count for the team from tomorrow. If you’re on another team, you’ll leave it.';
+    });
+  }
+
+  el('join').onclick = () => load('join');
+  el('leave').onclick = () => {
+    const name = el('teamName').textContent || '';
+    if (!confirm(ar ? `مغادرة فريق ${name}؟ ستلعب وحدك ولن تُحسب نقاطك له بعد ذلك.` : `Leave ${name}? You’ll play solo and your points will stop counting for it.`)) return;
+    void load('leave');
+  };
+  el('copy').onclick = () => copyLink(el('teamLink') as HTMLInputElement, el('copy') as HTMLButtonElement);
+  periodTabs(el('periods'), period, next => { period = next; load(); });
+  window.addEventListener('hashchange', () => load());
+  load();
+</script>
+
+<style>
+  #status:empty { display:none }
+  #back { margin-top:8px }
+  .teamHead { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:4px 16px; margin-bottom:12px }
+  .chip { grid-row:span 2; width:76px; height:76px; display:grid; place-items:center; border-radius:18px; background:var(--gold); color:#0b0a2a; border:3px solid #0b0a2a; box-shadow:4px 4px 0 #2f8cff; font:900 1.6rem var(--font-body) }
+  .teamHead h1 { margin:0; overflow-wrap:anywhere }
+  #teamLine { margin:0; color:var(--aqua); font-weight:700 }
+  #teamLine :global(span) { white-space:nowrap }
+  #teamPitch:empty { display:none }
+  #teamSite:not(:empty) { display:block; margin:6px 0 18px }
+  #teamSite :global(.site) { width:100% }
+  h2 { margin-top:8px }
+  #players { display:flex; flex-direction:column; gap:8px; margin:0 0 16px; padding:0; list-style:none }
+  #players :global(.player) { display:grid; grid-template-columns:40px minmax(0,1fr) auto; align-items:center; gap:12px; min-height:56px; padding:8px 14px; border-radius:14px; background:var(--card); border:2px solid var(--line); color:#fff; text-decoration:none }
+  #players :global(a.player:hover bdi) { text-decoration:underline; text-decoration-color:var(--aqua) }
+  #players :global(.who) { min-width:0; display:flex; flex-direction:column }
+  #players :global(.who bdi) { font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  #players :global(.who small) { color:var(--gold); font-size:.78rem; font-weight:700 }
+  .actions { display:flex; flex-direction:column; gap:10px; margin-bottom:16px }
+  #teamNote { margin:0; outline:none }
+  #teamNote:empty { display:none }
+  .invite h2 { margin:0 0 4px }
+  .invite p { margin:0 0 10px }
+</style>
