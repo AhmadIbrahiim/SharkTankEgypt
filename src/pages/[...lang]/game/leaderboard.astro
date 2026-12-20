@@ -8,8 +8,8 @@ const lang = (Astro.params.lang ?? 'ar') as Lang;
 const ar = lang === 'ar';
 const root = import.meta.env.BASE_URL.replace(/\/$/, '') + pre(lang);
 const title = ar ? 'ترتيب تحدي شارك تانك' : 'Shark Challenge leaderboard';
-const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شارك تانك: الفرق واللاعبون الذين يلعبون وحدهم، حسب نقاط التحدي اليومي.'
-  : 'One leaderboard for every Shark Challenge player: teams and solo players, ranked by their daily challenge points.';
+const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شارك تانك وفرقهم، حسب نقاط التحدي اليومي.'
+  : 'One leaderboard for every Shark Challenge player and team, ranked by daily challenge points.';
 ---
 <GameShell lang={lang} title={title} description={description} altPath={ar ? '/en/game/leaderboard/' : '/game/leaderboard/'} active="board">
   <section class="board" aria-labelledby="boardTitle">
@@ -22,15 +22,15 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
     <p id="summary" role="status"></p>
     <ol id="rows" class="rows"></ol>
     <div id="mineBox" hidden>
-      <h2 class="label">{ar ? 'فريقك' : 'Your team'}</h2>
+      <h2 class="label" id="mineLabel">{ar ? 'مكانك' : 'Your place'}</h2>
       <ol id="mineRow" class="rows"></ol>
     </div>
     <div id="boardAccount" class="account" hidden></div>
     <p id="record" class="muted"></p>
     <p id="resetTime" class="muted" hidden>{ar ? 'التحدي التالي بعد' : 'Next challenge in'} <bdi dir="ltr"></bdi></p>
     {hallMonths.length > 0 && <a class="hall card" href={`${root}/hall-of-fame/`}><i class="insignia" aria-hidden="true"></i><b>{ar ? 'قاعة المشاهير: أفضل لاعبي كل شهر' : 'Hall of Fame: each month’s top players'}</b><span aria-hidden="true">›</span></a>}
-    <p class="muted rules">{ar ? 'ترتيب واحد للجميع. نتيجة الفريق هي مجموع نقاط أفضل 5 لاعبين فيه خلال الفترة المختارة، ومن يلعب وحده فريق من شخص واحد. ادعُ أصدقاءك من «بروفايلي» ليكبر فريقك. المتساوون في النقاط يتقاسمون المركز نفسه.'
-      : 'One board for everyone. A team’s score is the total of its best 5 players in the chosen period, and a solo player is a team of one. Invite friends from your Profile to grow your team. Equal scores share a place.'}</p>
+    <p class="muted rules">{ar ? 'ترتيب واحد للجميع. من يلعبون معًا يظهرون كفريق، ونتيجة الفريق هي مجموع نقاط أفضل 5 لاعبين فيه خلال الفترة المختارة. ولتلعب مع آخرين، حوّل نفسك إلى فريق من «بروفايلي». المتساوون في النقاط يتقاسمون المركز نفسه.'
+      : 'One board for everyone. Players who play together show as a team, and a team’s score is the total of its best 5 players in the chosen period. To play with others, switch to a team from your Profile. Equal scores share a place.'}</p>
   </section>
 </GameShell>
 
@@ -61,8 +61,7 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
     badge.setAttribute('aria-hidden', 'true');
     const who = document.createElement('span');
     who.className = 'who';
-    const sub = data.kind === 'team' ? playerCount(data.players)
-      : (ar ? 'يلعب وحده · ' : 'Solo · ') + rankName(tierFor(data.xp ?? 0));
+    const sub = data.kind === 'team' ? playerCount(data.players) : rankName(tierFor(data.xp ?? 0));
     who.append(text('bdi', data.name, {className:'name'}), text('small', sub));
     const score = text('b', fmt.format(data.points), {className:'points', dir:'ltr'});
     score.append(text('span', ar ? ' نقطة' : ' points', {className:'srOnly'}));
@@ -96,6 +95,7 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
     el('rows').replaceChildren(...rows.map(row));
     if (mine && !rows.some(r => r.mine)) {
       el('mineRow').replaceChildren(row({...mine, mine:true}));
+      el('mineLabel').textContent = mine.kind === 'team' ? (ar ? 'فريقك' : 'Your team') : (ar ? 'مكانك' : 'Your place');
       el('mineBox').hidden = false;
     }
     const of = fmt.format(mine?.total ?? rows.length);

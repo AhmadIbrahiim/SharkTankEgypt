@@ -79,8 +79,9 @@ export async function profile(db, slug, today, weekStart) {
       WHERE p.account_id = ? AND c.status = 'live' AND c.owner = p.account_id`).bind(who.id).first(),
     placeOf(db, who.player, weekStart, today),
     placeOf(db, who.player, '0000-01-01', today),
-    // The team the player plays for, owned or joined. A player with neither plays solo.
-    db.prepare(`SELECT slug, name FROM teams WHERE owner = ?1 OR id = (SELECT team_id FROM team_members WHERE account_id = ?1)`)
+    // The team the player plays for, owned or joined, once it has someone besides its owner.
+    db.prepare(`SELECT slug, name FROM teams t WHERE (owner = ?1 OR id = (SELECT team_id FROM team_members WHERE account_id = ?1))
+      AND EXISTS (SELECT 1 FROM team_members m WHERE m.team_id = t.id)`)
       .bind(who.id).first(),
   ]);
   return {

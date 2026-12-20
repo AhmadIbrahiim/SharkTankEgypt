@@ -154,7 +154,7 @@ const description = ar ? 'لاعبو الفريق ونقاطهم في تحدي �
   el('join').onclick = () => load('join');
   el('leave').onclick = () => {
     const name = el('teamName').textContent || '';
-    if (!confirm(ar ? `مغادرة فريق ${name}؟ ستلعب وحدك ولن تُحسب نقاطك له بعد ذلك.` : `Leave ${name}? You’ll play solo and your points will stop counting for it.`)) return;
+    if (!confirm(ar ? `مغادرة فريق ${name}؟ لن تُحسب نقاطك له بعد ذلك.` : `Leave ${name}? Your points will stop counting for it.`)) return;
     void load('leave');
   };
   el('copy').onclick = () => copyLink(el('teamLink') as HTMLInputElement, el('copy') as HTMLButtonElement);

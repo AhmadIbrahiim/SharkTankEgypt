@@ -1,5 +1,5 @@
-// Teams: everyone on the board plays for a team. A signed-in player who hasn't named a team or joined one is a team of
-// one, shown under their nickname. Naming the team or inviting someone gives it a row in `teams`, owned by that
+// Teams: everyone on the board plays for a team. A signed-in player who hasn't named a team or joined one plays on
+// their own and shows on the board as themselves. Naming the team or inviting someone gives it a row in `teams`, owned by that
 // player; others join through its invite link and their points count from the day after they join, so a round
 // already played can't be carried from team to team. A team's score is the total of its best 5 players.
 // The team's website is its owner's company link, which goes through review as before.
@@ -10,8 +10,8 @@ const fail = (error, status = 400) => { throw Response.json({error}, {status}); 
 export const TEAM_SIZE = 5;
 const SLUG = /^[a-z0-9\u0600-\u06ff-]{1,48}$/;
 
-// Every signed-in player with the team they play for: `t:<id>` for a named team, `s:<account>` for a team of one.
-// `since` is the first day that counts for a member; an owner's and a solo player's points all count.
+// Every signed-in player with the team they play for: `t:<id>` for a named team, `s:<account>` for a player on their own.
+// `since` is the first day that counts for a member; an owner's and a lone player's points all count.
 const MEMBERS = `SELECT acc.id AS account_id, acc.player,
     COALESCE('t:' || m.team_id, 't:' || o.id, 's:' || acc.id) AS team,
     COALESCE(m.since, '0000-01-01') AS since
@@ -33,25 +33,30 @@ const RANKED = `members AS (${MEMBERS}),
 const DETAILS = `SELECT r.team, r.points, r.place, r.total, t.slug AS team_slug, t.name AS team_name, pp.slug,
     (SELECT COUNT(*) FROM members x WHERE x.team = r.team) AS players,
     c.slug AS link, c.pitch,
-    CASE WHEN t.id IS NULL THEN substr(r.team, 3) END AS account_id,
-    CASE WHEN t.id IS NULL THEN (SELECT name FROM attempts WHERE player = acc.player ORDER BY day DESC LIMIT 1) END AS nickname,
+    acc.id AS account_id, (SELECT name FROM attempts WHERE player = acc.player ORDER BY day DESC LIMIT 1) AS nickname,
     (SELECT SUM(score + 100) FROM attempts WHERE player = acc.player AND score IS NOT NULL) AS xp
   FROM rows r
   LEFT JOIN teams t ON r.team = 't:' || t.id
   LEFT JOIN accounts acc ON acc.id = CASE WHEN t.id IS NULL THEN substr(r.team, 3) ELSE t.owner END
   LEFT JOIN companies c ON c.owner = acc.id AND c.status = 'live' AND t.id IS NOT NULL
-  LEFT JOIN player_pages pp ON pp.account_id = acc.id AND t.id IS NULL`;
+  LEFT JOIN player_pages pp ON pp.account_id = acc.id`;
 
+// A row is a team only once it has more than one player. Anyone playing on their own shows as themselves, under their
+// own team's name if they gave it one, and links to their profile.
 async function shape(db, results) {
+  const solo = row => !(row.team_slug && row.players > 1);
   // Solo rows link to the player's profile, which needs an address the first time it's shown.
-  for (const row of results) if (row.account_id && !row.slug) {
+  for (const row of results) if (solo(row) && row.account_id && !row.slug) {
     const page = {account_id: row.account_id, name: row.nickname};
     await slugsFor(db, [page]);
     row.slug = page.slug;
   }
-  return results.map(({team, account_id, nickname, link, pitch, slug, team_slug, team_name, ...row}) => team_slug
-    ? {...row, kind: 'team', slug: team_slug, name: team_name, link: link || null}
-    : {...row, kind: 'solo', name: nickname, profile: slug ?? null});
+  return results.map(row => {
+    const {team, account_id, nickname, link, pitch, slug, team_slug, team_name, ...rest} = row;
+    return solo(row)
+      ? {...rest, kind: 'solo', name: team_name || nickname, profile: slug ?? null, link: link || null, ...(team_slug ? {slug: team_slug} : {})}
+      : {...rest, kind: 'team', slug: team_slug, name: team_name, link: link || null};
+  });
 }
 
 // The viewer's team key, or null for a guest.
@@ -95,7 +100,9 @@ export async function board(db, account, guestPlayer, since, today, fresh = fals
       guest = {points: points.points, place: ahead.n + 1};
     }
   }
-  const same = row => !!own && row.kind === own.kind && (row.kind === 'team' ? row.slug === own.slug : row.profile === own.profile);
+  // Matched by team or profile rather than kind: a cached row can still show the player on their own after someone
+  // joined their team, or the other way round.
+  const same = row => !!own && (!!row.slug && row.slug === own.slug || !!row.profile && row.profile === own.profile);
   return {rows: rows.map(row => ({...row, mine: same(row)})), mine: own, guest, size: TEAM_SIZE};
 }
 

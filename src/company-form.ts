@@ -19,14 +19,14 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
   let loads = 0;
 
   const text = {
-    guest: ar ? 'سجّل دخولك واجمع 1,000 نقطة خبرة لتضيف موقع فريقك إلى الترتيب.'
-      : 'Sign in and reach 1,000 XP to add your team’s website to the leaderboard.',
-    locked: (left: number) => ar ? `اجمع 1,000 نقطة خبرة لتضيف موقع فريقك. باقي لك ${fmt.format(left)} نقطة.`
-      : `Reach 1,000 XP to add your team’s website. ${fmt.format(left)} XP to go.`,
-    open: ar ? 'أضف موقعك إلى صف فريقك في الترتيب. من يضغط عليه يذهب إلى موقعك مباشرة.'
-      : 'Put your website on your team’s row on the leaderboard. Anyone who taps it goes straight to your site.',
+    guest: ar ? 'سجّل دخولك واجمع 1,000 نقطة خبرة لتضيف موقعك إلى الترتيب.'
+      : 'Sign in and reach 1,000 XP to add your website to the leaderboard.',
+    locked: (left: number) => ar ? `اجمع 1,000 نقطة خبرة لتضيف موقعك. باقي لك ${fmt.format(left)} نقطة.`
+      : `Reach 1,000 XP to add your website. ${fmt.format(left)} XP to go.`,
+    open: ar ? 'أضف موقعك إلى صفك في الترتيب. من يضغط عليه يذهب إلى موقعك مباشرة.'
+      : 'Put your website on your row on the leaderboard. Anyone who taps it goes straight to your site.',
     owned: {
-      live: ar ? 'يظهر موقعك في صف فريقك بالترتيب وفي صفحة الفريق.' : 'Your website shows on your team’s row on the leaderboard and on its team page.',
+      live: ar ? 'يظهر موقعك في صفك بالترتيب وفي بروفايلك.' : 'Your website shows on your row on the leaderboard and on your profile.',
       pending: ar ? 'سنراجعها قريبًا، ولن تظهر في الترتيب قبل ذلك.' : 'We’ll check it soon. It stays off the board until then.',
       refused: ar ? 'عدّلها وأرسلها من جديد للمراجعة.' : 'Edit it and send it for review again.',
     } as Record<string, string>,
@@ -36,8 +36,8 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       refused: ar ? 'لم تُقبل' : 'Not approved',
     } as Record<string, string>,
     reason: ar ? 'السبب: ' : 'Reason: ',
-    confirm: (name: string) => ar ? `إزالة موقع «${name}» من الترتيب؟ يبقى الفريق كما هو، ويمكنك إضافة الموقع لاحقًا بعد مراجعة جديدة.`
-      : `Remove ${name}’s website from the leaderboard? The team stays. You can add it again later, but it will need another review.`,
+    confirm: (name: string) => ar ? `إزالة موقع «${name}» من الترتيب؟ يمكنك إضافته لاحقًا بعد مراجعة جديدة.`
+      : `Remove ${name}’s website from the leaderboard? You can add it again later, but it will need another review.`,
     remove: (name: string) => ar ? `إزالة ${name}` : `Remove ${name}`,
     errors: {
       'company-name': ar ? 'اكتب اسمًا من 2 إلى 40 حرفًا.' : 'Enter a name of 2 to 40 characters.',

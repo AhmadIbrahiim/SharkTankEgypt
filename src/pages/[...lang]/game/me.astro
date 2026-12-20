@@ -9,7 +9,7 @@ export const getStaticPaths = () => langs.map(lang => ({ params: { lang: seg(lan
 const lang = (Astro.params.lang ?? 'ar') as Lang;
 const ar = lang === 'ar';
 const title = ar ? 'بروفايلي في تحدي شارك تانك' : 'My Shark Challenge profile';
-const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي شارك تانك.' : 'Your rank, badges and team in the Shark Challenge.';
+const description = ar ? 'رتبتك وشاراتك وأصحابك الذين تلعب معهم في تحدي شارك تانك.' : 'Your rank, badges and the friends you play with in the Shark Challenge.';
 ---
 <GameShell lang={lang} title={title} description={description} altPath={ar ? '/en/game/me/' : '/game/me/'} active="me">
   <p id="careerStatus" role="status">{ar ? 'جارٍ تحميل بروفايلك…' : 'Loading your profile…'}</p>
@@ -36,7 +36,7 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
     <div id="careerAccount" class="account" hidden></div>
 
     <section id="teamCard" class="card team" aria-labelledby="teamTitle" hidden>
-      <h2 id="teamTitle">{ar ? 'فريقك' : 'Your team'}</h2>
+      <h2 id="teamTitle">{ar ? 'العب كفريق' : 'Play as a team'}</h2>
       <p id="teamIntro"></p>
       <div id="teamOwned" hidden>
         <div class="teamName" id="teamNameRow">
@@ -59,18 +59,17 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
             <input id="inviteLink" readonly dir="ltr" />
             <button type="button" id="copyInvite" class="btn">{ar ? 'نسخ' : 'Copy'}</button>
           </div>
-          <small class="muted">{ar ? 'كل من ينضم يلعب لفريقك، وتُحسب نقاطه بدءًا من اليوم التالي لانضمامه.' : 'Anyone who joins plays for your team. Their points count from the day after they join.'}</small>
+          <small class="muted">{ar ? 'أرسل هذا الرابط لمن تريد أن يلعب معك. بمجرد أن ينضم أحد تصبحون فريقًا، وتُحسب نقاطه بدءًا من اليوم التالي لانضمامه.' : 'Send this link to anyone you want to play with. As soon as someone joins, you become a team. Their points count from the day after they join.'}</small>
         </div>
       </div>
       <div id="teamSolo" class="buttons" hidden>
-        <button type="button" id="startTeam" class="btn primary">{ar ? 'ادعُ أصدقاءك' : 'Invite friends'}</button>
-        <button type="button" id="nameTeam" class="btn">{ar ? 'سمِّ فريقك' : 'Name your team'}</button>
+        <button type="button" id="startTeam" class="btn primary">{ar ? 'حوّل إلى فريق' : 'Switch to a team'}</button>
       </div>
       <button type="button" id="leaveTeam" class="btn quiet" hidden>{ar ? 'مغادرة الفريق' : 'Leave the team'}</button>
       <p id="teamNote" class="status" role="status"></p>
 
       <div id="company" class="company" hidden aria-labelledby="companyTitle" role="group">
-        <h3 id="companyTitle">{ar ? 'موقع فريقك' : 'Your team’s website'}</h3>
+        <h3 id="companyTitle">{ar ? 'موقعك' : 'Your website'}</h3>
         <p id="companyIntro"></p>
         <div class="meter" id="companyMeter" hidden><span></span></div>
         <div id="companyCard" hidden>
@@ -90,9 +89,9 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
             </div>
           </div>
         </div>
-        <button type="button" id="addCompany" class="btn primary" hidden>{ar ? 'أضف موقع فريقك' : 'Add your team’s website'}</button>
+        <button type="button" id="addCompany" class="btn primary" hidden>{ar ? 'أضف موقعك' : 'Add your website'}</button>
         <form id="companyForm" hidden novalidate>
-          <label for="companyNameInput">{ar ? 'اسم الفريق أو الشركة' : 'Team or company name'}</label>
+          <label for="companyNameInput">{ar ? 'الاسم في الترتيب' : 'Name on the leaderboard'}</label>
           <input id="companyNameInput" name="name" dir="auto" maxlength="40" required autocomplete="organization" aria-describedby="companyNameError" />
           <small class="error" id="companyNameError"></small>
           <label for="companyRoleInput">{ar ? 'دورك فيها (اختياري)' : 'Your role (optional)'}</label>
@@ -105,7 +104,7 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
           <textarea id="companyPitchInput" name="pitch" dir="auto" rows="2" maxlength="90" required aria-describedby="companyPitchCount companyPitchError"></textarea>
           <small class="count"><bdi id="companyPitchCount" dir="ltr">0 / 90</bdi></small>
           <small class="error" id="companyPitchError"></small>
-          <p class="fine">{ar ? 'يصبح هذا الاسم اسم فريقك. نراجع كل موقع قبل أن يظهر، ويمر الرابط عبر عدّاد للضغطات ويُعلَّم بأن لاعبًا أضافه (nofollow).' : 'This name becomes your team’s name. We review every website before it shows. The link goes through a click counter and is marked as added by a player (nofollow).'}</p>
+          <p class="fine">{ar ? 'هذا هو الاسم الذي يظهر لك في الترتيب. نراجع كل موقع قبل أن يظهر، ويمر الرابط عبر عدّاد للضغطات ويُعلَّم بأن لاعبًا أضافه (nofollow).' : 'This is the name the leaderboard shows for you. We review every website before it shows. The link goes through a click counter and is marked as added by a player (nofollow).'}</p>
           <small class="error" id="companyError" role="alert"></small>
           <div class="buttons">
             <button type="submit" class="btn primary">{ar ? 'أرسل للمراجعة' : 'Send for review'}</button>
@@ -216,8 +215,8 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
     el('roundCount').textContent = fmt.format(board.games);
     el('careerStatus').textContent = '';
     el('collection').hidden = false;
-    await account.show(el('careerAccount'), ar ? 'سجّل دخولك بحساب جوجل لتحتفظ بتقدّمك على أي جهاز، وتظهر في الترتيب، وتكوّن فريقًا.'
-      : 'Sign in with Google to keep your progress on any device, appear on the leaderboard and start a team.', true);
+    await account.show(el('careerAccount'), ar ? 'سجّل دخولك بحساب جوجل لتحتفظ بتقدّمك على أي جهاز، وتظهر في الترتيب، وتروّج لموقعك.'
+      : 'Sign in with Google to keep your progress on any device, appear on the leaderboard and promote your website.', true);
     if (gen !== loads) return;
     const who = account.enabled ? await request('account').then(body => body.account, () => null) : null;
     if (gen !== loads) return;
@@ -246,7 +245,7 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
     if (gen !== teamLoads) return;
     if (!mine.name) try { mine.name = digits(localStorage.getItem('shark-name') || '') || (ar ? 'ضيف' : 'Guest'); } catch {}
     drawTeam(mine, true);
-    // The website belongs to the team's owner; a solo player adds one and becomes the owner of a team of one.
+    // The website belongs to the team's owner; a player on their own adds one and becomes the owner of their team.
     if (mine.team && !mine.team.owner) el('company').hidden = true;
     else if (withCompany) await company.load(true);
   }
@@ -257,18 +256,20 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
     el('teamOwned').hidden = el('teamSolo').hidden = el('leaveTeam').hidden = true;
     el('renameForm').hidden = true;
     if (!signedIn) {
-      el('teamIntro').textContent = ar ? 'سجّل دخولك لتكوّن فريقًا أو تنضم إلى فريق. من يلعب وحده يظهر في الترتيب كفريق من شخص واحد.'
-        : 'Sign in to start a team or join one. A solo player shows on the leaderboard as a team of one.';
+      el('teamIntro').textContent = ar ? 'سجّل دخولك لتلعب كفريق مع آخرين، أو لتنضم إلى فريقهم.'
+        : 'Sign in to play as a team with others, or to join their team.';
       return;
     }
+    // "Team" only once someone else plays on it; until then the player is just themselves.
+    const together = !!team && team.players > 1;
+    el('teamTitle').textContent = together ? (ar ? 'فريقك' : 'Your team') : (ar ? 'العب كفريق' : 'Play as a team');
+    el('teamIntro').textContent = together ? playerCount(team!.players) : ar
+      ? 'تلعب الآن كفرد، فصفك في الترتيب وموقعك باسمك. حوّل إلى فريق لتلعب مع آخرين، وتُجمع نقاط أفضل 5 لاعبين فيه.'
+      : 'You play as an individual, so your leaderboard row and website are yours. Switch to a team to play with others; its best 5 players’ points add up.';
     if (!team) {
-      el('teamIntro').replaceChildren(...(ar
-        ? ['تلعب وحدك باسم ', Object.assign(document.createElement('bdi'), {textContent:digits(mine.name)}), '. ادعُ أصدقاءك ليصبح فريقًا، فتُجمع نقاط أفضل 5 لاعبين فيه.']
-        : ['You play solo as ', Object.assign(document.createElement('bdi'), {textContent:digits(mine.name)}), '. Invite friends to make it a team; its best 5 players’ points add up.']));
       el('teamSolo').hidden = false;
       return;
     }
-    el('teamIntro').textContent = playerCount(team.players);
     if (team.owner) {
       el('teamOwned').hidden = el('inviteBox').hidden = el('teamNameRow').hidden = false;
       el('teamNameText').textContent = team.name;
@@ -293,7 +294,6 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
     input.focus();
   }
   el('renameTeam').onclick = () => openRename(team?.name || '');
-  el('nameTeam').onclick = () => openRename('');
   el('cancelRename').onclick = () => loadTeam();
   el('teamNameInput').addEventListener('input', () => { el('teamNameError').textContent = ''; el('teamNameInput').removeAttribute('aria-invalid'); });
   el('renameForm').onsubmit = async event => {
@@ -322,7 +322,7 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
   };
   el('copyInvite').onclick = () => copyLink(el('inviteLink') as HTMLInputElement, el('copyInvite') as HTMLButtonElement);
   el('leaveTeam').onclick = async () => {
-    if (!team || !confirm(ar ? `مغادرة فريق ${team.name}؟ ستلعب وحدك ولن تُحسب نقاطك له بعد ذلك.` : `Leave ${team.name}? You’ll play solo and your points will stop counting for it.`)) return;
+    if (!team || !confirm(ar ? `مغادرة فريق ${team.name}؟ لن تُحسب نقاطك له بعد ذلك.` : `Leave ${team.name}? Your points will stop counting for it.`)) return;
     try { await request('leave', {team:team.slug}); } catch { el('teamNote').textContent = offline; return; }
     await loadTeam();
     el('teamTitle').focus();
