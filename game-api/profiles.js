@@ -107,10 +107,15 @@ export async function view(db, data, account, ip, today, agent) {
   await db.batch([
     db.prepare(`INSERT INTO profile_views(day, account_id, source, count) VALUES(?,?,?,1)
       ON CONFLICT(day, account_id, source) DO UPDATE SET count = count + 1`).bind(today, who.id, source),
+  ]);
+  return {counted: true};
+}
+
+export async function expireVisitors(db, today) {
+  await db.batch([
     db.prepare('DELETE FROM profile_visitors WHERE day < ?').bind(shift(today, -1)),
     db.prepare('DELETE FROM view_salts WHERE day < ?').bind(shift(today, -1)),
   ]);
-  return {counted: true};
 }
 
 function hostOf(site) {

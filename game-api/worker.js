@@ -4,7 +4,7 @@ import { questions } from '../src/quiz.ts';
 import { award, rules } from '../src/game-rules.mjs';
 import { tiers } from '../src/career.mjs';
 import { adminOverview, go, mine, removeCompany, requireAdmin, review, saveCompany, strip } from './companies.js';
-import { dismiss, profile, report, slugFor, slugsFor, stats, view } from './profiles.js';
+import { dismiss, expireVisitors, profile, report, slugFor, slugsFor, stats, view } from './profiles.js';
 
 const cairo = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -241,11 +241,11 @@ async function profilePage(env, lang, slug, day, url) {
   const ar = lang === 'ar';
   const fmt = new Intl.NumberFormat('en-US');
   const name = data?.name || (ar ? 'لاعب' : 'Player');
-  const title = data ? (ar ? `${name} في تحدي شارك تانك` : `${name} on the Shark Challenge`) : (ar ? 'البروفايل مش موجود' : 'Profile not found');
+  const title = data ? (ar ? `${name} في تحدي شارك تانك` : `${name} on the Shark Challenge`) : (ar ? 'البروفايل غير موجود' : 'Profile not found');
   const description = data ? [
     `${tiersFor[lang][data.tier]} · ${fmt.format(data.xp)} ${ar ? 'نقطة خبرة' : 'XP'}`,
-    data.week ? (ar ? `رقم ${fmt.format(data.week)} الأسبوع ده` : `#${fmt.format(data.week)} this week`) : '',
-    data.company ? (ar ? `بيلعب لـ ${data.company.name}` : `Plays for ${data.company.name}`) : '',
+    data.week ? (ar ? `رقم ${fmt.format(data.week)} هذا الأسبوع` : `#${fmt.format(data.week)} this week`) : '',
+    data.company ? (ar ? `يلعب لـ ${data.company.name}` : `Plays for ${data.company.name}`) : '',
   ].filter(Boolean).join(' · ') : '';
   const own = `${SITE}${ar ? '' : '/en'}/p/${encodeURIComponent(slug)}/`;
   const json = JSON.stringify(data ? {...data, lang} : null).replace(/</g, '\\u003c');
@@ -302,6 +302,10 @@ async function publicRoute(request, env, url) {
 }
 
 export default {
+  // Daily cleanup, so visitor hashes and their salts go after two days even when nobody opens a profile.
+  async scheduled(event, env) {
+    await expireVisitors(env.DB, dayOf(Date.now()));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     // On the site's own domain the Worker only answers /p/ and /en/p/ profile pages. Anything else under those

@@ -92,7 +92,7 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
         const page = document.createElement('a');
         page.className = 'profileLink';
         page.href = `${ar ? '' : '/en'}/p/${encodeURIComponent(account.slug)}/`;
-        page.textContent = ar ? 'البروفايل بتاعي' : 'My profile';
+        page.textContent = ar ? 'بروفايلي' : 'My profile';
         box.append(page);
       }
       box.append(out);

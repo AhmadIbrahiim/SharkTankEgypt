@@ -12,6 +12,8 @@
     {"pattern": "shark-tank-egypt.directory/en/p/*", "zone_name": "shark-tank-egypt.directory"}
   ],
   "preview_urls": false,
+  // Deletes profile visitor hashes and salts older than two days (profiles.js, expireVisitors).
+  "triggers": {"crons": ["17 1 * * *"]},
   // Without this, wrangler dev rewrites local requests to the route's host and the localhost origin check fails.
   "dev": {"host": "localhost"},
   // Public OAuth client ID from Google Cloud. Leave empty to keep sign-in off.

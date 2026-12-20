@@ -11,15 +11,15 @@ const lang = (Astro.params.lang ?? 'ar') as Lang;
 const ar = lang === 'ar';
 const root = import.meta.env.BASE_URL.replace(/\/$/, '') + pre(lang);
 const title = ar ? 'بروفايل لاعب في تحدي شارك تانك' : 'Shark Challenge player profile';
-const description = ar ? 'رتبة اللاعب ونقاطه وشاراته في تحدي شارك تانك، والشركة اللي بيلعب لها.' : 'A player’s rank, points and badges in the Shark Challenge, and the company they play for.';
+const description = ar ? 'رتبة اللاعب ونقاطه وشاراته في تحدي شارك تانك، والشركة التي يلعب لها.' : 'A player’s rank, points and badges in the Shark Challenge, and the company they play for.';
 const text = {
   tiers: tiers.map(([, en, arabic]) => ar ? arabic : en),
   badges: Object.fromEntries(achievements.map(([key, , en, arabic]) => [key, ar ? arabic : en])),
   sources: ar
-    ? {board:'ترتيب اللاعبين', share:'رابط شاركته', hall:'قاعة المشاهير', search:'بحث جوجل', other:'أماكن تانية'}
+    ? {board:'ترتيب اللاعبين', share:'روابط شاركتها', hall:'قاعة المشاهير', search:'بحث جوجل', other:'أماكن أخرى'}
     : {board:'The leaderboard', share:'Links you shared', hall:'Hall of Fame', search:'Google search', other:'Other places'},
   placements: ar
-    ? {board:'صف الترتيب', strip:'شريط الشركات', start:'شاشة البداية', home:'الصفحة الرئيسية', profile:'البروفايل', hall:'قاعة المشاهير', other:'أماكن تانية'}
+    ? {board:'صف الترتيب', strip:'شريط الشركات', start:'شاشة البداية', home:'الصفحة الرئيسية', profile:'البروفايل', hall:'قاعة المشاهير', other:'أماكن أخرى'}
     : {board:'Leaderboard row', strip:'Company strip', start:'Start screen', home:'Homepage', profile:'Profile', hall:'Hall of Fame', other:'Other places'},
 };
 ---
@@ -28,8 +28,8 @@ const text = {
     <div class="wrap">
       <p id="status" class="status" role="status">{ar ? 'جارٍ تحميل البروفايل…' : 'Loading the profile…'}</p>
       <div id="missing" class="missing" hidden>
-        <h2>{ar ? 'البروفايل ده مش موجود' : 'This profile doesn’t exist'}</h2>
-        <p>{ar ? 'ممكن يكون الرابط ناقص حرف. شوف ترتيب اللاعبين في التحدي.' : 'The link may be missing a letter. Find the player on the Shark Challenge leaderboard.'}</p>
+        <h2>{ar ? 'هذا البروفايل غير موجود' : 'This profile doesn’t exist'}</h2>
+        <p>{ar ? 'ربما ينقص الرابط حرفًا. ابحث عن اللاعب في ترتيب التحدي.' : 'The link may be missing a letter. Find the player on the Shark Challenge leaderboard.'}</p>
         <a class="button primary" href={`${root}/game/`}>{ar ? 'افتح التحدي' : 'Open the challenge'}</a>
       </div>
 
@@ -57,7 +57,7 @@ const text = {
         <dl class="numbers">
           <div><dt>{ar ? 'أعلى نتيجة' : 'Best score'}</dt><dd id="best" dir="ltr"></dd></div>
           <div><dt>{ar ? 'أيام لعب' : 'Days played'}</dt><dd id="games" dir="ltr"></dd></div>
-          <div><dt>{ar ? 'أيام ورا بعض' : 'Day streak'}</dt><dd id="streak" dir="ltr"></dd></div>
+          <div><dt>{ar ? 'أيام متتالية' : 'Day streak'}</dt><dd id="streak" dir="ltr"></dd></div>
         </dl>
 
         <section class="badges" aria-labelledby="badgesTitle">
@@ -76,26 +76,26 @@ const text = {
 
         <section id="stats" class="stats" hidden aria-labelledby="statsTitle">
           <div class="sectionHead">
-            <h2 id="statsTitle">{ar ? 'إحصائيات البروفايل' : 'Your profile stats'}</h2>
+            <h2 id="statsTitle">{ar ? 'إحصائيات بروفايلك' : 'Your profile stats'}</h2>
           </div>
-          <p class="note">{ar ? 'الجزء ده بيظهر ليك إنت بس.' : 'Only you can see this part.'}</p>
+          <p class="note">{ar ? 'هذا الجزء يظهر لك وحدك.' : 'Only you can see this part.'}</p>
           <div class="periods" role="group" aria-label={ar ? 'الفترة' : 'Period'}>
             <button type="button" data-period="7" aria-pressed="true">{ar ? '7 أيام' : '7 days'}</button>
-            <button type="button" data-period="30" aria-pressed="false">{ar ? '30 يوم' : '30 days'}</button>
-            <button type="button" data-period="all" aria-pressed="false">{ar ? 'من البداية' : 'All time'}</button>
+            <button type="button" data-period="30" aria-pressed="false">{ar ? '30 يومًا' : '30 days'}</button>
+            <button type="button" data-period="all" aria-pressed="false">{ar ? 'منذ البداية' : 'All time'}</button>
           </div>
           <div class="tiles">
             <div><small>{ar ? 'زيارات البروفايل' : 'Profile views'}</small><b id="views" dir="ltr"></b><span id="viewsChange"></span></div>
             <div><small>{ar ? 'ضغطات على موقعك' : 'Website clicks'}</small><b id="clicks" dir="ltr"></b><span id="clicksChange"></span></div>
           </div>
           <p id="rate" class="rate"></p>
-          <h3>{ar ? 'الزيارات كل يوم' : 'Views per day'}</h3>
+          <h3>{ar ? 'الزيارات في كل يوم' : 'Views per day'}</h3>
           <div id="daily" class="daily"></div>
-          <p id="dailyEmpty" class="note" hidden>{ar ? 'لسه مفيش زيارات في الفترة دي. شارك البروفايل عشان الناس تشوفه.' : 'No views in this period yet. Share your profile so people can find it.'}</p>
-          <h3>{ar ? 'الزيارات جاية منين' : 'Where your views come from'}</h3>
+          <p id="dailyEmpty" class="note" hidden>{ar ? 'لا توجد زيارات في هذه الفترة بعد. شارك البروفايل ليصل إليه الناس.' : 'No views in this period yet. Share your profile so people can find it.'}</p>
+          <h3>{ar ? 'من أين تأتي الزيارات' : 'Where your views come from'}</h3>
           <ul id="sources" class="bars"></ul>
           <div id="placementsBlock" hidden>
-            <h3>{ar ? 'الضغطات جاية منين' : 'Where your clicks come from'}</h3>
+            <h3>{ar ? 'من أين تأتي الضغطات' : 'Where your clicks come from'}</h3>
             <ul id="placements" class="bars"></ul>
           </div>
           <a class="button" href={`${root}/game/#career`}>{ar ? 'عدّل شركتك' : 'Edit your company'}</a>
@@ -103,17 +103,17 @@ const text = {
         </section>
 
         <details id="report" class="report">
-          <summary>{ar ? 'بلّغ عن البروفايل ده' : 'Report this profile'}</summary>
+          <summary>{ar ? 'أبلغ عن هذا البروفايل' : 'Report this profile'}</summary>
           <form id="reportForm">
             <fieldset>
-              <legend>{ar ? 'إيه المشكلة؟' : 'What’s wrong?'}</legend>
+              <legend>{ar ? 'ما المشكلة؟' : 'What’s wrong?'}</legend>
               {(ar
-                ? [['spam','سبام أو إعلان مزعج'],['scam','نصب أو احتيال'],['adult','محتوى للكبار'],['gambling','قمار أو مراهنات'],['offensive','اسم أو كلام مسيء'],['other','حاجة تانية']]
+                ? [['spam','رسائل مزعجة أو إعلانات'],['scam','نصب أو احتيال'],['adult','محتوى للكبار'],['gambling','قمار أو مراهنات'],['offensive','اسم أو كلام مسيء'],['other','سبب آخر']]
                 : [['spam','Spam or junk ads'],['scam','Scam or fraud'],['adult','Adult content'],['gambling','Gambling or betting'],['offensive','Offensive name or words'],['other','Something else']]
               ).map(([value, label]) => <label><input type="radio" name="reason" value={value} required /> {label}</label>)}
             </fieldset>
-            <p class="note">{ar ? 'لما اتنين مسجّلين دخول يبلّغوا عن نفس البروفايل، رابط الشركة بيختفي لحد ما نراجعه.' : 'When two signed-in players report the same profile, its company link is hidden until we review it.'}</p>
-            <button type="submit" class="danger">{ar ? 'ابعت البلاغ' : 'Send report'}</button>
+            <p class="note">{ar ? 'عندما يبلّغ لاعبان مسجّلان عن البروفايل نفسه، يختفي رابط الشركة حتى نراجعه.' : 'When two signed-in players report the same profile, its company link is hidden until we review it.'}</p>
+            <button type="submit" class="danger">{ar ? 'أرسل البلاغ' : 'Send report'}</button>
             <p id="reportStatus" class="note" role="status"></p>
           </form>
         </details>
@@ -176,10 +176,10 @@ const text = {
     el('tierLine').textContent = `${text.tiers[data.tier]} · ${fmt.format(data.xp)} ${ar ? 'نقطة خبرة' : 'XP'}`;
     if (data.since) {
       const month = new Intl.DateTimeFormat(ar ? 'ar-EG-u-nu-latn' : 'en-GB', {month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(data.since));
-      el('since').textContent = (ar ? 'بيلعب من ' : 'Playing since ') + month;
+      el('since').textContent = (ar ? 'يلعب منذ ' : 'Playing since ') + month;
     }
     el('weekPlace').hidden = !data.week;
-    if (data.week) el('weekPlace').textContent = ar ? `رقم ${fmt.format(data.week)} الأسبوع ده` : `#${fmt.format(data.week)} this week`;
+    if (data.week) el('weekPlace').textContent = ar ? `رقم ${fmt.format(data.week)} هذا الأسبوع` : `#${fmt.format(data.week)} this week`;
     el('best').textContent = data.best === null ? '0' : fmt.format(data.best);
     el('games').textContent = fmt.format(data.games);
     el('streak').textContent = fmt.format(data.streak);
@@ -193,7 +193,7 @@ const text = {
       el('companyPitch').textContent = company.pitch;
       const link = el('companyLink') as HTMLAnchorElement;
       link.href = `${gameApi()}go/${encodeURIComponent(company.slug)}?from=profile`;
-      link.replaceChildren(ar ? 'زور ' : 'Visit ', Object.assign(document.createElement('bdi'), {textContent: company.host, dir:'ltr'}),
+      link.replaceChildren(ar ? 'زُر ' : 'Visit ', Object.assign(document.createElement('bdi'), {textContent: company.host, dir:'ltr'}),
         Object.assign(document.createElement('span'), {textContent:' ↗', ariaHidden:'true'}));
     }
     const keys = Object.keys(text.badges);
@@ -210,7 +210,7 @@ const text = {
       label.textContent = text.badges[key];
       const state = document.createElement('span');
       state.className = 'sr';
-      state.textContent = earned ? (ar ? ' (اتكسبت)' : ' (earned)') : (ar ? ' (لسه)' : ' (not yet)');
+      state.textContent = earned ? (ar ? ' (حصلت عليها)' : ' (earned)') : (ar ? ' (لم تُفتح بعد)' : ' (not yet)');
       item.append(icon, label, state);
       return item;
     }));
@@ -230,10 +230,10 @@ const text = {
 
   function change(now: number, before: number | undefined) {
     if (before === undefined) return '';
-    if (!before) return now ? (ar ? 'جديد عن الفترة اللي فاتت' : 'New since the period before') : '';
+    if (!before) return now ? (ar ? 'جديد مقارنة بالفترة السابقة' : 'New since the period before') : '';
     const diff = (now - before) / before;
     const sign = diff > 0 ? '+' : '';
-    return `${sign}${percent.format(diff)} ${ar ? 'عن الفترة اللي فاتت' : 'vs the period before'}`;
+    return `${sign}${percent.format(diff)} ${ar ? 'مقارنة بالفترة السابقة' : 'vs the period before'}`;
   }
 
   function bars(list: HTMLElement, rows: Row[], labels: Record<string, string>) {
@@ -253,6 +253,26 @@ const text = {
     }));
   }
 
+  // Clicks from this page's own "Visit" button against its views. Clicks from the board or homepage don't come
+  // through the profile, so they stay out of this ratio.
+  function profileRate(data: Stats) {
+    const fromProfile = data.placements.find(row => row.name === 'profile')?.count ?? 0;
+    const rate = percent.format(fromProfile / data.views);
+    return ar ? `ضغطات «زُر» على البروفايل تساوي ${rate} من زياراته.` : `Clicks on this page’s Visit button equal ${rate} of its views.`;
+  }
+
+  // Signing in or out in another tab changes this browser's key: drop the private section at once.
+  function hideStats() {
+    statsLoads++;
+    el('stats').hidden = true;
+    el('report').hidden = false;
+  }
+  window.addEventListener('storage', event => {
+    if (event.key !== 'shark-key') return;
+    hideStats();
+    loadStats('7');
+  });
+
   let statsLoads = 0;
   async function loadStats(period: string) {
     const gen = ++statsLoads;
@@ -263,8 +283,8 @@ const text = {
     } catch (error) {
       if (gen !== statsLoads) return;
       // Not signed in, or someone else's profile: there is nothing private to show.
-      if ([401, 403].includes((error as {status?:number}).status!)) return;
-      if (!el('stats').hidden) el('statsError').textContent = ar ? 'معرفناش نجيب الإحصائيات. جرّب تاني.' : 'Couldn’t load your stats. Try again.';
+      if ([401, 403].includes((error as {status?:number}).status!)) return hideStats();
+      if (!el('stats').hidden) el('statsError').textContent = ar ? 'تعذّر تحميل الإحصائيات. حاول مرة أخرى.' : 'Couldn’t load your stats. Try again.';
       return;
     }
     if (gen !== statsLoads || data.slug !== slug) return;
@@ -276,9 +296,8 @@ const text = {
     el('clicks').textContent = fmt.format(data.clicks);
     el('viewsChange').textContent = change(data.views, data.earlier?.views);
     el('clicksChange').textContent = change(data.clicks, data.earlier?.clicks);
-    el('rate').textContent = !data.company ? (ar ? 'ضيف شركتك عشان الناس تقدر تدخل على موقعك من هنا.' : 'Add your company so people can visit your site from here.')
-      : data.views ? (ar ? `${percent.format(data.clicks / data.views)} من اللي فتحوا البروفايل دخلوا على موقعك.`
-        : `${percent.format(data.clicks / data.views)} of people who opened your profile clicked through to your site.`) : '';
+    el('rate').textContent = !data.company ? (ar ? 'أضف شركتك ليتمكن الزوار من الوصول إلى موقعك من هنا.' : 'Add your company so people can visit your site from here.')
+      : data.views ? profileRate(data) : '';
     const top = Math.max(1, ...data.daily.map(d => d.count));
     el('daily').replaceChildren(...data.daily.map(day => {
       const bar = document.createElement('span');
@@ -304,7 +323,7 @@ const text = {
       if (navigator.share) await navigator.share({title: ar ? `${name} في تحدي شارك تانك` : `${name} on the Shark Challenge`, url});
       else {
         await navigator.clipboard.writeText(url);
-        el('shareStatus').textContent = ar ? 'اتنسخ الرابط.' : 'Link copied.';
+        el('shareStatus').textContent = ar ? 'نُسخ الرابط.' : 'Link copied.';
       }
     } catch (error) {
       if ((error as Error).name !== 'AbortError') el('shareStatus').textContent = url;
@@ -319,14 +338,14 @@ const text = {
     button.disabled = true;
     try {
       await request('report', {slug, reason});
-      el('reportStatus').textContent = ar ? 'وصلنا البلاغ، شكرًا. هنراجعه قريب.' : 'Thanks, we got your report and will review it soon.';
+      el('reportStatus').textContent = ar ? 'وصلنا البلاغ، شكرًا لك. سنراجعه قريبًا.' : 'Thanks, we got your report and will review it soon.';
       form.querySelector('fieldset')!.disabled = true;
     } catch (error) {
       button.disabled = false;
       const code = (error as Error).message;
-      el('reportStatus').textContent = code === 'own' ? (ar ? 'ده البروفايل بتاعك.' : 'This is your own profile.')
-        : code === 'limit' ? (ar ? 'بلاغات كتير ورا بعض. استنى دقيقة وجرّب تاني.' : 'Too many reports in a row. Wait a minute and try again.')
-        : (ar ? 'معرفناش نبعت البلاغ. جرّب تاني.' : 'Couldn’t send the report. Try again.');
+      el('reportStatus').textContent = code === 'own' ? (ar ? 'هذا بروفايلك.' : 'This is your own profile.')
+        : code === 'limit' ? (ar ? 'بلاغات كثيرة متتالية. انتظر دقيقة ثم حاول مرة أخرى.' : 'Too many reports in a row. Wait a minute and try again.')
+        : (ar ? 'تعذّر إرسال البلاغ. حاول مرة أخرى.' : 'Couldn’t send the report. Try again.');
     }
   };
 
@@ -337,7 +356,7 @@ const text = {
       try { data = await request('profile', {slug}); }
       catch (error) {
         if ((error as {status?:number}).status !== 404) {
-          el('status').textContent = ar ? 'معرفناش نحمّل البروفايل. جرّب تاني بعد شوية.' : 'Couldn’t load the profile. Try again in a moment.';
+          el('status').textContent = ar ? 'تعذّر تحميل البروفايل. حاول مرة أخرى بعد قليل.' : 'Couldn’t load the profile. Try again in a moment.';
           return;
         }
       }

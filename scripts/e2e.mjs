@@ -740,7 +740,7 @@ await test('Player profiles show public numbers, private stats for the owner, an
   await p.locator('#stats').waitFor();
   assert.equal(await p.textContent('#views'), '40');
   assert.equal(await p.textContent('#viewsChange'), '+100% vs the period before');
-  assert.match(await p.textContent('#rate'), /^15% of people/);
+  assert.equal(await p.textContent('#rate'), 'Clicks on this page’s Visit button equal 10% of its views.');
   assert.deepEqual(calls.find(c => c.action === 'view'), {...calls.find(c => c.action === 'view'), slug:profile.slug, source:'board'});
   await p.click('[data-period="all"]');
   await p.waitForFunction(() => document.querySelector('[data-period="all"]').getAttribute('aria-pressed') === 'true');
