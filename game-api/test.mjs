@@ -61,11 +61,14 @@ for (const period of ['today','week','all']) {
   assert.ok(board.rows.every(row=>row.name !== name));
   assert.equal(board.guest.points,state.total);
   assert.ok(board.guest.place >= 1);
-  assert.ok(Array.isArray(board.companies));
+  assert.ok(board.rows.every(row => ['solo','team'].includes(row.kind)));
   assert.equal(board.best,state.total);
   assert.equal(board.games,1);
   assert.ok(!JSON.stringify(board).includes(token));
 }
+const strip = await fetch('http://127.0.0.1:8787/strip');
+assert.equal(strip.status,200);
+assert.ok(Array.isArray((await strip.json()).companies));
 console.log('Daily round, guest standings, persistence and server checks passed');
 const profile = await call('career',{xp:999999,unlocked:['perfect']});
 assert.equal(profile.xp,state.total + 100);
