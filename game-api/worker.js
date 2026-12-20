@@ -3,7 +3,7 @@ import { publicAccount, resolve, signIn, signOut, verifyGoogle } from './account
 import { questions } from '../src/quiz.ts';
 import { award, rules } from '../src/game-rules.mjs';
 import { tiers } from '../src/career.mjs';
-import { adminOverview, go, mine, removeCompany, requireAdmin, review, saveCompany, strip } from './companies.js';
+import { adminOverview, go, hall, mine, removeCompany, requireAdmin, review, saveCompany, strip } from './companies.js';
 import { join, league, leave } from './leagues.js';
 import { dismiss, expireVisitors, profile, report, slugFor, slugsFor, stats, view } from './profiles.js';
 
@@ -133,7 +133,7 @@ async function play(request, env) {
     if (!(await env.STARTS.limit({key:'report:' + ip})).success) fail('limit', 429);
     return report(db, data, account, key);
   }
-  if (['company','saveCompany','removeCompany','stats','admin','review','dismiss'].includes(action)) {
+  if (['company','saveCompany','removeCompany','stats','admin','review','dismiss','hall'].includes(action)) {
     if (!account) fail('signin', 401);
     if (action === 'company') return mine(db, account);
     if (action === 'saveCompany') return saveCompany(db, account, data);
@@ -141,6 +141,7 @@ async function play(request, env) {
     if (action === 'stats') return stats(db, account, data, day);
     await requireAdmin(db, account);
     if (action === 'dismiss') return dismiss(db, data);
+    if (action === 'hall') return hall(db, data);
     return action === 'admin' ? adminOverview(db) : review(db, account, data);
   }
   if (action === 'board') return standings(db, day, player, data.period);

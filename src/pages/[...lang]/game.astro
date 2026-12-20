@@ -18,6 +18,7 @@ const levels = {
   hard: { label: ar ? 'صعب' : 'Hard', ...rules.hard },
 };
 
+import { months as hallMonths } from '../../hall';
 ---
 <Base lang={lang} title={title} description={description} card={{ kind: 'game', title, sub: description, count: questions.length }} altPath={ar ? '/en/game/' : '/game/'}>
   <div id="tank" data-google={googleClientId}>
@@ -102,6 +103,7 @@ const levels = {
           </section>
         </div>
         <p id="resetTime" hidden>{ar ? 'التحدي التالي بعد' : 'Next challenge in'} <bdi dir="ltr"></bdi></p>
+        {hallMonths.length > 0 && <a class="boardLink hallLink" href={`${root}/hall-of-fame/`}>{ar ? 'قاعة المشاهير: أفضل لاعبي كل شهر' : 'Hall of Fame: each month’s top players'} ›</a>}
         <small>{ar ? 'نجمع نقاط التحديات اليومية التي أكملتها خلال الفترة المختارة، واللاعبون المتساوون في النقاط يتقاسمون المركز نفسه.' : 'Scores add up across completed daily challenges. Equal scores share a rank.'}</small>
       </dialog>
       <div id="notice" role="alert" hidden>
@@ -1337,6 +1339,7 @@ const levels = {
   #rows :global(li:nth-child(-n+3) bdi:first-child) { color:var(--gold) }
   #rows :global(.mine) { background:#00fff01c; color:var(--aqua); border-radius:10px }
   .views { margin-top:8px }
+  .hallLink { display:flex; align-items:center; justify-content:center; min-height:44px; margin:4px 0 14px; border-radius:12px; text-decoration:none; font-weight:700 }
   :global(.srOnly) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
   #teamNote:focus { outline:none }
   #leagueNote { margin:12px 0 0; color:#c0d5e8; font-size:.88rem!important; line-height:1.55 }

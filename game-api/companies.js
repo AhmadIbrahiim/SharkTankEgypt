@@ -166,6 +166,30 @@ export async function adminOverview(db) {
   return {companies: companies.results, players: players.results, clicks: clicks.results, reports: reports.results};
 }
 
+// Admin: a month's top signed-in players, the shortlist for the Hall of Fame, with the contact details needed to ask
+// each one for consent. Points come only from finished daily challenges in that calendar month (Cairo dates).
+export async function hall(db, data) {
+  if (typeof data.month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(data.month)) fail('month');
+  const since = `${data.month}-01`, until = `${data.month}-31`;
+  const [top, count] = await Promise.all([
+    db.prepare(`WITH totals AS (
+        SELECT player, SUM(score) AS points, COUNT(*) AS days, MAX(score) AS best FROM attempts
+        WHERE day BETWEEN ?1 AND ?2 AND score IS NOT NULL AND player LIKE 'account:%' GROUP BY player
+      )
+      SELECT RANK() OVER (ORDER BY t.points DESC) AS place, t.points, t.days, t.best,
+        (SELECT name FROM attempts WHERE player = t.player AND day BETWEEN ?1 AND ?2 AND score IS NOT NULL ORDER BY day DESC LIMIT 1) AS nickname,
+        a.name AS google_name, a.email, pp.slug AS profile, c.name AS company, c.slug AS company_slug, c.status AS company_status
+      FROM totals t JOIN accounts a ON a.player = t.player
+      LEFT JOIN player_pages pp ON pp.account_id = a.id
+      LEFT JOIN profiles p ON p.account_id = a.id
+      LEFT JOIN companies c ON c.id = p.company_id AND c.owner = a.id
+      ORDER BY t.points DESC, t.player LIMIT 10`).bind(since, until).all(),
+    db.prepare(`SELECT COUNT(DISTINCT player) AS players FROM attempts WHERE day BETWEEN ? AND ? AND score IS NOT NULL
+      AND player LIKE 'account:%'`).bind(since, until).first(),
+  ]);
+  return {month: data.month, players: count.players, top: top.results};
+}
+
 export async function review(db, account, data) {
   if (typeof data.id !== 'string' || !['live', 'refused', 'pending'].includes(data.status) || !Number.isInteger(data.submitted)
     || !(data.reviewed === null || Number.isInteger(data.reviewed))) fail('review');

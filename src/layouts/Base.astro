@@ -74,7 +74,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [
   ...(jsonld && !isPage ? [{ '@id': `${url}#main`, ...entity, mainEntityOfPage: { '@id': `${url}#webpage` } }] : []),
 ] };
 // Player profiles belong to the game.
-const section = /\/(sharks|founders|faq|deals|image-usage|privacy|analysis|learn|map|game)\//.exec(Astro.url.pathname)?.[1] ?? (/\/player\//.test(Astro.url.pathname) ? 'game' : 'startups');
+const section = /\/(sharks|founders|faq|deals|image-usage|privacy|analysis|learn|map|game)\//.exec(Astro.url.pathname)?.[1] ?? (/\/(player|hall-of-fame)\//.test(Astro.url.pathname) ? 'game' : 'startups');
 const gamePath = `${base}${pre(lang)}/game/`;
 ---
 <!doctype html>

@@ -1,4 +1,5 @@
 // llms.txt (llmstxt.org): a plain-text map of the site for AI assistants and crawlers.
+import { months } from '../hall';
 import { startups, sharks, seasons, dataUpdated, seasonLabel } from '../config';
 import { ROOT } from '../schema';
 import { articles } from '../learn';
@@ -25,7 +26,7 @@ Every outcome is recorded only when a public source states it (news articles, th
 - [Founders](${ROOT}en/founders/)
 - [FAQ](${ROOT}en/faq/)
 - [The show at a glance](${ROOT}en/map/): a one-page map of every section
-${seasons.map((s) => `- [${seasonLabel(s.season, 'en')}](${ROOT}en/season/${s.season}/)`).join('\n')}
+${months.length ? `- [Shark Challenge Hall of Fame](${ROOT}en/hall-of-fame/): the monthly top players of the directory's quiz game, with their consent\n` : ''}${seasons.map((s) => `- [${seasonLabel(s.season, 'en')}](${ROOT}en/season/${s.season}/)`).join('\n')}
 
 ## Analysis
 - [The show by the numbers](${ROOT}en/analysis/): deal rate by ask size and by share offered, median deal size and equity by season, each with its sample size

@@ -35,6 +35,7 @@ import { googleClientId } from '../../config';
         <button role="tab" id="tab-players" aria-controls="players" aria-selected="false" tabindex="-1">Players</button>
         <button role="tab" id="tab-reports" aria-controls="reports" aria-selected="false" tabindex="-1">Reports <span id="badgeReports"></span></button>
         <button role="tab" id="tab-clicks" aria-controls="clicks" aria-selected="false" tabindex="-1">Clicks</button>
+        <button role="tab" id="tab-hall" aria-controls="hall" aria-selected="false" tabindex="-1">Hall of Fame</button>
       </div>
       <section id="queue" role="tabpanel" aria-labelledby="tab-queue">
         <p class="empty" id="queueEmpty" hidden>Nothing to review. New and edited companies show up here.</p>
@@ -73,6 +74,21 @@ import { googleClientId } from '../../config';
           <table>
             <thead><tr><th scope="col">Placement</th><th scope="col" class="num">Clicks</th></tr></thead>
             <tbody id="clickRows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="hall" role="tabpanel" aria-labelledby="tab-hall" hidden>
+        <p class="hint">A month’s top 10 signed-in players by points from finished daily challenges (Cairo dates). Ask the top 3 for consent and a short conversation, then add the write-up to src/data/hall-of-fame.json. If someone says no, leave their place empty.</p>
+        <form class="filters" id="hallForm">
+          <label for="hallMonth">Month</label>
+          <input id="hallMonth" type="month" required />
+          <button type="submit" class="primary">Show the top players</button>
+        </form>
+        <p class="meta" id="hallSummary" role="status"></p>
+        <div class="table">
+          <table>
+            <thead><tr><th scope="col" class="num">#</th><th scope="col">Nickname</th><th scope="col">Google account</th><th scope="col">Company</th><th scope="col" class="num">Points</th><th scope="col" class="num">Days</th><th scope="col" class="num">Best</th></tr></thead>
+            <tbody id="hallRows"></tbody>
           </table>
         </div>
       </section>
@@ -294,7 +310,8 @@ import { googleClientId } from '../../config';
   async function load() {
     const gen = ++loads;
     data = undefined;
-    for (const id of ['queueList', 'companyList', 'playerRows', 'clickRows', 'reportList']) el(id).replaceChildren();
+    for (const id of ['queueList', 'companyList', 'playerRows', 'clickRows', 'reportList', 'hallRows']) el(id).replaceChildren();
+    el('hallSummary').textContent = '';
     el('app').hidden = true;
     el('status').textContent = 'Checking your access…';
     if (!account.enabled) { el('status').textContent = 'Sign-in is switched off on this build.'; return; }
@@ -335,6 +352,49 @@ import { googleClientId } from '../../config';
       if (step) select(tabs[(i + step + tabs.length) % tabs.length]);
     };
   });
+  // Hall of Fame shortlist. Defaults to last month, the one being written up.
+  const lastMonth = new Date();
+  lastMonth.setUTCDate(1);
+  lastMonth.setUTCMonth(lastMonth.getUTCMonth() - 1);
+  (el('hallMonth') as HTMLInputElement).value = lastMonth.toISOString().slice(0, 7);
+  let hallLoads = 0;
+  el('hallForm').onsubmit = async event => {
+    event.preventDefault();
+    const month = (el('hallMonth') as HTMLInputElement).value;
+    const gen = ++hallLoads, owner = loads;
+    el('hallRows').replaceChildren();
+    el('hallSummary').textContent = 'Loading…';
+    try {
+      const result = await request('hall', {month});
+      if (gen !== hallLoads || owner !== loads) return;
+      el('hallSummary').textContent = `${fmt.format(result.players)} signed-in players finished a daily challenge in ${month}.`;
+      el('hallRows').replaceChildren(...result.top.map((p: any) => {
+        const row = make('tr');
+        const who = make('td');
+        if (p.profile) {
+          const link = make('a', p.nickname || p.profile) as HTMLAnchorElement;
+          link.href = `/en/p/${encodeURIComponent(p.profile)}/`;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          who.append(link);
+        } else who.textContent = p.nickname || '';
+        const google = make('td');
+        google.append(make('span', p.google_name || ''), make('br'));
+        if (p.email) {
+          const mail = make('a', p.email) as HTMLAnchorElement;
+          mail.href = `mailto:${p.email}`;
+          google.append(mail);
+        }
+        row.append(make('td', fmt.format(p.place), 'num'), who, google,
+          make('td', p.company ? `${p.company} (${p.company_status})` : ''),
+          make('td', fmt.format(p.points), 'num'), make('td', fmt.format(p.days), 'num'), make('td', fmt.format(p.best), 'num'));
+        return row;
+      }));
+    } catch {
+      if (gen !== hallLoads) return;
+      el('hallSummary').textContent = 'Couldn’t load that month. Try again.';
+    }
+  };
   el('companyFilter').onchange = render;
   el('playerSearch').oninput = render;
   load();
@@ -392,6 +452,7 @@ import { googleClientId } from '../../config';
   .empty, .hint { color: var(--muted); }
   .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
   .filters label { font-weight: 600; font-size: .88rem; }
+  #hallForm button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--blue); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
   input, select { min-height: 40px; padding: 6px 10px; border: 1px solid #b8c0d8; border-radius: 8px; font: inherit; background: #fff; color: var(--ink); }
   #playerSearch { flex: 1 1 260px; max-width: 420px; }
   .table { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 40px; }
