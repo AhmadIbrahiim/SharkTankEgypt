@@ -127,9 +127,10 @@ async function play(request, env) {
       // The team exists before the website is saved, so a failure there can't leave a saved website behind an error.
       if (!own.team) await invite(db, account);
       const saved = await saveCompany(db, account, data);
-      // Joining another team in another tab while this ran leaves the player a member: the website can't stay.
+      // Joining another team in another tab while this ran (and maybe leaving it again) can leave the player without
+      // their own team: the website can't stay. With the team still theirs, the rename below only updates it.
       const after = await myTeam(db, account);
-      if (after.team && !after.team.owner) {
+      if (!after.team?.owner) {
         await db.prepare(`UPDATE companies SET status = 'removed' WHERE owner = ?`).bind(account.id).run();
         fail('member', 409);
       }
