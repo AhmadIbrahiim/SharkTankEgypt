@@ -3,8 +3,9 @@
 import type { Entry } from '../hall';
 import { paragraphs } from '../hall';
 import type { Lang } from '../config';
-interface Props { entry: Entry; lang: Lang; full?: boolean; monthHref?: string }
-const { entry, lang, full = false, monthHref } = Astro.props;
+interface Props { entry: Entry; lang: Lang; full?: boolean; monthHref?: string; level?: 2 | 3 }
+const { entry, lang, full = false, monthHref, level = 2 } = Astro.props;
+const Heading = level === 3 ? 'h3' : 'h2';
 const ar = lang === 'ar';
 const L = (en: string, a: string) => (ar ? a : en);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -18,8 +19,8 @@ const host = entry.company?.name;
   <header>
     <span class="place" aria-hidden="true">{entry.place}</span>
     <div class="who">
-      <small>{entry.place === 1 ? L('Player of the month', 'لاعب الشهر') : L(`Number ${entry.place}`, `المركز ${entry.place}`)}</small>
-      <h2 class="name">{entry.profile ? <a href={`${root}/p/${encodeURIComponent(entry.profile)}/?from=hall`}><bdi>{entry.name}</bdi></a> : <bdi>{entry.name}</bdi>}</h2>
+      <small>{[L('First place this month', 'المركز الأول هذا الشهر'), L('Second place', 'المركز الثاني'), L('Third place', 'المركز الثالث')][entry.place - 1]}</small>
+      <Heading class="name">{entry.profile ? <a href={`${root}/p/${encodeURIComponent(entry.profile)}/?from=hall`}><bdi>{entry.name}</bdi></a> : <bdi>{entry.name}</bdi>}</Heading>
       {entry.company && <span class="role">{entry.company.role ? `${entry.company.role[lang]}${ar ? '، ' : ', '}` : ''}<bdi>{entry.company.name}</bdi></span>}
     </div>
   </header>
@@ -33,12 +34,13 @@ const host = entry.company?.name;
   {full && entry.quote && <blockquote><p>«{entry.quote[lang]}»</p><footer><bdi>{entry.name}</bdi></footer></blockquote>}
   {(go || (!full && monthHref)) && (
     <div class="links">
-      {!full && monthHref && <a class="more" href={`${monthHref}#place-${entry.place}`}>{L('Read the story', 'اقرأ القصة')}</a>}
+      {!full && monthHref && <a class="more" href={`${monthHref}#place-${entry.place}`}>{L('Read the story', 'اقرأ القصة')}<span class="srOnly">{`: ${entry.name}`}</span></a>}
       {go && <a class="visit" href={go} rel="ugc nofollow noopener" target="_blank">{L(`Visit ${host}`, `زيارة ${host}`)} <span aria-hidden="true">↗</span></a>}
     </div>
   )}
 </article>
 <style>
+  .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .player { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; background: var(--surface); border: 2px solid var(--line); }
   .big { background: #fff; color: var(--pop-ink); border: var(--edge); box-shadow: 7px 7px 0 var(--yellow); --focus: var(--blue); }
   header { display: flex; align-items: center; gap: 14px; min-width: 0; }

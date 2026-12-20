@@ -177,7 +177,7 @@ export async function hall(db, data) {
         WHERE day BETWEEN ?1 AND ?2 AND score IS NOT NULL AND player LIKE 'account:%' GROUP BY player
       )
       SELECT RANK() OVER (ORDER BY t.points DESC) AS place, t.points, t.days, t.best,
-        (SELECT name FROM attempts WHERE player = t.player AND day BETWEEN ?1 AND ?2 ORDER BY day DESC LIMIT 1) AS nickname,
+        (SELECT name FROM attempts WHERE player = t.player AND day BETWEEN ?1 AND ?2 AND score IS NOT NULL ORDER BY day DESC LIMIT 1) AS nickname,
         a.name AS google_name, a.email, pp.slug AS profile, c.name AS company, c.slug AS company_slug, c.status AS company_status
       FROM totals t JOIN accounts a ON a.player = t.player
       LEFT JOIN player_pages pp ON pp.account_id = a.id

@@ -17,12 +17,15 @@ const name = monthName(record.month, lang);
 const n = (v: number) => new Intl.NumberFormat('en-US').format(v);
 const date = (d: string) => new Intl.DateTimeFormat(ar ? 'ar-EG-u-nu-latn' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(`${d}T00:00:00Z`));
 const title = L(`Shark Challenge Hall of Fame: ${name}`, `قاعة مشاهير تحدي شارك تانك: ${name}`);
-const top = record.entries[0];
-const description = L(`${top.name} led the Shark Challenge in ${name} with ${n(top.points)} points over ${n(top.days)} days. Meet the month’s top players and what they build.`,
-  `${top.name} في صدارة تحدي شارك تانك في ${name} بـ${n(top.points)} نقطة خلال ${n(top.days)} يومًا. تعرّف على أفضل لاعبي الشهر وما يبنونه.`);
+const top = record.entries[0].place === 1 ? record.entries[0] : undefined;
+// Arabic counted nouns change with the number, so the Arabic gives the figures as labelled values instead.
+const description = top
+  ? L(`${top.name} led the Shark Challenge in ${name} with ${n(top.points)} points over ${n(top.days)} days. Meet the month’s top players and what they build.`,
+      `${top.name} في صدارة تحدي شارك تانك في ${name}. النقاط: ${n(top.points)}، وأيام اللعب: ${n(top.days)}. تعرّف على أفضل لاعبي الشهر وما يبنونه.`)
+  : L(`The Shark Challenge’s top players in ${name}, their numbers and what they build.`, `أفضل لاعبي تحدي شارك تانك في ${name}، وأرقامهم، وما الذي يبنونه.`);
 const url = new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}hall-of-fame/${record.month}/`, ROOT).href;
 const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: lang, url,
-  datePublished: record.published, isPartOf: { '@id': ID.site }, author: { '@id': ID.site } };
+  datePublished: record.published, dateModified: record.published, isPartOf: { '@id': ID.site }, author: { '@id': ID.site } };
 const index = months.findIndex((m) => m.month === record.month);
 const newer = months[index - 1], older = months[index + 1];
 ---
@@ -33,7 +36,7 @@ const newer = months[index - 1], older = months[index + 1];
       <p class="kicker">{name}</p>
       <h1>{L('Hall of Fame', 'قاعة المشاهير')}</h1>
       <p class="lede">{L(`${n(record.players)} signed-in players finished at least one daily challenge in ${name}. These are the players with the most points who agreed to be featured.`,
-        `أكمل ${n(record.players)} لاعبًا مسجّلًا تحديًا يوميًا واحدًا على الأقل في ${name}. هؤلاء أصحاب أعلى النقاط ممن وافقوا على الظهور هنا.`)}</p>
+        `عدد اللاعبين المسجّلين الذين أكملوا تحديًا يوميًا واحدًا على الأقل في ${name}: ${n(record.players)}. وفي هذه الصفحة أصحاب أعلى النقاط ممن وافقوا على الظهور هنا.`)}</p>
     </header>
     <div class="list">{record.entries.map((e) => <HallCard entry={e} lang={lang} full />)}</div>
 
@@ -41,7 +44,7 @@ const newer = months[index - 1], older = months[index + 1];
       <h2 id="sourcesTitle">{L('Where this comes from', 'مصادر هذه الصفحة')}</h2>
       <ul>
         <li>{L(`Points, days played and best rounds: the Shark Challenge’s own records for ${name}, read on ${date(record.published)}.`, `النقاط وأيام اللعب وأفضل الجولات: سجلات تحدي شارك تانك لشهر ${name}، كما قرأناها في ${date(record.published)}.`)}</li>
-        {record.entries.map((e) => <li>{L(`${e.name}: what they say about their work and the quote come from a conversation with them. They agreed to be featured on ${date(e.consent)}.`, `${e.name}: المعلومات عن العمل والاقتباس من حديث معنا، والموافقة على الظهور بتاريخ ${date(e.consent)}.`)}</li>)}
+        {record.entries.map((e) => <li>{L(`${e.name}: what they say about their work and the quote come from a conversation with them. They agreed to be featured on ${date(e.consent)}.`, `${e.name}: المعلومات عن العمل والاقتباس من حديثنا مع ${e.name}، والموافقة على الظهور بتاريخ ${date(e.consent)}.`)}</li>)}
       </ul>
       <p>{L('Company links are chosen by the players and marked as user content.', 'روابط الشركات يختارها اللاعبون، ومُعلَّمة كمحتوى من المستخدمين.')}</p>
     </section>

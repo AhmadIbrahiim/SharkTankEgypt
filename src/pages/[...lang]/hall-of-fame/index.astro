@@ -5,7 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import HallCard from '../../../components/HallCard.astro';
 import { ROOT, ID } from '../../../schema';
 import { langs, seg, pre, type Lang } from '../../../config';
-import { months, monthName } from '../../../hall';
+import { months, monthName, FIRST } from '../../../hall';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
@@ -19,8 +19,9 @@ const title = L('Shark Challenge Hall of Fame', 'قاعة مشاهير تحدي 
 const description = latest
   ? L(`The three players with the most points in the Shark Challenge each month, starting ${monthName(months.at(-1)!.month, lang)}: how they played, their numbers and what they build.`,
       `أكثر ثلاثة لاعبين جمعًا للنقاط في تحدي شارك تانك كل شهر منذ ${monthName(months.at(-1)!.month, lang)}: كيف لعبوا، وأرقامهم، وما الذي يبنونه.`)
-  : L('Each month the directory will write about the three players with the most points in the Shark Challenge. The first edition covers January 2027.',
-      'سيكتب الدليل كل شهر عن أكثر ثلاثة لاعبين جمعًا للنقاط في تحدي شارك تانك. يغطي العدد الأول شهر يناير 2027.');
+  : L(`Each month the directory will write about the three players with the most points in the Shark Challenge. The first edition covers ${monthName(FIRST, lang)}.`,
+      `سيكتب الدليل كل شهر عن أكثر ثلاثة لاعبين جمعًا للنقاط في تحدي شارك تانك. يغطي العدد الأول شهر ${monthName(FIRST, lang)}.`);
+const firstOut = monthName(new Date(Date.parse(`${FIRST}-01T00:00:00Z`) + 32 * 86400000).toISOString().slice(0, 7), lang);
 const url = new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}hall-of-fame/`, ROOT).href;
 const jsonld = latest ? { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, inLanguage: lang, isPartOf: { '@id': ID.site },
   mainEntity: { '@type': 'ItemList', itemListElement: months.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: `${url}${m.month}/`, name: monthName(m.month, lang) })) } } : undefined;
@@ -38,12 +39,12 @@ const jsonld = latest ? { '@context': 'https://schema.org', '@type': 'Collection
           <h2 id="latestTitle">{monthName(latest.month, lang)}</h2>
           <a href={monthHref(latest.month)}>{L('Read the full month', 'اقرأ الشهر كاملًا')} <span aria-hidden="true">{ar ? '←' : '→'}</span></a>
         </div>
-        <div class="grid">{latest.entries.map((e) => <HallCard entry={e} lang={lang} monthHref={monthHref(latest.month)} />)}</div>
+        <div class="grid">{latest.entries.map((e) => <HallCard entry={e} lang={lang} monthHref={monthHref(latest.month)} level={3} />)}</div>
       </section>
     ) : (
       <section class="soon" aria-labelledby="soonTitle">
-        <h2 id="soonTitle">{L('The first Hall of Fame comes out in February 2027', 'يصدر أول عدد من قاعة المشاهير في فبراير 2027')}</h2>
-        <p>{L('It will cover January 2027, the first full month of player profiles.', 'سيغطي شهر يناير 2027، أول شهر كامل بعد إطلاق صفحات اللاعبين.')}</p>
+        <h2 id="soonTitle">{L(`The first Hall of Fame comes out in ${firstOut}`, `يصدر أول عدد من قاعة المشاهير في ${firstOut}`)}</h2>
+        <p>{L(`It will cover ${monthName(FIRST, lang)}, the first full month of player profiles.`, `سيغطي شهر ${monthName(FIRST, lang)}، أول شهر كامل بعد إطلاق صفحات اللاعبين.`)}</p>
       </section>
     )}
 
