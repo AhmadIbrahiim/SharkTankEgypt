@@ -6,7 +6,7 @@ import { adminOverview, slugify } from './companies.js';
 
 const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
 
-export const SOURCES = ['board', 'share', 'hall', 'search', 'other'];
+export const SOURCES = ['board', 'league', 'share', 'hall', 'search', 'other'];
 export const REASONS = ['spam', 'scam', 'adult', 'gambling', 'offensive', 'other'];
 const DAY = 86400000;
 const shift = (day, days) => new Date(Date.parse(day) + days * DAY).toISOString().slice(0, 10);
@@ -133,8 +133,9 @@ export async function stats(db, account, data, today) {
   const slug = page.slug;
   const since = period === 'all' ? '0000-01-01' : shift(today, 1 - period);
   const before = period === 'all' ? null : shift(since, -period);
+  // Click counts belong to the company's owner, not to the players who joined its team.
   const company = await db.prepare(`SELECT c.id, c.status FROM profiles p JOIN companies c ON c.id = p.company_id
-    WHERE p.account_id = ?`).bind(account.id).first();
+    WHERE p.account_id = ? AND c.owner = p.account_id`).bind(account.id).first();
   const [views, clicks, earlierViews, earlierClicks] = await Promise.all([
     db.prepare('SELECT day, source, count FROM profile_views WHERE account_id = ? AND day BETWEEN ? AND ?').bind(account.id, since, today).all(),
     company ? db.prepare('SELECT day, placement, count FROM link_clicks WHERE company_id = ? AND day BETWEEN ? AND ?')

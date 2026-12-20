@@ -1,0 +1,97 @@
+// Company leagues: a company's score is the total of its best 5 players, so a small team can beat a big one.
+// A player plays for one company at a time. The owner plays for their own company; anyone else joins one through
+// its invite link, and only scores from the day they joined count for it.
+import { slugsFor } from './profiles.js';
+
+const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
+export const TEAM_SIZE = 5;
+
+// Each player on a live company, with the first day that counts for it.
+const MEMBERS = `SELECT acc.player, p.account_id, p.company_id, COALESCE(j.since, '0000-01-01') AS since
+  FROM profiles p JOIN accounts acc ON acc.id = p.account_id
+  JOIN companies c ON c.id = p.company_id AND c.status = 'live'
+  LEFT JOIN league_joins j ON j.account_id = p.account_id AND j.company_id = p.company_id`;
+
+// Every member's points in the period, from the later of the period's start and the day they joined.
+const TOTALS = `members AS (${MEMBERS}),
+  totals AS (
+    SELECT m.company_id, m.player, m.account_id, SUM(a.score) AS points FROM members m
+    JOIN attempts a ON a.player = m.player
+    WHERE a.day BETWEEN MAX(?1, m.since) AND ?2 AND a.score IS NOT NULL GROUP BY m.company_id, m.player
+  ),
+  best AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY company_id ORDER BY points DESC, player) AS n FROM totals),
+  scores AS (
+    SELECT company_id, SUM(points) AS points FROM best WHERE n <= ${TEAM_SIZE} GROUP BY company_id
+  ),
+  ranked AS (SELECT *, RANK() OVER (ORDER BY points DESC) AS place FROM scores)`;
+
+// The company the player plays for now, and whether they own it.
+export async function teamOf(db, account) {
+  if (!account) return null;
+  return db.prepare(`SELECT c.id, c.slug, c.name, c.status, c.owner = p.account_id AS owner FROM profiles p
+    JOIN companies c ON c.id = p.company_id WHERE p.account_id = ?`).bind(account.id).first();
+}
+
+export async function league(db, account, data, since, today) {
+  const [{results}, own] = await Promise.all([
+    db.prepare(`WITH ${TOTALS}
+      SELECT c.slug, c.name, r.points, r.place, (SELECT COUNT(*) FROM members m WHERE m.company_id = c.id) AS players
+      FROM ranked r JOIN companies c ON c.id = r.company_id ORDER BY r.place, c.name LIMIT 20`).bind(since, today).all(),
+    teamOf(db, account),
+  ]);
+  const mine = own && own.status === 'live' ? {slug: own.slug, name: own.name, owner: !!own.owner} : null;
+  // The team on show: the one asked for (an invite link or a tap), else the player's own.
+  const wanted = typeof data.team === 'string' && /^[a-z0-9\u0600-\u06ff-]{1,48}$/.test(data.team) ? data.team : mine?.slug;
+  return {rows: results, mine, team: wanted ? await team(db, wanted, since, today, mine) : null, size: TEAM_SIZE};
+}
+
+async function team(db, slug, since, today, mine) {
+  const company = await db.prepare(`SELECT id, slug, name FROM companies WHERE slug = ? AND status = 'live'`).bind(slug).first();
+  if (!company) return null;
+  const [standing, best] = await Promise.all([
+    db.prepare(`WITH ${TOTALS} SELECT r.points, r.place, (SELECT COUNT(*) FROM members m WHERE m.company_id = ?3) AS players
+      FROM (SELECT 1) LEFT JOIN ranked r ON r.company_id = ?3`).bind(since, today, company.id).first(),
+    db.prepare(`WITH ${TOTALS}
+      SELECT b.points, b.account_id, pp.slug,
+        (SELECT name FROM attempts WHERE player = b.player ORDER BY day DESC LIMIT 1) AS name,
+        (SELECT SUM(score + 100) FROM attempts WHERE player = b.player AND score IS NOT NULL) AS xp
+      FROM best b LEFT JOIN player_pages pp ON pp.account_id = b.account_id
+      WHERE b.company_id = ?3 AND b.n <= ${TEAM_SIZE} ORDER BY b.n`).bind(since, today, company.id).all(),
+  ]);
+  await slugsFor(db, best.results);
+  return {
+    slug: company.slug, name: company.name, points: standing?.points ?? 0, place: standing?.place ?? null,
+    players: standing?.players ?? 0, member: mine?.slug === company.slug, owner: mine?.slug === company.slug && mine.owner,
+    best: best.results.map(({account_id, ...row}) => row),
+  };
+}
+
+// Joins a live company. An owner already plays for their own company, so they remove it before joining another.
+export async function join(db, account, data, today, since) {
+  const company = typeof data.team === 'string'
+    ? await db.prepare(`SELECT id FROM companies WHERE slug = ? AND status = 'live'`).bind(data.team).first() : null;
+  if (!company) fail('team', 404);
+  const owned = await db.prepare(`SELECT 1 FROM companies WHERE owner = ? AND status != 'removed'`).bind(account.id).first();
+  if (owned) fail('owner', 409);
+  const now = Date.now();
+  // Joining the team the player is already on keeps the day they first joined.
+  await db.batch([
+    db.prepare(`INSERT INTO league_joins(account_id, company_id, since) VALUES(?1, ?2, ?3)
+      ON CONFLICT(account_id) DO UPDATE SET company_id = excluded.company_id, since = excluded.since
+      WHERE NOT EXISTS (SELECT 1 FROM profiles WHERE account_id = ?1 AND company_id = ?2)`).bind(account.id, company.id, today),
+    db.prepare(`INSERT INTO profiles(account_id, company_id, role, updated) VALUES(?1, ?2, NULL, ?3)
+      ON CONFLICT(account_id) DO UPDATE SET company_id = excluded.company_id, role = NULL, updated = excluded.updated
+      WHERE profiles.company_id IS NOT excluded.company_id`).bind(account.id, company.id, now),
+  ]);
+  return league(db, account, {team: data.team}, since, today);
+}
+
+export async function leave(db, account, data, today, since) {
+  const own = await teamOf(db, account);
+  if (own?.owner) fail('owner', 409);
+  if (own) await db.batch([
+    db.prepare('UPDATE profiles SET company_id = NULL, role = NULL, updated = ? WHERE account_id = ?').bind(Date.now(), account.id),
+    db.prepare('DELETE FROM league_joins WHERE account_id = ?').bind(account.id),
+  ]);
+  return league(db, account, {team: data.team}, since, today);
+}

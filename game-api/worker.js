@@ -4,6 +4,7 @@ import { questions } from '../src/quiz.ts';
 import { award, rules } from '../src/game-rules.mjs';
 import { tiers } from '../src/career.mjs';
 import { adminOverview, go, mine, removeCompany, requireAdmin, review, saveCompany, strip } from './companies.js';
+import { join, league, leave } from './leagues.js';
 import { dismiss, expireVisitors, profile, report, slugFor, slugsFor, stats, view } from './profiles.js';
 
 const cairo = new Intl.DateTimeFormat('en-CA', {
@@ -46,8 +47,10 @@ function begin(state, q, now) {
 const weekStart = day => new Date(Date.parse(day) - 6*86400000).toISOString().slice(0,10);
 
 // Only signed-in players appear on the public board. A guest sees the place they would take, as a reason to sign in.
+const sinceOf = (day, period) => period === 'all' ? '0000-01-01' : period === 'week' ? weekStart(day) : day;
+
 async function standings(db, day, player, period) {
-  const since = period === 'all' ? '0000-01-01' : period === 'week' ? weekStart(day) : day;
+  const since = sinceOf(day, period);
   const {results} = await db.prepare(`
     WITH totals AS (
       SELECT player, SUM(score) AS points, COUNT(*) AS games
@@ -140,6 +143,11 @@ async function play(request, env) {
     return action === 'admin' ? adminOverview(db) : review(db, account, data);
   }
   if (action === 'board') return standings(db, day, player, data.period);
+  if (action === 'league') return league(db, account, data, sinceOf(day, data.period), day);
+  if (action === 'join' || action === 'leave') {
+    if (!account) fail('signin', 401);
+    return (action === 'join' ? join : leave)(db, account, data, day, sinceOf(day, data.period));
+  }
   if (action !== 'start' && data.day !== day) fail('reset',409);
   let row = await db.prepare('SELECT * FROM attempts WHERE day=? AND player=?').bind(day,player).first();
   if (!row && action !== 'start') fail('missing',409);

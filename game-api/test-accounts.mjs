@@ -262,6 +262,46 @@ try {
   assert.equal((await call(phone, 'dismiss', {account:open.account_id, before:open.last})).reports.some(row => row.slug === mySlug), false);
   console.log('Reports reach the admin page, and two signed-in reports hide the company link until review');
 
+  // Company leagues: best 5 players per company, joined through the invite link, scores counted from the join day.
+  const back = (await call(phone, 'admin')).companies.find(row => row.slug === slug);
+  await call(phone, 'review', {id:back.id, submitted:back.submitted, reviewed:back.reviewed, status:'live'});
+  const today = board.day;
+  const yesterday = new Date(Date.parse(today) - 86400000).toISOString().slice(0, 10);
+  sql(`INSERT OR IGNORE INTO attempts(day, player, name, state, score) SELECT '${today}', player, 'Critic', '{"hits":[]}', 500
+    FROM accounts WHERE google_sub = '${sub}-critic'`);
+  sql(`INSERT OR IGNORE INTO attempts(day, player, name, state, score) SELECT '${yesterday}', player, 'Critic', '{"hits":[]}', 700
+    FROM accounts WHERE google_sub = '${sub}-critic'`);
+  const solo = await call(stranger, 'league', {period:'week', team:slug});
+  assert.equal(solo.team.players, 1);
+  assert.equal(solo.team.member, false);
+  await call(stranger, 'join', {team:slug, period:'week'}, 401);
+  await call(phone, 'join', {team:slug, period:'week'}, 409);
+  await call(critic, 'join', {team:'no-such-team', period:'week'}, 404);
+  const joined = await call(critic, 'join', {team:slug, period:'week'});
+  assert.equal(joined.team.member, true);
+  assert.equal(joined.team.owner, false);
+  assert.equal(joined.team.players, 2);
+  assert.deepEqual(joined.mine, {slug, name:company.name, owner:false});
+  // Only the 500 from today counts; yesterday's 700 came before the critic joined.
+  assert.equal(joined.team.points, solo.team.points + 500);
+  assert.equal(joined.rows.find(row => row.slug === slug).points, joined.team.points);
+  assert.equal(joined.team.best.length, 2);
+  assert.equal(joined.team.best.some(row => 'account_id' in row || 'player' in row), false);
+  // Joining again keeps the first join day, and the owner sees the team as theirs.
+  assert.equal((await call(critic, 'join', {team:slug, period:'week'})).team.points, joined.team.points);
+  assert.equal((await call(phone, 'league', {period:'week'})).team.owner, true);
+  // A team member gets neither the owner's company form nor the owner's click counts.
+  const form = await call(critic, 'company');
+  assert.equal(form.company, null);
+  assert.equal(form.team, company.name);
+  assert.equal((await call(critic, 'stats', {slug:(await call(critic, 'account')).account.slug, period:7})).clicks, 0);
+  await call(phone, 'leave', {period:'week'}, 409);
+  const left = await call(critic, 'leave', {period:'week', team:slug});
+  assert.equal(left.mine, null);
+  assert.equal(left.team.players, 1);
+  assert.equal(left.team.points, solo.team.points);
+  console.log('Company leagues add up the best 5 players, count from the join day and keep the owner on their own team');
+
   assert.deepEqual(await call(laptop, 'signout'), {account:null});
   assert.deepEqual(await call(laptop, 'account'), {account:null});
   assert.equal((await call(laptop, 'career')).xp, 0);

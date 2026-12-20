@@ -2,7 +2,7 @@
 const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
 
 export const UNLOCK_XP = 1000;
-export const PLACEMENTS = ['board', 'strip', 'start', 'home', 'profile', 'hall'];
+export const PLACEMENTS = ['board', 'strip', 'start', 'home', 'profile', 'league', 'hall'];
 // Only marks an entry for a closer look in the review queue; it never blocks one.
 const banned = /(?:\b(?:casino|poker|bet|betting|porn|xxx|sex|escort|crack|keygen|warez)\b|1xbet|gambl|onlyfans|loan-?shark)/i;
 
@@ -35,8 +35,11 @@ export async function xpOf(db, player) {
 // What the owner sees about their own company, including why it was refused.
 export async function mine(db, account) {
   const company = await db.prepare(`SELECT c.id, c.slug, c.name, c.site, c.pitch, c.status, c.note, c.submitted AS version, p.role
-    FROM profiles p JOIN companies c ON c.id = p.company_id WHERE p.account_id = ?`).bind(account.id).first();
-  return {xp: await xpOf(db, account.player), unlock: UNLOCK_XP, company: company || null};
+    FROM profiles p JOIN companies c ON c.id = p.company_id AND c.owner = p.account_id WHERE p.account_id = ?`).bind(account.id).first();
+  // A player on someone else's team learns that adding their own company moves them off it.
+  const team = company ? null : await db.prepare(`SELECT c.name FROM profiles p JOIN companies c ON c.id = p.company_id
+    WHERE p.account_id = ? AND c.status = 'live'`).bind(account.id).first();
+  return {xp: await xpOf(db, account.player), unlock: UNLOCK_XP, company: company || null, team: team?.name || null};
 }
 
 // An owner's edit, run as one batch. Exported so the tests can replay a race between two saves on plain SQLite.

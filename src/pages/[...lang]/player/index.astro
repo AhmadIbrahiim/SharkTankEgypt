@@ -16,11 +16,11 @@ const text = {
   tiers: tiers.map(([, en, arabic]) => ar ? arabic : en),
   badges: Object.fromEntries(achievements.map(([key, , en, arabic]) => [key, ar ? arabic : en])),
   sources: ar
-    ? {board:'ترتيب اللاعبين', share:'روابط شاركتها', hall:'قاعة المشاهير', search:'بحث جوجل', other:'أماكن أخرى'}
-    : {board:'The leaderboard', share:'Links you shared', hall:'Hall of Fame', search:'Google search', other:'Other places'},
+    ? {board:'ترتيب اللاعبين', league:'دوري الشركات', share:'روابط شاركتها', hall:'قاعة المشاهير', search:'بحث جوجل', other:'أماكن أخرى'}
+    : {board:'The leaderboard', league:'Company league', share:'Links you shared', hall:'Hall of Fame', search:'Google search', other:'Other places'},
   placements: ar
-    ? {board:'صف الترتيب', strip:'شريط الشركات', start:'شاشة البداية', home:'الصفحة الرئيسية', profile:'البروفايل', hall:'قاعة المشاهير', other:'أماكن أخرى'}
-    : {board:'Leaderboard row', strip:'Company strip', start:'Start screen', home:'Homepage', profile:'Profile', hall:'Hall of Fame', other:'Other places'},
+    ? {board:'صف الترتيب', strip:'شريط الشركات', start:'شاشة البداية', home:'الصفحة الرئيسية', profile:'البروفايل', league:'دوري الشركات', hall:'قاعة المشاهير', other:'أماكن أخرى'}
+    : {board:'Leaderboard row', strip:'Company strip', start:'Start screen', home:'Homepage', profile:'Profile', league:'Company league', hall:'Hall of Fame', other:'Other places'},
 };
 ---
 <Base lang={lang} title={title} description={description} altPath={`${pre(ar ? 'en' : 'ar')}/player/`} noindex>
@@ -221,7 +221,7 @@ const text = {
 
   function source() {
     const from = new URLSearchParams(location.search).get('from');
-    if (from && ['board', 'share', 'hall'].includes(from)) return from;
+    if (from && ['board', 'league', 'share', 'hall'].includes(from)) return from;
     try {
       const ref = new URL(document.referrer);
       if (/(^|\.)google\./.test(ref.hostname) || /(^|\.)bing\.com$/.test(ref.hostname)) return 'search';
