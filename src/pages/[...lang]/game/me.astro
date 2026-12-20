@@ -178,6 +178,9 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
 
   async function load() {
     const gen = ++loads;
+    // A new identity: older team and website answers must not draw.
+    teamLoads++;
+    company.reset();
     let career: {xp:number; counts:Record<string,number>}, board: {best:number|null; games:number};
     try { [career, board] = await Promise.all([request('career'), request('board', {period:'all'})]); }
     catch { if (gen === loads) el('careerStatus').textContent = offline; return; }
@@ -227,8 +230,6 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
     el('teamCard').hidden = !account.enabled;
     if (!account.enabled) return;
     if (!who) {
-      // Signed out: answers to team or website loads from before must not draw.
-      teamLoads++;
       team = null;
       drawTeam({team:null, name}, false);
       el('company').hidden = true;

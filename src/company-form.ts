@@ -207,6 +207,12 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       state = next;
       draw();
     },
+    // Drops what the panel showed and makes pending loads stale, e.g. when the player signs out.
+    reset() {
+      loads++;
+      state = undefined;
+      el('company').hidden = true;
+    },
     open() {
       el('company').scrollIntoView({block: 'center'});
       const target = [el('addCompany'), el('editCompany')].find(button => button.offsetParent);
