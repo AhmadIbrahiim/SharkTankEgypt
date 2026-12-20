@@ -630,6 +630,7 @@ await test('The mobile game defers larger assets and plays audio only after opt-
     window.noteCount = 0;
     const createOscillator = AudioContext.prototype.createOscillator;
     AudioContext.prototype.createOscillator = function () {
+      window.gameContext = this;
       window.noteCount++;
       return createOscillator.call(this);
     };
@@ -647,11 +648,14 @@ await test('The mobile game defers larger assets and plays audio only after opt-
   await p.click('#enter');
   await p.click('.choices [data-answer=yes]');
   assert.equal(await p.evaluate(() => window.noteCount),0);
-  await toggle.click();
+  await toggle.tap();
   await p.waitForFunction(() => window.noteCount === 2);
   assert.equal(await toggle.getAttribute('aria-pressed'),'true');
-  await p.click('#next');
-  await p.locator('.choices [data-answer=no]').first().click();
+  await p.evaluate(() => window.gameContext.suspend());
+  await p.tap('#next');
+  await p.waitForFunction(() => window.gameContext.state === 'running');
+  await p.evaluate(() => window.gameContext.close());
+  await p.locator('.choices [data-answer=no]').first().tap();
   await p.waitForFunction(() => window.noteCount === 4);
   await p.reload();
   assert.equal(await toggle.getAttribute('aria-pressed'),'true');

@@ -163,6 +163,8 @@ const levels = {
   import { request, rankName, xpText, illustrate, medal } from '../../game-client';
   const el = (id: string) => document.getElementById(id)!;
   const sound = gameAudio(el('soundToggle') as HTMLButtonElement);
+  // Resume on the tap itself, before a daily answer waits for the server.
+  el('tank').addEventListener('click', sound.unlock, true);
   const player = el('player') as HTMLInputElement;
   const timed = el('timed') as HTMLInputElement;
   const tools = el('tools').querySelectorAll('button');
@@ -366,7 +368,6 @@ const levels = {
   }
   el('dismiss').onclick = () => { el('notice').hidden = true; };
   el('resume').onclick = () => {
-    sound.unlock();
     daily('start');
   };
 
@@ -476,14 +477,12 @@ const levels = {
     const publicName = setup.open;
     setup.close();
     player.value = digits(player.value);
-    sound.unlock();
     if (ranked) {
       roundInvite = invite && 'day' in invite ? invite : undefined;
       daily('start', undefined, publicName);
     } else start(invite && 'deck' in invite ? invite : undefined);
   };
   el('replay').onclick = () => {
-    sound.unlock();
     start(roundInvite && 'deck' in roundInvite ? roundInvite : undefined);
   };
   el('change').onclick = () => {

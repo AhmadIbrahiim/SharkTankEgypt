@@ -20,7 +20,7 @@ export function gameAudio(button: HTMLButtonElement) {
   function unlock() {
     if (!enabled || button.hidden) return;
     try {
-      if (!context) {
+      if (!context || context.state === 'closed') {
         context = new AudioContext();
         output = context.createGain();
         output.gain.value = .16;
