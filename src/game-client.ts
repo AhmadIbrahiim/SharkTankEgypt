@@ -5,7 +5,7 @@ import { digits, locale } from './locale.mjs';
 import { gameApi } from './company-links';
 
 export const ar = document.documentElement.lang === 'ar';
-export const root = ar ? '' : '/en';
+export const root = import.meta.env.BASE_URL.replace(/\/$/, '') + (ar ? '' : '/en');
 export const fmt = new Intl.NumberFormat(locale(document.documentElement.lang), {useGrouping: false});
 export const offline = ar ? 'تعذّر الاتصال. حاول من جديد.' : 'Couldn’t connect. Please try again.';
 

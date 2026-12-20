@@ -172,12 +172,16 @@ export async function myTeam(db, account) {
 }
 
 export async function rename(db, account, data) {
+  // Exported for saveCompany, which names the team after a website that was just saved.
   const name = teamName(data.name);
   const own = await ensure(db, account, name);
   await db.batch([
     db.prepare('UPDATE teams SET name = ? WHERE id = ? AND owner = ?').bind(name, own.id, account.id),
-    // The website's label follows the team's name; the link itself stays as reviewed.
-    db.prepare('UPDATE companies SET name = ? WHERE owner = ?').bind(name, account.id),
+    // The website's label follows the team's name. A new name on a live website goes back to review, like any
+    // other edit; `submitted` moves on so an admin's older snapshot is stale.
+    db.prepare(`UPDATE companies SET name = ?1, submitted = MAX(?3, submitted + 1), reviewed = NULL,
+        status = CASE WHEN status = 'live' THEN 'pending' ELSE status END
+      WHERE owner = ?2 AND status != 'removed' AND name != ?1`).bind(name, account.id, Date.now()),
   ]);
   return myTeam(db, account);
 }
@@ -202,6 +206,8 @@ export async function join(db, account, data, today) {
   const owned = await db.prepare(`SELECT id, (SELECT COUNT(*) FROM team_members WHERE team_id = teams.id) AS others
     FROM teams WHERE owner = ?`).bind(account.id).first();
   if (owned?.others) fail('owner', 409);
+  // A team's website belongs to its owner, so a player with one keeps their team until they remove it.
+  if (await db.prepare(`SELECT 1 FROM companies WHERE owner = ? AND status != 'removed'`).bind(account.id).first()) fail('website', 409);
   // Joining the team the player is already on keeps the day they first joined. The empty team goes only if it is
   // still empty, so a player who joins it meanwhile isn't left on a deleted team.
   await db.batch([

@@ -326,6 +326,8 @@ try {
   await call(phone, 'rename', {name:'Official team'}, 400);
   await call(phone, 'rename', {name:'Acme Crew'});
   assert.equal((await call(phone, 'company')).company.name, 'Acme Crew');
+  // A new name on a live website goes back to review.
+  assert.equal((await call(phone, 'company')).company.status, 'pending');
   assert.equal((await call(stranger, 'team', {period:'week', slug:teamSlug})).name, 'Acme Crew');
   await call(phone, 'rename', {name:company.name});
   // An owner whose team has players can't join another; a player alone gives up their empty team to join one.

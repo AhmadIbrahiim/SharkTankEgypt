@@ -105,7 +105,7 @@ async function play(request, env) {
     if (!(await env.STARTS.limit({key:'report:' + ip})).success) fail('limit', 429);
     return report(db, data, account, key);
   }
-  if (action === 'team') return team(db, account, data.slug, sinceOf(day, data.period), day);
+  if (action === 'team') return team(db, account, data.slug, sinceOf(day, data.period || 'week'), day);
   if (['company','saveCompany','removeCompany','stats','admin','review','dismiss','hall','myTeam','rename','teamInvite','join','leave'].includes(action)) {
     if (!account) fail('signin', 401);
     if (action === 'myTeam') return myTeam(db, account);
@@ -119,9 +119,15 @@ async function play(request, env) {
       // team leaves it first.
       const own = await myTeam(db, account);
       if (own.team && !own.team.owner) fail('member', 409);
-      const name = teamName(data.name);
+      const current = await mine(db, account);
+      if (current.xp < current.unlock) fail('locked', 403);
+      // A name that isn't changing keeps working even if it predates the team-name rules.
+      const typed = typeof data.name === 'string' ? data.name.normalize('NFKC').replace(/\s+/g, ' ').trim() : '';
+      const name = typed === current.company?.name ? null : teamName(data.name);
+      // The team exists before the website is saved, so a failure there can't leave a saved website behind an error.
+      if (!own.team) await invite(db, account);
       const saved = await saveCompany(db, account, data);
-      await rename(db, account, {name});
+      if (name) await rename(db, account, {name}).catch(error => console.error('team name', error));
       return saved;
     }
     if (action === 'removeCompany') return removeCompany(db, account, data);

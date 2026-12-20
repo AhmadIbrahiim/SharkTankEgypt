@@ -51,6 +51,7 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
             <button type="button" id="cancelRename" class="btn quiet">{ar ? 'إلغاء' : 'Cancel'}</button>
           </div>
           <small class="error" id="teamNameError" role="alert"></small>
+          <small class="muted">{ar ? 'إن كان لفريقك موقع ظاهر، فالاسم الجديد يعود للمراجعة قبل أن يظهر.' : 'If your team has a live website, the new name goes back to review before it shows.'}</small>
         </form>
         <div id="inviteBox">
           <label for="inviteLink">{ar ? 'رابط الدعوة' : 'Invite link'}</label>
@@ -171,6 +172,7 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
   const teamErrors: Record<string,string> = {
     'team-name': ar ? 'اكتب اسمًا من 2 إلى 40 حرفًا أو رقمًا.' : 'Use 2 to 40 letters or numbers.',
     member: ar ? 'أنت في فريق شخص آخر. غادره أولًا.' : 'You’re on someone else’s team. Leave it first.',
+    website: ar ? 'لفريقك موقع. أزِله أولًا.' : 'Your team has a website. Remove it first.',
     stale: ar ? 'تغيّر فريقك من مكان آخر، فعرضنا آخر نسخة منه.' : 'Your team changed somewhere else, so this shows the latest version.',
   };
 

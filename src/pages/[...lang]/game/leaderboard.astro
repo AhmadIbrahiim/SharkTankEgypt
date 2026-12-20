@@ -98,8 +98,10 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
       el('mineRow').replaceChildren(row({...mine, mine:true}));
       el('mineBox').hidden = false;
     }
+    const of = fmt.format(mine?.total ?? rows.length);
     el('summary').textContent = mine
-      ? (ar ? `فريقك في المركز ${fmt.format(mine.place)} من ${fmt.format(mine.total ?? rows.length)}.` : `Your team is #${fmt.format(mine.place)} of ${fmt.format(mine.total ?? rows.length)}.`)
+      ? (mine.kind === 'solo' ? (ar ? `أنت في المركز ${fmt.format(mine.place)} من ${of}.` : `You’re #${fmt.format(mine.place)} of ${of}.`)
+        : (ar ? `فريقك في المركز ${fmt.format(mine.place)} من ${of}.` : `Your team is #${fmt.format(mine.place)} of ${of}.`))
       : guest ? (ar ? `مكانك رقم ${fmt.format(guest.place)} لو سجّلت دخولك. الترتيب يعرض اللاعبين المسجّلين فقط.`
         : `You’d be #${fmt.format(guest.place)}. Only signed-in players appear on the board.`)
       : rows.length ? '' : (ar ? 'لم يكمل أي لاعب التحدي في هذه الفترة بعد.' : 'Nobody has finished a round in this period yet.');
