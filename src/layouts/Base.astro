@@ -73,7 +73,8 @@ const graph = { '@context': 'https://schema.org', '@graph': [
   ...(crumbs.length > 1 ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) }] : []),
   ...(jsonld && !isPage ? [{ '@id': `${url}#main`, ...entity, mainEntityOfPage: { '@id': `${url}#webpage` } }] : []),
 ] };
-const section = /\/(sharks|founders|faq|deals|image-usage|privacy|analysis|learn|map|game)\//.exec(Astro.url.pathname)?.[1] ?? 'startups';
+// Player profiles belong to the game.
+const section = /\/(sharks|founders|faq|deals|image-usage|privacy|analysis|learn|map|game)\//.exec(Astro.url.pathname)?.[1] ?? (/\/player\//.test(Astro.url.pathname) ? 'game' : 'startups');
 const gamePath = `${base}${pre(lang)}/game/`;
 ---
 <!doctype html>

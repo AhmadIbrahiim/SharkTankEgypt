@@ -1,6 +1,6 @@
 // Optional Google sign-in for the Shark Challenge. Guests keep playing; signing in links this browser's
 // key to an account, so the career, badges and rank follow the player to any device.
-type Account = {name: string | null; email: string | null} | null;
+type Account = {name: string | null; email: string | null; slug?: string} | null;
 type Request = (action: string, args: object) => Promise<any>;
 type GoogleId = {
   initialize(options: object): void;
@@ -86,7 +86,16 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
       out.className = 'signout';
       out.textContent = ar ? 'تسجيل الخروج' : 'Sign out';
       out.onclick = signOut;
-      box.append(line, out);
+      box.append(line);
+      // The player's public profile, where they also see who viewed it.
+      if (account.slug) {
+        const page = document.createElement('a');
+        page.className = 'profileLink';
+        page.href = `${ar ? '' : '/en'}/p/${encodeURIComponent(account.slug)}/`;
+        page.textContent = ar ? 'بروفايلي' : 'My profile';
+        box.append(page);
+      }
+      box.append(out);
       return;
     }
     const text = document.createElement('p');

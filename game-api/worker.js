@@ -2,7 +2,9 @@ import { progress } from './career.js';
 import { publicAccount, resolve, signIn, signOut, verifyGoogle } from './accounts.js';
 import { questions } from '../src/quiz.ts';
 import { award, rules } from '../src/game-rules.mjs';
+import { tiers } from '../src/career.mjs';
 import { adminOverview, go, mine, removeCompany, requireAdmin, review, saveCompany, strip } from './companies.js';
+import { dismiss, expireVisitors, profile, report, slugFor, slugsFor, stats, view } from './profiles.js';
 
 const cairo = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -57,14 +59,16 @@ async function standings(db, day, player, period) {
     SELECT (SELECT name FROM attempts WHERE player = r.player AND day BETWEEN ?1 AND ?2 ORDER BY day DESC LIMIT 1) AS name,
       r.points, r.place, r.games, r.total, r.player = ?3 AS mine,
       (SELECT SUM(score + 100) FROM attempts WHERE player = r.player AND score IS NOT NULL) AS xp,
-      c.slug AS company_slug, c.name AS company
+      c.slug AS company_slug, c.name AS company, acc.id AS account_id, pp.slug
     FROM ranked r
     LEFT JOIN accounts acc ON acc.player = r.player
+    LEFT JOIN player_pages pp ON pp.account_id = acc.id
     LEFT JOIN profiles p ON p.account_id = acc.id
     LEFT JOIN companies c ON c.id = p.company_id AND c.status = 'live'
     WHERE r.rownum <= 10 OR r.player = ?3 ORDER BY r.rownum
   `).bind(since, day, player).all();
-  const rows = results.map(({company_slug, company, ...row}) => company_slug ? {...row, company:{slug:company_slug, name:company}} : row);
+  await slugsFor(db, results);
+  const rows = results.map(({company_slug, company, account_id, ...row}) => company_slug ? {...row, company:{slug:company_slug, name:company}} : row);
   const stats = await db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games FROM attempts WHERE player=?').bind(player).first();
   let guest;
   if (!player.startsWith('account:')) {
@@ -99,8 +103,11 @@ async function play(request, env) {
     b => b.toString(16).padStart(2,'0')).join('');
   const db = env.DB;
   const account = await resolve(db, key);
-  if (action === 'account') return {account:publicAccount(account)};
-  if (action === 'signin') return {account:publicAccount(await signIn(db, key, account, await verifyGoogle(data.credential, env)))};
+  // The signed-in player's own profile address comes with their account, for the "My profile" link.
+  // A failure to make the profile address must not fail the sign-in itself; the link just stays hidden until next time.
+  const withSlug = async who => who && {...publicAccount(who), slug:await slugFor(db, who).catch(error => (console.error('slug', error), null))};
+  if (action === 'account') return {account:await withSlug(account)};
+  if (action === 'signin') return {account:await withSlug(await signIn(db, key, account, await verifyGoogle(data.credential, env)))};
   if (action === 'signout') {
     if (account) await signOut(db, key);
     return {account:null};
@@ -116,12 +123,20 @@ async function play(request, env) {
     return target || fail('missing',404);
   }
   if (action === 'career') return progress(db, player, day);
-  if (['company','saveCompany','removeCompany','admin','review'].includes(action)) {
+  if (action === 'profile') return (await profile(db, data.slug, day, weekStart(day))) || fail('profile', 404);
+  if (action === 'view') return view(db, data, account, ip, day, request.headers.get('User-Agent'));
+  if (action === 'report') {
+    if (!(await env.STARTS.limit({key:'report:' + ip})).success) fail('limit', 429);
+    return report(db, data, account, key);
+  }
+  if (['company','saveCompany','removeCompany','stats','admin','review','dismiss'].includes(action)) {
     if (!account) fail('signin', 401);
     if (action === 'company') return mine(db, account);
     if (action === 'saveCompany') return saveCompany(db, account, data);
     if (action === 'removeCompany') return removeCompany(db, account, data);
+    if (action === 'stats') return stats(db, account, data, day);
     await requireAdmin(db, account);
+    if (action === 'dismiss') return dismiss(db, data);
     return action === 'admin' ? adminOverview(db) : review(db, account, data);
   }
   if (action === 'board') return standings(db, day, player, data.period);
@@ -212,6 +227,48 @@ async function play(request, env) {
   };
 }
 
+const SITE = 'https://shark-tank-egypt.directory';
+const tiersFor = {en: tiers.map(t => t[1]), ar: tiers.map(t => t[2])};
+
+// /p/<slug> on the site's own domain: the static /player/ page with the profile filled in, so a shared link loads
+// in one request and shows the player's name in link previews. Profiles are noindex: they are thin pages.
+async function profilePage(env, lang, slug, day, url) {
+  const site = env.SITE || SITE;
+  const [shell, data] = await Promise.all([
+    fetch(`${site}${lang === 'en' ? '/en' : ''}/player/`, {cf:{cacheTtl:300, cacheEverything:true}}),
+    profile(env.DB, slug, day, weekStart(day)),
+  ]);
+  if (!shell.ok) return new Response('Not found', {status:502, headers:{'Cache-Control':'no-store'}});
+  const ar = lang === 'ar';
+  const fmt = new Intl.NumberFormat('en-US');
+  const name = data?.name || (ar ? 'لاعب' : 'Player');
+  const title = data ? (ar ? `${name} في تحدي شارك تانك` : `${name} on the Shark Challenge`) : (ar ? 'البروفايل غير موجود' : 'Profile not found');
+  const description = data ? [
+    `${tiersFor[lang][data.tier]} · ${fmt.format(data.xp)} ${ar ? 'نقطة خبرة' : 'XP'}`,
+    data.week ? (ar ? `رقم ${fmt.format(data.week)} هذا الأسبوع` : `#${fmt.format(data.week)} this week`) : '',
+    data.company ? (ar ? `يلعب لـ ${data.company.name}` : `Plays for ${data.company.name}`) : '',
+  ].filter(Boolean).join(' · ') : '';
+  const own = `${SITE}${ar ? '' : '/en'}/p/${encodeURIComponent(slug)}/`;
+  const json = JSON.stringify(data ? {...data, lang} : null).replace(/</g, '\\u003c');
+  const set = (attr, value) => ({element: el => el.setAttribute(attr, value)});
+  const rewritten = new HTMLRewriter()
+    .on('title', {element: el => el.setInnerContent(title)})
+    .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', set('content', description))
+    .on('meta[property="og:title"], meta[name="twitter:title"]', set('content', title))
+    .on('meta[property="og:url"], link[rel="canonical"]', {element: el => el.setAttribute(el.tagName === 'link' ? 'href' : 'content', own)})
+    .on('link[rel="alternate"][hreflang]', {element: el => el.remove()})
+    // The language switch goes to the same profile in the other language.
+    .on('a[hreflang]', {element: el => el.setAttribute('href', `${ar ? '/en' : ''}/p/${encodeURIComponent(slug)}/`)})
+    .on('head', {element: el => el.append(`<script type="application/json" id="profileData">${json}</script>`, {html:true})})
+    .transform(shell);
+  const headers = new Headers(rewritten.headers);
+  for (const name of ['ETag', 'Last-Modified', 'Expires', 'Age']) headers.delete(name);
+  headers.set('X-Robots-Tag', 'noindex');
+  headers.set('Cache-Control', 'no-store');
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  return new Response(rewritten.body, {status: data ? 200 : 404, headers});
+}
+
 // Public GET routes: the click-counting redirect behind every company link, and this week's top companies.
 async function publicRoute(request, env, url) {
   const ip = request.headers.get('CF-Connecting-IP') || 'local';
@@ -230,6 +287,13 @@ async function publicRoute(request, env, url) {
     return new Response(null, {status:302, headers:{Location:site, 'X-Robots-Tag':'noindex', 'Cache-Control':'no-store',
       'Referrer-Policy':'origin'}});
   }
+  const page = /^\/(en\/)?p\/([a-z0-9\u0600-\u06ff-]{3,48})\/?$/.exec(path);
+  if (page) {
+    // Each profile page runs rank queries, so it shares the game's per-visitor request budget.
+    if (!(await env.REQUESTS.limit({key:ip})).success) return new Response('Too many requests', {status:429,
+      headers:{'Retry-After':'60', 'X-Robots-Tag':'noindex', 'Cache-Control':'no-store'}});
+    return profilePage(env, page[1] ? 'en' : 'ar', page[2], day, url);
+  }
   if (url.pathname === '/strip') {
     const cache = globalThis.caches?.default;
     const key = new Request(url.origin + '/strip?day=' + day);
@@ -244,8 +308,18 @@ async function publicRoute(request, env, url) {
 }
 
 export default {
+  // Daily cleanup, so visitor hashes and their salts go after two days even when nobody opens a profile.
+  async scheduled(event, env) {
+    await expireVisitors(env.DB, dayOf(Date.now()));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
+    // On the site's own domain the Worker only answers /p/ and /en/p/ profile pages. Anything else under those
+    // paths goes to the static site as usual, and the game API never runs there.
+    if (url.hostname === new URL(SITE).hostname) {
+      const page = request.method === 'GET' ? await publicRoute(request, env, url).catch(error => { console.error(error); return null; }) : null;
+      return page || fetch(request);
+    }
     if (request.method === 'GET') {
       try {
         const routed = await publicRoute(request, env, url);

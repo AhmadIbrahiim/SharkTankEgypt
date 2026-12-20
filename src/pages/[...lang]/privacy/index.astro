@@ -15,7 +15,7 @@ const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?title=
   <article class="container privacy">
     <h1>{title}</h1>
     <p>{description}</p>
-    <p><small>{ar ? 'آخر تحديث: 19 ديسمبر 2026' : 'Last updated: 19 December 2026'}</small></p>
+    <p><small>{ar ? 'آخر تحديث: 20 ديسمبر 2026' : 'Last updated: 20 December 2026'}</small></p>
 
     <h2>{ar ? 'تصفّح الدليل' : 'Browsing the directory'}</h2>
     <p>{ar
@@ -47,6 +47,17 @@ const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?title=
     <p>{ar
       ? 'الرابط يمر عبر خادم اللعبة ليُحسب عدد الضغطات عليه في كل يوم وحسب مكان ظهوره، ولا نحفظ من ضغط.'
       : 'The link goes through the game server, which counts clicks per day and by where the link was shown. It doesn\'t record who clicked.'}</p>
+
+    <h2 id="profile">{ar ? 'بروفايلك العام' : 'Your public profile'}</h2>
+    <p>{ar
+      ? 'لكل لاعب سجّل دخوله صفحة بروفايل يفتحها أي شخص من الترتيب، وفيها آخر اسم لعبت به ورتبتك ونقاط خبرتك وأعلى نتيجة وعدد أيام اللعب والشارات، وشركتك بعد الموافقة عليها. نطلب من محركات البحث ألا تعرض هذه الصفحة. يُصنع عنوانها من اسمك في اللعبة أول مرة، ثم يبقى كما هو.'
+      : 'Every signed-in player has a profile page anyone can open from the leaderboard: the last nickname you played under, your rank and XP, best score, days played, badges, and your company once it’s approved. Search engines are asked not to list it. Its address is made from your nickname the first time it’s needed and stays the same after that.'}</p>
+    <p>{ar
+      ? 'نعدّ زيارات البروفايل في كل يوم وحسب مصدرها: الترتيب، أو رابط شاركته، أو البحث. ولكي يُحسب الزائر مرة واحدة في اليوم، نحفظ بصمة مشفّرة من عنوان IP والبروفايل مع رقم عشوائي يتغيّر كل يوم، ونحذف البصمات والأرقام بعد يومين، ولا نحفظ عنوان IP نفسه. زياراتك لبروفايلك لا تُحسب، وهذه الأرقام تظهر لك وحدك على البروفايل.'
+      : 'We count profile views per day and by where they came from (the leaderboard, a link you shared, or search). So that a visitor counts once a day, we keep a one-way hash of their IP address and the profile, mixed with a random value that changes every day. Both are deleted after two days, and we never store the IP address itself. Your visits to your own profile don’t count. Only you see these numbers, on your profile.'}</p>
+    <p>{ar
+      ? 'يمكن لأي شخص الإبلاغ عن بروفايل. نحفظ سبب البلاغ ووقته ومن أرسله (حسابه أو مفتاح متصفحه) ليُحسب بلاغ كل شخص مرة واحدة. وعندما يبلّغ لاعبان مسجّلان عن البروفايل نفسه يختفي رابط الشركة حتى نراجعه.'
+      : 'Anyone can report a profile. We keep the reason, the time and who sent it (their account, or their browser’s key) so each person’s report counts once. Once two signed-in players report the same profile, its company link is hidden until we review it.'}</p>
 
     <h2 id="admins">{ar ? 'من يدير اللعبة' : 'Who runs the game'}</h2>
     <p>{ar

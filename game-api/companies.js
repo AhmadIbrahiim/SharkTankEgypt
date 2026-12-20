@@ -137,7 +137,7 @@ export async function requireAdmin(db, account) {
 }
 
 export async function adminOverview(db) {
-  const [companies, players, clicks] = await Promise.all([
+  const [companies, players, clicks, reports] = await Promise.all([
     db.prepare(`SELECT c.id, c.slug, c.name, c.site, c.pitch, c.status, c.note, c.submitted, c.reviewed,
       a.name AS owner_name, a.email AS owner_email, p.role,
       (SELECT COUNT(*) FROM profiles q WHERE q.company_id = c.id) AS members,
@@ -151,8 +151,13 @@ export async function adminOverview(db) {
       FROM accounts a LEFT JOIN profiles p ON p.account_id = a.id LEFT JOIN companies c ON c.id = p.company_id
       ORDER BY a.created DESC LIMIT 1000`).all(),
     db.prepare(`SELECT placement, SUM(count) AS count FROM link_clicks GROUP BY placement`).all(),
+    db.prepare(`SELECT r.account_id, MAX(a.name) AS name, MAX(pp.slug) AS slug, MAX(c.name) AS company, MAX(c.status) AS company_status,
+      COUNT(*) AS count, GROUP_CONCAT(r.reason) AS reasons, MIN(r.created) AS first, MAX(r.created) AS last
+      FROM reports r JOIN accounts a ON a.id = r.account_id LEFT JOIN player_pages pp ON pp.account_id = r.account_id
+      LEFT JOIN profiles p ON p.account_id = r.account_id LEFT JOIN companies c ON c.id = p.company_id
+      WHERE r.resolved IS NULL GROUP BY r.account_id ORDER BY last DESC LIMIT 200`).all(),
   ]);
-  return {companies: companies.results, players: players.results, clicks: clicks.results};
+  return {companies: companies.results, players: players.results, clicks: clicks.results, reports: reports.results};
 }
 
 export async function review(db, account, data) {
@@ -162,9 +167,17 @@ export async function review(db, account, data) {
   // `submitted` and `reviewed` pin the version the admin saw: an owner's edit or another admin's decision since
   // then makes this one stale.
   // The new `reviewed` is always above the old one, even within the same millisecond, so every decision changes it.
-  const change = await db.prepare(`UPDATE companies SET status = ?1, note = ?2, reviewed = MAX(?3, COALESCE(reviewed, 0) + 1),
-    reviewer = ?4 WHERE id = ?5 AND submitted = ?6 AND reviewed IS ?7 AND status != 'removed'`)
-    .bind(data.status, note, Date.now(), account.email, data.id, data.submitted, data.reviewed).run();
+  // The decision and the closing of reports commit together. Moving a company back to the queue decides nothing, so
+  // its reports stay open for the next look.
+  const now = Date.now();
+  const [change] = await db.batch([
+    db.prepare(`UPDATE companies SET status = ?1, note = ?2, reviewed = MAX(?3, COALESCE(reviewed, 0) + 1),
+      reviewer = ?4 WHERE id = ?5 AND submitted = ?6 AND reviewed IS ?7 AND status != 'removed'`)
+      .bind(data.status, note, now, account.email, data.id, data.submitted, data.reviewed),
+    // A decision on the company answers any reports on the profiles of the people who play for it.
+    db.prepare(`UPDATE reports SET resolved = ?1 WHERE changes() = 1 AND ?2 != 'pending' AND resolved IS NULL
+      AND account_id IN (SELECT account_id FROM profiles WHERE company_id = ?3)`).bind(now, data.status, data.id),
+  ]);
   if (change.meta.changes !== 1) fail('stale', 409);
   return adminOverview(db);
 }
