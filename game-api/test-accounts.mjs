@@ -118,6 +118,7 @@ try {
   assert.equal(saved.company.site, 'https://' + company.site);
   const hidden = await call(laptop, 'board', {period:'all'});
   assert.equal(hidden.mine.link ?? null, null);
+  assert.equal(hidden.mine.name, kept.name);
   const slug = saved.company.slug;
   const api = `http://127.0.0.1:${port}`;
   assert.equal((await fetch(`${api}/go/${slug}?from=board`, {redirect:'manual'})).status, 404);
@@ -146,10 +147,12 @@ try {
   assert.equal(fresh.reviewed, ahead + 1);
   await call(phone, 'review', {id:fresh.id, submitted:fresh.submitted, reviewed:fresh.reviewed, status:'live'});
   const live = await call(laptop, 'board', {period:'all'});
-  // An owner with nobody else on the team shows as themselves, under the team's name, with its website.
+  // A reviewed website is a separate link, never the player’s name.
   assert.equal(live.mine.kind, 'solo');
   assert.equal(live.mine.link, slug);
-  assert.equal(live.mine.name, company.name);
+  assert.equal(live.mine.name, kept.name);
+  assert.equal(live.rows.find(row => row.mine).name, kept.name);
+  assert.equal(live.mine.host, company.site.split('/')[0]);
   const jump = await fetch(`${api}/go/${slug}?from=board`, {redirect:'manual'});
   assert.equal(jump.status, 302);
   assert.equal(jump.headers.get('location'), 'https://' + company.site);
@@ -289,8 +292,10 @@ try {
   assert.equal(alone.mine.players, 1);
   assert.equal((await call(critic, 'myTeam')).team, null);
   const owned = (await call(phone, 'myTeam')).team;
-  assert.deepEqual({...owned, slug:undefined}, {slug:undefined, name:company.name, owner:true, players:1});
+  assert.deepEqual({...owned, slug:undefined}, {slug:undefined, name:kept.name, owner:true, players:1});
   const teamSlug = owned.slug;
+  await call(phone, 'rename', {name:'Cairo Crew'});
+  assert.equal((await call(phone, 'board', {period:'week'})).mine.name, kept.name);
   const solo = await call(stranger, 'team', {period:'week', slug:teamSlug});
   assert.equal(solo.players.length, 1);
   assert.equal(solo.member, false);
@@ -301,7 +306,7 @@ try {
   // Until someone joins, the owner's profile names no team.
   assert.equal((await call(stranger, 'profile', {slug:mySlug})).team, null);
   const joined = await call(critic, 'join', {team:teamSlug});
-  assert.deepEqual(joined.team, {slug:teamSlug, name:company.name, owner:false, players:2});
+  assert.deepEqual(joined.team, {slug:teamSlug, name:'Cairo Crew', owner:false, players:2});
   // Rounds already played (500 today, 700 yesterday) don't move with the player.
   const fresh2 = await call(critic, 'team', {period:'week', slug:teamSlug});
   assert.equal(fresh2.member, true);
@@ -318,6 +323,7 @@ try {
   assert.equal(counted2.points, solo.points + 1200);
   const row2 = await call(critic, 'board', {period:'week'});
   assert.equal(row2.mine.slug, teamSlug);
+  assert.equal(row2.mine.name, 'Cairo Crew');
   assert.equal(row2.mine.points, counted2.points);
   assert.equal(row2.mine.players, 2);
   // Joining again keeps the first join day.
@@ -326,19 +332,17 @@ try {
   // A member's profile names the team but doesn't carry the owner's website.
   const memberPage = await call(stranger, 'profile', {slug:criticSlug});
   assert.equal(memberPage.company, null);
-  assert.deepEqual(memberPage.team, {slug:teamSlug, name:company.name});
+  assert.deepEqual(memberPage.team, {slug:teamSlug, name:'Cairo Crew'});
   const form = await call(critic, 'company');
   assert.equal(form.company, null);
   assert.equal((await call(critic, 'stats', {slug:criticSlug, period:7})).clicks, 0);
-  // Renaming the team renames its website's label too.
+  // A team rename leaves the reviewed company alone.
   await call(phone, 'rename', {name:'x'}, 400);
   await call(phone, 'rename', {name:'Official team'}, 400);
   await call(phone, 'rename', {name:'Acme Crew'});
-  assert.equal((await call(phone, 'company')).company.name, 'Acme Crew');
-  // A new name on a live website goes back to review.
-  assert.equal((await call(phone, 'company')).company.status, 'pending');
+  assert.equal((await call(phone, 'company')).company.name, company.name);
+  assert.equal((await call(phone, 'company')).company.status, 'live');
   assert.equal((await call(stranger, 'team', {period:'week', slug:teamSlug})).name, 'Acme Crew');
-  await call(phone, 'rename', {name:company.name});
   // An owner whose team has players can't join another; a player alone gives up their empty team to join one.
   const fan = randomBytes(32).toString('hex');
   await call(fan, 'signin', {credential:credential({sub:sub + '-fan', email:sub + '-fan@example.com', name:'Fan'})});
@@ -346,6 +350,7 @@ try {
   assert.equal((await call(critic, 'leave', {team:'some-other-team'})).team.slug, teamSlug);
   const left = await call(critic, 'leave', {team:teamSlug});
   assert.equal(left.team, null);
+  assert.equal((await call(phone, 'board', {period:'today'})).mine.name, kept.name);
   assert.equal((await call(stranger, 'team', {period:'week', slug:teamSlug})).players.length, 1);
   const started = await call(critic, 'teamInvite');
   assert.equal(started.team.owner, true);

@@ -41,8 +41,7 @@ const DETAILS = `SELECT r.team, r.points, r.place, r.total, t.slug AS team_slug,
   LEFT JOIN companies c ON c.owner = acc.id AND c.status = 'live' AND t.id IS NOT NULL
   LEFT JOIN player_pages pp ON pp.account_id = acc.id`;
 
-// A row is a team only once it has more than one player. Anyone playing on their own shows as themselves, under their
-// own team's name if they gave it one, and links to their profile.
+// Even a solo player can have a team record named after a previously submitted website.
 async function shape(db, results) {
   const solo = row => !(row.team_slug && row.players > 1);
   // Solo rows link to the player's profile, which needs an address the first time it's shown.
@@ -55,7 +54,7 @@ async function shape(db, results) {
     const {team, account_id, nickname, link, site, slug, team_slug, team_name, ...rest} = row;
     Object.assign(rest, destination(site));
     return solo(row)
-      ? {...rest, kind: 'solo', name: team_name || nickname, profile: slug ?? null, link: link || null, ...(team_slug ? {slug: team_slug} : {})}
+      ? {...rest, kind: 'solo', name: nickname, profile: slug ?? null, link: link || null, ...(team_slug ? {slug: team_slug} : {})}
       : {...rest, kind: 'team', slug: team_slug, name: team_name, link: link || null};
   });
 }
@@ -71,7 +70,7 @@ export async function keyOf(db, account) {
 // The top 20 is the same for everyone, so it is cached for a minute per period at each Cloudflare location.
 async function top(db, since, today, fresh) {
   const cache = globalThis.caches?.default;
-  const key = new Request(`https://teams.internal/${since}/${today}`);
+  const key = new Request(`https://teams.internal/v2/${since}/${today}`);
   if (!fresh) {
     const hit = await cache?.match(key).catch(() => null);
     if (hit) return hit.json();
@@ -111,9 +110,9 @@ export async function board(db, account, guestPlayer, since, today, fresh = fals
 // not the cached top 20, which solo players can fill.
 export async function linked(db, since, today) {
   const {results} = await db.prepare(`WITH ${RANKED}
-    SELECT c.slug, c.site, t.name, r.place FROM ranked r JOIN teams t ON r.team = 't:' || t.id
+    SELECT c.slug, c.site, c.name, r.place FROM ranked r JOIN teams t ON r.team = 't:' || t.id
     JOIN companies c ON c.owner = t.owner AND c.status = 'live'
-    WHERE r.place <= 10 ORDER BY r.place, t.name LIMIT 10`).bind(since, today).all();
+    WHERE r.place <= 10 ORDER BY r.place, c.name LIMIT 10`).bind(since, today).all();
   return results.map(({site,...row}) => ({...row,...destination(site)}));
 }
 
@@ -184,17 +183,9 @@ export async function myTeam(db, account) {
 }
 
 export async function rename(db, account, data) {
-  // Exported for saveCompany, which names the team after a website that was just saved.
   const name = teamName(data.name);
   const own = await ensure(db, account, name);
-  await db.batch([
-    db.prepare('UPDATE teams SET name = ? WHERE id = ? AND owner = ?').bind(name, own.id, account.id),
-    // The website's label follows the team's name. A new name on a live website goes back to review, like any
-    // other edit; `submitted` moves on so an admin's older snapshot is stale.
-    db.prepare(`UPDATE companies SET name = ?1, submitted = MAX(?3, submitted + 1), reviewed = NULL,
-        status = CASE WHEN status = 'live' THEN 'pending' ELSE status END
-      WHERE owner = ?2 AND status != 'removed' AND name != ?1`).bind(name, account.id, Date.now()),
-  ]);
+  await db.prepare('UPDATE teams SET name = ? WHERE id = ? AND owner = ?').bind(name, own.id, account.id).run();
   return myTeam(db, account);
 }
 

@@ -115,7 +115,7 @@ async function play(request, env) {
     if (action === 'leave') return leave(db, account, data);
     if (action === 'company') return mine(db, account);
     if (action === 'saveCompany') {
-      // The website belongs to the player's own team, and its name is the team's name. A player on someone else's
+      // The website belongs to the player's own team. A player on someone else's
       // team leaves it first.
       const own = await myTeam(db, account);
       if (own.team && !own.team.owner) fail('member', 409);
@@ -123,12 +123,12 @@ async function play(request, env) {
       if (current.xp < current.unlock) fail('locked', 403);
       // A name that isn't changing keeps working even if it predates the team-name rules.
       const typed = typeof data.name === 'string' ? data.name.normalize('NFKC').replace(/\s+/g, ' ').trim() : '';
-      const name = typed === current.company?.name ? null : teamName(data.name);
+      if (typed !== current.company?.name) teamName(data.name);
       // The team exists before the website is saved, so a failure there can't leave a saved website behind an error.
       if (!own.team) await invite(db, account);
       const saved = await saveCompany(db, account, data);
       // Joining another team in another tab while this ran (and maybe leaving it again) can leave the player without
-      // their own team: the website can't stay. With the team still theirs, the rename below only updates it.
+      // their own team: the website can't stay.
       const after = await myTeam(db, account);
       if (!after.team?.owner) {
         // The profile link goes too, as in removeCompany, so a later save starts a fresh website instead of failing
@@ -139,7 +139,6 @@ async function play(request, env) {
         ]);
         fail('member', 409);
       }
-      if (name) await rename(db, account, {name});
       return saved;
     }
     if (action === 'removeCompany') return removeCompany(db, account, data);
