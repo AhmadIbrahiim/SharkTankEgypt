@@ -16,7 +16,7 @@
 .gameRows [data-medal]::after { transform:scaleX(-1) }
 .gameRows .chip { width:38px; height:38px; display:grid; place-items:center; border-radius:50%; flex:none; color:#081928 }
 .gameRows .who { flex:1; min-width:0 }
-.gameRows .name { text-align:match-parent }
+.gameRows .name { width:fit-content; max-width:100% }
 .gameRows .name,.gameRows .site { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .gameRows small { display:block; color:#adc1d0 }
 .gameRows .points { font:900 26px/1 'Big Shoulders Display Variable',sans-serif }
