@@ -2,6 +2,7 @@
 // Hall of Fame hub: the latest month's top three and the archive. Until the first month is written it explains how
 // players get in and stays out of search, because a page with no write-ups would be thin.
 import Base from '../../../layouts/Base.astro';
+import GameBar from '../../../components/GameBar.astro';
 import HallCard from '../../../components/HallCard.astro';
 import { ROOT, ID } from '../../../schema';
 import { langs, seg, pre, type Lang } from '../../../config';
@@ -27,6 +28,7 @@ const jsonld = latest ? { '@context': 'https://schema.org', '@type': 'Collection
   mainEntity: { '@type': 'ItemList', itemListElement: months.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: `${url}${m.month}/`, name: monthName(m.month, lang) })) } } : undefined;
 ---
 <Base lang={lang} title={title} description={description} jsonld={jsonld} noindex={!latest} altPath={`${pre(ar ? 'en' : 'ar')}/hall-of-fame/`}>
+  <GameBar lang={lang} active="board" />
   <div class="container hall">
     <header class="top">
       <h1>{L('Hall of Fame', 'قاعة المشاهير')}</h1>

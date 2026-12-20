@@ -1,0 +1,161 @@
+---
+import GameShell from '../../../components/GameShell.astro';
+import { langs, seg, pre, type Lang } from '../../../config';
+import { months as hallMonths } from '../../../hall';
+
+export const getStaticPaths = () => langs.map(lang => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '') + pre(lang);
+const title = ar ? 'ترتيب تحدي شارك تانك' : 'Shark Challenge leaderboard';
+const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شارك تانك: الفرق واللاعبون الذين يلعبون وحدهم، حسب نقاط التحدي اليومي.'
+  : 'One leaderboard for every Shark Challenge player: teams and solo players, ranked by their daily challenge points.';
+---
+<GameShell lang={lang} title={title} description={description} altPath={ar ? '/en/game/leaderboard/' : '/game/leaderboard/'} active="board">
+  <section class="board" aria-labelledby="boardTitle">
+    <h1 id="boardTitle">{ar ? 'الترتيب' : 'Leaderboard'}</h1>
+    <div class="tabs" id="periods">
+      <button type="button" data-period="today">{ar ? 'اليوم' : 'Today'}</button>
+      <button type="button" data-period="week">{ar ? 'آخر 7 أيام' : 'Last 7 days'}</button>
+      <button type="button" data-period="all">{ar ? 'منذ البداية' : 'All time'}</button>
+    </div>
+    <p id="summary" role="status"></p>
+    <ol id="rows" class="rows"></ol>
+    <div id="mineBox" hidden>
+      <h2 class="label">{ar ? 'فريقك' : 'Your team'}</h2>
+      <ol id="mineRow" class="rows"></ol>
+    </div>
+    <div id="boardAccount" class="account" hidden></div>
+    <p id="record" class="muted"></p>
+    <p id="resetTime" class="muted" hidden>{ar ? 'التحدي التالي بعد' : 'Next challenge in'} <bdi dir="ltr"></bdi></p>
+    {hallMonths.length > 0 && <a class="hall card" href={`${root}/hall-of-fame/`}><i class="insignia" aria-hidden="true"></i><b>{ar ? 'قاعة المشاهير: أفضل لاعبي كل شهر' : 'Hall of Fame: each month’s top players'}</b><span aria-hidden="true">›</span></a>}
+    <p class="muted rules">{ar ? 'ترتيب واحد للجميع. نتيجة الفريق هي مجموع نقاط أفضل 5 لاعبين فيه خلال الفترة المختارة، ومن يلعب وحده فريق من شخص واحد. ادعُ أصدقاءك من «بروفايلي» ليكبر فريقك. المتساوون في النقاط يتقاسمون المركز نفسه.'
+      : 'One board for everyone. A team’s score is the total of its best 5 players in the chosen period, and a solo player is a team of one. Invite friends from your Profile to grow your team. Equal scores share a place.'}</p>
+  </section>
+</GameShell>
+
+<script>
+  import { accounts } from '../../../game-account';
+  import { companyLink } from '../../../company-links';
+  import { ar, fmt, offline, request, medal, tierFor, rankName, initials, playerCount, profileHref, teamHref, text, periodTabs, PERIODS, type Period } from '../../../game-client';
+
+  type Row = {kind:'team'|'solo'; slug?:string; profile?:string|null; name:string; link?:string|null; points:number; place:number;
+    players:number; xp:number|null; total?:number; mine?:boolean};
+  const el = (id:string) => document.getElementById(id)!;
+  const google = document.querySelector<HTMLElement>('.gameShell')!.dataset.google || '';
+  const account = accounts(google, request, ar, () => load(period));
+  let period: Period = PERIODS.includes(location.hash.slice(1) as Period) ? location.hash.slice(1) as Period : 'week';
+  let loads = 0, countdown = 0;
+
+  function row(data:Row) {
+    const item = document.createElement('li');
+    if (data.mine) item.className = 'mine';
+    const main = document.createElement('a');
+    main.className = 'rowMain';
+    const href = data.kind === 'team' ? teamHref(data.slug!) : data.profile ? profileHref(data.profile, 'board') : '';
+    if (href) main.href = href;
+    const place = text('b', '#' + fmt.format(data.place), {className:'place', dir:'ltr'});
+    let badge: HTMLElement;
+    if (data.kind === 'team') badge = text('span', initials(data.name), {className:'chip'});
+    else badge = medal(tierFor(data.xp ?? 0));
+    badge.setAttribute('aria-hidden', 'true');
+    const who = document.createElement('span');
+    who.className = 'who';
+    const sub = data.kind === 'team' ? playerCount(data.players)
+      : (ar ? 'يلعب وحده · ' : 'Solo · ') + rankName(tierFor(data.xp ?? 0));
+    who.append(text('bdi', data.name, {className:'name'}), text('small', sub));
+    const score = text('b', fmt.format(data.points), {className:'points', dir:'ltr'});
+    score.append(text('span', ar ? ' نقطة' : ' points', {className:'srOnly'}));
+    main.append(place, badge, who, score);
+    item.append(main);
+    if (data.link) {
+      const site = companyLink({slug:data.link, name:ar ? 'الموقع' : 'Website'}, 'board');
+      site.className = 'site';
+      site.setAttribute('aria-label', (ar ? 'موقع ' : 'Website of ') + data.name);
+      site.append(text('span', ' ↗', {ariaHidden:'true'}));
+      item.append(site);
+    }
+    return item;
+  }
+
+  async function load(next:Period) {
+    period = next;
+    const gen = ++loads;
+    clearInterval(countdown);
+    el('resetTime').hidden = true;
+    el('summary').textContent = ar ? 'جارٍ تحميل الترتيب…' : 'Loading the leaderboard…';
+    el('rows').replaceChildren();
+    el('mineBox').hidden = true;
+    el('boardAccount').hidden = true;
+    el('record').textContent = '';
+    let data: {rows:Row[]; mine:Row|null; guest?:{points:number; place:number}; resetAt:number; best:number|null; games:number};
+    try { data = await request('board', {period}); }
+    catch { if (gen === loads) el('summary').textContent = offline; return; }
+    if (gen !== loads) return;
+    const {rows, mine, guest} = data;
+    el('rows').replaceChildren(...rows.map(row));
+    if (mine && !rows.some(r => r.mine)) {
+      el('mineRow').replaceChildren(row({...mine, mine:true}));
+      el('mineBox').hidden = false;
+    }
+    el('summary').textContent = mine
+      ? (ar ? `فريقك في المركز ${fmt.format(mine.place)} من ${fmt.format(mine.total ?? rows.length)}.` : `Your team is #${fmt.format(mine.place)} of ${fmt.format(mine.total ?? rows.length)}.`)
+      : guest ? (ar ? `مكانك رقم ${fmt.format(guest.place)} لو سجّلت دخولك. الترتيب يعرض اللاعبين المسجّلين فقط.`
+        : `You’d be #${fmt.format(guest.place)}. Only signed-in players appear on the board.`)
+      : rows.length ? '' : (ar ? 'لم يكمل أي لاعب التحدي في هذه الفترة بعد.' : 'Nobody has finished a round in this period yet.');
+    if (guest) void account.show(el('boardAccount'), ar
+      ? 'سجّل دخولك بحساب جوجل لتأخذ مكانك في الترتيب. تقدّمك على هذا المتصفح ينتقل معك.'
+      : 'Sign in with Google to take your place on the board. Your progress on this browser comes with you.');
+    if (data.games) el('record').textContent = ar
+      ? `أفضل نتيجة لك ${fmt.format(data.best ?? 0)} · التحديات المكتملة ${fmt.format(data.games)}`
+      : `Your best ${fmt.format(data.best ?? 0)} · Daily rounds ${fmt.format(data.games)}`;
+    if (period === 'today') {
+      const tick = () => {
+        const ms = data.resetAt - Date.now();
+        if (ms <= 0) { clearInterval(countdown); el('resetTime').hidden = true; return; }
+        el('resetTime').hidden = false;
+        el('resetTime').querySelector('bdi')!.textContent = new Date(ms).toISOString().slice(11, 19);
+      };
+      countdown = window.setInterval(tick, 1000);
+      tick();
+    }
+  }
+  periodTabs(el('periods'), period, next => {
+    history.replaceState(null, '', next === 'week' ? location.pathname : '#' + next);
+    load(next);
+  });
+  load(period);
+</script>
+
+<style>
+  .label { font-size:1rem; color:var(--gold); margin:18px 0 8px }
+  .rows { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none }
+  .rows :global(li) { display:flex; flex-wrap:wrap; align-items:center; gap:0 10px; border-radius:16px; background:var(--card); border:2px solid var(--line) }
+  .rows :global(li.mine) { border-color:var(--gold); background:linear-gradient(115deg,#3b2f1a,#0b1d3d) }
+  .rows :global(.rowMain) { flex:1 1 100%; display:grid; grid-template-columns:44px 40px minmax(0,1fr) auto; align-items:center; gap:10px; min-height:60px; padding:8px 14px; color:#fff; text-decoration:none; border-radius:14px }
+  .rows :global(a.rowMain[href]:hover .name) { text-decoration:underline; text-decoration-color:var(--aqua) }
+  .rows :global(.place) { color:var(--gold); font-size:.95rem }
+  .rows :global(.chip) { width:40px; height:40px; display:grid; place-items:center; border-radius:10px; background:var(--gold); color:#0b0a2a; border:2px solid #0b0a2a; font:900 .9rem var(--font-body) }
+  .rows :global(.who) { min-width:0; display:flex; flex-direction:column }
+  .rows :global(.name) { font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .rows :global(.who small) { color:#b9cbe6; font-size:.8rem }
+  .rows :global(.points) { font-size:1.05rem; color:#fff }
+  .rows :global(.site) { margin:-6px 0 8px; margin-inline-start:108px; padding:6px 0; color:var(--gold); font-weight:700; font-size:.85rem; text-decoration:none }
+  .rows :global(.site:hover) { text-decoration:underline }
+  .rows :global(.srOnly) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  #summary { font-weight:700; color:#fff; min-height:1.5em }
+  #summary:empty { display:none }
+  #boardAccount { margin-top:14px }
+  .hall { display:flex; align-items:center; gap:12px; margin-top:16px; color:#fff; text-decoration:none }
+  .hall i { --badge-size:34px; background-position:66.6% 100% }
+  .hall b { flex:1 }
+  .hall span:dir(rtl) { scale:-1 1 }
+  .rules { margin-top:16px }
+  #record:empty { display:none }
+  @media (max-width:400px) {
+    .rows :global(.rowMain) { grid-template-columns:38px 36px minmax(0,1fr) auto; gap:8px; padding-inline:10px }
+    .rows :global(.chip) { width:36px; height:36px }
+    .rows :global(.insignia) { --badge-size:36px }
+    .rows :global(.site) { margin-inline-start:92px }
+  }
+</style>

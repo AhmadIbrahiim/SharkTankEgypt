@@ -1,0 +1,402 @@
+---
+// The player's own page in the game: rank and badges, their team (name, invite link, website), and sign-in.
+// Everything here is the viewer's own data, so the page is noindex; the public face of a player is /p/<slug>/.
+import GameShell from '../../../components/GameShell.astro';
+import { achievements, tiers } from '../../../career.mjs';
+import { digits, langs, num, seg, type Lang } from '../../../config';
+
+export const getStaticPaths = () => langs.map(lang => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const title = ar ? 'بروفايلي في تحدي شارك تانك' : 'My Shark Challenge profile';
+const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي شارك تانك.' : 'Your rank, badges and team in the Shark Challenge.';
+---
+<GameShell lang={lang} title={title} description={description} altPath={ar ? '/en/game/me/' : '/game/me/'} active="me">
+  <p id="careerStatus" role="status">{ar ? 'جارٍ تحميل بروفايلك…' : 'Loading your profile…'}</p>
+  <div id="collection" hidden>
+    <header class="hero">
+      <i class="insignia" id="heroMedal" aria-hidden="true"></i>
+      <h1 id="meName"><bdi></bdi></h1>
+      <p class="rankLine"><span id="tierName"></span> · <bdi id="lifetime" dir="ltr"></bdi></p>
+      <div class="meter"><span></span></div>
+      <small id="remainingXP" class="muted"></small>
+    </header>
+
+    <div id="publicRow" class="card row" hidden>
+      <span><small class="muted">{ar ? 'بروفايلك العام' : 'Your public profile'}</small><bdi id="publicUrl" dir="ltr"></bdi></span>
+      <a id="publicLink" class="btn">{ar ? 'افتح' : 'Open'}</a>
+    </div>
+
+    <div class="tiles">
+      <div class="card tile"><b id="bestScore" dir="ltr">0</b><small>{ar ? 'أفضل نتيجة' : 'Best round'}</small></div>
+      <div class="card tile"><b id="roundCount" dir="ltr">0</b><small>{ar ? 'تحديات يومية' : 'Daily rounds'}</small></div>
+      <div class="card tile"><b id="badgeTotal" dir="ltr">0</b><small>{ar ? 'شارات' : 'Badges'}</small></div>
+    </div>
+
+    <div id="careerAccount" class="account" hidden></div>
+
+    <section id="teamCard" class="card team" aria-labelledby="teamTitle" hidden>
+      <h2 id="teamTitle">{ar ? 'فريقك' : 'Your team'}</h2>
+      <p id="teamIntro"></p>
+      <div id="teamOwned" hidden>
+        <div class="teamName" id="teamNameRow">
+          <a id="teamPage"><bdi id="teamNameText"></bdi></a>
+          <button type="button" id="renameTeam" class="btn quiet small">{ar ? 'تغيير الاسم' : 'Rename'}</button>
+        </div>
+        <form id="renameForm" class="rename" hidden novalidate>
+          <label for="teamNameInput">{ar ? 'اسم الفريق' : 'Team name'}</label>
+          <div class="copyRow">
+            <input id="teamNameInput" dir="auto" maxlength="40" required aria-describedby="teamNameError" />
+            <button type="submit" class="btn primary">{ar ? 'حفظ' : 'Save'}</button>
+            <button type="button" id="cancelRename" class="btn quiet">{ar ? 'إلغاء' : 'Cancel'}</button>
+          </div>
+          <small class="error" id="teamNameError" role="alert"></small>
+        </form>
+        <div id="inviteBox">
+          <label for="inviteLink">{ar ? 'رابط الدعوة' : 'Invite link'}</label>
+          <div class="copyRow">
+            <input id="inviteLink" readonly dir="ltr" />
+            <button type="button" id="copyInvite" class="btn">{ar ? 'نسخ' : 'Copy'}</button>
+          </div>
+          <small class="muted">{ar ? 'كل من ينضم يلعب لفريقك، وتُحسب نقاطه بدءًا من اليوم التالي لانضمامه.' : 'Anyone who joins plays for your team. Their points count from the day after they join.'}</small>
+        </div>
+      </div>
+      <div id="teamSolo" class="buttons" hidden>
+        <button type="button" id="startTeam" class="btn primary">{ar ? 'ادعُ أصدقاءك' : 'Invite friends'}</button>
+        <button type="button" id="nameTeam" class="btn">{ar ? 'سمِّ فريقك' : 'Name your team'}</button>
+      </div>
+      <button type="button" id="leaveTeam" class="btn quiet" hidden>{ar ? 'مغادرة الفريق' : 'Leave the team'}</button>
+      <p id="teamNote" class="status" role="status"></p>
+
+      <div id="company" class="company" hidden aria-labelledby="companyTitle" role="group">
+        <h3 id="companyTitle">{ar ? 'موقع فريقك' : 'Your team’s website'}</h3>
+        <p id="companyIntro"></p>
+        <div class="meter" id="companyMeter" hidden><span></span></div>
+        <div id="companyCard" hidden>
+          <p class="companyHead"><bdi id="companyName"></bdi> <span id="companyStatus" class="badge"></span></p>
+          <p id="companyPitch" dir="auto"></p>
+          <bdi id="companySite" dir="ltr"></bdi>
+          <p id="companyNote" role="status"></p>
+          <div class="buttons" id="companyActions">
+            <button type="button" id="editCompany" class="btn">{ar ? 'تعديل' : 'Edit'}</button>
+            <button type="button" id="removeCompany" class="btn quiet">{ar ? 'إزالة' : 'Remove'}</button>
+          </div>
+          <div id="confirmRemove" class="confirm" hidden role="alertdialog" aria-labelledby="confirmRemoveText">
+            <p id="confirmRemoveText"></p>
+            <div class="buttons">
+              <button type="button" id="confirmRemoveYes" class="btn danger"></button>
+              <button type="button" id="cancelRemove" class="btn">{ar ? 'إلغاء' : 'Keep it'}</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" id="addCompany" class="btn primary" hidden>{ar ? 'أضف موقع فريقك' : 'Add your team’s website'}</button>
+        <form id="companyForm" hidden novalidate>
+          <label for="companyNameInput">{ar ? 'اسم الفريق أو الشركة' : 'Team or company name'}</label>
+          <input id="companyNameInput" name="name" dir="auto" maxlength="40" required autocomplete="organization" aria-describedby="companyNameError" />
+          <small class="error" id="companyNameError"></small>
+          <label for="companyRoleInput">{ar ? 'دورك فيها (اختياري)' : 'Your role (optional)'}</label>
+          <input id="companyRoleInput" name="role" dir="auto" maxlength="40" autocomplete="organization-title" placeholder={ar ? 'مثال: مؤسس' : 'e.g. Founder'} aria-describedby="companyRoleError" />
+          <small class="error" id="companyRoleError"></small>
+          <label for="companySiteInput">{ar ? 'الموقع الإلكتروني' : 'Website'}</label>
+          <input id="companySiteInput" name="site" dir="ltr" inputmode="url" maxlength="200" required autocomplete="url" placeholder="example.com" aria-describedby="companySiteError" />
+          <small class="error" id="companySiteError"></small>
+          <label for="companyPitchInput">{ar ? 'سطر واحد عنه' : 'One line about it'}</label>
+          <textarea id="companyPitchInput" name="pitch" dir="auto" rows="2" maxlength="90" required aria-describedby="companyPitchCount companyPitchError"></textarea>
+          <small class="count"><bdi id="companyPitchCount" dir="ltr">0 / 90</bdi></small>
+          <small class="error" id="companyPitchError"></small>
+          <p class="fine">{ar ? 'يصبح هذا الاسم اسم فريقك. نراجع كل موقع قبل أن يظهر، ويمر الرابط عبر عدّاد للضغطات ويُعلَّم بأن لاعبًا أضافه (nofollow).' : 'This name becomes your team’s name. We review every website before it shows. The link goes through a click counter and is marked as added by a player (nofollow).'}</p>
+          <small class="error" id="companyError" role="alert"></small>
+          <div class="buttons">
+            <button type="submit" class="btn primary">{ar ? 'أرسل للمراجعة' : 'Send for review'}</button>
+            <button type="button" id="cancelCompany" class="btn">{ar ? 'إلغاء' : 'Cancel'}</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="badges" aria-labelledby="badgesTitle">
+      <h2 id="badgesTitle" class="srOnly">{ar ? 'الشارات والرتب' : 'Badges and ranks'}</h2>
+      <div class="tabs">
+        <button type="button" aria-controls="trophies" aria-pressed="true">{ar ? 'الشارات' : 'Badges'} <bdi id="badgeCount" dir="ltr"></bdi></button>
+        <button type="button" aria-controls="ladder" aria-pressed="false">{ar ? 'الرتب' : 'Ranks'}</button>
+      </div>
+      <div id="trophies">
+        {achievements.map(([,,en,arabic,text,translation],i) => (
+          <section>
+            <i class="insignia" aria-hidden="true" data-index={i+8}></i>
+            <div>
+              <h3>{ar ? arabic : en}</h3>
+              <small>{digits(ar ? translation : text)}</small>
+              <div class="meter"><span></span></div>
+              <bdi dir="ltr"></bdi>
+            </div>
+          </section>
+        ))}
+      </div>
+      <ol id="ladder" hidden>
+        {tiers.map(([xp,en,arabic],i) => (
+          <li>
+            <i class="insignia" aria-hidden="true" data-index={i}></i>
+            <b>{ar ? arabic : en}</b>
+            <small><bdi dir="ltr">{num(xp, lang)}</bdi> {ar ? 'نقطة خبرة' : 'XP'}</small>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <p class="muted">{ar ? 'كل تحدٍّ يومي تكمله يمنحك 100 نقطة خبرة، ونقطة خبرة عن كل نقطة تحرزها. ' : 'Each daily finish earns 100 XP plus one XP per point scored. '}<span class="guest-only">{ar ? 'تقدّمك محفوظ على هذا المتصفح.' : 'Your progress is tied to this browser.'}</span><span class="member-only">{ar ? 'تقدّمك محفوظ في حسابك على جوجل.' : 'Your progress is saved to your Google account.'}</span></p>
+  </div>
+</GameShell>
+
+<script>
+  import { achievements } from '../../../career.mjs';
+  import { accounts } from '../../../game-account';
+  import { companyPanel } from '../../../company-form';
+  import { ar, fmt, offline, request, illustrate, tierFor, tiers, rankName, xpText, nextRank, digits, playerCount, teamHref, root, copyLink } from '../../../game-client';
+
+  type Mine = {team:null|{slug:string; name:string; owner:boolean; players:number}; name:string};
+  const el = (id:string) => document.getElementById(id)!;
+  const google = document.querySelector<HTMLElement>('.gameShell')!.dataset.google || '';
+  const account = accounts(google, request, ar, () => load(), () => load());
+  // A saved website renames the team, so the team part redraws; the panel already shows what was saved.
+  const company = companyPanel(request, ar, fmt, () => loadTeam(false));
+  let loads = 0, teamLoads = 0, team: Mine['team'] = null;
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.badges [aria-controls]');
+  tabs.forEach(tab => tab.onclick = () => {
+    for (const button of tabs) {
+      button.setAttribute('aria-pressed', String(button === tab));
+      el(button.getAttribute('aria-controls')!).hidden = button !== tab;
+    }
+  });
+  const teamErrors: Record<string,string> = {
+    'team-name': ar ? 'اكتب اسمًا من 2 إلى 40 حرفًا أو رقمًا.' : 'Use 2 to 40 letters or numbers.',
+    member: ar ? 'أنت في فريق شخص آخر. غادره أولًا.' : 'You’re on someone else’s team. Leave it first.',
+    stale: ar ? 'تغيّر فريقك من مكان آخر، فعرضنا آخر نسخة منه.' : 'Your team changed somewhere else, so this shows the latest version.',
+  };
+
+  async function load() {
+    const gen = ++loads;
+    let career: {xp:number; counts:Record<string,number>}, board: {best:number|null; games:number};
+    try { [career, board] = await Promise.all([request('career'), request('board', {period:'all'})]); }
+    catch { if (gen === loads) el('careerStatus').textContent = offline; return; }
+    if (gen !== loads) return;
+    const {xp, counts} = career;
+    const tier = tierFor(xp);
+    let name = '';
+    try { name = digits(localStorage.getItem('shark-name') || ''); } catch {}
+    el('meName').querySelector('bdi')!.textContent = name || (ar ? 'بروفايلي' : 'My profile');
+    illustrate(el('heroMedal'), tier);
+    el('tierName').textContent = rankName(tier);
+    el('lifetime').textContent = xpText(xp);
+    el('remainingXP').textContent = nextRank(xp);
+    const min = tiers[tier][0], max = tiers[tier + 1]?.[0];
+    el('collection').querySelector<HTMLElement>('.hero .meter span')!.style.width = (max ? (xp - min) / (max - min) * 100 : 100) + '%';
+    document.querySelectorAll<HTMLElement>('.badges [data-index]').forEach(icon => illustrate(icon, +icon.dataset.index!));
+    document.querySelectorAll('#ladder li').forEach((row, i) => {
+      row.classList.toggle('earned', i <= tier);
+      row.setAttribute('aria-current', String(i === tier));
+    });
+    let earned = 0;
+    document.querySelectorAll('#trophies section').forEach((panel, i) => {
+      const [key, goal] = achievements[i];
+      const value = Math.min(counts[key], goal);
+      panel.classList.toggle('earned', value === goal);
+      panel.querySelector<HTMLElement>('.meter span')!.style.width = value / goal * 100 + '%';
+      panel.querySelector('bdi')!.textContent = value === goal ? (ar ? '✓ حصلت عليها' : '✓ Earned') : fmt.format(value) + ' / ' + fmt.format(goal);
+      if (value === goal) earned++;
+    });
+    el('badgeCount').textContent = fmt.format(earned) + ' / ' + fmt.format(achievements.length);
+    el('badgeTotal').textContent = fmt.format(earned);
+    el('bestScore').textContent = fmt.format(board.best ?? 0);
+    el('roundCount').textContent = fmt.format(board.games);
+    el('careerStatus').textContent = '';
+    el('collection').hidden = false;
+    await account.show(el('careerAccount'), ar ? 'سجّل دخولك بحساب جوجل لتحتفظ بتقدّمك على أي جهاز، وتظهر في الترتيب، وتكوّن فريقًا.'
+      : 'Sign in with Google to keep your progress on any device, appear on the leaderboard and start a team.', true);
+    if (gen !== loads) return;
+    const who = account.enabled ? await request('account').then(body => body.account, () => null) : null;
+    if (gen !== loads) return;
+    el('publicRow').hidden = !who?.slug;
+    if (who?.slug) {
+      const path = `${root}/p/${encodeURIComponent(who.slug)}/`;
+      (el('publicLink') as HTMLAnchorElement).href = path;
+      el('publicUrl').textContent = location.host + path;
+    }
+    el('teamCard').hidden = !account.enabled;
+    if (!account.enabled) return;
+    if (!who) {
+      team = null;
+      drawTeam({team:null, name}, false);
+      el('company').hidden = true;
+      return;
+    }
+    await loadTeam();
+  }
+
+  async function loadTeam(withCompany = true) {
+    const gen = ++teamLoads;
+    let mine: Mine;
+    try { mine = await request('myTeam'); }
+    catch { if (gen === teamLoads) el('teamNote').textContent = offline; return; }
+    if (gen !== teamLoads) return;
+    drawTeam(mine, true);
+    // The website belongs to the team's owner; a solo player adds one and becomes the owner of a team of one.
+    if (mine.team && !mine.team.owner) el('company').hidden = true;
+    else if (withCompany) await company.load(true);
+  }
+
+  function drawTeam(mine:Mine, signedIn:boolean) {
+    team = mine.team;
+    el('teamNote').textContent = '';
+    el('teamOwned').hidden = el('teamSolo').hidden = el('leaveTeam').hidden = true;
+    el('renameForm').hidden = true;
+    if (!signedIn) {
+      el('teamIntro').textContent = ar ? 'سجّل دخولك لتكوّن فريقًا أو تنضم إلى فريق. من يلعب وحده يظهر في الترتيب كفريق من شخص واحد.'
+        : 'Sign in to start a team or join one. A solo player shows on the leaderboard as a team of one.';
+      return;
+    }
+    if (!team) {
+      el('teamIntro').replaceChildren(...(ar
+        ? ['تلعب وحدك باسم ', Object.assign(document.createElement('bdi'), {textContent:digits(mine.name)}), '. ادعُ أصدقاءك ليصبح فريقًا، فتُجمع نقاط أفضل 5 لاعبين فيه.']
+        : ['You play solo as ', Object.assign(document.createElement('bdi'), {textContent:digits(mine.name)}), '. Invite friends to make it a team; its best 5 players’ points add up.']));
+      el('teamSolo').hidden = false;
+      return;
+    }
+    el('teamIntro').textContent = playerCount(team.players);
+    if (team.owner) {
+      el('teamOwned').hidden = el('inviteBox').hidden = el('teamNameRow').hidden = false;
+      el('teamNameText').textContent = team.name;
+      (el('teamPage') as HTMLAnchorElement).href = teamHref(team.slug);
+      (el('inviteLink') as HTMLInputElement).value = `${location.origin}${root}/game/team/#${encodeURIComponent(team.slug)}`;
+      return;
+    }
+    el('teamIntro').replaceChildren(...(ar ? ['تلعب لفريق '] : ['You play for ']),
+      Object.assign(document.createElement('a'), {href:teamHref(team.slug), textContent:team.name}), ' · ' + playerCount(team.players));
+    el('leaveTeam').hidden = false;
+  }
+
+  function openRename(value:string) {
+    el('teamOwned').hidden = false;
+    el('inviteBox').hidden = el('teamNameRow').hidden = !team;
+    el('teamSolo').hidden = true;
+    el('renameForm').hidden = false;
+    const input = el('teamNameInput') as HTMLInputElement;
+    input.value = value;
+    el('teamNameError').textContent = '';
+    input.removeAttribute('aria-invalid');
+    input.focus();
+  }
+  el('renameTeam').onclick = () => openRename(team?.name || '');
+  el('nameTeam').onclick = () => openRename('');
+  el('cancelRename').onclick = () => loadTeam();
+  el('teamNameInput').addEventListener('input', () => { el('teamNameError').textContent = ''; el('teamNameInput').removeAttribute('aria-invalid'); });
+  el('renameForm').onsubmit = async event => {
+    event.preventDefault();
+    const input = el('teamNameInput') as HTMLInputElement;
+    const value = input.value.trim();
+    if (value.length < 2 || value.length > 40) {
+      el('teamNameError').textContent = teamErrors['team-name'];
+      input.setAttribute('aria-invalid', 'true');
+      return input.focus();
+    }
+    try { await request('rename', {name:value}); }
+    catch (error) {
+      el('teamNameError').textContent = teamErrors[(error as Error).message] || offline;
+      input.setAttribute('aria-invalid', 'true');
+      return;
+    }
+    await loadTeam();
+    el('renameTeam').focus();
+  };
+  el('startTeam').onclick = async () => {
+    try { await request('teamInvite'); }
+    catch (error) { el('teamNote').textContent = teamErrors[(error as Error).message] || offline; return; }
+    await loadTeam();
+    el('inviteLink').focus();
+  };
+  el('copyInvite').onclick = () => copyLink(el('inviteLink') as HTMLInputElement, el('copyInvite') as HTMLButtonElement);
+  el('leaveTeam').onclick = async () => {
+    if (!team || !confirm(ar ? `مغادرة فريق ${team.name}؟ ستلعب وحدك ولن تُحسب نقاطك له بعد ذلك.` : `Leave ${team.name}? You’ll play solo and your points will stop counting for it.`)) return;
+    try { await request('leave'); } catch { el('teamNote').textContent = offline; return; }
+    await loadTeam();
+    el('teamTitle').focus();
+  };
+  load();
+</script>
+
+<style>
+  #careerStatus:empty { display:none }
+  #collection:not([hidden]) { display:flex; flex-direction:column; gap:16px }
+  .hero { display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px; padding:8px 0 4px }
+  .hero .insignia { --badge-size:112px; filter:drop-shadow(0 6px 18px #42cdf880) }
+  .hero h1 { margin:6px 0 0; color:#fff; overflow-wrap:anywhere }
+  .rankLine { margin:0; color:var(--aqua); font-weight:700 }
+  .hero .meter { width:100% }
+  .meter { background:#b1d7ff26; height:8px; border-radius:8px; overflow:hidden; margin:8px 0 4px }
+  .meter span { display:block; height:100%; background:linear-gradient(90deg,#ff9333,var(--gold)) }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px }
+  .row > span { min-width:0; display:flex; flex-direction:column }
+  #publicUrl { font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+  .tile { display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px 8px; text-align:center }
+  .tile b { font-size:1.5rem; color:var(--gold) }
+  .tile small { color:#b9cbe6; font-size:.8rem }
+  .team { display:flex; flex-direction:column; gap:12px; border-color:#ffd15b66 }
+  .team h2 { margin:0; outline:none }
+  .team p { margin:0 }
+  #teamIntro :global(a) { color:var(--aqua); font-weight:800 }
+  .teamName { display:flex; align-items:center; justify-content:space-between; gap:10px }
+  #teamPage { color:#fff; font-size:1.35rem; font-weight:900; text-decoration:none; overflow-wrap:anywhere }
+  #teamPage:hover { text-decoration:underline; text-decoration-color:var(--aqua) }
+  .btn.small { min-height:44px; padding:0 14px; font-size:.9rem }
+  #teamOwned:not([hidden]) { display:flex; flex-direction:column; gap:12px }
+  label { display:block; font-weight:700; font-size:.9rem; margin:0 0 6px }
+  .buttons { display:flex; flex-wrap:wrap; gap:8px }
+  .error { color:#ffb0b0; font-weight:700 }
+  .error:empty { display:none }
+  .rename .copyRow { flex-wrap:wrap }
+  .rename input { flex:1 1 180px }
+  [aria-invalid=true] { border-color:#ff8a8a!important }
+  .company { margin-top:4px; padding-top:14px; border-top:1px solid var(--line) }
+  .company h3 { font:800 1.05rem/1.3 var(--font-body); color:var(--gold); margin:0 0 6px }
+  .company p { margin:0 0 10px }
+  .companyHead { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+  #companyName { font-weight:800; font-size:1.1rem }
+  #companySite { display:block; color:var(--aqua); font-size:.9rem; margin-bottom:10px; overflow-wrap:anywhere }
+  .badge { font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:99px; background:#ffffff1f }
+  .badge.live { background:#5ee69a; color:#04261a }
+  .badge.pending { background:var(--gold); color:#2a1c00 }
+  .badge.refused { background:#ff8a8a; color:#2e0606 }
+  #companyNote:empty { display:none }
+  .danger { background:#e50112!important }
+  .confirm { margin-top:12px; padding:12px; border-radius:12px; background:#2a0a12; border:1px solid #ff8a8a66 }
+  .company form { display:grid; gap:4px }
+  .company form label { margin:8px 0 0 }
+  .company input,.company textarea { font:1rem var(--font-body); color:#fff; background:#021228; border:1px solid #5e86ad; border-radius:10px; padding:10px 12px; min-height:44px; width:100%; box-sizing:border-box; resize:vertical }
+  .company .count { text-align:end; color:#b9cbe6 }
+  .company .fine { font-size:.82rem; color:#c4d9eb; margin:10px 0 }
+  .badges section,.badges li { display:flex; align-items:center; gap:14px; padding:14px; border:1px solid #41719788; border-radius:16px; background:#061e39 }
+  .badges section div { flex:1 }
+  .badges h3 { font:800 1rem/1.4 var(--font-body); margin:0 }
+  .badges small { display:block; color:#c4d9eb; font-size:.85rem; line-height:1.5 }
+  #trophies bdi { color:var(--aqua); font-weight:800; font-size:.78rem }
+  #trophies .meter span { background:linear-gradient(90deg,#02b4f2,var(--aqua)) }
+  #ladder:not([hidden]),#trophies:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0; padding:0; list-style:none }
+  .badges li small { margin-inline-start:auto; white-space:nowrap }
+  .badges .insignia { --badge-size:60px; filter:grayscale(.85) brightness(.72) }
+  .earned { border-color:#ffcd5d99!important; background:linear-gradient(115deg,#624a2280,#102444)!important }
+  .earned .insignia { filter:drop-shadow(0 0 8px #ffc53455) }
+  .earned h3,.earned b { color:var(--gold) }
+  #ladder [aria-current=true] { border-color:var(--aqua); box-shadow:inset 0 0 28px #08d7f327 }
+  #careerAccount :global(.profileLink) { display:none }
+  .srOnly { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  :global(html:not([data-signed-in])) .member-only,:global(html[data-signed-in]) .guest-only { display:none }
+  @media (max-width:680px) {
+    #ladder:not([hidden]),#trophies:not([hidden]) { grid-template-columns:1fr }
+    .badges section,.badges li { padding:10px }
+  }
+  @media (max-width:400px) {
+    .badges li .insignia { --badge-size:44px }
+    .badges li small { white-space:normal; text-align:end }
+  }
+</style>

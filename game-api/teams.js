@@ -49,7 +49,7 @@ async function shape(db, results) {
     await slugsFor(db, [page]);
     row.slug = page.slug;
   }
-  return results.map(({team, account_id, nickname, link, pitch, slug, team_slug, team_name, total, ...row}) => team_slug
+  return results.map(({team, account_id, nickname, link, pitch, slug, team_slug, team_name, ...row}) => team_slug
     ? {...row, kind: 'team', slug: team_slug, name: team_name, link: link || null}
     : {...row, kind: 'solo', name: nickname, profile: slug ?? null});
 }

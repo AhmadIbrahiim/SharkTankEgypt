@@ -1,6 +1,7 @@
 ---
 // One month of the Hall of Fame: the full write-ups of that month's top three, with where every fact comes from.
 import Base from '../../../layouts/Base.astro';
+import GameBar from '../../../components/GameBar.astro';
 import HallCard from '../../../components/HallCard.astro';
 import { ROOT, ID } from '../../../schema';
 import { langs, seg, pre, type Lang } from '../../../config';
@@ -30,6 +31,7 @@ const index = months.findIndex((m) => m.month === record.month);
 const newer = months[index - 1], older = months[index + 1];
 ---
 <Base lang={lang} title={title} description={description} jsonld={jsonld} altPath={`${pre(ar ? 'en' : 'ar')}/hall-of-fame/${record.month}/`}>
+  <GameBar lang={lang} active="board" />
   <article class="container month">
     <nav class="crumb" aria-label={L('Breadcrumb', 'مسار التنقل')}><a href={`${root}/hall-of-fame/`}>{L('Hall of Fame', 'قاعة المشاهير')}</a></nav>
     <header>

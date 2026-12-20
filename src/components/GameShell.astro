@@ -1,0 +1,47 @@
+---
+// The frame for the Shark Challenge pages that aren't the game itself: the game bar and the tank's colours.
+// These pages show one player's or one team's live numbers, so they stay out of search.
+import Base from '../layouts/Base.astro';
+import GameBar from './GameBar.astro';
+import { googleClientId, type Lang } from '../config';
+const { lang, title, description, altPath, active } = Astro.props as {
+  lang: Lang; title: string; description: string; altPath: string; active?: 'play' | 'board' | 'me';
+};
+---
+<Base lang={lang} title={title} description={description} altPath={altPath} noindex>
+  <GameBar lang={lang} active={active} />
+  <div class="gameShell" data-google={googleClientId}>
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .gameShell { --aqua:#5dfff3; --gold:#ffd15b; --line:#ffffff2b; --card:#0b1d3d; min-height:calc(100svh - var(--hdr,73px)); color:#fff;
+    background:radial-gradient(ellipse at 80% -10%,#0a6cff55,transparent 55%),radial-gradient(ellipse at 0 30%,#07546d66,transparent 50%),#031931;
+    padding:28px 20px 56px }
+  .gameShell :global(> *) { max-width:760px; margin-inline:auto }
+  .gameShell :global([hidden]) { display:none!important }
+  .gameShell :global(h1) { margin:0 0 14px; color:var(--gold); font-size:clamp(2rem,6vw,3rem); line-height:1.05; text-transform:uppercase }
+  .gameShell :global(h1:lang(ar)) { text-transform:none; font-size:clamp(1.7rem,5vw,2.4rem); line-height:1.3 }
+  .gameShell :global(h2) { margin:0 0 10px; font-size:1.35rem; color:#fff }
+  .gameShell :global(p) { color:#d4ecff; line-height:1.55 }
+  .gameShell :global(.insignia) { display:inline-block; flex:none; width:var(--badge-size,40px); aspect-ratio:1; background:url('/medals.webp') 0 0/400% 400% no-repeat; clip-path:circle(50%) }
+  .gameShell :global(.muted) { color:#b9cbe6; font-size:.88rem }
+  .gameShell :global(.card) { padding:16px; border-radius:18px; background:var(--card); border:2px solid var(--line) }
+  .gameShell :global(.tabs) { display:flex; gap:6px; margin:0 0 14px }
+  .gameShell :global(.tabs button) { flex:1; min-height:44px; border-radius:12px; border:2px solid var(--line); background:#0b1d3d; color:#fff; font:700 .92rem var(--font-body); cursor:pointer }
+  .gameShell :global(.tabs [aria-pressed=true]) { background:var(--aqua); color:#041931; border-color:var(--aqua) }
+  .gameShell :global(.btn) { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 18px; border-radius:12px; border:2px solid #ffffff40; background:#163451; color:#fff; font:800 1rem var(--font-body); text-decoration:none; cursor:pointer }
+  .gameShell :global(.btn.primary) { background:var(--gold); color:#1d1400; border-color:#0b0a2a; box-shadow:3px 3px 0 #2f8cff }
+  .gameShell :global(.btn.quiet) { background:none }
+  .gameShell :global(.btn:disabled) { opacity:.6; cursor:default }
+  .gameShell :global(:is(a,button,input,textarea):focus-visible) { outline:3px solid #fff; outline-offset:2px }
+  .gameShell :global(.copyRow) { display:flex; gap:8px }
+  .gameShell :global(.copyRow input) { flex:1; min-width:0; min-height:46px; padding:0 12px; border-radius:10px; border:1px solid #5e86ad; background:#021228; color:#fff; font:inherit }
+  .gameShell :global(.account:not([hidden])) { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:14px; border:1px solid #5dfff366; border-radius:16px; background:#04294a }
+  .gameShell :global(.account p) { flex:1 1 220px; margin:0; font-size:.92rem }
+  .gameShell :global(.account .gsi) { min-height:44px; display:flex; align-items:center; color-scheme:light }
+  .gameShell :global(.account .signout),.gameShell :global(.account .profileLink) { min-height:44px; padding:0 14px; border-radius:10px; border:1px solid #ffffff40; background:none; color:#fff; font:700 .9rem var(--font-body); display:inline-flex; align-items:center; text-decoration:none; cursor:pointer }
+  .gameShell :global(.status:empty) { display:none }
+  @media (max-width:759px) { .gameShell { padding:20px 16px 40px } }
+</style>
