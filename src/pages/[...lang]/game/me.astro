@@ -322,7 +322,7 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
   el('copyInvite').onclick = () => copyLink(el('inviteLink') as HTMLInputElement, el('copyInvite') as HTMLButtonElement);
   el('leaveTeam').onclick = async () => {
     if (!team || !confirm(ar ? `مغادرة فريق ${team.name}؟ ستلعب وحدك ولن تُحسب نقاطك له بعد ذلك.` : `Leave ${team.name}? You’ll play solo and your points will stop counting for it.`)) return;
-    try { await request('leave'); } catch { el('teamNote').textContent = offline; return; }
+    try { await request('leave', {team:team.slug}); } catch { el('teamNote').textContent = offline; return; }
     await loadTeam();
     el('teamTitle').focus();
   };

@@ -11,6 +11,5 @@ INSERT OR IGNORE INTO team_members(account_id, team_id, since)
   SELECT j.account_id, j.company_id, j.since FROM league_joins j
   JOIN profiles p ON p.account_id = j.account_id AND p.company_id = j.company_id
   WHERE j.company_id IN (SELECT id FROM teams) AND j.account_id NOT IN (SELECT owner FROM teams);
--- Members' profiles pointed at their team's company; the website now belongs to the owner only.
-UPDATE profiles SET company_id = NULL
-  WHERE company_id IS NOT NULL AND company_id NOT IN (SELECT id FROM companies WHERE owner = profiles.account_id);
+-- league_joins and members' profiles.company_id stay as they were, so rolling the Worker back keeps the old leagues;
+-- the new Worker only reads a company through its owner.

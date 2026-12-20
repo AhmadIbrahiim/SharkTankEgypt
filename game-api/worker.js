@@ -112,7 +112,7 @@ async function play(request, env) {
     if (action === 'rename') return rename(db, account, data);
     if (action === 'teamInvite') return invite(db, account);
     if (action === 'join') return join(db, account, data, day);
-    if (action === 'leave') return leave(db, account);
+    if (action === 'leave') return leave(db, account, data);
     if (action === 'company') return mine(db, account);
     if (action === 'saveCompany') {
       // The website belongs to the player's own team, and its name is the team's name. A player on someone else's

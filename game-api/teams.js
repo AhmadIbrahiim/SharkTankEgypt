@@ -231,7 +231,10 @@ export async function join(db, account, data, today) {
   return myTeam(db, account);
 }
 
-export async function leave(db, account) {
-  await db.prepare('DELETE FROM team_members WHERE account_id = ?').bind(account.id).run();
+// Leaves the team the page showed. A switch made on another device meanwhile isn't undone by an older page.
+export async function leave(db, account, data = {}) {
+  const slug = typeof data.team === 'string' ? data.team : null;
+  await db.prepare(`DELETE FROM team_members WHERE account_id = ?1
+    AND (?2 IS NULL OR team_id = (SELECT id FROM teams WHERE slug = ?2))`).bind(account.id, slug).run();
   return myTeam(db, account);
 }

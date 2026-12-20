@@ -333,7 +333,9 @@ try {
   // An owner whose team has players can't join another; a player alone gives up their empty team to join one.
   const fan = randomBytes(32).toString('hex');
   await call(fan, 'signin', {credential:credential({sub:sub + '-fan', email:sub + '-fan@example.com', name:'Fan'})});
-  const left = await call(critic, 'leave');
+  // A page that showed another team can't remove the player from this one.
+  assert.equal((await call(critic, 'leave', {team:'some-other-team'})).team.slug, teamSlug);
+  const left = await call(critic, 'leave', {team:teamSlug});
   assert.equal(left.team, null);
   assert.equal((await call(stranger, 'team', {period:'week', slug:teamSlug})).players.length, 1);
   const started = await call(critic, 'teamInvite');

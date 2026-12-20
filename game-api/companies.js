@@ -133,13 +133,13 @@ export async function adminOverview(db) {
       (SELECT COALESCE(SUM(score + 100), 0) FROM attempts t WHERE t.player = a.player AND t.score IS NOT NULL) AS xp,
       (SELECT COUNT(*) FROM attempts t WHERE t.player = a.player AND t.score IS NOT NULL) AS games,
       (SELECT MAX(day) FROM attempts t WHERE t.player = a.player) AS last_played
-      FROM accounts a LEFT JOIN profiles p ON p.account_id = a.id LEFT JOIN companies c ON c.id = p.company_id
+      FROM accounts a LEFT JOIN profiles p ON p.account_id = a.id LEFT JOIN companies c ON c.id = p.company_id AND c.owner = a.id
       ORDER BY a.created DESC LIMIT 1000`).all(),
     db.prepare(`SELECT placement, SUM(count) AS count FROM link_clicks GROUP BY placement`).all(),
     db.prepare(`SELECT r.account_id, MAX(a.name) AS name, MAX(pp.slug) AS slug, MAX(c.name) AS company, MAX(c.status) AS company_status,
       COUNT(*) AS count, GROUP_CONCAT(r.reason) AS reasons, MIN(r.created) AS first, MAX(r.created) AS last
       FROM reports r JOIN accounts a ON a.id = r.account_id LEFT JOIN player_pages pp ON pp.account_id = r.account_id
-      LEFT JOIN profiles p ON p.account_id = r.account_id LEFT JOIN companies c ON c.id = p.company_id
+      LEFT JOIN profiles p ON p.account_id = r.account_id LEFT JOIN companies c ON c.id = p.company_id AND c.owner = r.account_id
       WHERE r.resolved IS NULL GROUP BY r.account_id ORDER BY last DESC LIMIT 200`).all(),
   ]);
   return {companies: companies.results, players: players.results, clicks: clicks.results, reports: reports.results};
