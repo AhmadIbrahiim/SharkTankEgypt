@@ -456,22 +456,23 @@ await test('200 bilingual questions have distinct prompts, answers, explanations
   }
   await p.close();
 });
-await test('career shows earned badges, rank thresholds and bilingual progress', async () => {
+await test('The Profile page shows rank, badges, rank thresholds and the game bar in both languages', async () => {
   const p = await page({viewport:{width:320,height:720}, reducedMotion:'reduce'});
   await p.route('http://127.0.0.1:8787/**', r => r.fulfill({json:{
-    xp:4485, counts:{perfect:10,fast:5,valuation:1,chain:10,days:1,investor:1,wins:0,hits:10}, unlocked:[],
+    xp:4485, counts:{perfect:10,fast:5,valuation:1,chain:10,days:1,investor:1,wins:0,hits:10}, unlocked:[], best:4120, games:64, account:null,
   }}));
   for (const ar of [false,true]) {
-    await p.goto(`${U}/${ar ? '' : 'en/'}game/`);
-    await p.click('#openCareer');
+    await p.goto(`${U}/${ar ? '' : 'en/'}game/me/`);
     await p.waitForSelector('#collection:visible',{timeout:4000});
     assert.equal(await p.textContent('#tierName'),ar ? 'صياد الصفقات' : 'Deal Hunter');
+    assert.equal(await p.textContent('#bestScore'),'4120');
     assert.equal(await p.locator('#trophies .earned').count(),3);
     await p.click('[aria-controls=ladder]');
     assert.ok(await p.isHidden('#trophies'));
     assert.equal(await p.locator('#ladder li:visible').count(),8);
-    assert.ok(await p.locator('#career').evaluate(d=>d.scrollWidth<=d.clientWidth));
-    await p.keyboard.press('Escape');
+    assert.equal(await p.getAttribute('.gameBar a[aria-current=page]','href'),`/${ar ? '' : 'en/'}game/me/`);
+    assert.ok(await p.locator('.gameBar').evaluate(bar => getComputedStyle(bar).position === 'fixed'));
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   await p.close();
 });
@@ -488,18 +489,20 @@ await test('Arabic founder titles wrap and ranked scores line up at 320px', asyn
   }));
   await p.route('http://127.0.0.1:8787/**', r => r.fulfill({json:{
     rows:[
-      {place:1,points:3650,total:2,xp:15000,name:'نور Mahmoud \u0661\u06f2\u0663 عبد الله'},
-      {place:2,points:150,total:2,name:'ليلى علي'},
+      {kind:'team',slug:'fekra-labs',name:'Fekra Labs',link:'fekra',place:1,points:3650,players:3,xp:15000},
+      {kind:'solo',profile:'nour-ab12',name:'نور Mahmoud \u0661\u06f2\u0663 عبد الله',place:2,points:150,players:1,xp:900},
     ],
-    resetAt:Date.now()+3600000,
+    mine:null, resetAt:Date.now()+3600000,
   }}));
-  await p.goto(`${U}/game/`);
-  await p.click('#openBoard');
-  const scores = p.locator('#rows li > bdi:last-child');
+  await p.goto(`${U}/game/leaderboard/`);
+  const scores = p.locator('#rows .points');
   await scores.last().waitFor();
-  assert.deepEqual(await scores.allTextContents(),['3650','150']);
-  assert.match(await p.locator('#rows li').first().textContent(),/Mahmoud 123/);
-  assert.ok(await p.locator('#board').evaluate(dialog=>dialog.scrollWidth<=dialog.clientWidth));
+  assert.deepEqual(await scores.evaluateAll(items => items.map(el => el.firstChild.textContent)),['3650','150']);
+  assert.match(await p.locator('#rows li').last().textContent(),/Mahmoud 123/);
+  assert.equal(await p.getAttribute('#rows li:first-child .rowMain','href'),'/game/team/#fekra-labs');
+  assert.equal(await p.getAttribute('#rows li:last-child .rowMain','href'),'/p/nour-ab12/?from=board');
+  assert.equal(await p.getAttribute('#rows li:first-child .site','href'),'http://127.0.0.1:8787/go/fekra?from=board');
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const left = await scores.evaluateAll(items=>items.map(el=>el.getBoundingClientRect().left));
   assert.ok(Math.abs(left[0]-left[1])<1);
   await p.close();
@@ -630,7 +633,7 @@ await test('The mobile game defers larger assets and plays audio only after opt-
   });
   await p.goto(`${U}/game/`);
   const initial = await p.evaluate(() => performance.getEntriesByType('resource').map(entry => new URL(entry.name).pathname));
-  assert.ok(initial.includes('/tank-mobile.webp') && initial.includes('/career-entry.webp'));
+  assert.ok(initial.includes('/tank-mobile.webp'));
   assert.ok(!initial.includes('/medals.webp') && !initial.includes('/tank.webp'));
   assert.ok(!initial.some(path => path.includes('/quiz.')));
   const toggle = p.getByRole('button',{name:'الصوت',exact:true});
@@ -761,50 +764,43 @@ await test('Player profiles show public numbers, private stats for the owner, an
   assert.ok(await p.locator('#profile').isHidden());
   await p.close();
 });
-await test('Team invite links open the company league, join the team and share the invite', async () => {
-  const p = await page({reducedMotion:'reduce'});
+await test('Team invite links open the team page, join the team and share it', async () => {
+  const p = await page({viewport:{width:375,height:812}, reducedMotion:'reduce'});
   const calls = [];
   let member = false;
-  const league = () => ({size:5, mine:member ? {slug:'fekra', name:'Fekra Labs', owner:false} : null,
-    rows:[{slug:'bedaya', name:'Bedaya Pay', points:900, place:1, players:3}, {slug:'fekra', name:'Fekra Labs', points:800 + (member ? 50 : 0), place:2, players:member ? 3 : 2}],
-    team:{slug:'fekra', name:'Fekra Labs', points:800 + (member ? 50 : 0), place:2, players:member ? 3 : 2, member, owner:false,
-      best:[{name:'Nour Hassan', slug:'nour-ab12', points:500, xp:31240}, {name:'Karim', points:300, xp:900}]}});
+  const team = () => ({slug:'fekra', name:'Fekra Labs', points:800 + (member ? 50 : 0), place:2, link:'fekra', pitch:'Lab kits for schools.',
+    member, owner:false, size:5, players:[{name:'Nour Hassan', slug:'nour-ab12', points:500, xp:31240, owner:true}, {name:'Karim', points:300, xp:900, owner:false},
+      ...(member ? [{name:'Test', slug:'test-1', points:50, xp:100, owner:false}] : [])]});
   await p.route('http://127.0.0.1:8787/**', route => {
     if (route.request().method() !== 'POST') return route.fulfill({json:{companies:[]}});
     const data = route.request().postDataJSON() ?? {};
     calls.push(data);
     if (data.action === 'account') return route.fulfill({json:{account:{name:'Test', email:'t@example.com', slug:'test-1'}}});
-    if (data.action === 'join') member = true;
-    if (data.action === 'leave') member = false;
-    if (['league', 'join', 'leave'].includes(data.action)) return route.fulfill({json:league()});
-    if (data.action === 'board') return route.fulfill({json:{day:'2026-12-20', resetAt:Date.now() + 3600000, rows:[], companies:[]}});
+    if (data.action === 'join') { member = true; return route.fulfill({json:{team:{slug:'fekra', name:'Fekra Labs', owner:false, players:3}}}); }
+    if (data.action === 'leave') { member = false; return route.fulfill({json:{team:null, name:'Test'}}); }
+    if (data.action === 'team') return route.fulfill({json:team()});
     return route.fulfill({json:{}});
   });
   p.on('dialog', dialog => dialog.accept());
+  // The old invite address still works.
   await p.goto(`${U}/en/game/#team=fekra`);
-  await p.locator('#leagueView:not([hidden])').waitFor();
-  assert.equal(await p.getAttribute('[data-view="companies"]', 'aria-pressed'), 'true');
+  await p.waitForURL(/\/en\/game\/team\/#fekra$/);
+  await p.locator('#team:not([hidden])').waitFor();
+  assert.equal(calls.find(c => c.action === 'team').slug, 'fekra');
   assert.equal(await p.getAttribute('.tabs [data-period="week"]', 'aria-pressed'), 'true');
-  assert.equal(calls.find(c => c.action === 'league').team, 'fekra');
   assert.equal(await p.textContent('#teamName'), 'Fekra Labs');
-  assert.equal(await p.getAttribute('#teamVisit a', 'href'), 'http://127.0.0.1:8787/go/fekra?from=league');
-  assert.equal(await p.getAttribute('#teamBest a', 'href'), '/en/p/nour-ab12/?from=league');
-  assert.ok(await p.locator('#teamInvite').isHidden());
-  await p.click('#teamJoin');
-  await p.getByText('You’re on this team.').waitFor();
+  assert.equal(await p.getAttribute('#teamSite a', 'href'), 'http://127.0.0.1:8787/go/fekra?from=team');
+  assert.equal(await p.getAttribute('#players a', 'href'), '/en/p/nour-ab12/?from=team');
+  assert.equal(await p.getAttribute('.gameBar a[aria-current=page]', 'href'), '/en/game/leaderboard/');
+  await p.click('#join');
+  await p.getByText('You play for this team.').waitFor();
   assert.equal(calls.find(c => c.action === 'join').team, 'fekra');
-  assert.match(await p.inputValue('#teamLink'), /\/en\/game\/#team=fekra$/);
-  assert.equal(await p.textContent('#leagueRows li:nth-child(2) small'), '3 players');
-  await p.click('#teamLeave');
-  await p.locator('#teamJoin:not([hidden])').waitFor();
+  assert.match(await p.inputValue('#teamLink'), /\/en\/game\/team\/#fekra$/);
+  assert.equal(await p.locator('#players li').count(), 3);
+  await p.click('#leave');
+  await p.locator('#join:not([hidden])').waitFor();
   assert.ok(calls.some(c => c.action === 'leave'));
-  // Picking another company shows its team, and the Players tab brings the player board back.
-  await p.click('#leagueRows li:first-child button');
-  await p.waitForFunction(() => document.querySelector('#leagueRows li:first-child button')?.getAttribute('aria-pressed') !== null);
-  assert.equal(calls.filter(c => c.action === 'league').at(-1).team, 'bedaya');
-  await p.click('[data-view="players"]');
-  await p.waitForFunction(() => !document.getElementById('playersView').hidden);
-  assert.ok(await p.locator('#leagueView').isHidden());
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await p.close();
 });
 await browser.close(); server.close();

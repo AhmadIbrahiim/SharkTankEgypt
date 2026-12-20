@@ -930,6 +930,8 @@ const levels = {
   @media(max-width:760px), (max-aspect-ratio:1/1) {
     .tabs button { font-size:.84rem }
   }
+  /* The game bar sits along the bottom of phone screens, so notices stay above it. */
+  @media(max-width:759px) { #notice { bottom:calc(84px + env(safe-area-inset-bottom)) } }
   @media(prefers-reduced-motion:reduce) {
     #tank *, #tank ::before, #tank ::after { animation:none!important; transition:none!important }
   }
