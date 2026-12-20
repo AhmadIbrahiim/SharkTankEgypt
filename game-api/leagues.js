@@ -83,14 +83,16 @@ async function team(db, slug, since, today, mine, rows) {
 
 // Joins a live company. An owner already plays for their own company, so they remove it before joining another.
 const nextDay = day => new Date(Date.parse(day) + 86400000).toISOString().slice(0, 10);
-// Only a player with no company of their own can join, checked inside each write so a company saved meanwhile wins.
-const FREE = `NOT EXISTS (SELECT 1 FROM companies WHERE owner = ?1 AND status != 'removed')`;
+// Only a player with no company of their own can join a company that is still live. Both are checked inside each
+// write, so a company saved or removed meanwhile wins.
+const FREE = `NOT EXISTS (SELECT 1 FROM companies WHERE owner = ?1 AND status != 'removed')
+  AND EXISTS (SELECT 1 FROM companies WHERE id = ?2 AND status = 'live')`;
 
 export async function join(db, account, data, today, since) {
   const company = typeof data.team === 'string'
     ? await db.prepare(`SELECT id FROM companies WHERE slug = ? AND status = 'live'`).bind(data.team).first() : null;
   if (!company) fail('team', 404);
-  if (await db.prepare(`SELECT 1 WHERE NOT ${FREE}`).bind(account.id).first()) fail('owner', 409);
+  if (await db.prepare(`SELECT 1 FROM companies WHERE owner = ? AND status != 'removed'`).bind(account.id).first()) fail('owner', 409);
   // Joining the team the player is already on keeps the day they first joined.
   await db.batch([
     db.prepare(`INSERT INTO league_joins(account_id, company_id, since) SELECT ?1, ?2, ?3 WHERE ${FREE}
@@ -102,15 +104,19 @@ export async function join(db, account, data, today, since) {
   ]);
   const own = await teamOf(db, account);
   if (own?.owner) fail('owner', 409);
+  if (own?.id !== company.id) fail('team', 404);
   return league(db, account, {team: data.team}, since, today, true);
 }
 
 export async function leave(db, account, data, today, since) {
   const own = await teamOf(db, account);
   if (own?.owner) fail('owner', 409);
+  // Both writes name the team being left and skip a company the player owns, so a company saved in another tab
+  // meanwhile stays attached to its owner.
   if (own) await db.batch([
-    db.prepare('UPDATE profiles SET company_id = NULL, role = NULL, updated = ? WHERE account_id = ?').bind(Date.now(), account.id),
-    db.prepare('DELETE FROM league_joins WHERE account_id = ?').bind(account.id),
+    db.prepare(`UPDATE profiles SET company_id = NULL, role = NULL, updated = ?3 WHERE account_id = ?1 AND company_id = ?2
+      AND NOT EXISTS (SELECT 1 FROM companies WHERE id = ?2 AND owner = ?1)`).bind(account.id, own.id, Date.now()),
+    db.prepare('DELETE FROM league_joins WHERE account_id = ?1 AND company_id = ?2').bind(account.id, own.id),
   ]);
   return league(db, account, {team: data.team}, since, today, true);
 }
