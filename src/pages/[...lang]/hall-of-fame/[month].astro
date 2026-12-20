@@ -1,0 +1,73 @@
+---
+// One month of the Hall of Fame: the full write-ups of that month's top three, with where every fact comes from.
+import Base from '../../../layouts/Base.astro';
+import HallCard from '../../../components/HallCard.astro';
+import { ROOT, ID } from '../../../schema';
+import { langs, seg, pre, type Lang } from '../../../config';
+import { months, monthName, type Month } from '../../../hall';
+
+export const getStaticPaths = () => langs.flatMap((lang) => months.map((m) => ({ params: { lang: seg(lang), month: m.month }, props: { record: m } })));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+const { record } = Astro.props as { record: Month };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = `${base}${pre(lang)}`;
+const name = monthName(record.month, lang);
+const n = (v: number) => new Intl.NumberFormat('en-US').format(v);
+const date = (d: string) => new Intl.DateTimeFormat(ar ? 'ar-EG-u-nu-latn' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(`${d}T00:00:00Z`));
+const title = L(`Shark Challenge Hall of Fame: ${name}`, `قاعة مشاهير تحدي شارك تانك: ${name}`);
+const top = record.entries[0];
+const description = L(`${top.name} led the Shark Challenge in ${name} with ${n(top.points)} points over ${n(top.days)} days. Meet the month’s top players and what they build.`,
+  `${top.name} في صدارة تحدي شارك تانك في ${name} بـ${n(top.points)} نقطة خلال ${n(top.days)} يومًا. تعرّف على أفضل لاعبي الشهر وما يبنونه.`);
+const url = new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}hall-of-fame/${record.month}/`, ROOT).href;
+const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: lang, url,
+  datePublished: record.published, isPartOf: { '@id': ID.site }, author: { '@id': ID.site } };
+const index = months.findIndex((m) => m.month === record.month);
+const newer = months[index - 1], older = months[index + 1];
+---
+<Base lang={lang} title={title} description={description} jsonld={jsonld} altPath={`${pre(ar ? 'en' : 'ar')}/hall-of-fame/${record.month}/`}>
+  <article class="container month">
+    <nav class="crumb" aria-label={L('Breadcrumb', 'مسار التنقل')}><a href={`${root}/hall-of-fame/`}>{L('Hall of Fame', 'قاعة المشاهير')}</a></nav>
+    <header>
+      <p class="kicker">{name}</p>
+      <h1>{L('Hall of Fame', 'قاعة المشاهير')}</h1>
+      <p class="lede">{L(`${n(record.players)} signed-in players finished at least one daily challenge in ${name}. These are the players with the most points who agreed to be featured.`,
+        `أكمل ${n(record.players)} لاعبًا مسجّلًا تحديًا يوميًا واحدًا على الأقل في ${name}. هؤلاء أصحاب أعلى النقاط ممن وافقوا على الظهور هنا.`)}</p>
+    </header>
+    <div class="list">{record.entries.map((e) => <HallCard entry={e} lang={lang} full />)}</div>
+
+    <section class="sources" aria-labelledby="sourcesTitle">
+      <h2 id="sourcesTitle">{L('Where this comes from', 'مصادر هذه الصفحة')}</h2>
+      <ul>
+        <li>{L(`Points, days played and best rounds: the Shark Challenge’s own records for ${name}, read on ${date(record.published)}.`, `النقاط وأيام اللعب وأفضل الجولات: سجلات تحدي شارك تانك لشهر ${name}، كما قرأناها في ${date(record.published)}.`)}</li>
+        {record.entries.map((e) => <li>{L(`${e.name}: what they say about their work and the quote come from a conversation with them. They agreed to be featured on ${date(e.consent)}.`, `${e.name}: المعلومات عن العمل والاقتباس من حديث معنا، والموافقة على الظهور بتاريخ ${date(e.consent)}.`)}</li>)}
+      </ul>
+      <p>{L('Company links are chosen by the players and marked as user content.', 'روابط الشركات يختارها اللاعبون، ومُعلَّمة كمحتوى من المستخدمين.')}</p>
+    </section>
+
+    <nav class="pager" aria-label={L('Other months', 'شهور أخرى')}>
+      {older && <a href={`${root}/hall-of-fame/${older.month}/`}>{ar ? '→ ' : '← '}{monthName(older.month, lang)}</a>}
+      {newer && <a href={`${root}/hall-of-fame/${newer.month}/`}>{monthName(newer.month, lang)}{ar ? ' ←' : ' →'}</a>}
+      <a class="playLink" href={`${root}/game/`}>{L('Play today’s challenge', 'العب تحدي اليوم')}</a>
+    </nav>
+  </article>
+</Base>
+<style>
+  .month { padding-bottom: var(--gap-sec); max-width: 860px; }
+  .crumb { padding-top: 24px; }
+  .crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--aqua); font-weight: 700; }
+  .kicker { margin: 8px 0 0; font-weight: 800; color: var(--aqua); text-transform: uppercase; letter-spacing: .06em; }
+  :global([dir='rtl']) .kicker { letter-spacing: 0; }
+  h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); line-height: .95; color: var(--yellow); text-transform: uppercase; }
+  :global([dir='rtl']) h1 { font-size: clamp(2rem, 6vw, 3.4rem); text-transform: none; line-height: 1.2; }
+  .lede { font-size: 1.1rem; color: var(--ink-2); margin: 14px 0 0; }
+  .list { display: flex; flex-direction: column; gap: 20px; margin-top: 28px; }
+  .sources { margin-top: 40px; color: var(--ink-2); }
+  .sources h2 { font-size: calc(1.5rem * var(--hx)); text-transform: uppercase; color: var(--ink); }
+  :global([dir='rtl']) .sources h2 { text-transform: none; }
+  .sources ul { padding-inline-start: 22px; line-height: 1.65; }
+  .pager { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .pager a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 12px; border: 2px solid var(--line); color: var(--ink); font-weight: 700; text-decoration: none; }
+  .pager .playLink { color: var(--pop-ink); background: var(--yellow); border: var(--edge); }
+</style>

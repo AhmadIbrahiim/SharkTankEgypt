@@ -309,6 +309,14 @@ try {
   assert.equal(left.team.points, solo.team.points);
   console.log('Company leagues add up the best 5 players, count from the day after joining and keep the owner on their own team');
 
+  // The Hall of Fame shortlist is for admins only and ranks the month's signed-in players.
+  await call(critic, 'hall', {month:today.slice(0, 7)}, 403);
+  await call(phone, 'hall', {month:'2026-13'}, 400);
+  const shortlist = await call(phone, 'hall', {month:today.slice(0, 7)});
+  assert.ok(shortlist.players >= 2);
+  assert.ok(shortlist.top.some(row => row.email === email && row.profile === mySlug && row.company === company.name));
+  console.log('The Hall of Fame shortlist ranks a month for admins only');
+
   assert.deepEqual(await call(laptop, 'signout'), {account:null});
   assert.deepEqual(await call(laptop, 'account'), {account:null});
   assert.equal((await call(laptop, 'career')).xp, 0);

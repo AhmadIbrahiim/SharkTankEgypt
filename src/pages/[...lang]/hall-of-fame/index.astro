@@ -1,0 +1,90 @@
+---
+// Hall of Fame hub: the latest month's top three and the archive. Until the first month is written it explains how
+// players get in and stays out of search, because a page with no write-ups would be thin.
+import Base from '../../../layouts/Base.astro';
+import HallCard from '../../../components/HallCard.astro';
+import { ROOT, ID } from '../../../schema';
+import { langs, seg, pre, type Lang } from '../../../config';
+import { months, monthName } from '../../../hall';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const L = (en: string, a: string) => (ar ? a : en);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = `${base}${pre(lang)}`;
+const monthHref = (month: string) => `${root}/hall-of-fame/${month}/`;
+const latest = months[0];
+const title = L('Shark Challenge Hall of Fame', 'قاعة مشاهير تحدي شارك تانك');
+const description = latest
+  ? L(`The three players with the most points in the Shark Challenge each month, starting ${monthName(months.at(-1)!.month, lang)}: how they played, their numbers and what they build.`,
+      `أكثر ثلاثة لاعبين جمعًا للنقاط في تحدي شارك تانك كل شهر منذ ${monthName(months.at(-1)!.month, lang)}: كيف لعبوا، وأرقامهم، وما الذي يبنونه.`)
+  : L('Each month the directory will write about the three players with the most points in the Shark Challenge. The first edition covers January 2027.',
+      'سيكتب الدليل كل شهر عن أكثر ثلاثة لاعبين جمعًا للنقاط في تحدي شارك تانك. يغطي العدد الأول شهر يناير 2027.');
+const url = new URL(`${pre(lang).replace(/^\//, '')}${pre(lang) ? '/' : ''}hall-of-fame/`, ROOT).href;
+const jsonld = latest ? { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, inLanguage: lang, isPartOf: { '@id': ID.site },
+  mainEntity: { '@type': 'ItemList', itemListElement: months.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: `${url}${m.month}/`, name: monthName(m.month, lang) })) } } : undefined;
+---
+<Base lang={lang} title={title} description={description} jsonld={jsonld} noindex={!latest} altPath={`${pre(ar ? 'en' : 'ar')}/hall-of-fame/`}>
+  <div class="container hall">
+    <header class="top">
+      <h1>{L('Hall of Fame', 'قاعة المشاهير')}</h1>
+      <p class="lede">{L('Each month we write about the three players with the most points in the Shark Challenge: how they played, their numbers and what they build.', 'نكتب كل شهر عن أكثر ثلاثة لاعبين جمعًا للنقاط في تحدي شارك تانك: كيف لعبوا، وأرقامهم، وما الذي يبنونه.')}</p>
+    </header>
+
+    {latest ? (
+      <section class="latest" aria-labelledby="latestTitle">
+        <div class="head">
+          <h2 id="latestTitle">{monthName(latest.month, lang)}</h2>
+          <a href={monthHref(latest.month)}>{L('Read the full month', 'اقرأ الشهر كاملًا')} <span aria-hidden="true">{ar ? '←' : '→'}</span></a>
+        </div>
+        <div class="grid">{latest.entries.map((e) => <HallCard entry={e} lang={lang} monthHref={monthHref(latest.month)} />)}</div>
+      </section>
+    ) : (
+      <section class="soon" aria-labelledby="soonTitle">
+        <h2 id="soonTitle">{L('The first Hall of Fame comes out in February 2027', 'يصدر أول عدد من قاعة المشاهير في فبراير 2027')}</h2>
+        <p>{L('It will cover January 2027, the first full month of player profiles.', 'سيغطي شهر يناير 2027، أول شهر كامل بعد إطلاق صفحات اللاعبين.')}</p>
+      </section>
+    )}
+
+    <section class="how" aria-labelledby="howTitle">
+      <h2 id="howTitle">{L('How players get in', 'كيف يدخل اللاعبون القاعة')}</h2>
+      <ol>
+        <li>{L('We add up each player’s points from the daily challenges finished in a calendar month, by Cairo time. Practice rounds don’t count.', 'نجمع نقاط كل لاعب من التحديات اليومية التي أكملها خلال الشهر، بتوقيت القاهرة. جولات التدريب لا تُحسب.')}</li>
+        <li>{L('Only players signed in with Google are ranked, the same as on the public leaderboard.', 'يدخل الترتيب اللاعبون المسجّلون بحساب جوجل فقط، كما في ترتيب اللاعبين العام.')}</li>
+        <li>{L('We contact the top three and write about a player only after they agree. If someone says no, their place stays empty rather than going to the next player.', 'نتواصل مع أول ثلاثة، ولا نكتب عن أي لاعب قبل موافقته. وإذا رفض أحدهم يبقى مكانه فارغًا ولا ينتقل إلى اللاعب التالي.')}</li>
+        <li>{L('The numbers come from the game’s own records. Anything about a player’s work comes from our conversation with them and is attributed to them.', 'الأرقام من سجلات اللعبة نفسها، وكل ما يخص عمل اللاعب مصدره حديثنا معه، ويُنسب إليه.')}</li>
+      </ol>
+      <a class="playLink" href={`${root}/game/`}>{L('Play today’s challenge', 'العب تحدي اليوم')}</a>
+    </section>
+
+    {months.length > 1 && (
+      <section class="archive" aria-labelledby="archiveTitle">
+        <h2 id="archiveTitle">{L('Earlier months', 'الشهور السابقة')}</h2>
+        <ul>{months.slice(1).map((m) => <li><a href={monthHref(m.month)}>{monthName(m.month, lang)}</a></li>)}</ul>
+      </section>
+    )}
+  </div>
+</Base>
+<style>
+  .hall { padding-bottom: var(--gap-sec); }
+  .top { padding-top: 32px; }
+  h1 { font-size: clamp(2.6rem, 8vw, 6.4rem); line-height: .95; color: var(--yellow); text-transform: uppercase; }
+  :global([dir='rtl']) h1 { font-size: clamp(2rem, 6vw, 3.6rem); text-transform: none; line-height: 1.2; }
+  .lede { max-width: 60ch; font-size: 1.15rem; margin: 16px 0 0; color: var(--ink-2); }
+  h2 { font-size: calc(1.9rem * var(--hx)); line-height: 1.05; text-transform: uppercase; margin: 0; }
+  :global([dir='rtl']) h2 { text-transform: none; line-height: 1.35; }
+  section { margin-top: 40px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .head a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: var(--aqua); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
+  .soon { padding: 24px; border-radius: 22px; background: #fff; color: var(--pop-ink); border: var(--edge); box-shadow: 7px 7px 0 var(--yellow); max-width: 760px; }
+  .soon p { margin: 10px 0 0; font-size: 1.05rem; }
+  .how { max-width: 760px; }
+  .how ol { margin: 16px 0 0; padding-inline-start: 24px; display: flex; flex-direction: column; gap: 10px; line-height: 1.65; color: var(--ink-2); }
+  .how ol li::marker { color: var(--yellow); font-weight: 800; }
+  .playLink { display: inline-flex; align-items: center; min-height: 48px; margin-top: 20px; padding: 0 20px; border-radius: 12px; font-weight: 800; text-decoration: none; color: var(--pop-ink); background: var(--yellow); border: var(--edge); box-shadow: 4px 4px 0 var(--pop-shadow); }
+  .archive ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .archive a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .archive a:hover { border-color: var(--yellow); }
+</style>
