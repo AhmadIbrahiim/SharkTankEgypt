@@ -131,7 +131,12 @@ async function play(request, env) {
       // their own team: the website can't stay. With the team still theirs, the rename below only updates it.
       const after = await myTeam(db, account);
       if (!after.team?.owner) {
-        await db.prepare(`UPDATE companies SET status = 'removed' WHERE owner = ?`).bind(account.id).run();
+        // The profile link goes too, as in removeCompany, so a later save starts a fresh website instead of failing
+        // as stale on the removed one.
+        await db.batch([
+          db.prepare(`UPDATE companies SET status = 'removed' WHERE owner = ?`).bind(account.id),
+          db.prepare(`UPDATE profiles SET company_id = NULL WHERE account_id = ?`).bind(account.id),
+        ]);
         fail('member', 409);
       }
       if (name) await rename(db, account, {name});
