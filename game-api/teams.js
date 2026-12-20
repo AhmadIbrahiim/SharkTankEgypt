@@ -159,7 +159,8 @@ async function ensure(db, account, name) {
 
 async function nickname(db, account) {
   const row = await db.prepare('SELECT name FROM attempts WHERE player = ? ORDER BY day DESC LIMIT 1').bind(account.player).first();
-  return row?.name || account.name || 'Team';
+  // Only the game nickname is public; the Google name never names a team.
+  return row?.name || '';
 }
 
 // What the Profile page shows about the viewer's team.
@@ -190,7 +191,7 @@ export async function rename(db, account, data) {
 export async function invite(db, account) {
   const nick = await nickname(db, account);
   let name;
-  try { name = teamName(nick.length < 2 ? `${nick} team` : nick); } catch { name = 'Team'; }
+  try { name = teamName(!nick ? 'Team' : nick.length < 2 ? `${nick} team` : nick); } catch { name = 'Team'; }
   await ensure(db, account, name);
   return myTeam(db, account);
 }

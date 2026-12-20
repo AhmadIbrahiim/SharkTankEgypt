@@ -241,6 +241,7 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
     try { mine = await request('myTeam'); }
     catch { if (gen === teamLoads) el('teamNote').textContent = offline; return; }
     if (gen !== teamLoads) return;
+    if (!mine.name) try { mine.name = digits(localStorage.getItem('shark-name') || '') || (ar ? 'ضيف' : 'Guest'); } catch {}
     drawTeam(mine, true);
     // The website belongs to the team's owner; a solo player adds one and becomes the owner of a team of one.
     if (mine.team && !mine.team.owner) el('company').hidden = true;
