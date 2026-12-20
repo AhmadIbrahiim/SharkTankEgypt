@@ -227,6 +227,8 @@ const description = ar ? 'رتبتك وشاراتك وفريقك في تحدي �
     el('teamCard').hidden = !account.enabled;
     if (!account.enabled) return;
     if (!who) {
+      // Signed out: answers to team or website loads from before must not draw.
+      teamLoads++;
       team = null;
       drawTeam({team:null, name}, false);
       el('company').hidden = true;

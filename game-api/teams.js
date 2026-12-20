@@ -99,11 +99,14 @@ export async function board(db, account, guestPlayer, since, today, fresh = fals
   return {rows: rows.map(row => ({...row, mine: same(row)})), mine: own, guest, size: TEAM_SIZE};
 }
 
-// Top teams with a live website, for the strip on the homepage and the start screen.
+// Top teams with a live website, for the strip on the homepage and the start screen. Chosen from all ranked teams,
+// not the cached top 20, which solo players can fill.
 export async function linked(db, since, today) {
-  const rows = await top(db, since, today, false);
-  return rows.filter(row => row.kind === 'team' && row.link && row.place <= 10)
-    .map(row => ({slug: row.link, name: row.name, place: row.place})).slice(0, 10);
+  const {results} = await db.prepare(`WITH ${RANKED}
+    SELECT c.slug, t.name, r.place FROM ranked r JOIN teams t ON r.team = 't:' || t.id
+    JOIN companies c ON c.owner = t.owner AND c.status = 'live'
+    WHERE r.place <= 10 ORDER BY r.place, t.name LIMIT 10`).bind(since, today).all();
+  return results;
 }
 
 // A team's page: its standing, website and every player with their points in the period.
@@ -212,9 +215,14 @@ export async function join(db, account, data, today) {
   // Joining the team the player is already on keeps the day they first joined. The empty team goes only if it is
   // still empty, so a player who joins it meanwhile isn't left on a deleted team.
   await db.batch([
-    ...(owned ? [db.prepare(`DELETE FROM teams WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM team_members WHERE team_id = ?1)`).bind(owned.id)] : []),
+    // The empty team goes only while the target still exists and no website was saved meanwhile, so a failed
+    // join leaves the player where they were.
+    ...(owned ? [db.prepare(`DELETE FROM teams WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM team_members WHERE team_id = ?1)
+      AND EXISTS (SELECT 1 FROM teams WHERE id = ?2)
+      AND NOT EXISTS (SELECT 1 FROM companies WHERE owner = ?3 AND status != 'removed')`).bind(owned.id, target.id, account.id)] : []),
     db.prepare(`INSERT INTO team_members(account_id, team_id, since) SELECT ?1, ?2, ?3
       WHERE NOT EXISTS (SELECT 1 FROM teams WHERE owner = ?1) AND EXISTS (SELECT 1 FROM teams WHERE id = ?2)
+        AND NOT EXISTS (SELECT 1 FROM companies WHERE owner = ?1 AND status != 'removed')
       ON CONFLICT(account_id) DO UPDATE SET team_id = excluded.team_id, since = excluded.since
       WHERE team_members.team_id != excluded.team_id`).bind(account.id, target.id, nextDay(today)),
   ]);

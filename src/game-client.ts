@@ -68,7 +68,9 @@ export function periodTabs(box: HTMLElement, current: Period, pick: (period: Per
 export async function copyLink(input: HTMLInputElement, button: HTMLButtonElement) {
   try { await navigator.clipboard.writeText(input.value); }
   catch { input.select(); document.execCommand('copy'); }
-  const label = button.textContent;
+  // The label from before the first click, so quick repeat clicks don't keep "Copied".
+  button.dataset.label ??= button.textContent || '';
   button.textContent = ar ? 'تم النسخ' : 'Copied';
-  window.setTimeout(() => { button.textContent = label; }, 2000);
+  clearTimeout(Number(button.dataset.timer));
+  button.dataset.timer = String(window.setTimeout(() => { button.textContent = button.dataset.label!; }, 2000));
 }

@@ -77,8 +77,10 @@ const description = ar ? 'لاعبو الفريق ونقاطهم في تحدي �
 
   async function load(action?:'join'|'leave') {
     const team = slug();
-    if (!/^[a-z0-9\u0600-\u06ff-]{1,48}$/.test(team)) return missing(ar ? 'رابط الفريق ناقص. افتح الفريق من الترتيب.' : 'This team link is incomplete. Open the team from the leaderboard.');
     const gen = ++loads;
+    // The language switch keeps the team.
+    document.querySelectorAll<HTMLAnchorElement>('a[hreflang]').forEach(link => link.hash = location.hash);
+    if (!/^[a-z0-9\u0600-\u06ff-]{1,48}$/.test(team)) return missing(ar ? 'رابط الفريق ناقص. افتح الفريق من الترتيب.' : 'This team link is incomplete. Open the team from the leaderboard.');
     let data: Team;
     try {
       if (action) {
