@@ -17,7 +17,7 @@ async function call(action, args = {}, status = 200) {
   return body;
 }
 await call('start',{name:'<script>'},400);
-let state = await call('start');
+let state = await call('start',{publicName:true});
 const step = (action,args,status) => call(action,{revision:state.revision,day:state.day,...args},status);
 assert.equal(state.feedback,null);
 assert.ok(!('correct' in state));
@@ -58,12 +58,13 @@ for (const period of ['today','week','all']) {
   const board = await call('board',{period,lang:'ar'});
   assert.equal(board.mine.guest,true);
   assert.equal(board.mine.points,state.total);
-  assert.match(board.mine.name,/^ضيف [0-9]+$/);
+  assert.equal(board.mine.name,name);
+  assert.equal(board.privateName,undefined);
   assert.equal(board.rows.filter(row=>row.mine).length,1);
   const other = await call('board',{period,lang:'ar',token:peer});
   assert.equal(other.mine,null);
   assert.ok(other.rows.some(row=>row.name===board.mine.name && row.place===board.mine.place && !row.mine));
-  assert.ok(!JSON.stringify(other).includes(name));
+  assert.equal(other.privateName,undefined);
   assert.ok(board.rows.every(row => ['solo','team'].includes(row.kind)));
   assert.equal(board.best,state.total);
   assert.equal(board.games,1);

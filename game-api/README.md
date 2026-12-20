@@ -20,7 +20,7 @@ The test writes only to local D1. Deploy the Worker separately when the API, que
 npx wrangler@4.176.0 deploy -c game-api/wrangler.jsonc
 ```
 
-Each browser keeps a random key. D1 stores its hash, nickname, round state and final score. Guests rank under a guest number. Signing in moves their rounds to their account and shows their game nickname. Tied totals share a rank. Practice never submits results. Rate limits, server deadlines and conditional writes deter abuse, but anyone can read the public question bank or create a new browser identity. Avoid using this guest ranking to award prizes.
+Each browser keeps a random key. D1 stores its hash, nickname, round state and final score. Guests rank under their latest public nickname after finishing a daily challenge. Older rounds keep a guest number until the player publishes their nickname, completes a new public round or signs in. Tied totals share a rank. Practice never submits results. Rate limits, server deadlines and conditional writes deter abuse, but anyone can read the public question bank or create a new browser identity. Avoid using this guest ranking to award prizes.
 
 Career XP equals the sum of completed daily scores plus 100 per completed day. The Worker calculates progress from saved attempts and tracks quick answers, valuation questions and investor questions as part of each server-validated answer. A first-place finish counts after the Cairo date changes, including positive ties. Stored guest keys remain browser-specific.
 

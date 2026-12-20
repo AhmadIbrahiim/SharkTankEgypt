@@ -22,6 +22,7 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
       <button type="button" data-period="all">{ar ? 'منذ البداية' : 'All time'}</button>
     </div>
     <p id="summary" role="status"></p>
+    <button id="publishName" class="btn" type="button" hidden></button>
     <ol id="rows" class="gameRows"></ol>
     <div id="mineBox" hidden>
       <h2 class="label" id="mineLabel">{ar ? 'مكانك' : 'Your place'}</h2>
@@ -42,6 +43,7 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
   import { ar, fmt, offline, request, periodTabs, PERIODS, type Period } from '../../../game-client';
 
   const el = (id:string) => document.getElementById(id)!;
+  const publish = el('publishName') as HTMLButtonElement;
   const google = document.querySelector<HTMLElement>('.gameShell')!.dataset.google || '';
   const account = accounts(google, request, ar, () => load(period));
   let period: Period = PERIODS.includes(location.hash.slice(1) as Period) ? location.hash.slice(1) as Period : 'week';
@@ -54,14 +56,27 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
     el('resetTime').hidden = true;
     el('summary').textContent = ar ? 'جارٍ تحميل الترتيب…' : 'Loading the leaderboard…';
     el('rows').replaceChildren();
+    publish.hidden = true;
     el('mineBox').hidden = true;
     el('boardAccount').hidden = true;
     el('record').textContent = '';
-    let data: {rows:Row[]; mine:Row|null; resetAt:number; best:number|null; games:number};
+    let data: {privateName?:string; rows:Row[]; mine:Row|null; resetAt:number; best:number|null; games:number};
     try { data = await request('board', {period}); }
     catch { if (gen === loads) el('summary').textContent = offline; return; }
     if (gen !== loads) return;
-    const {rows, mine} = data;
+    const {rows, mine, privateName} = data;
+    if (privateName) {
+      publish.hidden = false;
+      publish.textContent = ar ? `أظهر «${privateName}» للجميع في الترتيب` : `Show “${privateName}” on the public leaderboard`;
+      publish.onclick = async () => {
+        publish.disabled = true;
+        try {
+          await request('publishName', {name:privateName});
+          await load(period);
+        } catch { if (gen === loads) el('summary').textContent = offline; }
+        finally { publish.disabled = false; }
+      };
+    }
     el('rows').replaceChildren(...rows.map(row));
     if (mine && !rows.some(r => r.mine)) {
       el('mineRow').replaceChildren(row({...mine, mine:true}));
@@ -74,8 +89,8 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
         : (ar ? `فريقك في المركز ${fmt.format(mine.place)} من ${of}.` : `Your team is #${fmt.format(mine.place)} of ${of}.`))
       : rows.length ? '' : (ar ? 'لم يكمل أي لاعب التحدي في هذه الفترة بعد.' : 'Nobody has finished a round in this period yet.');
     if (mine?.guest) void account.show(el('boardAccount'), ar
-      ? 'سجّل دخولك بحساب جوجل ليظهر اسمك في الترتيب وتحتفظ بتقدّمك على أي جهاز.'
-      : 'Sign in with Google to show your nickname and keep your progress across devices.');
+      ? 'سجّل دخولك بحساب جوجل لتحتفظ بتقدّمك على أي جهاز.'
+      : 'Sign in with Google to keep your progress across devices.');
     if (data.games) el('record').textContent = ar
       ? `أفضل نتيجة لك ${fmt.format(data.best ?? 0)} · التحديات المكتملة ${fmt.format(data.games)}`
       : `Your best ${fmt.format(data.best ?? 0)} · Daily rounds ${fmt.format(data.games)}`;
@@ -111,6 +126,8 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
   }
   #summary { font-weight:700; color:#fff; min-height:1.5em }
   #summary:empty { display:none }
+  #publishName { overflow-wrap:anywhere; max-width:100% }
+  #publishName[hidden] { display:none }
   #boardAccount { margin-top:14px }
   .hall { display:flex; align-items:center; gap:12px; margin-top:16px; color:#fff; text-decoration:none }
   .hall i { --badge-size:34px; background-position:66.6% 100% }

@@ -61,6 +61,10 @@ async function standings(db, day, lang, player, period) {
     board(db, player, sinceOf(day, period), day, lang),
     db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games FROM attempts WHERE player=?').bind(player).first(),
   ]);
+  if (teams.mine?.anonymous) {
+    stats.privateName = (await db.prepare('SELECT name FROM attempts WHERE player=? AND score IS NOT NULL ORDER BY day DESC LIMIT 1')
+      .bind(player).first())?.name;
+  }
   return {day, resetAt:resetOf(day), ...teams, ...stats};
 }
 
@@ -146,6 +150,14 @@ async function play(request, env) {
     if (action === 'hall') return hall(db, data);
     return action === 'admin' ? adminOverview(db) : review(db, account, data);
   }
+  if (action === 'publishName') {
+    if (account || typeof data.name !== 'string') fail('name');
+    const change = await db.prepare(`UPDATE attempts SET state=json_set(state,'$.publicName',1)
+      WHERE player=?1 AND name=?2 AND day=(SELECT MAX(day) FROM attempts WHERE player=?1 AND score IS NOT NULL)`)
+      .bind(player, data.name).run();
+    if (!change.meta.changes) fail('stale',409);
+    return {ok:true};
+  }
   if (action === 'board') return standings(db, day, lang, player, data.period);
   if (action !== 'start' && data.day !== day) fail('reset',409);
   let row = await db.prepare('SELECT * FROM attempts WHERE day=? AND player=?').bind(day,player).first();
@@ -164,6 +176,7 @@ async function play(request, env) {
   const {deck,reserves} = JSON.parse(challenge.deck);
   if (!row) {
     const state = {index:0, score:0, streak:0, best:0, hits:[], used:[]};
+    if (data.publicName === true) state.publicName = true;
     begin(state,deck[0],Date.now());
     await db.prepare('INSERT OR IGNORE INTO attempts(day,player,name,state) VALUES(?,?,?,?)')
       .bind(day,player,name,JSON.stringify(state)).run();

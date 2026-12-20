@@ -44,7 +44,7 @@ const levels = {
             <h2 id="modeTitle"></h2>
             <button id="closeSetup" type="button" aria-label={ar ? 'إغلاق' : 'Close'}>×</button>
           </div>
-          <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة في اليوم من هذا المتصفح. تظهر نتيجتك برقم ضيف أو باسمك في اللعبة إذا سجّلت دخولك. يبدأ تحدٍّ جديد عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Your score appears under a guest number. Sign in to use your nickname. Resets at midnight in Cairo.'}</p>
+          <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة في اليوم من هذا المتصفح. يظهر الاسم الذي تختاره ونتيجتك في الترتيب للجميع، حتى لو لعبت كضيف. يبدأ تحدٍّ جديد عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Everyone can see your nickname and score on the leaderboard, even if you play as a guest. Resets at midnight in Cairo.'}</p>
           <p id="practiceNote" hidden>{ar ? 'العب جولات تدريبية بلا حدود. نقاط التدريب لا تدخل الترتيب.' : 'Unlimited rounds. Practice scores stay off the leaderboard.'}</p>
           <label for="player">{ar ? 'اسمك في اللعبة' : 'Your nickname'}</label>
           <input id="player" dir="auto" required maxlength="24" pattern=".*\S.*" autocomplete="nickname" placeholder={ar ? undefined : 'Enter your name'} />
@@ -308,14 +308,14 @@ const levels = {
     else finish();
   }
 
-  async function daily(action:string, choice?:number|null) {
+  async function daily(action:string, choice?:number|null, publicName?:boolean) {
     if (busy) return;
     busy = true;
     clearInterval(timer);
     el('notice').hidden = true;
     el('tank').setAttribute('aria-busy','true');
     try {
-      const s: Daily = await request(action, {name:player.value.trim(), day:dailyState?.day,revision:dailyState?.revision,choice});
+      const s: Daily = await request(action, {name:player.value.trim(), publicName, day:dailyState?.day,revision:dailyState?.revision,choice});
       dailyState = s;
       const name = digits(s.name);
       try { localStorage.setItem('shark-name',name); } catch {}
@@ -473,12 +473,13 @@ const levels = {
   el('entry').onsubmit = e => {
     e.preventDefault();
     if (busy) return;
+    const publicName = setup.open;
     setup.close();
     player.value = digits(player.value);
     sound.unlock();
     if (ranked) {
       roundInvite = invite && 'day' in invite ? invite : undefined;
-      daily('start');
+      daily('start', undefined, publicName);
     } else start(invite && 'deck' in invite ? invite : undefined);
   };
   el('replay').onclick = () => {

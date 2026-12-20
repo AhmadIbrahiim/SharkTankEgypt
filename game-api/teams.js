@@ -36,7 +36,11 @@ const RANKED = `members AS (${MEMBERS}
 const DETAILS = `SELECT r.team = (SELECT team FROM viewer) AS mine, r.team, r.points, r.place, r.total, t.slug AS team_slug, t.name AS team_name, pp.slug,
     (SELECT COUNT(*) FROM members x WHERE x.team = r.team) AS players,
     c.slug AS link, c.site,
-    acc.id AS account_id, (SELECT name FROM attempts WHERE player = acc.player ORDER BY day DESC LIMIT 1) AS nickname,
+    acc.id AS account_id,
+    CASE WHEN r.team LIKE 'g:%' THEN
+      (SELECT name FROM attempts WHERE player = (SELECT player FROM members WHERE team = r.team)
+        AND score IS NOT NULL AND json_extract(state,'$.publicName') = 1 ORDER BY day DESC LIMIT 1)
+    ELSE (SELECT name FROM attempts WHERE player = acc.player ORDER BY day DESC LIMIT 1) END AS nickname,
     (SELECT SUM(score + 100) FROM attempts WHERE player = acc.player AND score IS NOT NULL) AS xp
   FROM rows r
   LEFT JOIN teams t ON r.team = 't:' || t.id
@@ -55,9 +59,9 @@ async function shape(db, results, lang) {
   }
   return results.map(row => {
     const {team, account_id, nickname, link, site, slug, team_slug, team_name, ...rest} = row;
-    // Guests entered their nickname privately. Publish only a number from their first completed attempt.
+    // Older clients promised guests a private nickname.
     if (team.startsWith('g:')) return {...rest, kind:'solo', guest:true,
-      name:(lang === 'ar' ? 'ضيف ' : 'Guest ') + team.slice(2)};
+      name:nickname ?? ((lang === 'ar' ? 'ضيف ' : 'Guest ') + team.slice(2)), anonymous:!nickname};
     Object.assign(rest, destination(site));
     return solo(row)
       ? {...rest, kind: 'solo', name: nickname, profile: slug ?? null, link: link || null, ...(team_slug ? {slug: team_slug} : {})}

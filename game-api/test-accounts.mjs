@@ -70,6 +70,13 @@ try {
   const guest = await finish(phone, 'Phone ' + phone.slice(0, 4));
   const anonymous = (await call(phone, 'board')).mine;
   assert.match(anonymous.name, /^Guest [0-9]+$/);
+  const nickname = 'Phone ' + phone.slice(0, 4);
+  assert.equal((await call(phone, 'board')).privateName, nickname);
+  assert.ok(!JSON.stringify(await call(stranger, 'board')).includes(nickname));
+  await call(stranger, 'publishName', {name:nickname}, 409);
+  await call(phone, 'publishName', {name:'Wrong'}, 409);
+  await call(phone, 'publishName', {name:nickname});
+  assert.ok((await call(stranger, 'board')).rows.some(row => row.guest && row.name === nickname));
   const before = await call(phone, 'career');
   const signed = await call(phone, 'signin', {credential:person});
   const claimed = await call(phone, 'board');

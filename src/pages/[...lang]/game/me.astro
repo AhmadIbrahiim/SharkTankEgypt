@@ -221,8 +221,8 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
     el('roundCount').textContent = fmt.format(board.games);
     el('careerStatus').textContent = '';
     el('collection').hidden = false;
-    await account.show(el('careerAccount'), ar ? 'سجّل دخولك بحساب جوجل لتحتفظ بتقدّمك على أي جهاز، ويظهر اسمك في الترتيب، وتروّج لموقعك.'
-      : 'Sign in with Google to keep your progress on any device, show your nickname and promote your website.', true);
+    await account.show(el('careerAccount'), ar ? 'سجّل دخولك بحساب جوجل لتحتفظ بتقدّمك على أي جهاز وتضيف رابط موقعك.'
+      : 'Sign in with Google to keep your progress on any device and add your website.', true);
     if (gen !== loads) return;
     const who = account.enabled ? await request('account').then(body => body.account, () => null) : null;
     if (gen !== loads) return;
