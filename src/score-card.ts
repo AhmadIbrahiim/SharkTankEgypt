@@ -21,7 +21,7 @@ const layouts = {
 };
 
 export async function drawCard(result:Result, story:boolean, ar:boolean) {
-  const [sea,medals] = await Promise.all([artwork('/tank.webp'),artwork('/medals.webp'),
+  const [sea,medals,logo] = await Promise.all([artwork('/tank.webp'),artwork('/medals.webp'),artwork('/logo.svg'),
     document.fonts.load('800 48px "Alexandria Variable"','تحدي شارك تانك 123 ' + result.name + result.title),
     document.fonts.load('800 48px "Big Shoulders Display Variable"','SHARK 123'),
     document.fonts.load('800 48px "Figtree Variable"','Shark ' + result.name + result.title)]);
@@ -92,6 +92,8 @@ export async function drawCard(result:Result, story:boolean, ar:boolean) {
   c.fillStyle = sun; c.beginPath();
   if (floating) c.roundRect(105,fy,870,fh,30); else c.roundRect(30,fy,1020,fh,[0,0,48,48]);
   c.fill();
+  const inset = floating ? 135 : 65;
+  c.drawImage(logo,ar ? 1080-inset-116 : inset,fy+(fh-116)/2,116,116);
   const date = result.day ? new Intl.DateTimeFormat(loc,{dateStyle:'medium',timeZone:'Africa/Cairo'}).format(new Date(result.day)) : '';
   text(ar ? 'هل تتخطى نتيجتي؟' : 'Can you beat my score?',fy+fh*.32,L.cta,ink);
   text(date || (ar ? 'تدريب' : 'Practice'),fy+fh*.62,L.small,ink);

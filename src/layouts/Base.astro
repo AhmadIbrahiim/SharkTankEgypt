@@ -53,7 +53,7 @@ const { '@context': _ctx, ...entity } = (jsonld ?? {}) as Record<string, any>;
 const pageTypes = ['FAQPage', 'CollectionPage', 'ProfilePage', 'WebPage'];
 const isPage = pageTypes.includes(entity['@type']);
 const isPerson = entity['@type'] === 'Person';
-// Keep Google's image signals aligned; text-heavy share cards remain available to Twitter.
+// Keep portraits in search results and use the branded cards for social previews.
 // A startup with a cover poster: the poster (deal numbers) is the share image, and its text-light cover art is the
 // page's image for search, since Google avoids text-heavy pictures for thumbnails.
 const cover = card?.cover;
@@ -106,9 +106,9 @@ const gamePath = `${base}${pre(lang)}/game/`;
     <meta property="og:url" content={url} />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_EG'} />
-    <meta property="og:image" content={cover ? abs(ogPath) : primaryImage.url} />
-    {(cover || primaryImage.width) && <meta property="og:image:width" content={cover ? 1200 : primaryImage.width} />}
-    {(cover || primaryImage.height) && <meta property="og:image:height" content={cover ? 630 : primaryImage.height} />}
+    <meta property="og:image" content={abs(ogPath)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={cover?.alt ?? fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={abs(ogPath)} />

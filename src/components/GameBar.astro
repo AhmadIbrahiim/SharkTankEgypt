@@ -1,14 +1,15 @@
 ---
-import { pre, type Lang } from '../config';
+import { pre, t, type Lang } from '../config';
 const { lang, active } = Astro.props as { lang: Lang; active?: 'play' | 'board' | 'me' };
 const ar = lang === 'ar';
-const root = import.meta.env.BASE_URL.replace(/\/$/, '') + pre(lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = base + pre(lang);
 const alt = ar ? '/en' + Astro.url.pathname : Astro.url.pathname.replace(/^\/en\//,'/');
 ---
 <nav class="gameBar" aria-label={ar ? 'اللعبة' : 'Game'}>
   <a class="gameBrand" href={root+'/'}>
-    <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M0 30C11 26 19 15 25 0c2 0 3 1 2.5 3-2 9-1 18 8.5 27ZM0 33H36V36H0Z"/></svg>
-    {ar ? 'شارك تانك مصر' : 'Shark Tank Egypt'}
+    <img src={base+'/logo.svg'} alt="" width="44" height="44" />
+    {t[lang].brandName}
   </a>
   <div>
     <a href={root+'/game/'} aria-current={active==='play'?'page':undefined}>{ar?'الرئيسية':'Lobby'}</a>
@@ -34,7 +35,6 @@ const alt = ar ? '/en' + Astro.url.pathname : Astro.url.pathname.replace(/^\/en\
   .gameBar div [aria-current] { color:white; border-color:#ffda54 }
   .gameBar a:hover { color:#70f3ed }
   .gameBrand { gap:9px; font:900 22px/1 var(--display); text-transform:uppercase }
-  .gameBrand svg { width:38px; fill:#ffda54 }
   .gameLang { font-size:14px; padding-block:12px }
   @media(max-width:760px) {
     .gameBar { flex-wrap:wrap; padding-top:6px }

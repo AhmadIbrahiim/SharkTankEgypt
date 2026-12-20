@@ -49,7 +49,7 @@ body{width:1200px;height:630px;overflow:hidden;font-family:R,sans-serif;color:#F
 main{position:absolute;inset:0}
 .top{position:absolute;z-index:2;inset:34px 64px auto;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font-family:S,serif;font-weight:800;font-size:24px}
-.brand svg{width:38px;height:38px}.brand svg rect{fill:#FBF8F2}.brand svg path{fill:#2A1A14}
+.brand svg{width:56px;height:56px}
 .url{color:#CDBFAE;font-size:18px}
 .eyebrow{color:#C8962E;font-size:22px;font-weight:600;margin-bottom:12px}[dir=rtl] .eyebrow{font-size:25px}
 h1{font-family:S,serif;font-size:84px;line-height:1.04;font-weight:700;letter-spacing:-1.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -125,7 +125,7 @@ for (const file of pages) {
   const lang = /<html lang="en"/.test(html) ? 'en' : 'ar', card = JSON.parse(m[1]);
   const out = join(DIST, 'og', `${rel}.jpg`);
   mkdirSync(dirname(out), { recursive: true });
-  current = card.cover ? coverHtml(card.cover, lang, { logoSvg: logo }) : card.kind === 'game' ? gameHtml(card, lang, siteLabel) : page(card, lang);
+  current = card.cover ? coverHtml(card.cover, lang, { logoSvg: logo }) : card.kind === 'game' ? gameHtml(card, lang, siteLabel, logo) : page(card, lang);
   await tab.goto(`${origin}/__card`);
   // Images that fail (offline remote thumbnails) are hidden rather than left as broken icons.
   await tab.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0
@@ -134,7 +134,15 @@ for (const file of pages) {
   await tab.evaluate(() => Promise.all([...document.images].filter((i) => /maxresdefault/.test(i.src) && i.naturalWidth <= 120)
     .map((i) => new Promise((r) => { i.onload = i.onerror = r; i.src = i.src.replace('maxresdefault', 'hqdefault'); setTimeout(r, 4000); }))));
   // Images that failed (offline thumbnails) are hidden; a startup without a picture keeps the flat dark background.
-  const broken = await tab.evaluate(() => { const b = [...document.images].filter((i) => !i.naturalWidth); b.forEach((i) => (i.style.visibility = 'hidden')); return b.length; });
+  const broken = await tab.evaluate(() => {
+    const mark = document.querySelector('.brand svg, .site svg, .url svg');
+    const colors = new Set([...mark?.querySelectorAll('path[fill]') ?? []].map(path => getComputedStyle(path).fill));
+    if (!mark?.getBoundingClientRect().width || colors.size < 2)
+      throw new Error('Missing or monochrome site emblem');
+    const b = [...document.images].filter((i) => !i.naturalWidth);
+    b.forEach((i) => (i.style.visibility = 'hidden'));
+    return b.length;
+  });
   if (card.kind === 'startup' && !card.cover && (!card.shot || broken)) defaults++;
   if (card.cover) await fitName(tab);
   writeFileSync(out, await tab.screenshot({ type: 'jpeg', quality: card.cover || card.kind === 'game' ? 84 : 72 }));

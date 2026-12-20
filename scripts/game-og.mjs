@@ -5,7 +5,7 @@ const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<'
 // medals.webp is a 4×4 sheet; the first eight are the career ranks, Rookie to Shark Legend.
 const medal = (i, size) => `<i class="med" style="width:${size}px;height:${size}px;background-position:${(i % 4) * 100 / 3}% ${Math.floor(i / 4) * 100 / 3}%"></i>`;
 
-export const gameHtml = (card, lang, siteLabel) => {
+export const gameHtml = (card, lang, siteLabel, logo) => {
   const ar = lang === 'ar';
   const text = ar ? 'Al' : 'Fi', display = ar ? 'Al' : 'BS';
   const copy = ar
@@ -28,12 +28,13 @@ h1{font:900 ${ar ? 96 : 132}px/${ar ? 1.22 : .86} ${display};color:#fff200;margi
 .lad-l{position:absolute;inset-inline-start:64px;bottom:142px;font:700 17px/1 ${text};color:#9fdcff;${ar ? '' : 'text-transform:uppercase;letter-spacing:2px'}}
 .ladder{position:absolute;inset-inline-start:64px;bottom:40px;display:flex;align-items:flex-end;gap:6px}
 .med{display:block;background:url(/medals.webp) no-repeat;background-size:400% 400%;filter:drop-shadow(0 6px 10px #000a)}
-.url{position:absolute;top:40px;${ar ? 'left' : 'right'}:48px;font:700 20px Fi;color:#e6f7ff;text-shadow:0 2px 8px #000c,0 0 2px #000}
+.url svg{width:72px;height:72px}
+.url{display:flex;align-items:center;gap:12px;position:absolute;top:28px;${ar ? 'left' : 'right'}:48px;font:700 20px Fi;color:#e6f7ff;text-shadow:0 2px 8px #000c,0 0 2px #000}
 </style></head><body>
 <div class="sea"></div><div class="shade"></div>
 <div class="txt"><span class="kick">${copy.kicker}</span><h1>${copy.title}</h1><p class="sub">${copy.sub}</p></div>
 <p class="lad-l">${copy.ladder}</p>
 <div class="ladder">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => medal(i, 46 + i * 8)).join('')}</div>
-<p class="url" dir="ltr">${esc(siteLabel)}</p>
+<p class="url">${logo}<bdi dir="ltr">${esc(siteLabel)}</bdi></p>
 </body></html>`;
 };

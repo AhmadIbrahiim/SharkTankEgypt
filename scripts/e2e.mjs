@@ -471,6 +471,7 @@ await test('The Profile page shows rank, badges, rank thresholds and the game ba
     assert.ok(await p.isHidden('#trophies'));
     assert.equal(await p.locator('#ladder li:visible').count(),8);
     assert.equal(await p.getAttribute('.gameBar a[aria-current=page]','href'),`/${ar ? '' : 'en/'}game/me/`);
+    assert.ok(await p.locator('.gameBrand img').evaluate(img => new URL(img.src).pathname === '/logo.svg' && img.naturalWidth > 0));
     assert.ok(await p.locator('.gameBar').evaluate(bar => bar.offsetTop === 0 && bar.scrollWidth <= innerWidth));
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }

@@ -197,7 +197,8 @@ h1{font:${F.weight} ${size}px/1.04 ${head},sans-serif;margin-top:${art ? 26 : 16
 .res.unk,.res.scheduled{background:transparent;color:${pal.ink};border:3px dashed ${pal.dark ? 'rgba(255,255,255,.5)' : pal.a}}
 .with{font:600 19px ${body},sans-serif;margin-top:14px;color:${pal.ink2};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .site{position:absolute;bottom:26px;inset-inline-start:60px;display:flex;align-items:center;gap:8px;font:600 16px Readex,sans-serif;padding:7px 14px 7px 8px;border-radius:99px;background:${pal.dark ? '#ffffff' : pal.ink};color:${pal.dark ? '#111' : readable(pal.ink, '#ffffff')}}
-.site svg{width:24px;height:24px}
+.site svg{width:42px;height:42px}
+.site:has(svg:only-child){padding:5px}
 .polaroid{position:absolute;top:372px;inset-inline-start:${ar ? 610 : 630}px;width:250px;height:196px;background:#fff;padding:10px 10px 34px;box-shadow:0 12px 26px rgb(0 0 0 / .22);transform:rotate(${ar ? 6 : -6}deg)}
 .polaroid img{display:block;width:100%;height:100%;object-fit:cover}
 .polaroid span{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:600 15px Readex,sans-serif;color:#333}
@@ -213,6 +214,6 @@ h1{font:${F.weight} ${size}px/1.04 ${head},sans-serif;margin-top:${art ? 26 : 16
   </div>
   ${cv.sharks ? `<p class="with">${l.with} ${esc(cv.sharks)}</p>` : ''}`}
 </div>
-${art ? '' : `<div class="site">${logoSvg}<span>${l.site}</span></div>`}
+<div class="site">${logoSvg}${art ? '' : `<span>${l.site}</span>`}</div>
 </body></html>`;
 }

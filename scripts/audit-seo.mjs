@@ -49,6 +49,9 @@ for (const f of pages) {
     if (!back.some((b) => b.includes(`href="${url}"`))) errors.push(`${url}: hreflang ${l} page ${u} doesn't link back`);
   }
   for (const k of ['og:title', 'og:description', 'og:image', 'og:url']) if (!html.includes(`property="${k}"`)) errors.push(`${url}: missing ${k}`);
+  const social = decode(pick(html, /<meta property="og:image" content="([^"]*)"/));
+  if (!social?.startsWith(home.origin + BASE + '/og/') || social !== decode(pick(html, /<meta name="twitter:image" content="([^"]*)"/)))
+    errors.push(`${url}: social previews must use the generated share card`);
   let hasWebsite = false;
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try {
     const graph = JSON.parse(m[1])['@graph'] ?? [];
@@ -76,7 +79,6 @@ for (const f of pages) {
     const person = graph.find((n) => n['@type'] === 'Person' && n['@id'] === profile?.mainEntity?.['@id']);
     if (person?.image) {
       if (profile.primaryImageOfPage?.url !== person.image.url) errors.push(`${url}: profile primary image is not the person's portrait`);
-      if (decode(pick(html, /<meta property="og:image" content="([^"]*)"/)) !== person.image.url) errors.push(`${url}: profile og:image is not the person's portrait`);
       const file = fileFor(person.image.url);
       if (file !== undefined && (!file || !existsSync(file))) errors.push(`${url}: profile portrait file is missing`);
       const portrait = [...html.matchAll(/<img\s[^>]*>/g)].find(([tag]) => {
