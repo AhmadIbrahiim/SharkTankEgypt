@@ -931,7 +931,13 @@ const levels = {
     .tabs button { font-size:.84rem }
   }
   /* The game bar sits along the bottom of phone screens, so notices stay above it. */
-  @media(max-width:759px) { #notice { bottom:calc(84px + env(safe-area-inset-bottom)) } }
+  @media(max-width:759px) {
+    #notice { bottom:calc(84px + env(safe-area-inset-bottom)) }
+    /* A question on the clock gets the whole screen: the bottom bar comes back between rounds, so a stray tap can't
+       leave a round halfway. */
+    :global(body:has(#round:not([hidden])) .gameBar) { display:none }
+    :global(body:has(#round:not([hidden]))) #notice { bottom:20px }
+  }
   @media(prefers-reduced-motion:reduce) {
     #tank *, #tank ::before, #tank ::after { animation:none!important; transition:none!important }
   }
