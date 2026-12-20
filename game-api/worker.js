@@ -67,7 +67,8 @@ async function standings(db, day, player, period) {
     LEFT JOIN accounts acc ON acc.player = r.player
     LEFT JOIN player_pages pp ON pp.account_id = acc.id
     LEFT JOIN profiles p ON p.account_id = acc.id
-    LEFT JOIN companies c ON c.id = p.company_id AND c.status = 'live'
+    -- Only the owner's row carries the company link; team members count in the league but don't show it.
+    LEFT JOIN companies c ON c.id = p.company_id AND c.status = 'live' AND c.owner = p.account_id
     WHERE r.rownum <= 10 OR r.player = ?3 ORDER BY r.rownum
   `).bind(since, day, player).all();
   await slugsFor(db, results);
@@ -89,7 +90,7 @@ async function standings(db, day, player, period) {
   while (dayOf(resetAt) === day) resetAt += 3600000;
   // Lets the board skip its "add your company" button for a player whose company is waiting for review.
   const ownsCompany = player.startsWith('account:') ? !!(await db.prepare(`SELECT 1 FROM profiles p JOIN accounts a ON a.id = p.account_id
-    WHERE a.player = ? AND p.company_id IS NOT NULL`).bind(player).first()) : false;
+    JOIN companies c ON c.id = p.company_id AND c.owner = p.account_id WHERE a.player = ?`).bind(player).first()) : false;
   return {day, resetAt, rows, guest, ownsCompany, companies:await strip(db, weekStart(day), day), ...stats};
 }
 

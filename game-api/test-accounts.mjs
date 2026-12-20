@@ -282,13 +282,20 @@ try {
   assert.equal(joined.team.owner, false);
   assert.equal(joined.team.players, 2);
   assert.deepEqual(joined.mine, {slug, name:company.name, owner:false});
-  // Only the 500 from today counts; yesterday's 700 came before the critic joined.
-  assert.equal(joined.team.points, solo.team.points + 500);
-  assert.equal(joined.rows.find(row => row.slug === slug).points, joined.team.points);
-  assert.equal(joined.team.best.length, 2);
-  assert.equal(joined.team.best.some(row => 'account_id' in row || 'player' in row), false);
+  // Scores count from the day after joining, so rounds already played (500 today, 700 yesterday) don't move with the player.
+  assert.equal(joined.team.points, solo.team.points);
+  assert.equal(joined.team.best.length, 1);
+  // Once that day has passed, both rounds after the join count.
+  sql(`UPDATE league_joins SET since = '${yesterday}' WHERE account_id = (SELECT id FROM accounts WHERE google_sub = '${sub}-critic')`);
+  const joinedLater = await call(critic, 'join', {team:slug, period:'week'});
+  assert.equal(joinedLater.team.points, solo.team.points + 1200);
+  assert.equal(joinedLater.rows.find(row => row.slug === slug).points, joinedLater.team.points);
+  assert.equal(joinedLater.team.best.length, 2);
+  assert.equal(joinedLater.team.best.some(row => 'account_id' in row || 'player' in row), false);
+  // A team member's profile and board row don't carry the owner's company link.
+  assert.equal((await call(stranger, 'profile', {slug:(await call(critic, 'account')).account.slug})).company, null);
   // Joining again keeps the first join day, and the owner sees the team as theirs.
-  assert.equal((await call(critic, 'join', {team:slug, period:'week'})).team.points, joined.team.points);
+  assert.equal((await call(critic, 'join', {team:slug, period:'week'})).team.points, joinedLater.team.points);
   assert.equal((await call(phone, 'league', {period:'week'})).team.owner, true);
   // A team member gets neither the owner's company form nor the owner's click counts.
   const form = await call(critic, 'company');
@@ -300,7 +307,7 @@ try {
   assert.equal(left.mine, null);
   assert.equal(left.team.players, 1);
   assert.equal(left.team.points, solo.team.points);
-  console.log('Company leagues add up the best 5 players, count from the join day and keep the owner on their own team');
+  console.log('Company leagues add up the best 5 players, count from the day after joining and keep the owner on their own team');
 
   assert.deepEqual(await call(laptop, 'signout'), {account:null});
   assert.deepEqual(await call(laptop, 'account'), {account:null});

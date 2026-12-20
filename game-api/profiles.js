@@ -74,8 +74,9 @@ export async function profile(db, slug, today, weekStart) {
     db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games, MIN(day) AS since FROM attempts WHERE player = ? AND score IS NOT NULL')
       .bind(who.player).first(),
     db.prepare('SELECT day FROM attempts WHERE player = ? AND score IS NOT NULL').bind(who.player).all(),
+    // The company card belongs on its owner's profile only, not on the profiles of players who joined its team.
     db.prepare(`SELECT c.slug, c.name, c.pitch, c.site, p.role FROM profiles p JOIN companies c ON c.id = p.company_id
-      WHERE p.account_id = ? AND c.status = 'live'`).bind(who.id).first(),
+      WHERE p.account_id = ? AND c.status = 'live' AND c.owner = p.account_id`).bind(who.id).first(),
     placeOf(db, who.player, weekStart, today),
     placeOf(db, who.player, '0000-01-01', today),
   ]);
@@ -172,7 +173,7 @@ export async function report(db, data, account, key) {
   // between saving the report and hiding the company.
   if (account) {
     await db.prepare(`UPDATE companies SET status = 'pending', note = 'reported', reviewed = MAX(?1, COALESCE(reviewed, 0) + 1)
-      WHERE status = 'live' AND id = (SELECT company_id FROM profiles WHERE account_id = ?2)
+      WHERE status = 'live' AND owner = ?2 AND id = (SELECT company_id FROM profiles WHERE account_id = ?2)
         AND (SELECT COUNT(*) FROM reports WHERE account_id = ?2 AND resolved IS NULL AND reporter LIKE 'account:%') >= 2`)
       .bind(Date.now(), who.id).run();
   }

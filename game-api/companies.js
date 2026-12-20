@@ -98,8 +98,11 @@ export async function removeCompany(db, account, data) {
   if (!owned) return mine(db, account);
   const [change] = await db.batch([
     db.prepare(`UPDATE companies SET status='removed' WHERE id = ? AND submitted = ? AND status != 'removed'`).bind(owned.id, data.version),
-    db.prepare(`UPDATE profiles SET company_id = NULL WHERE account_id = ? AND EXISTS (SELECT 1 FROM companies WHERE id = ? AND status = 'removed')`)
-      .bind(account.id, owned.id),
+    // Everyone on the team leaves with it, so bringing the company back later doesn't bring back its old members.
+    db.prepare(`UPDATE profiles SET company_id = NULL WHERE company_id = ?1 AND EXISTS (SELECT 1 FROM companies WHERE id = ?1 AND status = 'removed')`)
+      .bind(owned.id),
+    db.prepare(`DELETE FROM league_joins WHERE company_id = ?1 AND EXISTS (SELECT 1 FROM companies WHERE id = ?1 AND status = 'removed')`)
+      .bind(owned.id),
   ]);
   if (change.meta.changes !== 1) fail('stale', 409);
   return mine(db, account);
@@ -177,9 +180,9 @@ export async function review(db, account, data) {
     db.prepare(`UPDATE companies SET status = ?1, note = ?2, reviewed = MAX(?3, COALESCE(reviewed, 0) + 1),
       reviewer = ?4 WHERE id = ?5 AND submitted = ?6 AND reviewed IS ?7 AND status != 'removed'`)
       .bind(data.status, note, now, account.email, data.id, data.submitted, data.reviewed),
-    // A decision on the company answers any reports on the profiles of the people who play for it.
+    // A decision on the company answers the reports on its owner's profile, the only profile that shows its link.
     db.prepare(`UPDATE reports SET resolved = ?1 WHERE changes() = 1 AND ?2 != 'pending' AND resolved IS NULL
-      AND account_id IN (SELECT account_id FROM profiles WHERE company_id = ?3)`).bind(now, data.status, data.id),
+      AND account_id = (SELECT owner FROM companies WHERE id = ?3)`).bind(now, data.status, data.id),
   ]);
   if (change.meta.changes !== 1) fail('stale', 409);
   return adminOverview(db);

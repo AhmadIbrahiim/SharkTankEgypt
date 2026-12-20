@@ -88,13 +88,13 @@ const levels = {
             <ol id="teamBest"></ol>
             <p id="teamEmpty" hidden>{ar ? 'لم يسجّل أي لاعب في هذا الفريق نقاطًا في هذه الفترة بعد.' : 'Nobody on this team has scored in this period yet.'}</p>
             <div id="teamAccount" class="account" hidden></div>
-            <p id="teamNote" role="status"></p>
+            <p id="teamNote" role="status" tabindex="-1"></p>
             <button type="button" id="teamJoin" class="action" hidden></button>
             <button type="button" id="teamLeave" class="teamLeave" hidden>{ar ? 'مغادرة الفريق' : 'Leave the team'}</button>
           </section>
           <section id="teamInvite" class="teamInvite" hidden aria-labelledby="teamInviteTitle">
             <h3 id="teamInviteTitle">{ar ? 'ادعُ زملاءك' : 'Get your team playing'}</h3>
-            <p>{ar ? 'شارك هذا الرابط في العمل. كل من ينضم يلعب لشركتك، وتُحسب نقاطه من يوم انضمامه.' : 'Share this link at work. Anyone who joins plays for your company, and their points count from the day they join.'}</p>
+            <p>{ar ? 'شارك هذا الرابط في العمل. كل من ينضم يلعب لشركتك، وتُحسب نقاطه بدءًا من اليوم التالي لانضمامه.' : 'Share this link at work. Anyone who joins plays for your company, and their points count from the day after they join.'}</p>
             <div class="copyRow">
               <input id="teamLink" readonly dir="ltr" aria-label={ar ? 'رابط دعوة الفريق' : 'Team invite link'} />
               <button type="button" id="teamCopy">{ar ? 'نسخ' : 'Copy'}</button>
@@ -501,13 +501,18 @@ const levels = {
     if (!action) {
       el('summary').textContent = ar ? 'جارٍ تحميل دوري الشركات…' : 'Loading the company league…';
       el('leagueRows').replaceChildren();
-    }
+      el('team').hidden = el('teamInvite').hidden = true;
+    } else (['teamJoin','teamLeave'] as const).forEach(id => (el(id) as HTMLButtonElement).disabled = true);
     let data: League;
     try { data = await request(action || 'league', {period, team:shownTeam || undefined}); }
     catch (error) {
       if (load !== leagueLoad) return;
       const message = leagueErrors[(error as Error).message];
-      if (action) { el('teamNote').textContent = message || offline; return; }
+      if (action) {
+        (['teamJoin','teamLeave'] as const).forEach(id => (el(id) as HTMLButtonElement).disabled = false);
+        el('teamNote').textContent = message || offline;
+        return;
+      }
       el('summary').textContent = message || offline;
       return;
     }
@@ -516,7 +521,8 @@ const levels = {
       : (ar ? 'لم تسجّل أي شركة نقاطًا في هذه الفترة بعد. أضف شركتك من «مسيرتي» وادعُ فريقك.'
         : 'No company has points in this period yet. Add your company in My career, then invite your team.');
     const team = data.team;
-    if (team) shownTeam = team.slug;
+    // A team that is no longer on the board falls back to the player's own.
+    shownTeam = team?.slug || '';
     el('leagueRows').replaceChildren(...data.rows.map(row => {
       const item = document.createElement('li');
       const button = document.createElement('button');
@@ -541,12 +547,19 @@ const levels = {
       const points = document.createElement('b');
       points.dir = 'ltr';
       points.textContent = fmt.format(row.points);
+      const unit = document.createElement('span');
+      unit.className = 'srOnly';
+      unit.textContent = ar ? ' نقطة' : ' points';
+      points.append(unit);
       button.append(place,badge,label,points);
       button.onclick = () => { shownTeam = row.slug; loadLeague(period); };
       item.append(button);
       return item;
     }));
     drawTeam(team, data, period);
+    (['teamJoin','teamLeave'] as const).forEach(id => (el(id) as HTMLButtonElement).disabled = false);
+    // After joining or leaving, focus lands on the note that says what changed.
+    if (action) el('teamNote').focus();
   }
 
   function drawTeam(team:Team|null, data:League, period:string) {
@@ -600,8 +613,8 @@ const levels = {
         : (ar ? `العب لفريق ${team.name}` : `Play for ${team.name}`);
       el('teamJoin').hidden = false;
       el('teamNote').textContent = mine
-        ? (ar ? `ستغادر ${mine.name}، وتُحسب نقاطك لفريقك الجديد من اليوم.` : `You’ll leave ${mine.name}; your points count for the new team from today.`)
-        : (ar ? 'تُحسب نقاطك للفريق من اليوم.' : 'Your points count for the team from today.');
+        ? (ar ? `ستغادر ${mine.name}، وتُحسب نقاطك لفريقك الجديد بدءًا من الغد.` : `You’ll leave ${mine.name}; your points count for the new team from tomorrow.`)
+        : (ar ? 'تُحسب نقاطك للفريق بدءًا من الغد.' : 'Your points count for the team from tomorrow.');
       el('teamJoin').onclick = () => loadLeague(period,'join');
     });
   }
@@ -1076,7 +1089,14 @@ const levels = {
   // /game/#career opens My career straight away, e.g. from the "Edit your company" link on a profile.
   if (location.hash === '#career') openCareer(true);
   // /game/#team=<slug> is a team invite: it opens that company in the league, with a button to join.
-  if (location.hash.startsWith('#team=')) openLeague(decodeURIComponent(location.hash.slice(6)));
+  function teamInvite() {
+    if (!location.hash.startsWith('#team=')) return;
+    let team = '';
+    try { team = decodeURIComponent(location.hash.slice(6)); } catch {}
+    if (/^[a-z0-9\u0600-\u06ff-]{1,48}$/.test(team)) openLeague(team);
+  }
+  teamInvite();
+  window.addEventListener('hashchange', teamInvite);
 </script>
 
 <style>
@@ -1317,6 +1337,8 @@ const levels = {
   #rows :global(li:nth-child(-n+3) bdi:first-child) { color:var(--gold) }
   #rows :global(.mine) { background:#00fff01c; color:var(--aqua); border-radius:10px }
   .views { margin-top:8px }
+  :global(.srOnly) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  #teamNote:focus { outline:none }
   #leagueNote { margin:12px 0 0; color:#c0d5e8; font-size:.88rem!important; line-height:1.55 }
   #leagueRows { display:flex; flex-direction:column; gap:8px; margin:12px 0; padding:0; list-style:none }
   #leagueRows :global(button) { display:grid; grid-template-columns:28px 38px minmax(0,1fr) auto; align-items:center; gap:10px; width:100%; min-height:58px; padding:9px 12px; color:white; text-align:start; font:inherit; background:#0a2a4a; border:1px solid #ffffff2e; border-radius:14px; cursor:pointer }
