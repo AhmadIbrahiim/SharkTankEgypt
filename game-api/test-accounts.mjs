@@ -107,7 +107,11 @@ try {
   const {website} = await import('./companies.js');
   assert.equal(website('شركة.مصر'), 'https://xn--ogbpi5d.xn--wgbh1c/');
   assert.equal(website('localhost'), null);
-  await call(phone, 'saveCompany', {...company, pitch:'x'.repeat(91)}, 400);
+  const {destination} = await import('./companies.js');
+  assert.equal(destination('https://shark-tank-egypt.directory/yumby/').startup.name.ar, 'يامبي');
+  assert.equal(destination('https://example.com/yumby/').host, 'example.com');
+  await call(phone, 'saveCompany', {...company, site:'http://example.com'}, 400);
+  await call(phone, 'saveCompany', {...company, pitch:'x'.repeat(101)}, 400);
   await call(phone, 'saveCompany', {...company, name:'A'}, 400);
   const saved = await call(phone, 'saveCompany', company);
   assert.equal(saved.company.status, 'pending');

@@ -490,7 +490,7 @@ await test('Arabic founder titles wrap and ranked scores line up at 320px', asyn
   await p.route('http://127.0.0.1:8787/**', r => r.fulfill({json:{
     rows:[
       {kind:'team',slug:'fekra-labs',name:'Fekra Labs',link:'fekra',place:1,points:3650,players:3,xp:15000},
-      {kind:'solo',profile:'nour-ab12',name:'نور Mahmoud \u0661\u06f2\u0663 عبد الله',place:2,points:150,players:1,xp:900},
+      {kind:'solo',profile:'nour-ab12',link:'test',startup:{id:'yumby',name:{en:'Yumby',ar:'يامبي'}},name:'نور Mahmoud \u0661\u06f2\u0663 عبد الله',place:2,points:150,players:1,xp:900},
     ],
     mine:null, resetAt:Date.now()+3600000,
   }}));
@@ -501,6 +501,7 @@ await test('Arabic founder titles wrap and ranked scores line up at 320px', asyn
   assert.match(await p.locator('#rows li').last().textContent(),/Mahmoud 123/);
   assert.equal(await p.getAttribute('#rows li:first-child .rowMain','href'),'/game/team/#fekra-labs');
   assert.equal(await p.getAttribute('#rows li:last-child .rowMain','href'),'/p/nour-ab12/?from=board');
+  assert.equal(await p.getAttribute('#rows li:last-child .site','href'),'/yumby/');
   assert.equal(await p.getAttribute('#rows li:first-child .site','href'),'http://127.0.0.1:8787/go/fekra?from=board');
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const left = await scores.evaluateAll(items=>items.map(el=>el.getBoundingClientRect().left));
@@ -739,7 +740,7 @@ await test('Player profiles show public numbers, private stats for the owner, an
   assert.equal(await p.textContent('#badgeCount'), '3/8');
   const visit = p.locator('#companyLink');
   assert.equal(await visit.getAttribute('href'), 'http://127.0.0.1:8787/go/fekra?from=profile');
-  assert.equal(await visit.getAttribute('rel'), 'ugc nofollow noopener');
+  assert.equal(await visit.getAttribute('rel'), 'ugc nofollow noopener noreferrer');
   await p.locator('#stats').waitFor();
   assert.equal(await p.textContent('#views'), '40');
   assert.equal(await p.textContent('#viewsChange'), '+100% vs the period before');

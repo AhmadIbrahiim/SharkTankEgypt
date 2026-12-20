@@ -43,9 +43,9 @@ npx wrangler@4.176.0 deploy -c game-api/wrangler.jsonc
 
 ## Company links
 
-A signed-in player with at least 1,000 XP can add one company from My career: name, website, a one-line pitch of up to 90 characters and an optional role. Every new or edited company starts as `pending` and shows nowhere until an admin approves it. Approved companies appear under their player's name on the board, in the board's "Top 10 companies this week" strip, on the game's start screen and on the homepage.
+A signed-in player with at least 1,000 XP can add one company from My career: name, website, an optional profile description of up to 100 characters and an optional role. Every new or edited company starts as `pending` and shows nowhere until an admin approves it. Approved companies appear under their player's name on the board, in the board's "Top 10 companies this week" strip, on the game's start screen and on the homepage.
 
-Every company link points at the Worker, not at the site: `GET /go/<slug>?from=<placement>` counts the click in `link_clicks` (per day, company and placement) and answers with a 302 to the site. Links carry `rel="ugc nofollow noopener"`. `GET /strip` returns this week's live companies in the top 10 and is cached for five minutes. Both GET routes skip the Origin check, because people open them from anywhere.
+Selected directory entries link directly to the localized startup page. External HTTPS links go through the Worker: `GET /go/<slug>?from=<placement>` counts the click in `link_clicks` (per day, company and placement) and answers with a 302 to the site. Links carry `rel="ugc nofollow noopener"`. `GET /strip` returns this week's live companies in the top 10 and is cached for five minutes. Both GET routes skip the Origin check, because people open them from anywhere.
 
 The admin page lives at `/admin/` on the site. It is noindex and not linked anywhere. The Worker allows the `admin` and `review` actions only for a signed-in account whose verified Google email is in the `admins` table. Add admins by hand in the D1 console, and keep their emails out of the repository:
 

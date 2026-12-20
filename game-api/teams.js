@@ -3,7 +3,7 @@
 // player; others join through its invite link and their points count from the day after they join, so a round
 // already played can't be carried from team to team. A team's score is the total of its best 5 players.
 // The team's website is its owner's company link, which goes through review as before.
-import { slugify } from './companies.js';
+import { slugify, destination } from './companies.js';
 import { slugsFor } from './profiles.js';
 
 const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
@@ -32,7 +32,7 @@ const RANKED = `members AS (${MEMBERS}),
 // Names, sizes, links and profile addresses for ranked rows. `team` is the key from MEMBERS.
 const DETAILS = `SELECT r.team, r.points, r.place, r.total, t.slug AS team_slug, t.name AS team_name, pp.slug,
     (SELECT COUNT(*) FROM members x WHERE x.team = r.team) AS players,
-    c.slug AS link, c.pitch,
+    c.slug AS link, c.site,
     acc.id AS account_id, (SELECT name FROM attempts WHERE player = acc.player ORDER BY day DESC LIMIT 1) AS nickname,
     (SELECT SUM(score + 100) FROM attempts WHERE player = acc.player AND score IS NOT NULL) AS xp
   FROM rows r
@@ -52,7 +52,8 @@ async function shape(db, results) {
     row.slug = page.slug;
   }
   return results.map(row => {
-    const {team, account_id, nickname, link, pitch, slug, team_slug, team_name, ...rest} = row;
+    const {team, account_id, nickname, link, site, slug, team_slug, team_name, ...rest} = row;
+    Object.assign(rest, destination(site));
     return solo(row)
       ? {...rest, kind: 'solo', name: team_name || nickname, profile: slug ?? null, link: link || null, ...(team_slug ? {slug: team_slug} : {})}
       : {...rest, kind: 'team', slug: team_slug, name: team_name, link: link || null};
@@ -110,10 +111,10 @@ export async function board(db, account, guestPlayer, since, today, fresh = fals
 // not the cached top 20, which solo players can fill.
 export async function linked(db, since, today) {
   const {results} = await db.prepare(`WITH ${RANKED}
-    SELECT c.slug, t.name, r.place FROM ranked r JOIN teams t ON r.team = 't:' || t.id
+    SELECT c.slug, c.site, t.name, r.place FROM ranked r JOIN teams t ON r.team = 't:' || t.id
     JOIN companies c ON c.owner = t.owner AND c.status = 'live'
     WHERE r.place <= 10 ORDER BY r.place, t.name LIMIT 10`).bind(since, today).all();
-  return results;
+  return results.map(({site,...row}) => ({...row,...destination(site)}));
 }
 
 // A team's page: its standing, website and every player with their points in the period.
@@ -131,14 +132,14 @@ export async function team(db, account, slug, since, today) {
         (SELECT SUM(score + 100) FROM attempts WHERE player = m.player AND score IS NOT NULL) AS xp
       FROM members m LEFT JOIN player_pages pp ON pp.account_id = m.account_id
       WHERE m.team = ?3 ORDER BY points DESC, name`).bind(since, today, key, row.owner).all(),
-    db.prepare(`SELECT slug, pitch FROM companies WHERE owner = ? AND status = 'live'`).bind(row.owner).first(),
+    db.prepare(`SELECT slug, site FROM companies WHERE owner = ? AND status = 'live'`).bind(row.owner).first(),
     keyOf(db, account),
   ]);
   await slugsFor(db, players.results);
   return {
     slug: row.slug, name: row.name, points: standing?.points ?? 0, place: standing?.place ?? null,
     players: players.results.map(({account_id, ...p}) => ({...p, owner: !!p.owner})),
-    link: company?.slug ?? null, pitch: company?.pitch ?? null, size: TEAM_SIZE,
+    link: company?.slug ?? null, ...destination(company?.site), size: TEAM_SIZE,
     member: viewer === key, owner: !!account && account.id === row.owner,
   };
 }

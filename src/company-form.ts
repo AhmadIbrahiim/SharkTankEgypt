@@ -23,8 +23,8 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       : 'Sign in and reach 1,000 XP to add your website to the leaderboard.',
     locked: (left: number) => ar ? `اجمع 1,000 نقطة خبرة لتضيف موقعك. باقي لك ${fmt.format(left)} نقطة.`
       : `Reach 1,000 XP to add your website. ${fmt.format(left)} XP to go.`,
-    open: ar ? 'أضف موقعك إلى صفك في الترتيب. من يضغط عليه يذهب إلى موقعك مباشرة.'
-      : 'Put your website on your row on the leaderboard. Anyone who taps it goes straight to your site.',
+    open: ar ? 'اختر شركة من الدليل أو أضف رابطًا لموقع آخر.'
+      : 'Choose a company from the directory or add another website.',
     owned: {
       live: ar ? 'يظهر موقعك في صفك بالترتيب وفي بروفايلك.' : 'Your website shows on your row on the leaderboard and on your profile.',
       pending: ar ? 'سنراجعها قريبًا، ولن تظهر في الترتيب قبل ذلك.' : 'We’ll check it soon. It stays off the board until then.',
@@ -43,8 +43,8 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       'company-name': ar ? 'اكتب اسمًا من 2 إلى 40 حرفًا.' : 'Enter a name of 2 to 40 characters.',
       'team-name': ar ? 'استخدم في الاسم حروفًا وأرقامًا فقط، من 2 إلى 40.' : 'Use 2 to 40 letters or numbers in the name.',
       member: ar ? 'أنت في فريق شخص آخر. غادره أولًا لتضيف موقعك.' : 'You’re on someone else’s team. Leave it first to add your own website.',
-      'company-site': ar ? 'اكتب عنوان موقعك، مثل example.com.' : 'Enter your website address, like example.com.',
-      'company-pitch': ar ? 'اكتب سطرًا من 10 إلى 90 حرفًا.' : 'Write one line of 10 to 90 characters.',
+      'company-site': ar ? 'استخدم رابط HTTPS مثل https://example.com.' : 'Use an HTTPS address, such as https://example.com.',
+      'company-pitch': ar ? 'اكتب وصفًا لا يتعدى 100 حرف.' : 'Use up to 100 characters.',
       'company-role': ar ? 'اكتب دورك في 40 حرفًا أو أقل.' : 'Keep your role to 40 characters.',
       locked: ar ? 'تحتاج إلى 1,000 نقطة خبرة أولًا.' : 'You need 1,000 XP first.',
       signin: ar ? 'سجّل دخولك أولًا.' : 'Sign in first.',
@@ -57,8 +57,8 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
   const checks: Record<string, () => string> = {
     name: () => { const v = fields.name.value.trim(); return v.length >= 2 && v.length <= 40 ? '' : 'company-name'; },
     // Loose on purpose (Arabic domains, query strings); the Worker does the strict check.
-    site: () => /^(https?:\/\/)?[^\s/?#.]+(\.[^\s/?#.]+)+([/?#]\S*)?$/iu.test(fields.site.value.trim()) ? '' : 'company-site',
-    pitch: () => { const v = fields.pitch.value.trim(); return v.length >= 10 && v.length <= 90 ? '' : 'company-pitch'; },
+    site: () => /^(https:\/\/)?[^\s/?#.]+(\.[^\s/?#.]+)+([/?#]\S*)?$/iu.test(fields.site.value.trim()) ? '' : 'company-site',
+    pitch: () => { const v = fields.pitch.value.trim(); return v.length <= 100 ? '' : 'company-pitch'; },
   };
   const errorBox = (key: string) => el('company' + key[0].toUpperCase() + key.slice(1) + 'Error');
   function mark(key: string, code: string) {
@@ -71,7 +71,7 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
     if (checks[key]) field.addEventListener('blur', () => { if (field.value.trim()) mark(key, checks[key]()); });
     field.addEventListener('input', () => { mark(key, ''); el('companyError').textContent = ''; });
   }
-  const count = () => { el('companyPitchCount').textContent = `${fmt.format(fields.pitch.value.length)} / ${fmt.format(90)}`; };
+  const count = () => { el('companyPitchCount').textContent = `${fmt.format(fields.pitch.value.length)} / ${fmt.format(100)}`; };
   fields.pitch.addEventListener('input', count);
 
   function draw() {
@@ -93,7 +93,7 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       status.textContent = text.status[company.status] || '';
       status.className = 'status ' + company.status;
       el('companyPitch').textContent = company.pitch;
-      el('companySite').textContent = company.site.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      el('companySite').textContent = company.site.replace(/^https:\/\//, '').replace(/\/$/, '');
       el('companyNote').textContent = company.status === 'refused' && company.note ? text.reason + company.note : '';
       return;
     }
@@ -107,11 +107,24 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
     el('addCompany').hidden = false;
   }
 
+  const directory = el<HTMLSelectElement>('directoryStartup');
+  let external = '';
+  directory.onchange = () => {
+    if (!fields.site.readOnly) external = fields.site.value;
+    fields.site.readOnly = !!directory.value;
+    fields.site.value = directory.value || external;
+    mark('site','');
+  };
+
   function openForm() {
     const company = state?.company;
-    fields.name.value = company?.name || '';
+    fields.name.value = company?.name || fields.name.dataset.defaultName || '';
     fields.role.value = company?.role || '';
     fields.site.value = company?.site.replace(/^https:\/\//, '') || '';
+    directory.value = company?.site || '';
+    if (!directory.value) directory.value = '';
+    fields.site.readOnly = !!directory.value;
+    external = directory.value ? '' : fields.site.value;
     fields.pitch.value = company?.pitch || '';
     for (const key of Object.keys(fields)) mark(key, '');
     el('companyError').textContent = '';

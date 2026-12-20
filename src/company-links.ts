@@ -1,17 +1,19 @@
-// Company links from the Shark Challenge leaderboard. Every link goes through the Worker's /go/ redirect,
-// which counts the click, and carries rel="ugc nofollow" because players, not the directory, chose it.
-export type Company = {slug: string; name: string; place?: number};
+// Directory entries link straight to the current language. External links retain the reviewed redirect.
+export type Destination = {startup?:{id:string; name:{en:string; ar:string}}; host?:string};
+export type Company = Destination & {slug: string; name: string; place?: number};
 
 export const gameApi = () => ['localhost', '127.0.0.1'].includes(location.hostname)
   ? 'http://127.0.0.1:8787/' : 'https://api.shark-tank-egypt.directory/';
 
 export function companyLink(company: Company, from: string) {
   const link = document.createElement('a');
-  link.href = `${gameApi()}go/${encodeURIComponent(company.slug)}?from=${from}`;
-  link.rel = 'ugc nofollow noopener';
+  const ar = document.documentElement.lang === 'ar';
+  const startup = company.startup;
+  link.href = startup ? (ar ? '/' : '/en/') + encodeURIComponent(startup.id) + '/' : `${gameApi()}go/${encodeURIComponent(company.slug)}?from=${from}`;
+  link.rel = startup ? 'noopener' : 'ugc nofollow noopener noreferrer';
   link.target = '_blank';
   const name = document.createElement('bdi');
-  name.textContent = company.name;
+  name.textContent = startup ? startup.name[ar ? 'ar' : 'en'] : company.host || company.name;
   link.append(name);
   return link;
 }

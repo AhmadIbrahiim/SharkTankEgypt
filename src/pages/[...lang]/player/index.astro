@@ -126,10 +126,10 @@ const text = {
 </Base>
 
 <script>
-  import { gameApi } from '../../../company-links';
+  import { gameApi, companyLink, type Destination } from '../../../company-links';
   type Profile = {slug:string; name:string|null; xp:number; tier:number; week:number|null; place:number|null; best:number|null;
     games:number; since:string|null; streak:number; badges:string[];
-    company:{slug:string; name:string; pitch:string; role:string|null; host:string}|null; team?:{slug:string; name:string}|null};
+    company:Destination & {slug:string; name:string; pitch:string; role:string|null}|null; team?:{slug:string; name:string}|null};
   type Row = {name:string; count:number};
   type Stats = {slug:string; period:number|'all'; views:number; clicks:number; earlier:{views:number; clicks:number}|null;
     daily:Row[]; sources:Row[]; placements:Row[]; company:string|null};
@@ -203,8 +203,10 @@ const text = {
       el('companyRole').hidden = !company.role;
       el('companyPitch').textContent = company.pitch;
       const link = el('companyLink') as HTMLAnchorElement;
-      link.href = `${gameApi()}go/${encodeURIComponent(company.slug)}?from=profile`;
-      link.replaceChildren(ar ? 'زُر ' : 'Visit ', Object.assign(document.createElement('bdi'), {textContent: company.host, dir:'ltr'}),
+      const destination = companyLink(company,'profile');
+      link.href = destination.href;
+      link.rel = destination.rel;
+      link.replaceChildren(ar ? 'زُر ' : 'Visit ', destination.firstChild!,
         Object.assign(document.createElement('span'), {textContent:' ↗', ariaHidden:'true'}));
     }
     const keys = Object.keys(text.badges);

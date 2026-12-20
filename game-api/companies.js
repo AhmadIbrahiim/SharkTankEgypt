@@ -1,4 +1,13 @@
 // Company links on the leaderboard: the unlock rule, the form, the review queue and the click-counting redirect.
+import startups from '../src/data/startups.json' with {type:'json'};
+
+const directory = new Map(startups.map(({id,name}) => ['https://shark-tank-egypt.directory/' + id + '/', {id,name}]));
+export function destination(site) {
+  if (!site) return {};
+  const startup = directory.get(site);
+  return startup ? {startup} : {host:new URL(site).hostname.replace(/^www\./, '')};
+}
+
 const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
 
 export const UNLOCK_XP = 1000;
@@ -50,12 +59,12 @@ export const EDIT_PROFILE = `INSERT INTO profiles(account_id, company_id, role, 
 export async function saveCompany(db, account, data) {
   const {xp} = await mine(db, account);
   if (xp < UNLOCK_XP) fail('locked', 403);
-  const name = clean(data.name, 40), role = clean(data.role, 40), pitch = clean(data.pitch, 90);
+  const name = clean(data.name, 40), role = clean(data.role, 40), pitch = clean(data.pitch, 100);
   const site = website(data.site);
   if (name.length < 2 || name.length > 40) fail('company-name');
   if (role.length > 40) fail('company-role');
-  if (pitch.length < 10 || pitch.length > 90) fail('company-pitch');
-  if (!site) fail('company-site');
+  if (pitch.length > 100) fail('company-pitch');
+  if (!site?.startsWith('https://')) fail('company-site');
   const now = Date.now();
   const flagged = banned.test(site) || banned.test(name) || banned.test(pitch);
   const owned = await db.prepare('SELECT id, submitted FROM companies WHERE owner = ?').bind(account.id).first();

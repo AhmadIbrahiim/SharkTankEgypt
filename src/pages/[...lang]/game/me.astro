@@ -3,7 +3,7 @@
 // Everything here is the viewer's own data, so the page is noindex; the public face of a player is /p/<slug>/.
 import GameShell from '../../../components/GameShell.astro';
 import { achievements, tiers } from '../../../career.mjs';
-import { digits, langs, num, seg, type Lang } from '../../../config';
+import { digits, langs, num, startups, seg, type Lang } from '../../../config';
 
 export const getStaticPaths = () => langs.map(lang => ({ params: { lang: seg(lang) } }));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
@@ -69,7 +69,7 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
       <p id="teamNote" class="status" role="status"></p>
 
       <div id="company" class="company" hidden aria-labelledby="companyTitle" role="group">
-        <h3 id="companyTitle">{ar ? 'موقعك' : 'Your website'}</h3>
+        <h3 id="companyTitle">{ar ? 'رابط الشركة' : 'Company link'}</h3>
         <p id="companyIntro"></p>
         <div class="meter" id="companyMeter" hidden><span></span></div>
         <div id="companyCard" hidden>
@@ -89,7 +89,7 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
             </div>
           </div>
         </div>
-        <button type="button" id="addCompany" class="btn primary" hidden>{ar ? 'أضف موقعك' : 'Add your website'}</button>
+        <button type="button" id="addCompany" class="btn primary" hidden>{ar ? 'أضف رابطًا' : 'Add a link'}</button>
         <form id="companyForm" hidden novalidate>
           <label for="companyNameInput">{ar ? 'الاسم في الترتيب' : 'Name on the leaderboard'}</label>
           <input id="companyNameInput" name="name" dir="auto" maxlength="40" required autocomplete="organization" aria-describedby="companyNameError" />
@@ -97,14 +97,22 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
           <label for="companyRoleInput">{ar ? 'دورك فيها (اختياري)' : 'Your role (optional)'}</label>
           <input id="companyRoleInput" name="role" dir="auto" maxlength="40" autocomplete="organization-title" placeholder={ar ? 'مثال: مؤسس' : 'e.g. Founder'} aria-describedby="companyRoleError" />
           <small class="error" id="companyRoleError"></small>
+          <label for="directoryStartup">{ar ? 'الشركة' : 'Company'}</label>
+          <select id="directoryStartup">
+            <option value="">{ar ? 'موقع آخر' : 'Another website'}</option>
+            <optgroup label={ar ? 'شركات شارك تانك مصر' : 'Shark Tank Egypt startups'}>
+              {[...startups].sort((a,b)=>a.name[lang].localeCompare(b.name[lang],lang)).map(x=>
+                <option value={`https://shark-tank-egypt.directory/${x.id}/`}>{x.name[lang]}</option>)}
+            </optgroup>
+          </select>
           <label for="companySiteInput">{ar ? 'الموقع الإلكتروني' : 'Website'}</label>
           <input id="companySiteInput" name="site" dir="ltr" inputmode="url" maxlength="200" required autocomplete="url" placeholder="example.com" aria-describedby="companySiteError" />
           <small class="error" id="companySiteError"></small>
-          <label for="companyPitchInput">{ar ? 'سطر واحد عنه' : 'One line about it'}</label>
-          <textarea id="companyPitchInput" name="pitch" dir="auto" rows="2" maxlength="90" required aria-describedby="companyPitchCount companyPitchError"></textarea>
-          <small class="count"><bdi id="companyPitchCount" dir="ltr">0 / 90</bdi></small>
+          <label for="companyPitchInput">{ar ? 'وصف قصير (اختياري)' : 'Short description (optional)'}</label>
+          <textarea id="companyPitchInput" name="pitch" dir="auto" rows="2" maxlength="100" aria-describedby="companyPitchCount companyPitchError"></textarea>
+          <small class="count"><bdi id="companyPitchCount" dir="ltr">0 / 100</bdi></small>
           <small class="error" id="companyPitchError"></small>
-          <p class="fine">{ar ? 'هذا هو الاسم الذي يظهر لك في الترتيب. نراجع كل موقع قبل أن يظهر، ويمر الرابط عبر عدّاد للضغطات ويُعلَّم بأن لاعبًا أضافه (nofollow).' : 'This is the name the leaderboard shows for you. We review every website before it shows. The link goes through a click counter and is marked as added by a player (nofollow).'}</p>
+          <p class="fine">{ar ? 'نراجع الرابط قبل نشره تحت اسمك في الترتيب. يظهر الوصف في ملفك العام فقط.' : 'We review the link before it appears under your name. Only your public profile shows the description.'}</p>
           <small class="error" id="companyError" role="alert"></small>
           <div class="buttons">
             <button type="submit" class="btn primary">{ar ? 'أرسل للمراجعة' : 'Send for review'}</button>
@@ -244,6 +252,7 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
     catch { if (gen === teamLoads) el('teamNote').textContent = offline; return; }
     if (gen !== teamLoads) return;
     if (!mine.name) try { mine.name = digits(localStorage.getItem('shark-name') || '') || (ar ? 'ضيف' : 'Guest'); } catch {}
+    el('companyNameInput').dataset.defaultName = mine.team?.name || mine.name;
     drawTeam(mine, true);
     // The website belongs to the team's owner; a player on their own adds one and becomes the owner of their team.
     if (mine.team && !mine.team.owner) el('company').hidden = true;
@@ -378,7 +387,7 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
   .confirm { margin-top:12px; padding:12px; border-radius:12px; background:#2a0a12; border:1px solid #ff8a8a66 }
   .company form { display:grid; gap:4px }
   .company form label { margin:8px 0 0 }
-  .company input,.company textarea { font:1rem var(--font-body); color:#fff; background:#021228; border:1px solid #5e86ad; border-radius:10px; padding:10px 12px; min-height:44px; width:100%; box-sizing:border-box; resize:vertical }
+  .company select,.company input,.company textarea { font:1rem var(--font-body); color:#fff; background:#021228; border:1px solid #5e86ad; border-radius:10px; padding:10px 12px; min-height:44px; width:100%; box-sizing:border-box; resize:vertical }
   .company .count { text-align:end; color:#b9cbe6 }
   .company .fine { font-size:.82rem; color:#c4d9eb; margin:10px 0 }
   .badges section,.badges li { display:flex; align-items:center; gap:14px; padding:14px; border:1px solid #41719788; border-radius:16px; background:#061e39 }

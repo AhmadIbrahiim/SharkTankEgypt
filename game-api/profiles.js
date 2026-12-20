@@ -2,7 +2,7 @@
 // Only signed-in players have a profile. Views and clicks are counters per day; no visitor log is kept.
 import { achievements, tierFor } from '../src/career.mjs';
 import { progress } from './career.js';
-import { adminOverview, slugify } from './companies.js';
+import { adminOverview, slugify, destination } from './companies.js';
 
 const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
 
@@ -89,7 +89,7 @@ export async function profile(db, slug, today, weekStart) {
     week, place: all, best: stats.best, games: stats.games, since: stats.since,
     streak: streakOf(days.results.map(r => r.day), today),
     badges: achievements.filter(([key, goal]) => counts[key] >= goal).map(([key]) => key),
-    company: company ? {slug: company.slug, name: company.name, pitch: company.pitch, role: company.role, host: hostOf(company.site)} : null,
+    company: company ? {slug: company.slug, name: company.name, pitch: company.pitch, role: company.role, ...destination(company.site)} : null,
     team: team ? {slug: team.slug, name: team.name} : null,
   };
 }
@@ -124,9 +124,6 @@ export async function expireVisitors(db, today) {
   ]);
 }
 
-function hostOf(site) {
-  try { return new URL(site).hostname.replace(/^www\./, ''); } catch { return site; }
-}
 
 const sum = rows => rows.reduce((total, row) => total + row.count, 0);
 

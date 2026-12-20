@@ -20,7 +20,6 @@ const description = ar ? 'لاعبو الفريق ونقاطهم في تحدي �
       <h1 id="teamName"></h1>
       <p id="teamLine"></p>
     </header>
-    <p id="teamPitch" dir="auto"></p>
     <span id="teamSite"></span>
     <div class="tabs" id="periods">
       <button type="button" data-period="today">{ar ? 'اليوم' : 'Today'}</button>
@@ -49,10 +48,10 @@ const description = ar ? 'لاعبو الفريق ونقاطهم في تحدي �
 
 <script>
   import { accounts } from '../../../game-account';
-  import { companyLink } from '../../../company-links';
+  import { companyLink, type Destination } from '../../../company-links';
   import { ar, fmt, offline, request, medal, tierFor, initials, playerCount, points, profileHref, text, periodTabs, copyLink, root, type Period } from '../../../game-client';
 
-  type Team = {slug:string; name:string; points:number; place:number|null; link:string|null; pitch:string|null; member:boolean; owner:boolean;
+  type Team = Destination & {slug:string; name:string; points:number; place:number|null; link:string|null; pitch:string|null; member:boolean; owner:boolean;
     players:{name:string|null; slug?:string; points:number; xp:number|null; owner:boolean}[]};
   const el = (id:string) => document.getElementById(id)!;
   const google = document.querySelector<HTMLElement>('.gameShell')!.dataset.google || '';
@@ -110,10 +109,9 @@ const description = ar ? 'لاعبو الفريق ونقاطهم في تحدي �
     el('teamName').replaceChildren(text('bdi', team.name));
     const parts = [team.place ? (ar ? 'المركز ' : 'Place ') + fmt.format(team.place) : '', points(team.points), playerCount(team.players.length)].filter(Boolean);
     el('teamLine').replaceChildren(...parts.flatMap((part, i) => [...(i ? [' · '] : []), text('span', part)]));
-    el('teamPitch').textContent = team.pitch || '';
     el('teamSite').replaceChildren();
     if (team.link) {
-      const site = companyLink({slug:team.link, name:ar ? 'زيارة موقع الفريق' : 'Visit the team’s website'}, 'team');
+      const site = companyLink({startup:team.startup,host:team.host,slug:team.link, name:ar ? 'زيارة موقع الفريق' : 'Visit the team’s website'}, 'team');
       site.className = 'btn primary site';
       site.append(text('span', ' ↗', {ariaHidden:'true'}));
       el('teamSite').append(site);
@@ -171,7 +169,6 @@ const description = ar ? 'لاعبو الفريق ونقاطهم في تحدي �
   .teamHead h1 { margin:0; overflow-wrap:anywhere }
   #teamLine { margin:0; color:var(--aqua); font-weight:700 }
   #teamLine :global(span) { white-space:nowrap }
-  #teamPitch:empty { display:none }
   #teamSite:not(:empty) { display:block; margin:6px 0 18px }
   #teamSite :global(.site) { width:100% }
   h2 { margin-top:8px }

@@ -36,10 +36,10 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
 
 <script>
   import { accounts } from '../../../game-account';
-  import { companyLink } from '../../../company-links';
+  import { companyLink, type Destination } from '../../../company-links';
   import { ar, fmt, offline, request, medal, tierFor, rankName, initials, playerCount, profileHref, teamHref, text, periodTabs, PERIODS, type Period } from '../../../game-client';
 
-  type Row = {kind:'team'|'solo'; slug?:string; profile?:string|null; name:string; link?:string|null; points:number; place:number;
+  type Row = Destination & {kind:'team'|'solo'; slug?:string; profile?:string|null; name:string; link?:string|null; points:number; place:number;
     players:number; xp:number|null; total?:number; mine?:boolean};
   const el = (id:string) => document.getElementById(id)!;
   const google = document.querySelector<HTMLElement>('.gameShell')!.dataset.google || '';
@@ -68,9 +68,8 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
     main.append(place, badge, who, score);
     item.append(main);
     if (data.link) {
-      const site = companyLink({slug:data.link, name:ar ? 'الموقع' : 'Website'}, 'board');
+      const site = companyLink({startup:data.startup, host:data.host, slug:data.link, name:ar ? 'الموقع' : 'Website'}, 'board');
       site.className = 'site';
-      site.setAttribute('aria-label', (ar ? 'موقع ' : 'Website of ') + data.name);
       site.append(text('span', ' ↗', {ariaHidden:'true'}));
       item.append(site);
     }
@@ -143,6 +142,7 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
   .rows :global(.who small) { color:#b9cbe6; font-size:.8rem }
   .rows :global(.points) { font-size:1.05rem; color:#fff }
   .rows :global(.site) { margin:-6px 0 8px; margin-inline-start:108px; padding:6px 0; color:var(--gold); font-weight:700; font-size:.85rem; text-decoration:none }
+  .rows :global(.site bdi) { overflow-wrap:anywhere; min-width:0 }
   .rows :global(.site:hover) { text-decoration:underline }
   .rows :global(.srOnly) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   #summary { font-weight:700; color:#fff; min-height:1.5em }
