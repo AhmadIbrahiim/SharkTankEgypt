@@ -6,7 +6,7 @@ import { adminOverview, slugify } from './companies.js';
 
 const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
 
-export const SOURCES = ['board', 'league', 'share', 'hall', 'search', 'other'];
+export const SOURCES = ['board', 'league', 'team', 'share', 'hall', 'search', 'other'];
 export const REASONS = ['spam', 'scam', 'adult', 'gambling', 'offensive', 'other'];
 const DAY = 86400000;
 const shift = (day, days) => new Date(Date.parse(day) + days * DAY).toISOString().slice(0, 10);
@@ -68,7 +68,7 @@ async function owner(db, slug) {
 export async function profile(db, slug, today, weekStart) {
   const who = await owner(db, slug);
   if (!who) return null;
-  const [{xp, counts}, latest, stats, days, company, week, all] = await Promise.all([
+  const [{xp, counts}, latest, stats, days, company, week, all, team] = await Promise.all([
     progress(db, who.player, today),
     db.prepare('SELECT name FROM attempts WHERE player = ? AND name IS NOT NULL ORDER BY day DESC LIMIT 1').bind(who.player).first(),
     db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games, MIN(day) AS since FROM attempts WHERE player = ? AND score IS NOT NULL')
@@ -79,6 +79,9 @@ export async function profile(db, slug, today, weekStart) {
       WHERE p.account_id = ? AND c.status = 'live' AND c.owner = p.account_id`).bind(who.id).first(),
     placeOf(db, who.player, weekStart, today),
     placeOf(db, who.player, '0000-01-01', today),
+    // The team the player plays for, owned or joined. A player with neither plays solo.
+    db.prepare(`SELECT slug, name FROM teams WHERE owner = ?1 OR id = (SELECT team_id FROM team_members WHERE account_id = ?1)`)
+      .bind(who.id).first(),
   ]);
   return {
     slug: who.slug, name: latest?.name || null, xp, tier: tierFor(xp),
@@ -86,6 +89,7 @@ export async function profile(db, slug, today, weekStart) {
     streak: streakOf(days.results.map(r => r.day), today),
     badges: achievements.filter(([key, goal]) => counts[key] >= goal).map(([key]) => key),
     company: company ? {slug: company.slug, name: company.name, pitch: company.pitch, role: company.role, host: hostOf(company.site)} : null,
+    team: team ? {slug: team.slug, name: team.name} : null,
   };
 }
 

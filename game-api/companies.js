@@ -2,7 +2,7 @@
 const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
 
 export const UNLOCK_XP = 1000;
-export const PLACEMENTS = ['board', 'strip', 'start', 'home', 'profile', 'league', 'hall'];
+export const PLACEMENTS = ['board', 'strip', 'start', 'home', 'profile', 'league', 'team', 'hall'];
 // Only marks an entry for a closer look in the review queue; it never blocks one.
 const banned = /(?:\b(?:casino|poker|bet|betting|porn|xxx|sex|escort|crack|keygen|warez)\b|1xbet|gambl|onlyfans|loan-?shark)/i;
 
@@ -36,10 +36,7 @@ export async function xpOf(db, player) {
 export async function mine(db, account) {
   const company = await db.prepare(`SELECT c.id, c.slug, c.name, c.site, c.pitch, c.status, c.note, c.submitted AS version, p.role
     FROM profiles p JOIN companies c ON c.id = p.company_id AND c.owner = p.account_id WHERE p.account_id = ?`).bind(account.id).first();
-  // A player on someone else's team learns that adding their own company moves them off it.
-  const team = company ? null : await db.prepare(`SELECT c.name FROM profiles p JOIN companies c ON c.id = p.company_id
-    WHERE p.account_id = ? AND c.status = 'live'`).bind(account.id).first();
-  return {xp: await xpOf(db, account.player), unlock: UNLOCK_XP, company: company || null, team: team?.name || null};
+  return {xp: await xpOf(db, account.player), unlock: UNLOCK_XP, company: company || null};
 }
 
 // An owner's edit, run as one batch. Exported so the tests can replay a race between two saves on plain SQLite.
@@ -98,30 +95,12 @@ export async function removeCompany(db, account, data) {
   if (!owned) return mine(db, account);
   const [change] = await db.batch([
     db.prepare(`UPDATE companies SET status='removed' WHERE id = ? AND submitted = ? AND status != 'removed'`).bind(owned.id, data.version),
-    // Everyone on the team leaves with it, so bringing the company back later doesn't bring back its old members.
+    // Only the website goes: the team and its players stay.
     db.prepare(`UPDATE profiles SET company_id = NULL WHERE company_id = ?1 AND EXISTS (SELECT 1 FROM companies WHERE id = ?1 AND status = 'removed')`)
-      .bind(owned.id),
-    db.prepare(`DELETE FROM league_joins WHERE company_id = ?1 AND EXISTS (SELECT 1 FROM companies WHERE id = ?1 AND status = 'removed')`)
       .bind(owned.id),
   ]);
   if (change.meta.changes !== 1) fail('stale', 409);
   return mine(db, account);
-}
-
-// Top companies on this week's board: each live company once, at its best player's place.
-export async function strip(db, since, until) {
-  const {results} = await db.prepare(`
-    WITH totals AS (
-      SELECT a.player, SUM(a.score) AS points FROM attempts a
-      WHERE a.day BETWEEN ? AND ? AND a.score IS NOT NULL AND a.player LIKE 'account:%' GROUP BY a.player
-    ), ranked AS (SELECT player, RANK() OVER (ORDER BY points DESC) AS place FROM totals)
-    SELECT c.slug, c.name, MIN(r.place) AS place FROM ranked r
-    JOIN accounts acc ON acc.player = r.player
-    JOIN profiles p ON p.account_id = acc.id
-    JOIN companies c ON c.id = p.company_id AND c.status = 'live'
-    WHERE r.place <= 10 GROUP BY c.id ORDER BY place, c.name LIMIT 10
-  `).bind(since, until).all();
-  return results;
 }
 
 export async function go(db, slug, placement, day) {
@@ -146,7 +125,7 @@ export async function adminOverview(db) {
   const [companies, players, clicks, reports] = await Promise.all([
     db.prepare(`SELECT c.id, c.slug, c.name, c.site, c.pitch, c.status, c.note, c.submitted, c.reviewed,
       a.name AS owner_name, a.email AS owner_email, p.role,
-      (SELECT COUNT(*) FROM profiles q WHERE q.company_id = c.id) AS members,
+      (SELECT COUNT(*) FROM team_members m JOIN teams t ON t.id = m.team_id WHERE t.owner = c.owner) + 1 AS members,
       (SELECT COALESCE(SUM(count), 0) FROM link_clicks l WHERE l.company_id = c.id) AS clicks
       FROM companies c JOIN accounts a ON a.id = c.owner LEFT JOIN profiles p ON p.account_id = a.id
       ORDER BY c.status = 'pending' DESC, c.submitted DESC LIMIT 500`).all(),
