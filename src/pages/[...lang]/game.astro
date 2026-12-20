@@ -386,7 +386,7 @@ const levels = {
     const tabs = board.querySelectorAll<HTMLButtonElement>('[data-period]');
     tabs.forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.period === period)));
     board.dataset.period = period;
-    const companies = board.dataset.view === 'companies';
+    const companies = board.dataset.mode === 'companies';
     board.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(tab =>
       tab.setAttribute('aria-pressed',String((tab.dataset.view === 'companies') === companies)));
     el('playersView').hidden = companies;
@@ -470,12 +470,12 @@ const levels = {
         : `Personal best ${fmt.format(data.best)} · Daily rounds ${fmt.format(data.games)}`;
     } catch { if (prompt === boardPrompt) el('summary').textContent = offline; }
   }
-  el('openBoard').onclick = el('standing').onclick = () => { board.dataset.view = 'players'; board.showModal(); loadBoard('today'); };
+  el('openBoard').onclick = el('standing').onclick = () => { board.dataset.mode = 'players'; board.showModal(); loadBoard('today'); };
   el('closeBoard').onclick = () => board.close();
   el('boardCompany').onclick = () => { board.close(); openCareer(true); };
   board.querySelectorAll<HTMLButtonElement>('[data-period]').forEach(tab => tab.onclick = () => loadBoard(tab.dataset.period!));
   board.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(tab => tab.onclick = () => {
-    board.dataset.view = tab.dataset.view;
+    board.dataset.mode = tab.dataset.view;
     loadBoard(board.dataset.period || 'today');
   });
 
@@ -511,7 +511,7 @@ const levels = {
       el('summary').textContent = message || offline;
       return;
     }
-    if (load !== leagueLoad || board.dataset.view !== 'companies') return;
+    if (load !== leagueLoad || board.dataset.mode !== 'companies') return;
     el('summary').textContent = data.rows.length ? (ar ? 'عدد الشركات ' : 'Companies ') + fmt.format(data.rows.length)
       : (ar ? 'لم تسجّل أي شركة نقاطًا في هذه الفترة بعد. أضف شركتك من «مسيرتي» وادعُ فريقك.'
         : 'No company has points in this period yet. Add your company in My career, then invite your team.');
@@ -560,8 +560,10 @@ const levels = {
     if (!team) return;
     el('team').querySelector('.initials')!.textContent = initials(team.name);
     el('teamName').replaceChildren(Object.assign(document.createElement('bdi'),{textContent:team.name}));
-    el('teamLine').textContent = [team.place ? (ar ? 'المركز ' : 'Rank ') + fmt.format(team.place) : '',
-      fmt.format(team.points) + (ar ? ' نقطة' : ' points'), playerCount(team.players)].filter(Boolean).join(' · ');
+    const parts = [team.place ? (ar ? 'المركز ' : 'Rank ') + fmt.format(team.place) : '',
+      fmt.format(team.points) + (ar ? ' نقطة' : ' points'), playerCount(team.players)].filter(Boolean);
+    // Each part stays whole on one line, so a number never wraps away from its word.
+    el('teamLine').replaceChildren(...parts.flatMap((part,i) => [...(i ? [' · '] : []), Object.assign(document.createElement('span'),{textContent:part})]));
     const visit = companyLink(team,'league');
     visit.className = 'teamVisit';
     visit.replaceChildren(ar ? 'زيارة الموقع ↗' : 'Visit site ↗');
@@ -593,7 +595,7 @@ const levels = {
     }
     void account.show(el('teamAccount'), ar ? `سجّل دخولك بحساب جوجل لتلعب لفريق ${team.name}.`
       : `Sign in with Google to play for ${team.name}.`).then(prompted => {
-      if (prompted || shownTeam !== team.slug || board.dataset.view !== 'companies') return;
+      if (prompted || shownTeam !== team.slug || board.dataset.mode !== 'companies') return;
       el('teamJoin').textContent = mine ? (ar ? `انتقل إلى ${team.name}` : `Switch to ${team.name}`)
         : (ar ? `العب لفريق ${team.name}` : `Play for ${team.name}`);
       el('teamJoin').hidden = false;
@@ -617,7 +619,7 @@ const levels = {
   };
   function openLeague(team:string) {
     shownTeam = team;
-    board.dataset.view = 'companies';
+    board.dataset.mode = 'companies';
     if (!board.open) board.showModal();
     loadBoard('week');
   }
@@ -1331,14 +1333,17 @@ const levels = {
   #leagueRows :global(.who bdi) { display:block; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
   #leagueRows :global(.who small) { display:block; color:#c0d5e8; font-size:.8rem }
   #leagueRows :global(button > b:last-child) { font-size:1.02rem }
-  .team { display:flex; flex-direction:column; gap:12px; margin:18px 0 0; padding:16px; color:#081e33; background:white; border:3px solid #081e33; border-radius:18px; box-shadow:5px 5px 0 #2f8cff }
+  .team { display:flex; flex-direction:column; gap:12px; margin:18px 0 12px; padding:16px; color:#081e33; background:white; border:3px solid #081e33; border-radius:18px; box-shadow:5px 5px 0 #2f8cff }
   .team:not([hidden]) { display:flex }
-  .teamHead { display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center; gap:12px }
+  .teamHead { display:grid; grid-template-columns:46px minmax(0,1fr); align-items:center; gap:12px }
+  #teamVisit { grid-column:1 / -1 }
+  #teamVisit:empty { display:none }
   .teamHead .initials { width:46px; background:var(--gold); font-size:1.1rem }
   #board .team h3 { margin:0; font-size:1.35rem; line-height:1.1; color:#081e33; overflow-wrap:anywhere }
   #board .team small,#board .team p { color:#3d4a6b }
   #teamLine { font-weight:600 }
-  .team :global(.teamVisit) { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; color:#0a5bd8; font-weight:800; font-size:.9rem; text-decoration:none; border:2px solid #0a5bd8; border-radius:12px; white-space:nowrap }
+  #teamLine :global(span) { white-space:nowrap }
+  .team :global(.teamVisit) { display:flex; justify-content:center; width:100%; box-sizing:border-box; align-items:center; min-height:44px; padding:0 12px; color:#0a5bd8; font-weight:800; font-size:.9rem; text-decoration:none; border:2px solid #0a5bd8; border-radius:12px; white-space:nowrap }
   .team :global(.teamVisit:hover) { background:#0a5bd814 }
   #teamBest { display:flex; flex-direction:column; gap:8px; margin:0; padding:12px; list-style:none; color:white; background:#081e33; border-radius:12px }
   #teamBest:empty { display:none }
@@ -1350,15 +1355,15 @@ const levels = {
   #board #teamNote:empty { display:none }
   .team .account { margin:0 }
   #teamJoin { margin-top:0; width:100%; min-height:52px; font-size:1.05rem }
-  .teamLeave { align-self:flex-start; min-height:44px; padding:0 14px; color:#a3121f; font:700 .92rem var(--font-body); background:none; border:2px solid #a3121f66; border-radius:12px; cursor:pointer }
+  .teamLeave { align-self:flex-start; width:auto; min-height:44px; padding:0 14px; color:#a3121f; font:700 .92rem var(--font-body); background:none; border:2px solid #a3121f66; border-radius:12px; cursor:pointer }
   .teamLeave:hover { border-color:#a3121f }
   .teamInvite { display:flex; flex-direction:column; gap:10px; margin:18px 0 4px; padding:16px; background:#0a6cff; border:3px solid #081e33; border-radius:18px; box-shadow:4px 4px 0 var(--gold) }
   .teamInvite:not([hidden]) { display:flex }
   #board .teamInvite h3 { margin:0; font-size:1.3rem; line-height:1.15; color:white }
   #board .teamInvite p { margin:0; color:white; font-size:.92rem }
   .copyRow { display:flex; gap:8px }
-  .copyRow input { flex:1; min-width:0; min-height:46px; margin:0; padding:0 12px; color:#081e33; background:white; border:2px solid #081e33; border-radius:10px; font-size:.9rem }
-  .copyRow button { min-height:46px; padding:0 16px; color:#081e33; font-weight:800; background:var(--gold); border:2px solid #081e33; border-radius:10px; cursor:pointer }
+  .copyRow input { flex:1; width:auto; min-width:0; min-height:46px; margin:0; padding:0 12px; color:#081e33; background:white; border:2px solid #081e33; border-radius:10px; font-size:.9rem }
+  .copyRow button { flex:none; width:auto; min-height:46px; padding:0 16px; color:#081e33; font-weight:800; background:var(--gold); border:2px solid #081e33; border-radius:10px; cursor:pointer }
   #dailyLabel { display:block; color:var(--aqua); margin-bottom:6px; font-weight:800 }
   #notice { position:fixed; inset:auto 4vw 20px; margin:auto; z-index:50; max-width:410px; padding:14px; background:#062240; border:1px solid var(--gold); border-radius:14px; box-shadow:0 4px 30px #000a }
   #dismiss { width:44px; min-height:44px; padding:0; margin-inline-start:10px }
