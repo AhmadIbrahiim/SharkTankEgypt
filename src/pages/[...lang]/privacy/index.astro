@@ -29,8 +29,8 @@ const issue = 'https://github.com/AhmadIbrahiim/SharkTankEgypt/issues/new?title=
 
     <h2>{ar ? 'لعب تحدي الشارك كضيف' : 'Playing the Shark Challenge as a guest'}</h2>
     <p>{ar
-      ? 'عند اللعب يحفظ متصفحك مفتاحًا عشوائيًا والاسم الذي تكتبه للعب. يحفظ خادم اللعبة، وهو مستضاف على Cloudflare، نسخة مشفّرة (hash) من هذا المفتاح، مع الاسم وجولاتك اليومية ونتائجها. لوحة الترتيب تعرض اللاعبين المسجّلين فقط، أما الضيف فيرى المركز الذي كان سيأخذه. قد تحتفظ Cloudflare بسجلات طلبات عادية وفق سياستها.'
-      : 'When you play, your browser keeps a random key and the player name you type. The game server, hosted on Cloudflare, stores a hash of that key with your player name, your daily rounds and their scores. The leaderboard lists signed-in players only; a guest sees the place they would take. Cloudflare may keep standard request logs under its own policy.'}</p>
+      ? 'عند اللعب يحفظ متصفحك مفتاحًا عشوائيًا والاسم الذي تكتبه للعب. يحفظ خادم اللعبة، وهو مستضاف على Cloudflare، نسخة مشفّرة (hash) من هذا المفتاح، مع الاسم وجولاتك اليومية ونتائجها. إذا أكملت التحدي اليومي كضيف، تظهر نتيجتك في الترتيب برقم ضيف. لا يظهر اسمك في الترتيب إلا إذا سجّلت دخولك. قد تحتفظ Cloudflare بسجلات طلبات عادية وفق سياستها.'
+      : 'When you play, your browser keeps a random key and the player name you type. The game server, hosted on Cloudflare, stores a hash of that key with your player name, your daily rounds and their scores. When you finish a daily challenge as a guest, your score appears on the public leaderboard under a guest number. Your nickname appears there only if you sign in. Cloudflare may keep standard request logs under its own policy.'}</p>
 
     <h2>{ar ? 'تسجيل الدخول بحساب جوجل' : 'Signing in with Google'}</h2>
     <p>{ar

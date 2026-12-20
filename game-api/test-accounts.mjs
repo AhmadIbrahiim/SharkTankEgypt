@@ -68,8 +68,14 @@ try {
   console.log('Forged, expired and foreign sign-in tokens are refused');
 
   const guest = await finish(phone, 'Phone ' + phone.slice(0, 4));
+  const anonymous = (await call(phone, 'board')).mine;
+  assert.match(anonymous.name, /^Guest [0-9]+$/);
   const before = await call(phone, 'career');
   const signed = await call(phone, 'signin', {credential:person});
+  const claimed = await call(phone, 'board');
+  assert.equal(claimed.mine.total, anonymous.total);
+  assert.equal(claimed.mine.points, anonymous.points);
+  assert.ok(!claimed.rows.some(row => row.name === anonymous.name));
   // The profile address comes from the game nickname, never from the Google name.
   assert.match(signed.account.slug, new RegExp(`^phone-${phone.slice(0, 4)}-[a-f0-9]{4,}$`));
   assert.deepEqual(signed, {account:{name:'Test Player', email, slug:signed.account.slug}});
@@ -86,7 +92,7 @@ try {
   assert.equal(merged.xp, before.xp);
   const board = await call(laptop, 'board', {period:'today'});
   assert.equal(board.rows.filter(row => row.mine).length, 1);
-  assert.equal(board.guest, undefined);
+  assert.equal(board.mine.guest, undefined);
   assert.equal(board.games, 1);
   const kept = await call(phone, 'start');
   assert.equal(kept.total, guest.total);

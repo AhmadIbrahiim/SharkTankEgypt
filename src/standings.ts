@@ -2,7 +2,7 @@ import { ar, fmt, initials, playerCount, profileHref, teamHref, text } from './g
 import { companyLink, type Destination } from './company-links';
 
 export type Row = Destination & {kind:'team'|'solo'; slug?:string; profile?:string|null; name:string; link?:string|null;
-  points:number; place:number; players:number; total?:number; mine?:boolean};
+  points:number; place:number; players:number; total?:number; guest?:boolean; mine?:boolean};
 
 export function row(data:Row) {
   const item = document.createElement('li');

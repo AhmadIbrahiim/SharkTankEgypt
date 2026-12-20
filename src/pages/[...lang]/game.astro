@@ -44,7 +44,7 @@ const levels = {
             <h2 id="modeTitle"></h2>
             <button id="closeSetup" type="button" aria-label={ar ? 'إغلاق' : 'Close'}>×</button>
           </div>
-          <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة في اليوم من هذا المتصفح. سجّل دخولك ليظهر اسمك ونتيجتك في ترتيب اللاعبين. يبدأ تحدٍّ جديد عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Sign in to show your nickname and score on the leaderboard. Resets at midnight in Cairo.'}</p>
+          <p id="rules">{ar ? 'أمامك 10 أسئلة ومحاولة واحدة في اليوم من هذا المتصفح. تظهر نتيجتك برقم ضيف أو باسمك في اللعبة إذا سجّلت دخولك. يبدأ تحدٍّ جديد عند منتصف الليل بتوقيت القاهرة.' : '10 questions. One attempt per browser each day. Your score appears under a guest number. Sign in to use your nickname. Resets at midnight in Cairo.'}</p>
           <p id="practiceNote" hidden>{ar ? 'العب جولات تدريبية بلا حدود. نقاط التدريب لا تدخل الترتيب.' : 'Unlimited rounds. Practice scores stay off the leaderboard.'}</p>
           <label for="player">{ar ? 'اسمك في اللعبة' : 'Your nickname'}</label>
           <input id="player" dir="auto" required maxlength="24" pattern=".*\S.*" autocomplete="nickname" placeholder={ar ? undefined : 'Enter your name'} />
@@ -244,11 +244,11 @@ const levels = {
     el('enterLabel').textContent = done ? (ar ? 'اعرض نتيجتي' : 'See my result') : (ar ? 'ابدأ التحدي' : 'Play today’s round');
     el('enter').textContent = done && ranked ? (ar ? 'اعرض نتيجتي' : 'See my result') : (ar ? 'ابدأ' : 'Start round');
   }
-  function leaders(data:{rows:Row[]; guest?:unknown; mine?:Row; resetAt:number}) {
+  function leaders(data:{rows:Row[]; mine?:Row; resetAt:number}) {
     if (!data.rows) return;
     el('podium').replaceChildren(...data.rows.slice(0,3).map(row));
     el('leaders').hidden = !data.rows.length;
-    completedUntil = data.guest || data.mine?.kind === 'solo' ? data.resetAt : 0;
+    completedUntil = data.mine?.kind === 'solo' ? data.resetAt : 0;
     updateEntry();
   }
   request('board',{period:'today'}).then(data => { if (!dailyState) leaders(data); }).catch(()=>{});
@@ -268,7 +268,6 @@ const levels = {
     });
   }
 
-  // The result screen's place card: where today's score puts the player's team, or would put a guest.
   let standingLoad = 0;
   async function standing() {
     const load = ++standingLoad;
@@ -279,31 +278,22 @@ const levels = {
       const data = await request('board',{period:'today'});
       if (load !== standingLoad || data.day !== dailyState?.day) return;
       leaders(data);
-      const {mine,guest} = data;
-      if (guest) void account.show(el('resultAccount'), ar
+      const {mine} = data;
+      if (!mine) return;
+      if (mine.guest) void account.show(el('resultAccount'), ar
         ? 'سجّل دخولك لحفظ نتيجتك على أجهزة أخرى.' : 'Sign in to keep your score across devices.');
-      const result = mine || guest;
-      if (!result) return;
       const team = mine?.kind === 'team';
-      const n = fmt.format(result.place);
+      const n = fmt.format(mine.place);
       const total = mine?.total ? (ar ? ' من ' : ' of ') + fmt.format(mine.total) : '';
-      const suffix = result.place % 100 >= 11 && result.place % 100 <= 13 ? 'th' : (['th','st','nd','rd'][result.place % 10] || 'th');
-      place.textContent = guest ? (ar ? `ترتيبك المتوقع ${n}` : `You’d be #${n}`) :
-        (ar ? (team ? 'فريقك في المركز ' : 'المركز ') + n : (team ? 'Team ' : '') + n + suffix) + total;
-      // The shared top 20 may be a minute behind the player’s completed round.
-      const rows:Row[] = (data.rows || []).filter((entry:Row) => !entry.mine);
-      const current:Row = mine || {...guest,kind:'solo',players:1,name:ar ? 'أنت' : 'You'};
-      const index = rows.filter(entry => entry.points > current.points).length;
-      rows.splice(index,0,{...current,mine:true});
-      if (guest) {
-        for (const entry of rows.slice(index+1)) if (entry.points < current.points) entry.place++;
-      }
-      const above = index === result.place - 1 ? rows[index-1] : undefined;
-      el('gap').textContent = guest ? (ar ? 'سجّل دخولك ليظهر اسمك في الترتيب.' : 'Sign in to appear on the leaderboard.')
-        : team ? digits(mine.name) : above && above.points > mine.points ? (ar
+      const suffix = mine.place % 100 >= 11 && mine.place % 100 <= 13 ? 'th' : (['th','st','nd','rd'][mine.place % 10] || 'th');
+      place.textContent = (ar ? (team ? 'فريقك في المركز ' : 'المركز ') + n : (team ? 'Team ' : '') + n + suffix) + total;
+      const rows:Row[] = data.rows;
+      const index = rows.findIndex(entry => entry.mine);
+      const above = index > 0 ? rows[index-1] : undefined;
+      el('gap').textContent = team ? digits(mine.name) : above && above.points > mine.points ? (ar
           ? `تفصلك ${fmt.format(above.points-mine.points)} نقطة عن ${isolate(above.name)}.`
           : `You finished ${fmt.format(above.points-mine.points)} points behind ${isolate(above.name)}.`) : '';
-      el('nearby').replaceChildren(...rows.slice(above ? index-1 : index,index+2).map(row));
+      el('nearby').replaceChildren(...(index < 0 ? [mine] : rows.slice(Math.max(0,index-1),index+2)).map(row));
       el('nearby').hidden = false;
     } catch {}
   }

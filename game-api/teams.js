@@ -18,7 +18,10 @@ const MEMBERS = `SELECT acc.id AS account_id, acc.player,
   FROM accounts acc LEFT JOIN team_members m ON m.account_id = acc.id LEFT JOIN teams o ON o.owner = acc.id`;
 
 // Each member's points in the period, from the later of the period's start and the day they joined.
-const RANKED = `members AS (${MEMBERS}),
+const RANKED = `members AS (${MEMBERS}
+    UNION ALL
+    SELECT NULL, player, 'g:' || MIN(rowid), '0000-01-01' FROM attempts
+    WHERE score IS NOT NULL AND player NOT LIKE 'account:%' GROUP BY player),
   totals AS (
     SELECT m.team, m.account_id, m.player, SUM(a.score) AS points FROM members m
     JOIN attempts a ON a.player = m.player
@@ -30,19 +33,19 @@ const RANKED = `members AS (${MEMBERS}),
     ROW_NUMBER() OVER (ORDER BY points DESC, team) AS rownum, COUNT(*) OVER () AS total FROM scores)`;
 
 // Names, sizes, links and profile addresses for ranked rows. `team` is the key from MEMBERS.
-const DETAILS = `SELECT r.team, r.points, r.place, r.total, t.slug AS team_slug, t.name AS team_name, pp.slug,
+const DETAILS = `SELECT r.team = (SELECT team FROM viewer) AS mine, r.team, r.points, r.place, r.total, t.slug AS team_slug, t.name AS team_name, pp.slug,
     (SELECT COUNT(*) FROM members x WHERE x.team = r.team) AS players,
     c.slug AS link, c.site,
     acc.id AS account_id, (SELECT name FROM attempts WHERE player = acc.player ORDER BY day DESC LIMIT 1) AS nickname,
     (SELECT SUM(score + 100) FROM attempts WHERE player = acc.player AND score IS NOT NULL) AS xp
   FROM rows r
   LEFT JOIN teams t ON r.team = 't:' || t.id
-  LEFT JOIN accounts acc ON acc.id = CASE WHEN t.id IS NULL THEN substr(r.team, 3) ELSE t.owner END
+  LEFT JOIN accounts acc ON acc.id = CASE WHEN r.team LIKE 's:%' THEN substr(r.team, 3) ELSE t.owner END
   LEFT JOIN companies c ON c.owner = acc.id AND c.status = 'live' AND t.id IS NOT NULL
   LEFT JOIN player_pages pp ON pp.account_id = acc.id`;
 
 // Even a solo player can have a team record named after a previously submitted website.
-async function shape(db, results) {
+async function shape(db, results, lang) {
   const solo = row => !(row.team_slug && row.players > 1);
   // Solo rows link to the player's profile, which needs an address the first time it's shown.
   for (const row of results) if (solo(row) && row.account_id && !row.slug) {
@@ -52,6 +55,9 @@ async function shape(db, results) {
   }
   return results.map(row => {
     const {team, account_id, nickname, link, site, slug, team_slug, team_name, ...rest} = row;
+    // Guests entered their nickname privately. Publish only a number from their first completed attempt.
+    if (team.startsWith('g:')) return {...rest, kind:'solo', guest:true,
+      name:(lang === 'ar' ? 'ضيف ' : 'Guest ') + team.slice(2)};
     Object.assign(rest, destination(site));
     return solo(row)
       ? {...rest, kind: 'solo', name: nickname, profile: slug ?? null, link: link || null, ...(team_slug ? {slug: team_slug} : {})}
@@ -67,47 +73,20 @@ export async function keyOf(db, account) {
   return row?.team_id ? 't:' + row.team_id : row?.owned ? 't:' + row.owned : 's:' + account.id;
 }
 
-// The top 20 is the same for everyone, so it is cached for a minute per period at each Cloudflare location.
-async function top(db, since, today, fresh) {
-  const cache = globalThis.caches?.default;
-  const key = new Request(`https://teams.internal/v2/${since}/${today}`);
-  if (!fresh) {
-    const hit = await cache?.match(key).catch(() => null);
-    if (hit) return hit.json();
-  }
-  const {results} = await db.prepare(`WITH ${RANKED}, rows AS (SELECT * FROM ranked WHERE rownum <= 20)
-    ${DETAILS} ORDER BY r.place, r.team`).bind(since, today).all();
-  const rows = await shape(db, results);
-  await cache?.put(key, Response.json(rows, {headers:{'Cache-Control':'max-age=60'}})).catch(() => {});
-  return rows;
-}
-
-// One board for everyone. Guests aren't on it; they see the place their points would take.
-export async function board(db, account, guestPlayer, since, today, fresh = false) {
-  const key = await keyOf(db, account);
-  const [rows, mine] = await Promise.all([
-    top(db, since, today, fresh),
-    key ? db.prepare(`WITH ${RANKED}, rows AS (SELECT * FROM ranked WHERE team = ?3) ${DETAILS}`).bind(since, today, key).all()
-      .then(r => shape(db, r.results)) : [],
-  ]);
-  const own = mine[0] || null;
-  let guest;
-  if (!account && guestPlayer) {
-    const points = await db.prepare('SELECT SUM(score) AS points FROM attempts WHERE player = ? AND day BETWEEN ? AND ? AND score IS NOT NULL')
-      .bind(guestPlayer, since, today).first();
-    if (points?.points != null) {
-      const ahead = await db.prepare(`WITH ${RANKED} SELECT COUNT(*) AS n FROM ranked WHERE points > ?3`).bind(since, today, points.points).first();
-      guest = {points: points.points, place: ahead.n + 1};
-    }
-  }
-  // Matched by team or profile rather than kind: a cached row can still show the player on their own after someone
-  // joined their team, or the other way round.
-  const same = row => !!own && (!!row.slug && row.slug === own.slug || !!row.profile && row.profile === own.profile);
-  return {rows: rows.map(row => ({...row, mine: same(row)})), mine: own, guest, size: TEAM_SIZE};
+// Fetch the top 20 and the viewer together so signing in never shows both guest and account rows.
+export async function board(db, player, since, today, lang) {
+  const {results} = await db.prepare(`WITH ${RANKED},
+    viewer AS (SELECT team FROM members WHERE player = ?3),
+    rows AS (SELECT * FROM ranked WHERE rownum <= 20 OR team = (SELECT team FROM viewer))
+    ${DETAILS}
+    ORDER BY r.rownum`).bind(since, today, player).all();
+  const rows = await shape(db, results, lang);
+  for (const row of rows) row.mine = !!row.mine;
+  return {rows: rows.slice(0,20), mine: rows.find(row => row.mine) || null, size: TEAM_SIZE};
 }
 
 // Top teams with a live website, for the strip on the homepage and the start screen. Chosen from all ranked teams,
-// not the cached top 20, which solo players can fill.
+// not just the top 20, which solo players can fill.
 export async function linked(db, since, today) {
   const {results} = await db.prepare(`WITH ${RANKED}
     SELECT c.slug, c.site, c.name, r.place FROM ranked r JOIN teams t ON r.team = 't:' || t.id

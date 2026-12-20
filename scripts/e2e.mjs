@@ -674,7 +674,10 @@ await test('Ranked friend links open verified results and recover after expiry',
     if (data.action === 'start') return route.fulfill({json:{
       day,invite,name:'منى',index:9,best:9,streak:9,score:3500,total:3500,hits:Array(9).fill(true),
     }});
-    if (data.action === 'board') return route.fulfill({json:{day,rows:[],guest:{points:3500,place:1}}});
+    if (data.action === 'board') {
+      const mine = {kind:'solo',name:'ضيف 7',guest:true,mine:true,players:1,points:3500,place:1,total:1};
+      return route.fulfill({json:{day,rows:[mine],mine}});
+    }
     return route.fulfill({json:{day,rows:[]}});
   });
   await p.goto(`${U}/game/#daily=${day}.${invite}`);
@@ -685,7 +688,8 @@ await test('Ranked friend links open verified results and recover after expiry',
   await p.locator('#comparison').waitFor();
   assert.match(await p.textContent('#comparison'),/تخطّيت نتيجة .*نور/);
   assert.equal(await p.locator('#resultTrack .hit').count(),9);
-  assert.equal(await p.textContent('#nearby .mine .name'),'أنت');
+  assert.equal(await p.textContent('#nearby .mine .name'),'ضيف 7');
+  assert.equal(await p.locator('#nearby li').count(),1);
   await p.click('#shareScore');
   assert.equal(new URL(await p.inputValue('#manualLink')).hash,`#daily=${day}.${invite}`);
   await p.goto(`${U}/en/game/#daily=2000-01-01.${invite}`);

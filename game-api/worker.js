@@ -46,7 +46,6 @@ function begin(state, q, now) {
 
 const weekStart = day => new Date(Date.parse(day) - 6*86400000).toISOString().slice(0,10);
 
-// Only signed-in players appear on the public board. A guest sees the place they would take, as a reason to sign in.
 const sinceOf = (day, period) => period === 'all' ? '0000-01-01' : period === 'week' ? weekStart(day) : day;
 
 // When the next daily challenge starts: Cairo switches between UTC+2 and UTC+3, so find the first hour of the next
@@ -57,10 +56,9 @@ function resetOf(day) {
   return resetAt;
 }
 
-// One board for everyone: players on their own and teams of two or more. Guests see the place they would take.
-async function standings(db, day, account, player, period) {
+async function standings(db, day, lang, player, period) {
   const [teams, stats] = await Promise.all([
-    board(db, account, account ? null : player, sinceOf(day, period), day),
+    board(db, player, sinceOf(day, period), day, lang),
     db.prepare('SELECT MAX(score) AS best, COUNT(score) AS games FROM attempts WHERE player=?').bind(player).first(),
   ]);
   return {day, resetAt:resetOf(day), ...teams, ...stats};
@@ -148,7 +146,7 @@ async function play(request, env) {
     if (action === 'hall') return hall(db, data);
     return action === 'admin' ? adminOverview(db) : review(db, account, data);
   }
-  if (action === 'board') return standings(db, day, account, player, data.period);
+  if (action === 'board') return standings(db, day, lang, player, data.period);
   if (action !== 'start' && data.day !== day) fail('reset',409);
   let row = await db.prepare('SELECT * FROM attempts WHERE day=? AND player=?').bind(day,player).first();
   if (!row && action !== 'start') fail('missing',409);

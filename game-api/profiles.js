@@ -52,7 +52,7 @@ export function streakOf(days, today) {
 
 async function placeOf(db, player, since, until) {
   const row = await db.prepare(`WITH totals AS (SELECT player, SUM(score) AS points FROM attempts
-      WHERE day BETWEEN ?1 AND ?2 AND score IS NOT NULL AND player LIKE 'account:%' GROUP BY player)
+      WHERE day BETWEEN ?1 AND ?2 AND score IS NOT NULL GROUP BY player)
     SELECT (SELECT COUNT(*) FROM totals t WHERE t.points > mine.points) + 1 AS place FROM totals mine WHERE mine.player = ?3`)
     .bind(since, until, player).first();
   return row ? row.place : null;
