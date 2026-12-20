@@ -167,12 +167,17 @@ export async function review(db, account, data) {
   // `submitted` and `reviewed` pin the version the admin saw: an owner's edit or another admin's decision since
   // then makes this one stale.
   // The new `reviewed` is always above the old one, even within the same millisecond, so every decision changes it.
-  const change = await db.prepare(`UPDATE companies SET status = ?1, note = ?2, reviewed = MAX(?3, COALESCE(reviewed, 0) + 1),
-    reviewer = ?4 WHERE id = ?5 AND submitted = ?6 AND reviewed IS ?7 AND status != 'removed'`)
-    .bind(data.status, note, Date.now(), account.email, data.id, data.submitted, data.reviewed).run();
+  // The decision and the closing of reports commit together. Moving a company back to the queue decides nothing, so
+  // its reports stay open for the next look.
+  const now = Date.now();
+  const [change] = await db.batch([
+    db.prepare(`UPDATE companies SET status = ?1, note = ?2, reviewed = MAX(?3, COALESCE(reviewed, 0) + 1),
+      reviewer = ?4 WHERE id = ?5 AND submitted = ?6 AND reviewed IS ?7 AND status != 'removed'`)
+      .bind(data.status, note, now, account.email, data.id, data.submitted, data.reviewed),
+    // A decision on the company answers any reports on the profiles of the people who play for it.
+    db.prepare(`UPDATE reports SET resolved = ?1 WHERE changes() = 1 AND ?2 != 'pending' AND resolved IS NULL
+      AND account_id IN (SELECT account_id FROM profiles WHERE company_id = ?3)`).bind(now, data.status, data.id),
+  ]);
   if (change.meta.changes !== 1) fail('stale', 409);
-  // A decision on the company answers any reports on the profiles of the people who play for it.
-  await db.prepare(`UPDATE reports SET resolved = ? WHERE resolved IS NULL AND account_id IN (SELECT account_id FROM profiles WHERE company_id = ?)`)
-    .bind(Date.now(), data.id).run();
   return adminOverview(db);
 }

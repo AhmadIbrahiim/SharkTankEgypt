@@ -209,7 +209,7 @@ import { googleClientId } from '../../config';
       close.disabled = true;
       const gen = loads;
       try {
-        const next = await request('dismiss', {account: entry.account_id});
+        const next = await inTurn(() => request('dismiss', {account: entry.account_id, before: entry.last}));
         if (gen !== loads) return;
         data = next;
         render();
@@ -225,12 +225,16 @@ import { googleClientId } from '../../config';
     return item;
   }
 
+  // Decisions and dismissals run one at a time, so an older answer can't redraw over a newer one.
+  let queue: Promise<unknown> = Promise.resolve();
+  const inTurn = <T,>(task: () => Promise<T>) => { const next = queue.then(task, task); queue = next.catch(() => {}); return next; };
+
   async function decide(company: Company, status: string, note: string | null, item: HTMLElement) {
     item.querySelectorAll('button').forEach(b => b.disabled = true);
     // A sign-in or sign-out while this is in flight bumps `loads`: drop the answer so it can't redraw the data.
     const gen = loads;
     try {
-      const next = await request('review', {id:company.id, submitted:company.submitted, reviewed:company.reviewed, status, note});
+      const next = await inTurn(() => request('review', {id:company.id, submitted:company.submitted, reviewed:company.reviewed, status, note}));
       if (gen !== loads) return;
       data = next;
       render();

@@ -170,7 +170,8 @@ const text = {
 
   function render(data: Profile) {
     const name = data.name || (ar ? 'لاعب' : 'Player');
-    document.title = (ar ? `${name} في تحدي شارك تانك` : `${name} on the Shark Challenge`) + ' | ' + document.title.split(' | ').pop();
+    // Matches the title the Worker writes into the page at /p/<slug>/.
+    document.title = ar ? `${name} في تحدي شارك تانك` : `${name} on the Shark Challenge`;
     el('name').textContent = name;
     medal(el('tierMedal'), data.tier);
     el('tierLine').textContent = `${text.tiers[data.tier]} · ${fmt.format(data.xp)} ${ar ? 'نقطة خبرة' : 'XP'}`;
@@ -270,6 +271,14 @@ const text = {
   window.addEventListener('storage', event => {
     if (event.key !== 'shark-key') return;
     hideStats();
+    loadStats('7');
+  });
+  // Signing in on the game in another tab keeps the same key, so no storage event fires. Ask again when the visitor
+  // comes back to this tab while the private section is hidden.
+  let askedAt = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !el('stats').hidden || Date.now() - askedAt < 30000) return;
+    askedAt = Date.now();
     loadStats('7');
   });
 
@@ -374,6 +383,7 @@ const text = {
 </script>
 
 <style>
+  #player [hidden] { display:none !important }
   #player { --aqua:#42cdf8; --gold:#fff200; --ink:#0b0a2a; --panel:#1b1958; --line:#ffffff2e; --soft:#c3cdf0; background:radial-gradient(ellipse at 50% 0,#14347a,transparent 60%),var(--ink); color:white; padding:28px 0 48px; font-variant-numeric:tabular-nums }
   .wrap { width:min(100% - 40px, 680px); margin:0 auto }
   .status { color:var(--soft) }

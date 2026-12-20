@@ -257,8 +257,9 @@ try {
   assert.equal(flagged.companies.find(row => row.slug === slug).note, 'reported');
   const open = flagged.reports.find(row => row.slug === mySlug);
   assert.equal(open.count, 3);
-  await call(critic, 'dismiss', {account:open.account_id}, 403);
-  assert.equal((await call(phone, 'dismiss', {account:open.account_id})).reports.some(row => row.slug === mySlug), false);
+  await call(critic, 'dismiss', {account:open.account_id, before:open.last}, 403);
+  await call(phone, 'dismiss', {account:open.account_id}, 400);
+  assert.equal((await call(phone, 'dismiss', {account:open.account_id, before:open.last})).reports.some(row => row.slug === mySlug), false);
   console.log('Reports reach the admin page, and two signed-in reports hide the company link until review');
 
   assert.deepEqual(await call(laptop, 'signout'), {account:null});

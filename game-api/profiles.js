@@ -102,13 +102,13 @@ export async function view(db, data, account, ip, today, agent) {
   await db.prepare('INSERT OR IGNORE INTO view_salts(day, salt) VALUES(?,?)').bind(today, crypto.randomUUID()).run();
   const {salt} = await db.prepare('SELECT salt FROM view_salts WHERE day = ?').bind(today).first();
   const visitor = await sha(`${salt}|${ip}|${who.slug}`);
-  const fresh = await db.prepare('INSERT OR IGNORE INTO profile_visitors(day, visitor) VALUES(?,?)').bind(today, visitor).run();
-  if (fresh.meta.changes !== 1) return {counted: false};
-  await db.batch([
-    db.prepare(`INSERT INTO profile_views(day, account_id, source, count) VALUES(?,?,?,1)
+  // The visitor marker and the count commit together, so a failed count doesn't leave the visitor marked as counted.
+  const [fresh] = await db.batch([
+    db.prepare('INSERT OR IGNORE INTO profile_visitors(day, visitor) VALUES(?,?)').bind(today, visitor),
+    db.prepare(`INSERT INTO profile_views(day, account_id, source, count) SELECT ?1, ?2, ?3, 1 WHERE changes() = 1
       ON CONFLICT(day, account_id, source) DO UPDATE SET count = count + 1`).bind(today, who.id, source),
   ]);
-  return {counted: true};
+  return {counted: fresh.meta.changes === 1};
 }
 
 export async function expireVisitors(db, today) {
@@ -164,10 +164,12 @@ export async function report(db, data, account, key) {
   if (account && account.id === who.id) fail('own');
   const reporter = account ? account.player : key;
   // A report on a profile that was reviewed since this person last reported it opens again.
-  const saved = await db.prepare(`INSERT INTO reports(id, account_id, reporter, reason, created) VALUES(?,?,?,?,?)
+  await db.prepare(`INSERT INTO reports(id, account_id, reporter, reason, created) VALUES(?,?,?,?,?)
     ON CONFLICT(account_id, reporter) DO UPDATE SET reason = excluded.reason, created = excluded.created, resolved = NULL
     WHERE reports.resolved IS NOT NULL`).bind(crypto.randomUUID(), who.id, reporter, data.reason, Date.now()).run();
-  if (saved.meta.changes === 1 && account) {
+  // Checked on every signed-in report, a retry included, so the hold applies even if an earlier attempt stopped
+  // between saving the report and hiding the company.
+  if (account) {
     await db.prepare(`UPDATE companies SET status = 'pending', note = 'reported', reviewed = MAX(?1, COALESCE(reviewed, 0) + 1)
       WHERE status = 'live' AND id = (SELECT company_id FROM profiles WHERE account_id = ?2)
         AND (SELECT COUNT(*) FROM reports WHERE account_id = ?2 AND resolved IS NULL AND reporter LIKE 'account:%') >= 2`)
@@ -178,7 +180,9 @@ export async function report(db, data, account, key) {
 
 // An admin closes reports on a profile without changing the company (approving or refusing it closes them too).
 export async function dismiss(db, data) {
-  if (typeof data.account !== 'string') fail('dismiss');
-  await db.prepare('UPDATE reports SET resolved = ? WHERE account_id = ? AND resolved IS NULL').bind(Date.now(), data.account).run();
+  if (typeof data.account !== 'string' || !Number.isInteger(data.before)) fail('dismiss');
+  // Only the reports the admin saw: one filed or reopened since then stays open, even if this call is retried.
+  await db.prepare('UPDATE reports SET resolved = ? WHERE account_id = ? AND resolved IS NULL AND created <= ?')
+    .bind(Date.now(), data.account, data.before).run();
   return adminOverview(db);
 }

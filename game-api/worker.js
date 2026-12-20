@@ -104,7 +104,8 @@ async function play(request, env) {
   const db = env.DB;
   const account = await resolve(db, key);
   // The signed-in player's own profile address comes with their account, for the "My profile" link.
-  const withSlug = async who => who && {...publicAccount(who), slug:await slugFor(db, who)};
+  // A failure to make the profile address must not fail the sign-in itself; the link just stays hidden until next time.
+  const withSlug = async who => who && {...publicAccount(who), slug:await slugFor(db, who).catch(error => (console.error('slug', error), null))};
   if (action === 'account') return {account:await withSlug(account)};
   if (action === 'signin') return {account:await withSlug(await signIn(db, key, account, await verifyGoogle(data.credential, env)))};
   if (action === 'signout') {
@@ -287,7 +288,12 @@ async function publicRoute(request, env, url) {
       'Referrer-Policy':'origin'}});
   }
   const page = /^\/(en\/)?p\/([a-z0-9\u0600-\u06ff-]{3,48})\/?$/.exec(path);
-  if (page) return profilePage(env, page[1] ? 'en' : 'ar', page[2], day, url);
+  if (page) {
+    // Each profile page runs rank queries, so it shares the game's per-visitor request budget.
+    if (!(await env.REQUESTS.limit({key:ip})).success) return new Response('Too many requests', {status:429,
+      headers:{'Retry-After':'60', 'X-Robots-Tag':'noindex', 'Cache-Control':'no-store'}});
+    return profilePage(env, page[1] ? 'en' : 'ar', page[2], day, url);
+  }
   if (url.pathname === '/strip') {
     const cache = globalThis.caches?.default;
     const key = new Request(url.origin + '/strip?day=' + day);
