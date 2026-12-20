@@ -63,15 +63,14 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
   }
 
   async function signOut() {
-    try { await request('signout', {}); } catch { return; }
-    // A fresh key makes this browser a new guest; the account keeps everything played so far.
-    try { localStorage.removeItem('shark-key'); } catch {}
+    const key = localStorage.getItem('shark-key');
+    try { await request('signout', {}); } catch { /* Still forget this browser's credentials offline. */ }
+    if (localStorage.getItem('shark-key') !== key) return;
+    localStorage.removeItem('shark-name');
+    localStorage.removeItem('shark-sound');
+    localStorage.removeItem('shark-key');
     window.google?.accounts.id.disableAutoSelect();
-    generation++;
-    loading = undefined;
-    account = null;
-    changed();
-    render();
+    location.reload();
   }
 
   function draw(box: HTMLElement, pitch: string) {
@@ -117,6 +116,7 @@ export function accounts(clientId: string, request: Request, ar: boolean, change
   // Another tab signing in or out changes this browser's key, so ask again who is signed in.
   window.addEventListener('storage', event => {
     if (event.key !== 'shark-key') return;
+    if (event.oldValue && !event.newValue) return location.reload();
     generation++;
     account = undefined;
     loading = undefined;

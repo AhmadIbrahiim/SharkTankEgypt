@@ -699,6 +699,27 @@ await test('Ranked friend links open verified results and recover after expiry',
   assert.ok(await p.isEnabled('#enter'));
   await p.close();
 });
+await test('Signing out clears the game identity, nickname and sound setting', async () => {
+  const p = await page();
+  let previous;
+  await p.route('http://127.0.0.1:8787/**', route => {
+    const {action,token} = route.request().postDataJSON() ?? {};
+    if (action === 'signout') previous = token;
+    return route.fulfill({json:{xp:0,counts:{},games:0,account:previous ? null : {name:'Nour'}}});
+  });
+  await p.goto(`${U}/en/game/me/`);
+  await p.waitForSelector('.signout');
+  const key = await p.evaluate(() => {
+    localStorage.setItem('shark-name','Nour');
+    localStorage.setItem('shark-sound','on');
+    return localStorage.getItem('shark-key');
+  });
+  await p.click('.signout');
+  await p.waitForFunction(old => localStorage.getItem('shark-key') && localStorage.getItem('shark-key') !== old, key);
+  assert.equal(previous,key);
+  assert.deepEqual(await p.evaluate(() => ['shark-name','shark-sound'].map(k => localStorage.getItem(k))),[null,null]);
+  await p.close();
+});
 await test('Admin answers that land after a sign-out in another tab never redraw player emails', async () => {
   const p = await page({reducedMotion:'reduce'});
   const company = {id:'c1', slug:'nile', name:'Nile Tools', site:'https://nile.example', pitch:'Hand tools for workshops.',
