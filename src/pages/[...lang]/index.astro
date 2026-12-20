@@ -220,6 +220,11 @@ const jsonld = {
         ))}
       </ul>
     </section>
+    <section class="challenge-companies" id="challengeCompanies" aria-labelledby="cc-title" hidden>
+      <div class="sechead"><h2 id="cc-title">{ar ? 'شركات أوائل التحدي' : 'Challenge top 10'}</h2><a href={`${base}${pre(lang)}/game/`}>{ar ? 'العب التحدي' : 'Play the challenge'}</a></div>
+      <p class="hint">{ar ? 'شركات لاعبين ضمن أول 10 في تحدي شارك تانك هذا الأسبوع. اجمع 1,000 نقطة خبرة وأضف شركتك.' : 'Companies of players in this week’s Shark Challenge top 10. Reach 1,000 XP to add yours.'}</p>
+      <ol class="cc-list"></ol>
+    </section>
     <a class="lowqta-banner" href="https://www.lowqta.com/ar">
     <picture>
       <source media="(max-width: 600px)" srcset="/ads/lowqta-design-06-mobile.webp" width="390" height="280" />
@@ -228,6 +233,16 @@ const jsonld = {
   </a>
   </div>
 </Base>
+
+<script>
+  import { fillStrip, topCompanies } from '../../company-links';
+  import { locale } from '../../locale.mjs';
+  // Player-added links load after the page, so the static HTML and its search results never carry them.
+  topCompanies().then((list) => {
+    const box = document.getElementById('challengeCompanies')!;
+    box.hidden = !fillStrip(box.querySelector('ol')!, list, 'home', new Intl.NumberFormat(locale(document.documentElement.lang), { useGrouping: false }));
+  });
+</script>
 
 <script>
   import { matches } from '../../search.mjs';
@@ -432,7 +447,17 @@ const jsonld = {
   .rec:hover .rw { text-decoration: underline; }
   @media (max-width: 1000px) { .records { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .records { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .records li:last-child { grid-column: 1 / -1; } .rv { font-size: 1.6rem; } }
-  :global(body.searching) .panel, :global(body.searching) .seasons, :global(body.searching) .records-section { display: none; }
+  :global(body.searching) .panel, :global(body.searching) .seasons, :global(body.searching) .records-section, :global(body.searching) .challenge-companies { display: none; }
+  .challenge-companies { margin-top: var(--gap-sec); }
+  .challenge-companies[hidden] { display: none; }
+  .cc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cc-list :global(a) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 8px 16px; border: var(--edge); border-radius: 99px; background: #fff; color: var(--pop-ink); box-shadow: 3px 3px 0 var(--pop-ink); font-weight: 700; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+  .cc-list :global(a:hover) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--pop-ink); }
+  .cc-list :global(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .cc-list :global(a b) { font-family: var(--display); font-weight: 900; color: var(--red); }
+  .cc-list :global(a bdi) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cc-list :global(a span) { color: #44507a; }
+  @media (prefers-reduced-motion: reduce) { .cc-list :global(a) { transition: none; } }
 
   .sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .sechead h2 { font-size: clamp(2rem, 4vw, 2.8rem); text-transform: uppercase; }

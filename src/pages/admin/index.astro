@@ -1,0 +1,349 @@
+---
+// Private review and management page for the Shark Challenge. Not linked, not in the sitemap, and noindex.
+// The Worker decides access: only a signed-in Google account whose verified email is in the D1 admins table.
+import { googleClientId } from '../../config';
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Shark Challenge admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body data-google={googleClientId}>
+  <header class="top">
+    <div class="wrap">
+      <h1>Shark Challenge admin</h1>
+      <div id="account" class="account" hidden></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="status" role="status">Checking your access…</p>
+    <div id="app" hidden>
+      <dl class="totals">
+        <div><dt>Waiting for review</dt><dd id="countPending">0</dd></div>
+        <div><dt>Live companies</dt><dd id="countLive">0</dd></div>
+        <div><dt>Signed-in players</dt><dd id="countPlayers">0</dd></div>
+        <div><dt>Link clicks</dt><dd id="countClicks">0</dd></div>
+      </dl>
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" id="tab-queue" aria-controls="queue" aria-selected="true">Review queue <span id="badgeQueue"></span></button>
+        <button role="tab" id="tab-companies" aria-controls="companies" aria-selected="false" tabindex="-1">Companies</button>
+        <button role="tab" id="tab-players" aria-controls="players" aria-selected="false" tabindex="-1">Players</button>
+        <button role="tab" id="tab-clicks" aria-controls="clicks" aria-selected="false" tabindex="-1">Clicks</button>
+      </div>
+      <section id="queue" role="tabpanel" aria-labelledby="tab-queue">
+        <p class="empty" id="queueEmpty" hidden>Nothing to review. New and edited companies show up here.</p>
+        <ul class="cards" id="queueList"></ul>
+      </section>
+      <section id="companies" role="tabpanel" aria-labelledby="tab-companies" hidden>
+        <div class="filters">
+          <label for="companyFilter">Status</label>
+          <select id="companyFilter">
+            <option value="">All</option><option value="live">Live</option><option value="pending">Waiting for review</option>
+            <option value="refused">Not approved</option><option value="removed">Removed by owner</option>
+          </select>
+        </div>
+        <ul class="cards" id="companyList"></ul>
+      </section>
+      <section id="players" role="tabpanel" aria-labelledby="tab-players" hidden>
+        <div class="filters">
+          <label for="playerSearch">Search players</label>
+          <input id="playerSearch" type="search" placeholder="Name, email or company" autocomplete="off" />
+        </div>
+        <div class="table">
+          <table>
+            <thead><tr><th scope="col">Player</th><th scope="col">Company</th><th scope="col" class="num">XP</th><th scope="col" class="num">Rounds</th><th scope="col">Last played</th><th scope="col">Joined</th></tr></thead>
+            <tbody id="playerRows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="clicks" role="tabpanel" aria-labelledby="tab-clicks" hidden>
+        <p class="hint">Clicks counted by the /go/ redirect, by where the link was shown.</p>
+        <div class="table">
+          <table>
+            <thead><tr><th scope="col">Placement</th><th scope="col" class="num">Clicks</th></tr></thead>
+            <tbody id="clickRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+
+<script>
+  import { accounts } from '../../game-account';
+  import { gameApi } from '../../company-links';
+  type Company = {id:string; slug:string; name:string; site:string; pitch:string; status:string; note:string|null; submitted:number;
+    reviewed:number|null; owner_name:string|null; owner_email:string|null; role:string|null; members:number; clicks:number};
+  type Player = {id:string; name:string|null; email:string|null; created:number; company:string|null; company_status:string|null;
+    xp:number; games:number; last_played:string|null};
+  type Overview = {companies:Company[]; players:Player[]; clicks:{placement:string; count:number}[]};
+
+  const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const fmt = new Intl.NumberFormat('en-US');
+  const date = (ms: number | null) => ms ? new Date(ms).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) : '';
+  const labels: Record<string,string> = {live:'Live', pending:'Waiting for review', refused:'Not approved', removed:'Removed by owner'};
+  let data: Overview | undefined;
+
+  async function request(action: string, args: object) {
+    let token = localStorage.getItem('shark-key');
+    if (!token) {
+      token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem('shark-key', token);
+    }
+    const response = await fetch(gameApi(), {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token, action, lang:'en', ...args}), signal:AbortSignal.timeout(12000),
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error);
+    return body;
+  }
+
+  // A sign-in or sign-out here or in another tab reloads the page's data, so emails never outlive the session.
+  const account = accounts(document.body.dataset.google || '', request, false, () => load(), () => load());
+  let loads = 0;
+
+  function make<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function card(company: Company) {
+    const item = make('li', '', 'card');
+    const head = make('div', '', 'cardHead');
+    const name = make('h2', company.name);
+    const status = make('span', labels[company.status] || company.status, 'status ' + company.status);
+    head.append(name, status);
+    if (company.note === 'auto-flag') head.append(make('span', 'Flagged: check the words', 'status flag'));
+    const site = make('a', company.site.replace(/^https?:\/\//, ''));
+    site.href = company.site;
+    site.rel = 'noopener noreferrer nofollow';
+    site.target = '_blank';
+    const pitch = make('p', company.pitch);
+    pitch.dir = 'auto';
+    const meta = make('p', '', 'meta');
+    meta.textContent = [
+      `${company.owner_name || 'Unnamed'} (${company.owner_email || 'no email'})${company.role ? ', ' + company.role : ''}`,
+      `sent ${date(company.submitted)}`,
+      company.reviewed ? `reviewed ${date(company.reviewed)}` : '',
+      `${fmt.format(company.clicks)} clicks`,
+      `${fmt.format(company.members)} on profile`,
+    ].filter(Boolean).join(' · ');
+    item.append(head, site, pitch, meta);
+    if (company.note && company.note !== 'auto-flag') item.append(make('p', 'Note: ' + company.note, 'note'));
+    if (company.status === 'removed') return item;
+
+    const actions = make('div', '', 'actions');
+    const approve = make('button', company.status === 'live' ? 'Approved' : 'Approve ' + company.name, 'approve');
+    approve.disabled = company.status === 'live';
+    approve.onclick = () => decide(company, 'live', null, item);
+    const refuse = make('button', 'Refuse…', 'refuse');
+    const back = make('button', 'Move back to queue', 'quiet');
+    back.hidden = company.status === 'pending';
+    back.onclick = () => decide(company, 'pending', null, item);
+    actions.append(approve, refuse, back);
+
+    // Refusing asks for a reason the owner will see, inline, so the queue never jumps.
+    const reason = make('form', '', 'reason');
+    reason.hidden = true;
+    const label = make('label', 'Reason shown to the owner');
+    const input = make('input');
+    input.id = label.htmlFor = 'reason-' + company.id;
+    input.maxLength = 200;
+    input.required = true;
+    input.placeholder = 'e.g. The link goes to a betting site';
+    const confirm = make('button', 'Refuse ' + company.name, 'danger');
+    confirm.type = 'submit';
+    const cancel = make('button', 'Cancel', 'quiet');
+    cancel.type = 'button';
+    cancel.onclick = () => { reason.hidden = true; actions.hidden = false; refuse.focus(); };
+    reason.append(label, input, confirm, cancel);
+    reason.onsubmit = event => {
+      event.preventDefault();
+      if (!input.value.trim()) return input.focus();
+      decide(company, 'refused', input.value.trim(), item);
+    };
+    refuse.onclick = () => { actions.hidden = true; reason.hidden = false; input.focus(); };
+    item.append(actions, reason, make('p', '', 'error'));
+    return item;
+  }
+
+  async function decide(company: Company, status: string, note: string | null, item: HTMLElement) {
+    item.querySelectorAll('button').forEach(b => b.disabled = true);
+    // A sign-in or sign-out while this is in flight bumps `loads`: drop the answer so it can't redraw the data.
+    const gen = loads;
+    try {
+      const next = await request('review', {id:company.id, submitted:company.submitted, reviewed:company.reviewed, status, note});
+      if (gen !== loads) return;
+      data = next;
+      render();
+      el('status').textContent = `${company.name}: ${labels[status]}.`;
+    } catch (error) {
+      if ((error as Error).message === 'stale') {
+        // The owner changed it, or someone else decided first. Show the current version instead.
+        const next = await request('admin', {}).catch(() => data);
+        if (gen !== loads) return;
+        data = next;
+        render();
+        el('status').textContent = `${company.name} changed since you loaded it. Check the new version before deciding.`;
+        return;
+      }
+      if (gen !== loads) return;
+      item.querySelectorAll('button').forEach(b => b.disabled = false);
+      item.querySelector('.error')!.textContent = 'Couldn’t save that decision. Try again.';
+    }
+  }
+
+  function render() {
+    if (!data) return;
+    const {companies, players, clicks} = data;
+    const pending = companies.filter(c => c.status === 'pending');
+    el('countPending').textContent = fmt.format(pending.length);
+    el('countLive').textContent = fmt.format(companies.filter(c => c.status === 'live').length);
+    el('countPlayers').textContent = fmt.format(players.length);
+    el('countClicks').textContent = fmt.format(clicks.reduce((sum, row) => sum + row.count, 0));
+    el('badgeQueue').textContent = pending.length ? fmt.format(pending.length) : '';
+    el('queueList').replaceChildren(...pending.map(card));
+    el('queueEmpty').hidden = pending.length > 0;
+    const filter = el<HTMLSelectElement>('companyFilter').value;
+    el('companyList').replaceChildren(...companies.filter(c => !filter || c.status === filter).map(card));
+    const query = el<HTMLInputElement>('playerSearch').value.trim().toLowerCase();
+    el('playerRows').replaceChildren(...players
+      .filter(p => !query || [p.name, p.email, p.company].some(v => v?.toLowerCase().includes(query)))
+      .map(p => {
+        const row = make('tr');
+        const who = make('td');
+        who.append(make('b', p.name || 'Unnamed'), make('small', p.email || ''));
+        const company = make('td');
+        if (p.company) company.append(make('span', p.company), make('small', labels[p.company_status || ''] || ''));
+        row.append(who, company, make('td', fmt.format(p.xp), 'num'), make('td', fmt.format(p.games), 'num'),
+          make('td', p.last_played || ''), make('td', date(p.created)));
+        return row;
+      }));
+    el('clickRows').replaceChildren(...clicks.map(c => {
+      const row = make('tr');
+      row.append(make('td', c.placement), make('td', fmt.format(c.count), 'num'));
+      return row;
+    }));
+  }
+
+  async function load() {
+    const gen = ++loads;
+    data = undefined;
+    for (const id of ['queueList', 'companyList', 'playerRows', 'clickRows']) el(id).replaceChildren();
+    el('app').hidden = true;
+    el('status').textContent = 'Checking your access…';
+    if (!account.enabled) { el('status').textContent = 'Sign-in is switched off on this build.'; return; }
+    const visible = await account.show(el('account'), 'Sign in with the Google account you added to the admins table.', true);
+    if (!document.documentElement.hasAttribute('data-signed-in')) {
+      el('status').textContent = visible ? 'Sign in to continue.' : 'Couldn’t reach the game API. Reload to try again.';
+      return;
+    }
+    try {
+      const next = await request('admin', {});
+      if (gen !== loads) return;
+      data = next;
+      el('status').textContent = '';
+      el('app').hidden = false;
+      render();
+    } catch (error) {
+      if (gen !== loads) return;
+      el('status').textContent = (error as Error).message === 'admin'
+        ? 'This Google account isn’t an admin. Add its email to the admins table in the D1 console, then reload.'
+        : 'Couldn’t load the admin data. Reload to try again.';
+    }
+  }
+
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  function select(tab: HTMLButtonElement) {
+    for (const other of tabs) {
+      const on = other === tab;
+      other.setAttribute('aria-selected', String(on));
+      other.tabIndex = on ? 0 : -1;
+      el(other.getAttribute('aria-controls')!).hidden = !on;
+    }
+    tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => select(tab);
+    tab.onkeydown = event => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (step) select(tabs[(i + step + tabs.length) % tabs.length]);
+    };
+  });
+  el('companyFilter').onchange = render;
+  el('playerSearch').oninput = render;
+  load();
+</script>
+
+<style is:global>
+  :root { color-scheme: light; --ink: #160f2e; --muted: #4d5675; --line: #d9deec; --surface: #fff; --bg: #f4f6fb; --blue: #0063be; --red: #c4000f; --ok: #0b7a3e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .top { background: var(--ink); color: #fff; }
+  .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+  h1 { font-size: 1.2rem; margin: 0; }
+  .account:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .account p { margin: 0; font-size: .9rem; color: #dfe4f5; }
+  .account .gsi { min-height: 44px; display: flex; align-items: center; color-scheme: light; }
+  .account small { color: #ffd15b; flex-basis: 100%; }
+  .account .signout { min-height: 40px; padding: 0 14px; border: 1px solid #ffffff55; border-radius: 10px; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  #status:empty { display: none; }
+  #status { margin: 20px 0; }
+  .totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+  .totals div { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .totals dt { color: var(--muted); font-size: .82rem; }
+  .totals dd { margin: 2px 0 0; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
+  .tabs button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .tabs [aria-selected=true] { color: var(--ink); border-bottom-color: var(--blue); }
+  .tabs span:not(:empty) { margin-inline-start: 4px; padding: 1px 8px; border-radius: 99px; background: var(--red); color: #fff; font-size: .78rem; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .cards { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 12px; }
+  .card { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .cardHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .card h2 { font-size: 1.05rem; margin: 0; }
+  .card > a { color: var(--blue); font-weight: 600; overflow-wrap: anywhere; }
+  .card p { margin: 6px 0; }
+  .meta { color: var(--muted); font-size: .85rem; }
+  .note { font-size: .9rem; color: var(--red); }
+  .status { font-size: .75rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: #e8ebf5; }
+  .status.live { background: #d9f6ea; color: var(--ok); }
+  .status.pending { background: #fff2bf; color: #6b4e00; }
+  .status.refused { background: #ffe1e3; color: var(--red); }
+  .status.flag { background: var(--red); color: #fff; }
+  .actions, .reason { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .actions[hidden], .reason[hidden] { display: none; }
+  .reason label { flex-basis: 100%; font-weight: 600; font-size: .88rem; }
+  .reason input { flex: 1 1 260px; }
+  .card button { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .card button:disabled { cursor: default; opacity: .6; }
+  .card .approve { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .card .danger { background: var(--red); border-color: var(--red); color: #fff; }
+  .card .quiet { border-color: transparent; background: none; color: var(--muted); }
+  .error:empty { display: none; }
+  .error { color: var(--red); font-weight: 600; }
+  .empty, .hint { color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .filters label { font-weight: 600; font-size: .88rem; }
+  input, select { min-height: 40px; padding: 6px 10px; border: 1px solid #b8c0d8; border-radius: 8px; font: inherit; background: #fff; color: var(--ink); }
+  #playerSearch { flex: 1 1 260px; max-width: 420px; }
+  .table { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 40px; }
+  table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .9rem; }
+  th { white-space: nowrap; }
+  th, td { padding: 10px 14px; text-align: start; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .8rem; color: var(--muted); font-weight: 600; background: #f8f9fd; }
+  tr:last-child td { border-bottom: 0; }
+  td small { display: block; color: var(--muted); }
+  .num { text-align: end; font-variant-numeric: tabular-nums; }
+  @media (max-width: 720px) { .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

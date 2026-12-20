@@ -660,7 +660,7 @@ await test('Ranked friend links open verified results and recover after expiry',
   const day = '2026-12-18';
   const invite = 'dceb184b-0f69-4a66-8650-cedc392d34de';
   await p.route('http://127.0.0.1:8787/**', route => {
-    const data = route.request().postDataJSON();
+    const data = route.request().postDataJSON() ?? {}; // GET /strip has no body
     if (data.action === 'invite') {
       if (data.day !== day) return route.fulfill({status:409,json:{error:'reset'}});
       assert.equal(data.id,invite);
@@ -682,6 +682,32 @@ await test('Ranked friend links open verified results and recover after expiry',
   await p.goto(`${U}/en/game/#daily=2000-01-01.${invite}`);
   await p.getByText('This challenge has ended. You can play today’s round.').waitFor();
   assert.ok(await p.isEnabled('#enter'));
+  await p.close();
+});
+await test('Admin answers that land after a sign-out in another tab never redraw player emails', async () => {
+  const p = await page({reducedMotion:'reduce'});
+  const company = {id:'c1', slug:'nile', name:'Nile Tools', site:'https://nile.example', pitch:'Hand tools for workshops.',
+    status:'pending', note:null, submitted:1, reviewed:null, owner_name:'Salma', owner_email:'salma@example.com', role:null, members:1, clicks:0};
+  const overview = {companies:[company], players:[{id:'a1', name:'Salma', email:'salma@example.com', created:1, company:'Nile Tools',
+    company_status:'pending', xp:1200, games:4, last_played:'2026-12-19'}], clicks:[]};
+  let signedIn = true, release;
+  const held = new Promise(resolve => { release = resolve; });
+  await p.route('http://127.0.0.1:8787/**', async route => {
+    const data = route.request().postDataJSON() ?? {};
+    if (data.action === 'account') return route.fulfill({json:{account:signedIn ? {name:'Nour', email:'nour@example.com'} : null}});
+    if (data.action === 'admin') return route.fulfill(signedIn ? {json:overview} : {status:401, json:{error:'signin'}});
+    if (data.action === 'review') { await held; return route.fulfill({json:{...overview, companies:[{...company, status:'live', reviewed:2}]}}); }
+    return route.fulfill({status:404, json:{error:'unknown'}});
+  });
+  await p.goto(`${U}/admin/`);
+  await p.getByRole('button', {name:'Approve Nile Tools'}).click();
+  signedIn = false;
+  await p.evaluate(() => window.dispatchEvent(new StorageEvent('storage', {key:'shark-key'})));
+  await p.waitForFunction(() => document.getElementById('app').hidden && !document.body.innerText.includes('salma@example.com'));
+  release();
+  await p.waitForTimeout(300);
+  assert.ok(await p.locator('#app').isHidden());
+  assert.equal(await p.locator('text=salma@example.com').count(), 0);
   await p.close();
 });
 await browser.close(); server.close();

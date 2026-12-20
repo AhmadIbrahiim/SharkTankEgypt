@@ -56,20 +56,23 @@ await step('answer',{choice:0},409);
 assert.equal((await call('start',{lang:'ar',name:'Other'})).total,state.total);
 for (const period of ['today','week','all']) {
   const board = await call('board',{period,lang:'ar'});
-  const mine = board.rows.find(row=>row.mine);
-  assert.equal(mine.points,state.total);
-  assert.equal(mine.name,name);
+  // Guests stay off the public board and see the place they would take.
+  assert.equal(board.rows.find(row=>row.mine),undefined);
+  assert.ok(board.rows.every(row=>row.name !== name));
+  assert.equal(board.guest.points,state.total);
+  assert.ok(board.guest.place >= 1);
+  assert.ok(Array.isArray(board.companies));
   assert.equal(board.best,state.total);
   assert.equal(board.games,1);
   assert.ok(!JSON.stringify(board).includes(token));
 }
-console.log('Daily round, shared rankings, persistence and server checks passed');
+console.log('Daily round, guest standings, persistence and server checks passed');
 const profile = await call('career',{xp:999999,unlocked:['perfect']});
 assert.equal(profile.xp,state.total + 100);
 assert.equal(profile.counts.hits,state.hits.filter(Boolean).length);
 assert.deepEqual(profile,state.career);
 assert.deepEqual(await call('career',{lang:'ar'}),profile);
-assert.equal((await call('board')).rows.find(r=>r.mine).xp,profile.xp);
+await call('company',{},401);
 assert.equal((await call('career',{token:peer})).xp,0);
 console.log('Career totals, replay and incomplete round checks passed');
 const link = {token:peer,day:state.day,id:state.invite,lang:'ar'};

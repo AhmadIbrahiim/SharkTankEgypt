@@ -6,7 +6,8 @@ import { join } from 'node:path';
 const home = new URL(JSON.parse(readFileSync('package.json', 'utf8')).homepage);
 const BASE = home.pathname.replace(/\/$/, ''); // "/SharkTankEgypt" or ""
 const pages = [];
-(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : f === 'index.html' && pages.push(p); } })('dist');
+// /admin/ is a private, noindex, nofollow tool page outside the bilingual site, so it carries no hreflang or social tags.
+(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? p !== join('dist', 'admin') && walk(p) : f === 'index.html' && pages.push(p); } })('dist');
 
 const errors = [], warns = [];
 const titles = new Map(), descs = new Map();
