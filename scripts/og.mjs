@@ -10,7 +10,7 @@ import { gameHtml } from './game-og.mjs';
 
 const DIST = 'dist', FONTS = 'node_modules/@fontsource-variable', FONTS2 = 'node_modules/@fontsource';
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
-const logo = readFileSync('public/favicon.svg', 'utf8');
+const logo = readFileSync('public/logo.svg', 'utf8');
 const siteLabel = JSON.parse(readFileSync('package.json', 'utf8')).homepage.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 

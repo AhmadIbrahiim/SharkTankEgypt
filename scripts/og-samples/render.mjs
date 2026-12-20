@@ -13,7 +13,7 @@ const people = JSON.parse(readFileSync('src/data/people.json', 'utf8')).filter((
 const namesAr = JSON.parse(readFileSync('src/data/names.json', 'utf8'));
 const allPeople = JSON.parse(readFileSync('src/data/people.json', 'utf8'));
 const personAr = (en) => allPeople.find((p) => p.name?.en === en && p.kind !== 'shark')?.name?.ar ?? namesAr[en] ?? en;
-const logo = readFileSync('public/favicon.svg', 'utf8');
+const logo = readFileSync('public/logo.svg', 'utf8');
 
 // Shark display names as the site shows them (Mohamed Mansour → Mohamed Ismail Mansour).
 const sharkName = (n, lang) => {

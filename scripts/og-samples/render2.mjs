@@ -11,7 +11,7 @@ const ROOT = `file://${resolve('node_modules')}`;
 const S = Object.fromEntries(JSON.parse(readFileSync('src/data/startups.json', 'utf8')).map((s) => [s.id, s]));
 const allPeople = JSON.parse(readFileSync('src/data/people.json', 'utf8'));
 const namesAr = JSON.parse(readFileSync('src/data/names.json', 'utf8'));
-const logo = readFileSync('public/favicon.svg', 'utf8');
+const logo = readFileSync('public/logo.svg', 'utf8');
 const sharkName = (n, l) => allPeople.find((q) => q.kind === 'shark' && (q.name.en === n || q.name.en.replace(' Ismail', '') === n))?.name[l] ?? n;
 const personAr = (en) => allPeople.find((p) => p.name?.en === en && p.kind !== 'shark')?.name?.ar ?? namesAr[en] ?? en;
 const loc = (l) => (l === 'ar' ? 'ar-EG' : 'en-US');
