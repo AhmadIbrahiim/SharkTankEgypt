@@ -57,7 +57,7 @@ function resetOf(day) {
   return resetAt;
 }
 
-// One board for everyone: teams, with solo players as teams of one. Guests see the place they would take.
+// One board for everyone: players on their own and teams of two or more. Guests see the place they would take.
 async function standings(db, day, account, player, period) {
   const [teams, stats] = await Promise.all([
     board(db, account, account ? null : player, sinceOf(day, period), day),

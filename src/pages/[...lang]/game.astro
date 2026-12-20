@@ -43,7 +43,7 @@ const levels = {
         <label class="mode" hidden id="timerMode"><input type="checkbox" id="timed" checked /> {ar ? 'العب بالمؤقت: كل إجابة صحيحة تكسبك حتى 50 نقطة إضافية حسب سرعتك.' : 'Play against the clock for up to 50 extra points'}</label>
         <button id="enter" class="action">{ar ? 'ابدأ التحدي' : 'Enter the Tank'} <span aria-hidden="true">→</span></button>
         <div id="startCompanies" class="companyStrip" hidden>
-          <h2 id="startCompaniesTitle">{ar ? 'مواقع فرق أول 10 هذا الأسبوع' : 'Websites of this week’s top 10 teams'}</h2>
+          <h2 id="startCompaniesTitle">{ar ? 'مواقع من أول 10 هذا الأسبوع' : 'Websites from this week’s top 10'}</h2>
           <ol aria-labelledby="startCompaniesTitle"></ol>
         </div>
       </form>
@@ -245,9 +245,11 @@ const levels = {
       const data = await request('board',{period:'today'});
       if (load !== standingLoad || data.day !== dailyState?.day) return;
       const mine = data.mine, guest = data.guest;
-      card.querySelector('b')!.textContent = mine ? (ar ? `فريقك في المركز ${fmt.format(mine.place)} اليوم` : `Your team is #${fmt.format(mine.place)} today`)
+      const team = mine?.kind === 'team';
+      card.querySelector('b')!.textContent = mine ? (team ? (ar ? `فريقك في المركز ${fmt.format(mine.place)} اليوم` : `Your team is #${fmt.format(mine.place)} today`)
+          : (ar ? `أنت في المركز ${fmt.format(mine.place)} اليوم` : `You’re #${fmt.format(mine.place)} today`))
         : guest ? (ar ? `مكانك رقم ${fmt.format(guest.place)} اليوم` : `You’d be #${fmt.format(guest.place)} today`) : card.querySelector('b')!.textContent;
-      card.querySelector('small')!.textContent = mine ? (mine.kind === 'solo' ? (ar ? 'تلعب وحدك. ادعُ أصدقاءك من «بروفايلي».' : 'You play solo. Invite friends from your Profile.') : digits(mine.name))
+      card.querySelector('small')!.textContent = mine ? (team ? digits(mine.name) : (ar ? 'تريد اللعب مع آخرين؟ حوّل نفسك إلى فريق من «بروفايلي».' : 'Want to play with others? Switch to a team from your Profile.'))
         : guest ? (ar ? 'سجّل دخولك ليظهر اسمك في الترتيب.' : 'Sign in to appear on the board.') : '';
     } catch {}
   }
@@ -531,8 +533,8 @@ const levels = {
     el('result').classList.remove('celebrate');
     el('resultAccount').hidden = true;
     if ((dailyState?.career?.xp ?? 0) >= tiers[1][0]) void account.show(el('resultAccount'), ar
-      ? 'تخطّيت 1,000 نقطة خبرة. سجّل دخولك لتحتفظ بتقدّمك وتظهر في الترتيب وتكوّن فريقًا.'
-      : 'You’ve passed 1,000 XP. Sign in to keep your progress, appear on the leaderboard and start a team.');
+      ? 'تخطّيت 1,000 نقطة خبرة. سجّل دخولك لتحتفظ بتقدّمك وتظهر في الترتيب وتروّج لموقعك.'
+      : 'You’ve passed 1,000 XP. Sign in to keep your progress, appear on the leaderboard and promote your website.');
     if (dailyState?.career) rewards(dailyState.career,dailyState.total!);
     else {
       el('promotion').textContent = '';
