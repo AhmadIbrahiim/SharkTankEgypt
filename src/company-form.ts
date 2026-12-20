@@ -1,5 +1,5 @@
 // The "Your team's website" panel on the Profile page: locked until sign-in and 1,000 XP, then a short form
-// whose link stays hidden from the leaderboard until it is reviewed. Saving it also names the player's team.
+// whose link stays hidden from the leaderboard until it is reviewed.
 type Request = (action: string, args: object) => Promise<any>;
 type Company = {slug: string; name: string; site: string; pitch: string; status: string; note: string | null; role: string | null; version: number};
 type Mine = {xp: number; unlock: number; company: Company | null};
@@ -111,6 +111,10 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
   let external = '';
   directory.onchange = () => {
     if (!fields.site.readOnly) external = fields.site.value;
+    if (directory.value) {
+      fields.name.value = directory.selectedOptions[0].text;
+      mark('name','');
+    }
     fields.site.readOnly = !!directory.value;
     fields.site.value = directory.value || external;
     mark('site','');
@@ -118,7 +122,7 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
 
   function openForm() {
     const company = state?.company;
-    fields.name.value = company?.name || fields.name.dataset.defaultName || '';
+    fields.name.value = company?.name || '';
     fields.role.value = company?.role || '';
     fields.site.value = company?.site.replace(/^https:\/\//, '') || '';
     directory.value = company?.site || '';

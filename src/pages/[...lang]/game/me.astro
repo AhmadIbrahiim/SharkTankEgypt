@@ -51,7 +51,6 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
             <button type="button" id="cancelRename" class="btn quiet">{ar ? 'إلغاء' : 'Cancel'}</button>
           </div>
           <small class="error" id="teamNameError" role="alert"></small>
-          <small class="muted">{ar ? 'إن كان لفريقك موقع ظاهر، فالاسم الجديد يعود للمراجعة قبل أن يظهر.' : 'If your team has a live website, the new name goes back to review before it shows.'}</small>
         </form>
         <div id="inviteBox">
           <label for="inviteLink">{ar ? 'رابط الدعوة' : 'Invite link'}</label>
@@ -91,7 +90,7 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
         </div>
         <button type="button" id="addCompany" class="btn primary" hidden>{ar ? 'أضف رابطًا' : 'Add a link'}</button>
         <form id="companyForm" hidden novalidate>
-          <label for="companyNameInput">{ar ? 'الاسم في الترتيب' : 'Name on the leaderboard'}</label>
+          <label for="companyNameInput">{ar ? 'اسم الشركة' : 'Company name'}</label>
           <input id="companyNameInput" name="name" dir="auto" maxlength="40" required autocomplete="organization" aria-describedby="companyNameError" />
           <small class="error" id="companyNameError"></small>
           <label for="companyRoleInput">{ar ? 'دورك فيها (اختياري)' : 'Your role (optional)'}</label>
@@ -165,7 +164,6 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
   const el = (id:string) => document.getElementById(id)!;
   const google = document.querySelector<HTMLElement>('.gameShell')!.dataset.google || '';
   const account = accounts(google, request, ar, () => load(), () => load());
-  // A saved website renames the team, so the team part redraws; the panel already shows what was saved.
   const company = companyPanel(request, ar, fmt, () => loadTeam(false));
   let loads = 0, teamLoads = 0, team: Mine['team'] = null;
 
@@ -252,7 +250,6 @@ const description = ar ? 'رتبتك وشاراتك وأصحابك الذين ت
     catch { if (gen === teamLoads) el('teamNote').textContent = offline; return; }
     if (gen !== teamLoads) return;
     if (!mine.name) try { mine.name = digits(localStorage.getItem('shark-name') || '') || (ar ? 'ضيف' : 'Guest'); } catch {}
-    el('companyNameInput').dataset.defaultName = mine.team?.name || mine.name;
     drawTeam(mine, true);
     // The website belongs to the team's owner; a player on their own adds one and becomes the owner of their team.
     if (mine.team && !mine.team.owner) el('company').hidden = true;

@@ -1,4 +1,5 @@
 ---
+import '../../../standings.css';
 import GameShell from '../../../components/GameShell.astro';
 import { langs, seg, pre, type Lang } from '../../../config';
 import { months as hallMonths } from '../../../hall';
@@ -13,6 +14,7 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
 ---
 <GameShell lang={lang} title={title} description={description} altPath={ar ? '/en/game/leaderboard/' : '/game/leaderboard/'} active="board">
   <section class="board" aria-labelledby="boardTitle">
+    <div class="eyebrow">{ar ? 'تحدي شارك تانك' : 'Shark Challenge'}</div>
     <h1 id="boardTitle">{ar ? 'الترتيب' : 'Leaderboard'}</h1>
     <div class="tabs" id="periods">
       <button type="button" data-period="today">{ar ? 'اليوم' : 'Today'}</button>
@@ -20,10 +22,10 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
       <button type="button" data-period="all">{ar ? 'منذ البداية' : 'All time'}</button>
     </div>
     <p id="summary" role="status"></p>
-    <ol id="rows" class="rows"></ol>
+    <ol id="rows" class="gameRows"></ol>
     <div id="mineBox" hidden>
       <h2 class="label" id="mineLabel">{ar ? 'مكانك' : 'Your place'}</h2>
-      <ol id="mineRow" class="rows"></ol>
+      <ol id="mineRow" class="gameRows"></ol>
     </div>
     <div id="boardAccount" class="account" hidden></div>
     <p id="record" class="muted"></p>
@@ -36,45 +38,14 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
 
 <script>
   import { accounts } from '../../../game-account';
-  import { companyLink, type Destination } from '../../../company-links';
-  import { ar, fmt, offline, request, medal, tierFor, rankName, initials, playerCount, profileHref, teamHref, text, periodTabs, PERIODS, type Period } from '../../../game-client';
+  import { row, type Row } from '../../../standings';
+  import { ar, fmt, offline, request, periodTabs, PERIODS, type Period } from '../../../game-client';
 
-  type Row = Destination & {kind:'team'|'solo'; slug?:string; profile?:string|null; name:string; link?:string|null; points:number; place:number;
-    players:number; xp:number|null; total?:number; mine?:boolean};
   const el = (id:string) => document.getElementById(id)!;
   const google = document.querySelector<HTMLElement>('.gameShell')!.dataset.google || '';
   const account = accounts(google, request, ar, () => load(period));
   let period: Period = PERIODS.includes(location.hash.slice(1) as Period) ? location.hash.slice(1) as Period : 'week';
   let loads = 0, countdown = 0;
-
-  function row(data:Row) {
-    const item = document.createElement('li');
-    if (data.mine) item.className = 'mine';
-    const main = document.createElement('a');
-    main.className = 'rowMain';
-    const href = data.kind === 'team' ? teamHref(data.slug!) : data.profile ? profileHref(data.profile, 'board') : '';
-    if (href) main.href = href;
-    const place = text('b', '#' + fmt.format(data.place), {className:'place', dir:'ltr'});
-    let badge: HTMLElement;
-    if (data.kind === 'team') badge = text('span', initials(data.name), {className:'chip'});
-    else badge = medal(tierFor(data.xp ?? 0));
-    badge.setAttribute('aria-hidden', 'true');
-    const who = document.createElement('span');
-    who.className = 'who';
-    const sub = data.kind === 'team' ? playerCount(data.players) : rankName(tierFor(data.xp ?? 0));
-    who.append(text('bdi', data.name, {className:'name'}), text('small', sub));
-    const score = text('b', fmt.format(data.points), {className:'points', dir:'ltr'});
-    score.append(text('span', ar ? ' نقطة' : ' points', {className:'srOnly'}));
-    main.append(place, badge, who, score);
-    item.append(main);
-    if (data.link) {
-      const site = companyLink({startup:data.startup, host:data.host, slug:data.link, name:ar ? 'الموقع' : 'Website'}, 'board');
-      site.className = 'site';
-      site.append(text('span', ' ↗', {ariaHidden:'true'}));
-      item.append(site);
-    }
-    return item;
-  }
 
   async function load(next:Period) {
     period = next;
@@ -130,21 +101,16 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
 
 <style>
   .board .label { font-size:1rem; color:var(--gold); margin:20px 0 8px }
-  .rows { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none }
-  .rows :global(li) { display:flex; flex-wrap:wrap; align-items:center; gap:0 10px; border-radius:16px; background:var(--card); border:2px solid var(--line) }
-  .rows :global(li.mine) { border-color:var(--gold); background:linear-gradient(115deg,#3b2f1a,#0b1d3d) }
-  .rows :global(.rowMain) { flex:1 1 100%; display:grid; grid-template-columns:44px 40px minmax(0,1fr) auto; align-items:center; gap:10px; min-height:60px; padding:8px 14px; color:#fff; text-decoration:none; border-radius:14px }
-  .rows :global(a.rowMain[href]:hover .name) { text-decoration:underline; text-decoration-color:var(--aqua) }
-  .rows :global(.place) { color:var(--gold); font-size:.95rem }
-  .rows :global(.chip) { width:40px; height:40px; display:grid; place-items:center; border-radius:10px; background:var(--gold); color:#0b0a2a; border:2px solid #0b0a2a; font:900 .9rem var(--font-body) }
-  .rows :global(.who) { min-width:0; display:flex; flex-direction:column; align-items:flex-start }
-  .rows :global(.name) { max-width:100%; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-  .rows :global(.who small) { color:#b9cbe6; font-size:.8rem }
-  .rows :global(.points) { font-size:1.05rem; color:#fff }
-  .rows :global(.site) { margin:-6px 0 8px; margin-inline-start:108px; padding:6px 0; color:var(--gold); font-weight:700; font-size:.85rem; text-decoration:none }
-  .rows :global(.site bdi) { overflow-wrap:anywhere; min-width:0 }
-  .rows :global(.site:hover) { text-decoration:underline }
-  .rows :global(.srOnly) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  section.board { max-width:880px }
+  .board #boardTitle { font-size:clamp(54px,6vw,84px); color:white; margin:12px 0 26px; line-height:1 }
+  .board #boardTitle:lang(ar) { font-size:clamp(36px,5vw,68px); line-height:1.4 }
+  #periods { width:fit-content; padding:4px; background:#041528; border-radius:10px; gap:4px }
+  #periods button { flex:auto; padding:9px 18px; border:none; border-radius:7px; color:#adc1d0; background:none }
+  #periods [aria-pressed=true] { color:white; background:#22506a }
+  @media(max-width:680px) {
+    #periods { width:100% }
+    #periods button { font-size:14px; padding:9px 4px }
+  }
   #summary { font-weight:700; color:#fff; min-height:1.5em }
   #summary:empty { display:none }
   #boardAccount { margin-top:14px }
@@ -154,10 +120,4 @@ const description = ar ? 'ترتيب واحد لكل لاعبي تحدي شار�
   .hall span:dir(rtl) { scale:-1 1 }
   .rules { margin-top:16px }
   #record:empty { display:none }
-  @media (max-width:400px) {
-    .rows :global(.rowMain) { grid-template-columns:38px 36px minmax(0,1fr) auto; gap:8px; padding-inline:10px }
-    .rows :global(.chip) { width:36px; height:36px }
-    .rows :global(.insignia) { --badge-size:36px }
-    .rows :global(.site) { margin-inline-start:92px }
-  }
 </style>

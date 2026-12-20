@@ -425,7 +425,7 @@ await test('The floating game link stays in the bottom corner and opens the game
           const text = range.getBoundingClientRect();
           const form = title.closest('form').getBoundingClientRect();
           return new Set([...range.getClientRects()].map(rect=>rect.top)).size === 1
-            && text.left >= form.left - 1 && Math.abs(text.right - form.right) <= 1;
+            && text.left >= form.left - 1 && text.right <= form.right + 1;
         }), `Arabic wordmark fits on one line at ${width}px`);
       }
       await p.setViewportSize({width:320,height:720});
@@ -471,7 +471,7 @@ await test('The Profile page shows rank, badges, rank thresholds and the game ba
     assert.ok(await p.isHidden('#trophies'));
     assert.equal(await p.locator('#ladder li:visible').count(),8);
     assert.equal(await p.getAttribute('.gameBar a[aria-current=page]','href'),`/${ar ? '' : 'en/'}game/me/`);
-    assert.ok(await p.locator('.gameBar').evaluate(bar => getComputedStyle(bar).position === 'fixed'));
+    assert.ok(await p.locator('.gameBar').evaluate(bar => bar.offsetTop === 0 && bar.scrollWidth <= innerWidth));
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   await p.close();
@@ -497,7 +497,7 @@ await test('Arabic founder titles wrap and ranked scores line up at 320px', asyn
   await p.goto(`${U}/game/leaderboard/`);
   const scores = p.locator('#rows .points');
   await scores.last().waitFor();
-  assert.deepEqual(await scores.evaluateAll(items => items.map(el => el.firstChild.textContent)),['3650','150']);
+  assert.deepEqual(await scores.evaluateAll(items => items.map(el => el.firstChild.textContent)),['3,650','150']);
   assert.match(await p.locator('#rows li').last().textContent(),/Mahmoud 123/);
   assert.equal(await p.getAttribute('#rows li:first-child .rowMain','href'),'/game/team/#fekra-labs');
   assert.equal(await p.getAttribute('#rows li:last-child .rowMain','href'),'/p/nour-ab12/?from=board');
@@ -557,7 +557,7 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
     }
     assert.equal(prompts.size, 10);
     assert.equal(sources.size, 10);
-    assert.equal(await p.textContent('#total'), ar ? '3050' : '4385');
+    assert.equal(await p.textContent('#total'), ar ? '3,050' : '4,385');
     assert.equal(await p.textContent('#best'), ar ? '5' : '10');
     assert.ok(await p.locator('#result').evaluate(result => result.scrollWidth <= result.clientWidth));
     await p.click('#shareScore');
@@ -584,12 +584,13 @@ await test('Shark Challenge scores all ten questions and resets on replay in bot
     await friend.clock.install({time:new Date('2026-01-01T00:00:00Z')});
     await friend.clock.pauseAt(new Date('2026-01-01T00:00:02Z'));
     await friend.goto(link);
-    const switcher = friend.locator('a.lang');
+    const switcher = friend.locator('.gameLang');
     const translated = await switcher.getAttribute('href');
     assert.equal(new URL(translated,U).hash,new URL(link).hash);
     await switcher.click();
     await friend.waitForFunction(() => document.querySelector('#timed').disabled);
     assert.ok((await friend.textContent('#invite')).includes(ar ? 'أحمد' : 'Ahmed'));
+    await friend.click('#practice');
     await friend.fill('#player','Nour');
     await friend.click('#enter');
     const sharedSources = [];
@@ -673,14 +674,18 @@ await test('Ranked friend links open verified results and recover after expiry',
     if (data.action === 'start') return route.fulfill({json:{
       day,invite,name:'منى',index:9,best:9,streak:9,score:3500,total:3500,hits:Array(9).fill(true),
     }});
+    if (data.action === 'board') return route.fulfill({json:{day,rows:[],guest:{points:3500,place:1}}});
     return route.fulfill({json:{day,rows:[]}});
   });
   await p.goto(`${U}/game/#daily=${day}.${invite}`);
   await p.getByText(/تتخطى نتيجة .*نور.* في تحدي اليوم/).waitFor();
+  await p.click('#daily');
   await p.fill('#player','منى');
   await p.click('#enter');
   await p.locator('#comparison').waitFor();
   assert.match(await p.textContent('#comparison'),/تخطّيت نتيجة .*نور/);
+  assert.equal(await p.locator('#resultTrack .hit').count(),9);
+  assert.equal(await p.textContent('#nearby .mine .name'),'أنت');
   await p.click('#shareScore');
   assert.equal(new URL(await p.inputValue('#manualLink')).hash,`#daily=${day}.${invite}`);
   await p.goto(`${U}/en/game/#daily=2000-01-01.${invite}`);
