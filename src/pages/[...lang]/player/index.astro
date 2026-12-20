@@ -1,0 +1,434 @@
+---
+// A Shark Challenge player's public profile. The Worker serves it at /p/<slug>/ with the profile filled in
+// (game-api/worker.js, profilePage). Opened here directly, it reads ?p=<slug>. Thin by nature, so it's noindex
+// and not in the sitemap. The owner also sees their private stats on it.
+import Base from '../../../layouts/Base.astro';
+import { achievements, tiers } from '../../../career.mjs';
+import { langs, seg, pre, type Lang } from '../../../config';
+
+export const getStaticPaths = () => langs.map(lang => ({ params: { lang: seg(lang) } }));
+const lang = (Astro.params.lang ?? 'ar') as Lang;
+const ar = lang === 'ar';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '') + pre(lang);
+const title = ar ? 'بروفايل لاعب في تحدي شارك تانك' : 'Shark Challenge player profile';
+const description = ar ? 'رتبة اللاعب ونقاطه وشاراته في تحدي شارك تانك، والشركة اللي بيلعب لها.' : 'A player’s rank, points and badges in the Shark Challenge, and the company they play for.';
+const text = {
+  tiers: tiers.map(([, en, arabic]) => ar ? arabic : en),
+  badges: Object.fromEntries(achievements.map(([key, , en, arabic]) => [key, ar ? arabic : en])),
+  sources: ar
+    ? {board:'ترتيب اللاعبين', share:'رابط شاركته', hall:'قاعة المشاهير', search:'بحث جوجل', other:'أماكن تانية'}
+    : {board:'The leaderboard', share:'Links you shared', hall:'Hall of Fame', search:'Google search', other:'Other places'},
+  placements: ar
+    ? {board:'صف الترتيب', strip:'شريط الشركات', start:'شاشة البداية', home:'الصفحة الرئيسية', profile:'البروفايل', hall:'قاعة المشاهير', other:'أماكن تانية'}
+    : {board:'Leaderboard row', strip:'Company strip', start:'Start screen', home:'Homepage', profile:'Profile', hall:'Hall of Fame', other:'Other places'},
+};
+---
+<Base lang={lang} title={title} description={description} altPath={`${pre(ar ? 'en' : 'ar')}/player/`} noindex>
+  <div id="player" data-root={root} data-lang={lang} data-text={JSON.stringify(text)}>
+    <div class="wrap">
+      <p id="status" class="status" role="status">{ar ? 'جارٍ تحميل البروفايل…' : 'Loading the profile…'}</p>
+      <div id="missing" class="missing" hidden>
+        <h2>{ar ? 'البروفايل ده مش موجود' : 'This profile doesn’t exist'}</h2>
+        <p>{ar ? 'ممكن يكون الرابط ناقص حرف. شوف ترتيب اللاعبين في التحدي.' : 'The link may be missing a letter. Find the player on the Shark Challenge leaderboard.'}</p>
+        <a class="button primary" href={`${root}/game/`}>{ar ? 'افتح التحدي' : 'Open the challenge'}</a>
+      </div>
+
+      <article id="profile" hidden>
+        <header class="hero">
+          <span id="weekPlace" class="chip" hidden></span>
+          <i id="tierMedal" class="medal" aria-hidden="true"></i>
+          <h1 id="name"></h1>
+          <p id="tierLine" class="tierLine"></p>
+          <p id="since" class="since"></p>
+        </header>
+
+        <section id="company" class="company" hidden aria-labelledby="companyName">
+          <div class="companyHead">
+            <span id="companyMark" class="mark" aria-hidden="true"></span>
+            <div>
+              <small id="companyRole"></small>
+              <h2><bdi id="companyName"></bdi></h2>
+            </div>
+          </div>
+          <p id="companyPitch" dir="auto"></p>
+          <a id="companyLink" class="visit" rel="ugc nofollow noopener" target="_blank"></a>
+        </section>
+
+        <dl class="numbers">
+          <div><dt>{ar ? 'أعلى نتيجة' : 'Best score'}</dt><dd id="best" dir="ltr"></dd></div>
+          <div><dt>{ar ? 'أيام لعب' : 'Days played'}</dt><dd id="games" dir="ltr"></dd></div>
+          <div><dt>{ar ? 'أيام ورا بعض' : 'Day streak'}</dt><dd id="streak" dir="ltr"></dd></div>
+        </dl>
+
+        <section class="badges" aria-labelledby="badgesTitle">
+          <div class="sectionHead">
+            <h2 id="badgesTitle">{ar ? 'الشارات' : 'Badges'}</h2>
+            <bdi id="badgeCount" dir="ltr"></bdi>
+          </div>
+          <ul id="badgeList"></ul>
+        </section>
+
+        <div class="actions">
+          <button type="button" id="share" class="primary">{ar ? 'شارك البروفايل' : 'Share profile'}</button>
+          <a class="button" href={`${root}/game/`}>{ar ? 'العب التحدي' : 'Play the challenge'}</a>
+        </div>
+        <p id="shareStatus" class="note" role="status"></p>
+
+        <section id="stats" class="stats" hidden aria-labelledby="statsTitle">
+          <div class="sectionHead">
+            <h2 id="statsTitle">{ar ? 'إحصائيات البروفايل' : 'Your profile stats'}</h2>
+          </div>
+          <p class="note">{ar ? 'الجزء ده بيظهر ليك إنت بس.' : 'Only you can see this part.'}</p>
+          <div class="periods" role="group" aria-label={ar ? 'الفترة' : 'Period'}>
+            <button type="button" data-period="7" aria-pressed="true">{ar ? '7 أيام' : '7 days'}</button>
+            <button type="button" data-period="30" aria-pressed="false">{ar ? '30 يوم' : '30 days'}</button>
+            <button type="button" data-period="all" aria-pressed="false">{ar ? 'من البداية' : 'All time'}</button>
+          </div>
+          <div class="tiles">
+            <div><small>{ar ? 'زيارات البروفايل' : 'Profile views'}</small><b id="views" dir="ltr"></b><span id="viewsChange"></span></div>
+            <div><small>{ar ? 'ضغطات على موقعك' : 'Website clicks'}</small><b id="clicks" dir="ltr"></b><span id="clicksChange"></span></div>
+          </div>
+          <p id="rate" class="rate"></p>
+          <h3>{ar ? 'الزيارات كل يوم' : 'Views per day'}</h3>
+          <div id="daily" class="daily"></div>
+          <p id="dailyEmpty" class="note" hidden>{ar ? 'لسه مفيش زيارات في الفترة دي. شارك البروفايل عشان الناس تشوفه.' : 'No views in this period yet. Share your profile so people can find it.'}</p>
+          <h3>{ar ? 'الزيارات جاية منين' : 'Where your views come from'}</h3>
+          <ul id="sources" class="bars"></ul>
+          <div id="placementsBlock" hidden>
+            <h3>{ar ? 'الضغطات جاية منين' : 'Where your clicks come from'}</h3>
+            <ul id="placements" class="bars"></ul>
+          </div>
+          <a class="button" href={`${root}/game/#career`}>{ar ? 'عدّل شركتك' : 'Edit your company'}</a>
+          <p id="statsError" class="note" role="alert"></p>
+        </section>
+
+        <details id="report" class="report">
+          <summary>{ar ? 'بلّغ عن البروفايل ده' : 'Report this profile'}</summary>
+          <form id="reportForm">
+            <fieldset>
+              <legend>{ar ? 'إيه المشكلة؟' : 'What’s wrong?'}</legend>
+              {(ar
+                ? [['spam','سبام أو إعلان مزعج'],['scam','نصب أو احتيال'],['adult','محتوى للكبار'],['gambling','قمار أو مراهنات'],['offensive','اسم أو كلام مسيء'],['other','حاجة تانية']]
+                : [['spam','Spam or junk ads'],['scam','Scam or fraud'],['adult','Adult content'],['gambling','Gambling or betting'],['offensive','Offensive name or words'],['other','Something else']]
+              ).map(([value, label]) => <label><input type="radio" name="reason" value={value} required /> {label}</label>)}
+            </fieldset>
+            <p class="note">{ar ? 'لو إنت مسجّل دخول، رابط الشركة هيختفي لحد ما نراجعه.' : 'If you’re signed in, the company link is hidden until we review it.'}</p>
+            <button type="submit" class="danger">{ar ? 'ابعت البلاغ' : 'Send report'}</button>
+            <p id="reportStatus" class="note" role="status"></p>
+          </form>
+        </details>
+      </article>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { gameApi } from '../../../company-links';
+  type Profile = {slug:string; name:string|null; xp:number; tier:number; week:number|null; place:number|null; best:number|null;
+    games:number; since:string|null; streak:number; badges:string[];
+    company:{slug:string; name:string; pitch:string; role:string|null; host:string}|null};
+  type Row = {name:string; count:number};
+  type Stats = {slug:string; period:number|'all'; views:number; clicks:number; earlier:{views:number; clicks:number}|null;
+    daily:Row[]; sources:Row[]; placements:Row[]; company:string|null};
+
+  const box = document.getElementById('player')!;
+  const el = (id: string) => document.getElementById(id)!;
+  const ar = box.dataset.lang === 'ar';
+  const root = box.dataset.root!;
+  const text = JSON.parse(box.dataset.text!) as {tiers:string[]; badges:Record<string,string>; sources:Record<string,string>; placements:Record<string,string>};
+  const fmt = new Intl.NumberFormat('en-US');
+  const percent = new Intl.NumberFormat('en-US', {style:'percent', maximumFractionDigits:1});
+
+  async function request(action: string, args: object) {
+    let token = localStorage.getItem('shark-key');
+    if (!token) {
+      token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem('shark-key', token);
+    }
+    const response = await fetch(gameApi(), {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token, action, lang: ar ? 'ar' : 'en', ...args}), signal:AbortSignal.timeout(12000),
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw Object.assign(new Error(body.error || 'server'), {status: response.status});
+    return body;
+  }
+
+  const embedded = document.getElementById('profileData');
+  const fromPath = /\/p\/([^/]+)\/?$/.exec(location.pathname)?.[1];
+  const slug = decodeURIComponent(fromPath || new URLSearchParams(location.search).get('p') || '');
+  const pageUrl = () => `${location.origin}${root}/p/${encodeURIComponent(slug)}/`;
+
+  function medal(icon: HTMLElement, index: number) {
+    icon.style.backgroundPosition = `${index % 4 * 100 / 3}% ${Math.floor(index / 4) * 100 / 3}%`;
+  }
+
+  function initials(name: string) {
+    const words = name.trim().split(/\s+/).filter(Boolean);
+    return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
+  }
+
+  function render(data: Profile) {
+    const name = data.name || (ar ? 'لاعب' : 'Player');
+    document.title = (ar ? `${name} في تحدي شارك تانك` : `${name} on the Shark Challenge`) + ' | ' + document.title.split(' | ').pop();
+    el('name').textContent = name;
+    medal(el('tierMedal'), data.tier);
+    el('tierLine').textContent = `${text.tiers[data.tier]} · ${fmt.format(data.xp)} ${ar ? 'نقطة خبرة' : 'XP'}`;
+    if (data.since) {
+      const month = new Intl.DateTimeFormat(ar ? 'ar-EG-u-nu-latn' : 'en-GB', {month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(data.since));
+      el('since').textContent = (ar ? 'بيلعب من ' : 'Playing since ') + month;
+    }
+    el('weekPlace').hidden = !data.week;
+    if (data.week) el('weekPlace').textContent = ar ? `رقم ${fmt.format(data.week)} الأسبوع ده` : `#${fmt.format(data.week)} this week`;
+    el('best').textContent = data.best === null ? '0' : fmt.format(data.best);
+    el('games').textContent = fmt.format(data.games);
+    el('streak').textContent = fmt.format(data.streak);
+    const company = data.company;
+    el('company').hidden = !company;
+    if (company) {
+      el('companyMark').textContent = initials(company.name);
+      el('companyName').textContent = company.name;
+      el('companyRole').textContent = company.role || '';
+      el('companyRole').hidden = !company.role;
+      el('companyPitch').textContent = company.pitch;
+      const link = el('companyLink') as HTMLAnchorElement;
+      link.href = `${gameApi()}go/${encodeURIComponent(company.slug)}?from=profile`;
+      link.replaceChildren(ar ? 'زور ' : 'Visit ', Object.assign(document.createElement('bdi'), {textContent: company.host, dir:'ltr'}),
+        Object.assign(document.createElement('span'), {textContent:' ↗', ariaHidden:'true'}));
+    }
+    const keys = Object.keys(text.badges);
+    el('badgeCount').textContent = `${data.badges.length}/${keys.length}`;
+    el('badgeList').replaceChildren(...keys.map((key, i) => {
+      const item = document.createElement('li');
+      const icon = document.createElement('i');
+      icon.className = 'medal';
+      icon.setAttribute('aria-hidden', 'true');
+      medal(icon, i + 8);
+      const earned = data.badges.includes(key);
+      item.classList.toggle('locked', !earned);
+      const label = document.createElement('span');
+      label.textContent = text.badges[key];
+      const state = document.createElement('span');
+      state.className = 'sr';
+      state.textContent = earned ? (ar ? ' (اتكسبت)' : ' (earned)') : (ar ? ' (لسه)' : ' (not yet)');
+      item.append(icon, label, state);
+      return item;
+    }));
+    el('status').hidden = true;
+    el('profile').hidden = false;
+  }
+
+  function source() {
+    const from = new URLSearchParams(location.search).get('from');
+    if (from && ['board', 'share', 'hall'].includes(from)) return from;
+    try {
+      const ref = new URL(document.referrer);
+      if (/(^|\.)google\./.test(ref.hostname) || /(^|\.)bing\.com$/.test(ref.hostname)) return 'search';
+    } catch {}
+    return 'other';
+  }
+
+  function change(now: number, before: number | undefined) {
+    if (before === undefined) return '';
+    if (!before) return now ? (ar ? 'جديد عن الفترة اللي فاتت' : 'New since the period before') : '';
+    const diff = (now - before) / before;
+    const sign = diff > 0 ? '+' : '';
+    return `${sign}${percent.format(diff)} ${ar ? 'عن الفترة اللي فاتت' : 'vs the period before'}`;
+  }
+
+  function bars(list: HTMLElement, rows: Row[], labels: Record<string, string>) {
+    const total = rows.reduce((all, row) => all + row.count, 0) || 1;
+    list.replaceChildren(...rows.map(row => {
+      const item = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = labels[row.name] || labels.other;
+      const value = document.createElement('b');
+      value.dir = 'ltr';
+      value.textContent = percent.format(row.count / total);
+      const bar = document.createElement('i');
+      bar.style.setProperty('--share', String(row.count / total));
+      bar.setAttribute('aria-hidden', 'true');
+      item.append(label, value, bar);
+      return item;
+    }));
+  }
+
+  let statsLoads = 0;
+  async function loadStats(period: string) {
+    const gen = ++statsLoads;
+    el('statsError').textContent = '';
+    let data: Stats;
+    try {
+      data = await request('stats', {period: period === 'all' ? 'all' : Number(period)});
+    } catch (error) {
+      if (gen !== statsLoads) return;
+      // Not signed in, or someone else's profile: there is nothing private to show.
+      if ((error as {status?:number}).status === 401) return;
+      if (!el('stats').hidden) el('statsError').textContent = ar ? 'معرفناش نجيب الإحصائيات. جرّب تاني.' : 'Couldn’t load your stats. Try again.';
+      return;
+    }
+    if (gen !== statsLoads || data.slug !== slug) return;
+    el('stats').hidden = false;
+    document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.period === period)));
+    el('views').textContent = fmt.format(data.views);
+    el('clicks').textContent = fmt.format(data.clicks);
+    el('viewsChange').textContent = change(data.views, data.earlier?.views);
+    el('clicksChange').textContent = change(data.clicks, data.earlier?.clicks);
+    el('rate').textContent = !data.company ? (ar ? 'ضيف شركتك عشان الناس تقدر تدخل على موقعك من هنا.' : 'Add your company so people can visit your site from here.')
+      : data.views ? (ar ? `${percent.format(data.clicks / data.views)} من اللي فتحوا البروفايل دخلوا على موقعك.`
+        : `${percent.format(data.clicks / data.views)} of people who opened your profile clicked through to your site.`) : '';
+    const top = Math.max(1, ...data.daily.map(d => d.count));
+    el('daily').replaceChildren(...data.daily.map(day => {
+      const bar = document.createElement('span');
+      bar.style.setProperty('--height', String(day.count / top));
+      bar.title = `${day.name}: ${fmt.format(day.count)}`;
+      return bar;
+    }));
+    el('daily').setAttribute('role', 'img');
+    el('daily').setAttribute('aria-label', data.daily.map(d => `${d.name}: ${fmt.format(d.count)}`).join(', '));
+    el('daily').hidden = !data.daily.length;
+    el('dailyEmpty').hidden = !!data.daily.length;
+    bars(el('sources'), data.sources, text.sources);
+    bars(el('placements'), data.placements, text.placements);
+    el('placementsBlock').hidden = !data.placements.length;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach(button => button.onclick = () => loadStats(button.dataset.period!));
+
+  el('share').onclick = async () => {
+    const url = pageUrl() + '?from=share';
+    const name = el('name').textContent;
+    try {
+      if (navigator.share) await navigator.share({title: ar ? `${name} في تحدي شارك تانك` : `${name} on the Shark Challenge`, url});
+      else {
+        await navigator.clipboard.writeText(url);
+        el('shareStatus').textContent = ar ? 'اتنسخ الرابط.' : 'Link copied.';
+      }
+    } catch (error) {
+      if ((error as Error).name !== 'AbortError') el('shareStatus').textContent = url;
+    }
+  };
+
+  el('reportForm').onsubmit = async event => {
+    event.preventDefault();
+    const form = event.target as HTMLFormElement;
+    const reason = (form.elements.namedItem('reason') as RadioNodeList).value;
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    try {
+      await request('report', {slug, reason});
+      el('reportStatus').textContent = ar ? 'وصلنا البلاغ، شكرًا. هنراجعه قريب.' : 'Thanks, we got your report and will review it soon.';
+      form.querySelector('fieldset')!.disabled = true;
+    } catch (error) {
+      button.disabled = false;
+      const code = (error as Error).message;
+      el('reportStatus').textContent = code === 'own' ? (ar ? 'ده البروفايل بتاعك.' : 'This is your own profile.')
+        : code === 'limit' ? (ar ? 'بلاغات كتير ورا بعض. استنى دقيقة وجرّب تاني.' : 'Too many reports in a row. Wait a minute and try again.')
+        : (ar ? 'معرفناش نبعت البلاغ. جرّب تاني.' : 'Couldn’t send the report. Try again.');
+    }
+  };
+
+  async function start() {
+    let data: Profile | null = null;
+    if (embedded) data = JSON.parse(embedded.textContent || 'null');
+    else if (slug) {
+      try { data = await request('profile', {slug}); }
+      catch (error) {
+        if ((error as {status?:number}).status !== 404) {
+          el('status').textContent = ar ? 'معرفناش نحمّل البروفايل. جرّب تاني بعد شوية.' : 'Couldn’t load the profile. Try again in a moment.';
+          return;
+        }
+      }
+    }
+    if (!data) {
+      el('status').hidden = true;
+      el('missing').hidden = false;
+      return;
+    }
+    render(data);
+    request('view', {slug, source: source()}).catch(() => {});
+    loadStats('7');
+  }
+  start();
+</script>
+
+<style>
+  #player { --aqua:#42cdf8; --gold:#fff200; --ink:#0b0a2a; --panel:#1b1958; --line:#ffffff2e; --soft:#c3cdf0; background:radial-gradient(ellipse at 50% 0,#14347a,transparent 60%),var(--ink); color:white; padding:28px 0 48px; font-variant-numeric:tabular-nums }
+  .wrap { width:min(100% - 40px, 680px); margin:0 auto }
+  .status { color:var(--soft) }
+  .missing { text-align:center; padding:40px 0 }
+  .missing h2, .hero h1 { font:900 clamp(2rem,7vw,2.8rem)/1.05 var(--display); text-transform:uppercase; margin:6px 0 0 }
+  .missing h2:lang(ar), .hero h1:lang(ar) { font-family:inherit; font-weight:800 }
+  .hero { display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; overflow-wrap:anywhere }
+  .chip { padding:5px 12px; border-radius:99px; background:var(--gold); color:var(--ink); border:2px solid var(--ink); font-weight:800; font-size:.85rem }
+  #player :global(.medal) { display:inline-block; flex:none; width:var(--size,56px); aspect-ratio:1; background:url('/medals.webp') 0 0/400% 400% no-repeat; clip-path:circle(50%) }
+  .hero .medal { --size:120px; filter:drop-shadow(0 6px 18px #42cdf880); margin-top:8px }
+  .tierLine { margin:0; color:var(--aqua); font-weight:700 }
+  .since { margin:0; color:var(--soft); font-size:.88rem }
+  .company { margin-top:22px; padding:16px; border-radius:18px; background:white; color:var(--ink); border:3px solid var(--ink); box-shadow:5px 5px 0 #2f8cff; display:flex; flex-direction:column; gap:12px }
+  .company:dir(rtl) { box-shadow:-5px 5px 0 #2f8cff }
+  .companyHead { display:flex; align-items:center; gap:12px; min-width:0 }
+  .companyHead > div { min-width:0 }
+  .mark { flex:none; width:54px; height:54px; border-radius:14px; background:var(--gold); border:2px solid var(--ink); display:grid; place-items:center; font:900 1.5rem/1 var(--display) }
+  .companyHead small { display:block; font-size:.78rem; font-weight:700; color:#4a4f7a; text-transform:uppercase; letter-spacing:.04em }
+  .companyHead small:lang(ar) { letter-spacing:0 }
+  .company h2 { margin:0; font:900 1.6rem/1.05 var(--display); text-transform:uppercase; overflow-wrap:anywhere }
+  .company p { margin:0; overflow-wrap:anywhere }
+  .visit { display:flex; align-items:center; justify-content:center; gap:4px; min-height:48px; padding:6px 12px; border-radius:12px; background:var(--gold); color:var(--ink); border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink); font-weight:800; text-decoration:none; overflow-wrap:anywhere }
+  .visit:hover { background:#fff86b }
+  .visit:focus-visible, .actions :is(a,button):focus-visible, .periods button:focus-visible, summary:focus-visible { outline:3px solid var(--aqua); outline-offset:3px }
+  .numbers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:20px 0 0 }
+  .numbers div { padding:12px 8px; border-radius:14px; background:var(--panel); border:2px solid var(--line); text-align:center; display:flex; flex-direction:column-reverse }
+  .numbers dt { font-size:.78rem; color:var(--soft) }
+  .numbers dd { margin:0; font:900 1.8rem/1 var(--display); color:var(--gold) }
+  .sectionHead { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:26px 0 12px }
+  .sectionHead h2 { margin:0; font:900 1.4rem var(--display); text-transform:uppercase }
+  .sectionHead h2:lang(ar) { font-family:inherit; font-weight:800; font-size:1.2rem }
+  .sectionHead bdi { color:var(--soft); font-size:.88rem }
+  #badgeList { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px 8px }
+  #badgeList :global(li) { display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; font-size:.75rem; line-height:1.3 }
+  #badgeList :global(.medal) { --size:60px }
+  #badgeList :global(.locked .medal) { filter:grayscale(1); opacity:.32 }
+  #badgeList :global(.locked) { color:var(--soft) }
+  #badgeList :global(.sr) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .actions { display:flex; gap:10px; margin-top:24px }
+  .actions > * { flex:1 }
+  .button, .actions button, .report button { display:flex; align-items:center; justify-content:center; min-height:48px; padding:8px 14px; border-radius:12px; background:transparent; color:white; border:2px solid var(--line); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; text-align:center }
+  .primary { background:#0a6cff !important; border:3px solid var(--ink) !important; box-shadow:3px 3px 0 var(--gold); font-weight:800 }
+  .primary:dir(rtl) { box-shadow:-3px 3px 0 var(--gold) }
+  .button:hover, .actions button:hover { border-color:var(--aqua) }
+  .missing .button { display:inline-flex; margin-top:12px }
+  .note { color:var(--soft); font-size:.88rem; margin:10px 0 0 }
+  .stats { margin-top:28px; padding:18px; border-radius:18px; background:#ffffff0a; border:2px solid var(--line) }
+  .stats .sectionHead { margin-top:0 }
+  .stats > .note:first-of-type { margin:-6px 0 12px }
+  .stats h3 { font-size:1rem; margin:22px 0 10px }
+  .periods { display:flex; gap:6px; flex-wrap:wrap }
+  .periods button { min-height:40px; padding:6px 14px; border-radius:99px; border:2px solid var(--line); background:transparent; color:white; font:inherit; font-weight:700; cursor:pointer }
+  .periods [aria-pressed=true] { background:var(--gold); color:var(--ink); border-color:var(--gold) }
+  .tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px }
+  .tiles div { padding:14px; border-radius:14px; background:var(--panel); border:2px solid var(--line); display:flex; flex-direction:column; gap:2px; min-width:0 }
+  .tiles small { color:var(--soft) }
+  .tiles b { font:900 2rem/1.1 var(--display) }
+  .tiles span { color:var(--aqua); font-size:.8rem }
+  .rate { margin:12px 0 0 }
+  .daily { display:flex; align-items:flex-end; gap:3px; height:96px; padding:8px; border-radius:12px; background:var(--panel) }
+  .daily :global(span) { flex:1; min-width:3px; max-width:28px; height:max(4px, calc(var(--height) * 100%)); background:var(--aqua); border-radius:3px 3px 0 0 }
+  .bars { list-style:none; margin:0; padding:0; display:grid; gap:10px }
+  .bars :global(li) { display:grid; grid-template-columns:1fr auto; gap:4px 12px; font-size:.92rem }
+  .bars :global(i) { grid-column:1 / -1; height:8px; border-radius:99px; background:linear-gradient(90deg,var(--aqua) calc(var(--share) * 100%),#ffffff1a 0) }
+  .bars :global(i:dir(rtl)) { background:linear-gradient(270deg,var(--aqua) calc(var(--share) * 100%),#ffffff1a 0) }
+  .stats > .button { margin-top:22px }
+  .report { margin-top:24px; text-align:center }
+  .report summary { display:inline-block; padding:10px; color:var(--soft); font-size:.88rem; text-decoration:underline; cursor:pointer }
+  .report form { text-align:start; margin-top:8px; padding:16px; border-radius:14px; background:var(--panel); border:2px solid var(--line) }
+  .report fieldset { border:0; margin:0; padding:0; display:grid; gap:4px }
+  .report legend { font-weight:800; margin-bottom:6px }
+  .report label { display:flex; align-items:center; gap:10px; min-height:40px }
+  .report input { width:20px; height:20px; accent-color:var(--gold) }
+  .report .danger { margin-top:12px; width:100%; background:#e50112; border-color:#e50112 }
+  @media (min-width: 900px) {
+    .wrap { width:min(100% - 64px, 760px) }
+    .hero .medal { --size:140px }
+  }
+</style>

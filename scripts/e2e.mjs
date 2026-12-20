@@ -710,5 +710,48 @@ await test('Admin answers that land after a sign-out in another tab never redraw
   assert.equal(await p.locator('text=salma@example.com').count(), 0);
   await p.close();
 });
+await test('Player profiles show public numbers, private stats for the owner, and take reports', async () => {
+  const p = await page({reducedMotion:'reduce'});
+  const profile = {slug:'nour-ab12', name:'Nour Hassan', xp:31240, tier:5, week:1, place:3, best:4120, games:64, since:'2026-10-02',
+    streak:12, badges:['perfect','fast','chain'], company:{slug:'fekra', name:'Fekra Labs', pitch:'Simple bookkeeping for home kitchens.', role:'Founder', host:'fekra.example'}};
+  const calls = [];
+  await p.route('http://127.0.0.1:8787/**', route => {
+    const data = route.request().postDataJSON() ?? {};
+    calls.push(data);
+    if (data.action === 'profile') return route.fulfill(data.slug === profile.slug ? {json:profile} : {status:404, json:{error:'profile'}});
+    if (data.action === 'view') return route.fulfill({json:{counted:true}});
+    if (data.action === 'stats') return route.fulfill({json:{slug:profile.slug, period:data.period, company:'live', views:40, clicks:6,
+      earlier:data.period === 'all' ? null : {views:20, clicks:6}, daily:[{name:'2026-12-18', count:15}, {name:'2026-12-19', count:25}],
+      sources:[{name:'board', count:30}, {name:'share', count:10}], placements:[{name:'profile', count:4}, {name:'board', count:2}]}});
+    if (data.action === 'report') return route.fulfill({json:{reported:true}});
+    return route.fulfill({status:404, json:{error:'unknown'}});
+  });
+  await p.goto(`${U}/en/player/?p=${profile.slug}&from=board`);
+  await p.locator('#profile').waitFor();
+  assert.equal(await p.textContent('#name'), 'Nour Hassan');
+  assert.equal(await p.textContent('#tierLine'), 'Shark · 31,240 XP');
+  assert.equal(await p.textContent('#weekPlace'), '#1 this week');
+  assert.equal(await p.textContent('#badgeCount'), '3/8');
+  const visit = p.locator('#companyLink');
+  assert.equal(await visit.getAttribute('href'), 'http://127.0.0.1:8787/go/fekra?from=profile');
+  assert.equal(await visit.getAttribute('rel'), 'ugc nofollow noopener');
+  await p.locator('#stats').waitFor();
+  assert.equal(await p.textContent('#views'), '40');
+  assert.equal(await p.textContent('#viewsChange'), '+100% vs the period before');
+  assert.match(await p.textContent('#rate'), /^15% of people/);
+  assert.deepEqual(calls.find(c => c.action === 'view'), {...calls.find(c => c.action === 'view'), slug:profile.slug, source:'board'});
+  await p.click('[data-period="all"]');
+  await p.waitForFunction(() => document.querySelector('[data-period="all"]').getAttribute('aria-pressed') === 'true');
+  assert.equal(await p.textContent('#viewsChange'), '');
+  await p.click('#report summary');
+  await p.check('input[value="spam"]');
+  await p.click('#reportForm button');
+  await p.getByText('Thanks, we got your report').waitFor();
+  assert.equal(calls.find(c => c.action === 'report').reason, 'spam');
+  await p.goto(`${U}/player/?p=missing-0000`);
+  await p.locator('#missing').waitFor();
+  assert.ok(await p.locator('#profile').isHidden());
+  await p.close();
+});
 await browser.close(); server.close();
 console.log(`e2e: ${passed} passed${process.exitCode ? ', some FAILED' : ''}`);

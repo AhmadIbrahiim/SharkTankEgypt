@@ -33,6 +33,7 @@ import { googleClientId } from '../../config';
         <button role="tab" id="tab-queue" aria-controls="queue" aria-selected="true">Review queue <span id="badgeQueue"></span></button>
         <button role="tab" id="tab-companies" aria-controls="companies" aria-selected="false" tabindex="-1">Companies</button>
         <button role="tab" id="tab-players" aria-controls="players" aria-selected="false" tabindex="-1">Players</button>
+        <button role="tab" id="tab-reports" aria-controls="reports" aria-selected="false" tabindex="-1">Reports <span id="badgeReports"></span></button>
         <button role="tab" id="tab-clicks" aria-controls="clicks" aria-selected="false" tabindex="-1">Clicks</button>
       </div>
       <section id="queue" role="tabpanel" aria-labelledby="tab-queue">
@@ -61,6 +62,11 @@ import { googleClientId } from '../../config';
           </table>
         </div>
       </section>
+      <section id="reports" role="tabpanel" aria-labelledby="tab-reports" hidden>
+        <p class="hint">Open reports, one card per reported profile. A signed-in report already moved the company back to the review queue. Approving or refusing it there closes the reports.</p>
+        <p class="empty" id="reportsEmpty" hidden>No open reports.</p>
+        <ul class="cards" id="reportList"></ul>
+      </section>
       <section id="clicks" role="tabpanel" aria-labelledby="tab-clicks" hidden>
         <p class="hint">Clicks counted by the /go/ redirect, by where the link was shown.</p>
         <div class="table">
@@ -82,7 +88,9 @@ import { googleClientId } from '../../config';
     reviewed:number|null; owner_name:string|null; owner_email:string|null; role:string|null; members:number; clicks:number};
   type Player = {id:string; name:string|null; email:string|null; created:number; company:string|null; company_status:string|null;
     xp:number; games:number; last_played:string|null};
-  type Overview = {companies:Company[]; players:Player[]; clicks:{placement:string; count:number}[]};
+  type Report = {account_id:string; name:string|null; slug:string|null; company:string|null; company_status:string|null;
+    count:number; reasons:string; first:number; last:number};
+  type Overview = {companies:Company[]; players:Player[]; clicks:{placement:string; count:number}[]; reports:Report[]};
 
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const fmt = new Intl.NumberFormat('en-US');
@@ -123,6 +131,7 @@ import { googleClientId } from '../../config';
     const status = make('span', labels[company.status] || company.status, 'status ' + company.status);
     head.append(name, status);
     if (company.note === 'auto-flag') head.append(make('span', 'Flagged: check the words', 'status flag'));
+    if (company.note === 'reported') head.append(make('span', 'Reported: see the Reports tab', 'status flag'));
     const site = make('a', company.site.replace(/^https?:\/\//, ''));
     site.href = company.site;
     site.rel = 'noopener noreferrer nofollow';
@@ -138,7 +147,7 @@ import { googleClientId } from '../../config';
       `${fmt.format(company.members)} on profile`,
     ].filter(Boolean).join(' · ');
     item.append(head, site, pitch, meta);
-    if (company.note && company.note !== 'auto-flag') item.append(make('p', 'Note: ' + company.note, 'note'));
+    if (company.note && !['auto-flag', 'reported'].includes(company.note)) item.append(make('p', 'Note: ' + company.note, 'note'));
     if (company.status === 'removed') return item;
 
     const actions = make('div', '', 'actions');
@@ -176,6 +185,46 @@ import { googleClientId } from '../../config';
     return item;
   }
 
+  const reasonLabels: Record<string,string> = {spam:'Spam', scam:'Scam', adult:'Adult content', gambling:'Gambling', offensive:'Offensive', other:'Something else'};
+  function reported(entry: Report) {
+    const item = make('li', '', 'card');
+    const head = make('div', '', 'cardHead');
+    head.append(make('h2', entry.name || 'Unnamed player'), make('span', `${fmt.format(entry.count)} report${entry.count === 1 ? '' : 's'}`, 'status flag'));
+    const counts = entry.reasons.split(',').reduce((all, r) => ({...all, [r]: (all[r] || 0) + 1}), {} as Record<string, number>);
+    const meta = make('p', '', 'meta');
+    meta.textContent = [Object.entries(counts).map(([r, n]) => `${reasonLabels[r] || r} ×${n}`).join(', '),
+      entry.company ? `company ${entry.company} (${labels[entry.company_status || ''] || entry.company_status})` : 'no company',
+      `last ${date(entry.last)}`].join(' · ');
+    item.append(head, meta);
+    if (entry.slug) {
+      const link = make('a', 'Open profile');
+      link.href = `/en/p/${encodeURIComponent(entry.slug)}/`;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      item.append(link);
+    }
+    const actions = make('div', '', 'actions');
+    const close = make('button', `Dismiss reports on ${entry.name || 'this player'}`, 'quiet');
+    close.onclick = async () => {
+      close.disabled = true;
+      const gen = loads;
+      try {
+        const next = await request('dismiss', {account: entry.account_id});
+        if (gen !== loads) return;
+        data = next;
+        render();
+        el('status').textContent = `Reports on ${entry.name || 'that player'} dismissed.`;
+      } catch {
+        if (gen !== loads) return;
+        close.disabled = false;
+        item.querySelector('.error')!.textContent = 'Couldn’t dismiss these reports. Try again.';
+      }
+    };
+    actions.append(close);
+    item.append(actions, make('p', '', 'error'));
+    return item;
+  }
+
   async function decide(company: Company, status: string, note: string | null, item: HTMLElement) {
     item.querySelectorAll('button').forEach(b => b.disabled = true);
     // A sign-in or sign-out while this is in flight bumps `loads`: drop the answer so it can't redraw the data.
@@ -204,7 +253,10 @@ import { googleClientId } from '../../config';
 
   function render() {
     if (!data) return;
-    const {companies, players, clicks} = data;
+    const {companies, players, clicks, reports = []} = data;
+    el('badgeReports').textContent = reports.length ? fmt.format(reports.length) : '';
+    el('reportsEmpty').hidden = reports.length > 0;
+    el('reportList').replaceChildren(...reports.map(reported));
     const pending = companies.filter(c => c.status === 'pending');
     el('countPending').textContent = fmt.format(pending.length);
     el('countLive').textContent = fmt.format(companies.filter(c => c.status === 'live').length);
@@ -238,7 +290,7 @@ import { googleClientId } from '../../config';
   async function load() {
     const gen = ++loads;
     data = undefined;
-    for (const id of ['queueList', 'companyList', 'playerRows', 'clickRows']) el(id).replaceChildren();
+    for (const id of ['queueList', 'companyList', 'playerRows', 'clickRows', 'reportList']) el(id).replaceChildren();
     el('app').hidden = true;
     el('status').textContent = 'Checking your access…';
     if (!account.enabled) { el('status').textContent = 'Sign-in is switched off on this build.'; return; }
@@ -296,6 +348,7 @@ import { googleClientId } from '../../config';
   .account p { margin: 0; font-size: .9rem; color: #dfe4f5; }
   .account .gsi { min-height: 44px; display: flex; align-items: center; color-scheme: light; }
   .account small { color: #ffd15b; flex-basis: 100%; }
+  .account .profileLink { color: #ffd15b; }
   .account .signout { min-height: 40px; padding: 0 14px; border: 1px solid #ffffff55; border-radius: 10px; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
   #status:empty { display: none; }
   #status { margin: 20px 0; }

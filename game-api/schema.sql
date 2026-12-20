@@ -60,3 +60,34 @@ CREATE TABLE IF NOT EXISTS link_clicks (
 CREATE TABLE IF NOT EXISTS admins (
   email TEXT PRIMARY KEY COLLATE NOCASE
 );
+-- Public profile addresses (/p/<slug>), made on first use and kept when the nickname changes.
+CREATE TABLE IF NOT EXISTS player_pages (
+  account_id TEXT PRIMARY KEY REFERENCES accounts(id),
+  slug TEXT NOT NULL UNIQUE,
+  created INTEGER NOT NULL
+);
+-- Profile views per day and source. Only the owner sees them.
+CREATE TABLE IF NOT EXISTS profile_views (
+  day TEXT NOT NULL,
+  account_id TEXT NOT NULL REFERENCES accounts(id),
+  source TEXT NOT NULL,
+  count INTEGER NOT NULL,
+  PRIMARY KEY (day, account_id, source)
+);
+CREATE INDEX IF NOT EXISTS profile_views_owner ON profile_views(account_id, day);
+-- Hashes of visitor + day + profile, so a visitor counts once a day. Deleted after two days.
+CREATE TABLE IF NOT EXISTS profile_visitors (
+  day TEXT NOT NULL,
+  visitor TEXT NOT NULL,
+  PRIMARY KEY (day, visitor)
+);
+CREATE TABLE IF NOT EXISTS reports (
+  id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL REFERENCES accounts(id),
+  reporter TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  resolved INTEGER,
+  UNIQUE (account_id, reporter)
+);
+CREATE INDEX IF NOT EXISTS open_reports ON reports(resolved, created);

@@ -205,7 +205,7 @@ const levels = {
     used:string[]; removed:number[]; remaining:number;
     feedback:null | {choice:number|null; correct:number; detail:string; source:string; speed:number; points:number};
   };
-  type Row = {xp:number;place:number; points:number; total:number; mine:number; name:string; company?:{slug:string; name:string}};
+  type Row = {xp:number;place:number; points:number; total:number; mine:number; name:string; slug?:string; company?:{slug:string; name:string}};
   let dailyState: Daily | undefined;
   let ranked = true, busy = false;
   const board = el('board') as HTMLDialogElement;
@@ -400,9 +400,17 @@ const levels = {
         const item = document.createElement('li');
         if (row.mine) item.className = 'mine';
         for (const [column,value] of ['#'+fmt.format(row.place),digits(row.name),fmt.format(row.points)].entries()) {
-          const field = document.createElement('bdi');
+          let field: HTMLElement = document.createElement('bdi');
           field.textContent = value;
           if (column !== 1) field.dir = 'ltr';
+          // Each name opens that player's public profile.
+          if (column === 1 && row.slug) {
+            const link = document.createElement('a');
+            link.className = 'rowName';
+            link.href = `${root}/p/${encodeURIComponent(row.slug)}/?from=board`;
+            link.append(field);
+            field = link;
+          }
           if (column === 1 && row.xp != null) {
             const tier = tierFor(row.xp);
             const group = document.createElement('div');
@@ -879,6 +887,8 @@ const levels = {
     if (/^#(?:daily|play)=/.test(hash || new URL(event.oldURL).hash)) location.reload();
   });
   openInvite();
+  // /game/#career opens My career straight away, e.g. from the "Edit your company" link on a profile.
+  if (location.hash === '#career') openCareer(true);
 </script>
 
 <style>
@@ -892,6 +902,8 @@ const levels = {
   :global(.member-only), :global([data-signed-in] .guest-only) { display:none }
   :global([data-signed-in] .member-only) { display:inline }
   :global(.account small) { flex-basis:100%; color:#ffd15b }
+  :global(.account .profileLink) { display:inline-flex; align-items:center; min-height:44px; padding:0 16px; color:#ffd15b; font:700 .95rem var(--font-body); border:1px solid #ffd15b66; border-radius:12px; text-decoration:none }
+  :global(.account .profileLink:hover) { border-color:#ffd15b }
   :global(.account .signout) { min-height:44px; padding:0 16px; color:white; font:700 .95rem var(--font-body); border:1px solid #ffffff40; border-radius:12px; background:none; cursor:pointer }
   .water, .water::before { position:absolute; inset:0; z-index:-1 }
   .water { background:linear-gradient(90deg,#00132899,transparent 55%),var(--tank-art) 40% center/cover; transition:filter .5s }
@@ -994,6 +1006,9 @@ const levels = {
   #boardCompanies li { flex:none }
   #rows :global(.rowCompany) { display:inline-block; margin-top:2px; color:var(--gold); font-size:.82rem; font-weight:700; text-decoration:none; padding-block:4px }
   #rows :global(.rowCompany:hover) { text-decoration:underline }
+  #rows :global(.rowName) { color:inherit; text-decoration:none; padding-block:2px }
+  #rows :global(.rowName:hover) { text-decoration:underline; text-decoration-color:var(--aqua) }
+  #rows :global(.rowName:focus-visible) { outline:3px solid white; outline-offset:2px; border-radius:4px }
   #boardCompany { width:100%; margin:0 0 12px }
   #tank #openCareer i { width:31px; background:url('/career-entry.webp') center/cover }
   #tank .emblem #rankMedal { width:128px; animation:revealRank .85s both }

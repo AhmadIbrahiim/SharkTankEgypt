@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync, randomBytes, sign } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { setTimeout as wait } from 'node:timers/promises';
+import { createServer } from 'node:http';
 
 const port = 8788;
 const client = 'test-client.apps.googleusercontent.com';
@@ -17,8 +18,14 @@ function credential(claims, {kid = 'test', key = privateKey} = {}) {
 
 const sql = command => execFileSync('npx', ['-y', 'wrangler@4.176.0', 'd1', 'execute', 'DB', '-c', 'game-api/wrangler.jsonc', '--local',
   '--command', command], {stdio:'ignore'});
+// Stands in for the static /player/ page the Worker fills in at /p/<slug>/.
+const shell = createServer((req, res) => {
+  res.writeHead(req.url === '/en/player/' ? 200 : 404, {'Content-Type':'text/html'});
+  res.end(`<html><head><title>Player</title><meta name="description" content="x"><meta property="og:title" content="x">
+    <link rel="canonical" href="https://shark-tank-egypt.directory/en/player/"><link rel="alternate" hreflang="ar" href="/player/"></head><body></body></html>`);
+}).listen(4399);
 const wrangler = spawn('npx', ['-y', 'wrangler@4.176.0', 'dev', '-c', 'game-api/wrangler.jsonc', '--local', '--port', String(port),
-  '--var', 'GOOGLE_CLIENT_ID:' + client, '--var', 'GOOGLE_JWKS:' + jwks], {stdio:'ignore', detached:true});
+  '--var', 'GOOGLE_CLIENT_ID:' + client, '--var', 'GOOGLE_JWKS:' + jwks, '--var', 'SITE:http://127.0.0.1:4399'], {stdio:'ignore', detached:true});
 try {
   for (let tries = 0; ; tries++) {
     if (wrangler.exitCode !== null || tries > 120) throw new Error('Wrangler did not start');
@@ -62,9 +69,11 @@ try {
 
   const guest = await finish(phone, 'Phone ' + phone.slice(0, 4));
   const before = await call(phone, 'career');
-  assert.deepEqual(await call(phone, 'signin', {credential:person}), {account:{name:'Test Player', email}});
+  const signed = await call(phone, 'signin', {credential:person});
+  assert.match(signed.account.slug, /^test-player-[a-f0-9]{4,}$/);
+  assert.deepEqual(signed, {account:{name:'Test Player', email, slug:signed.account.slug}});
   assert.deepEqual(await call(phone, 'career'), before);
-  assert.deepEqual(await call(phone, 'signin', {credential:person}), {account:{name:'Test Player', email}});
+  assert.deepEqual(await call(phone, 'signin', {credential:person}), signed);
   await call(phone, 'signin', {credential:credential({sub:'someone-else'})}, 409);
   console.log('Signing in keeps the guest career and a signed-in browser cannot switch accounts silently');
 
@@ -188,6 +197,62 @@ try {
   assert.equal(replay.prepare('SELECT role FROM profiles').get().role, 'Winner role');
   console.log('Edits go back to review and owners can remove their company');
 
+
+  // Public profiles, the owner's stats and reports. The Worker allows 120 calls a minute per IP, and this file has
+  // used most of them by now, so let the window pass first.
+  await wait(61000);
+  const mySlug = signed.account.slug;
+  await call(stranger, 'profile', {slug:'nobody-0000'}, 404);
+  await call(stranger, 'profile', {slug:'<script>'}, 404);
+  await call(phone, 'saveCompany', {...company});
+  const relisted = (await call(phone, 'admin')).companies.find(row => row.slug === slug);
+  await call(phone, 'review', {id:relisted.id, submitted:relisted.submitted, reviewed:relisted.reviewed, status:'live'});
+  const shown = await call(stranger, 'profile', {slug:mySlug});
+  assert.equal(shown.slug, mySlug);
+  assert.ok(shown.xp >= 1000 && Number.isInteger(shown.tier) && Array.isArray(shown.badges));
+  assert.equal(shown.company.name, company.name);
+  assert.equal(shown.company.host, company.site.split('/')[0]);
+  assert.equal(shown.views, undefined);
+  assert.equal((await call(laptop, 'board', {period:'all'})).rows.find(row => row.mine).slug, mySlug);
+  assert.deepEqual(await call(stranger, 'view', {slug:mySlug, source:'board'}), {counted:true});
+  assert.deepEqual(await call(stranger, 'view', {slug:mySlug, source:'board'}), {counted:false});
+  assert.deepEqual(await call(phone, 'view', {slug:mySlug, source:'share'}), {counted:false});
+  await call(stranger, 'stats', {period:7}, 401);
+  const mine7 = await call(phone, 'stats', {period:7});
+  assert.equal(mine7.slug, mySlug);
+  assert.equal(mine7.views, 1);
+  assert.deepEqual(mine7.sources, [{name:'board', count:1}]);
+  assert.equal(mine7.earlier.views, 0);
+  assert.equal((await call(phone, 'stats', {period:'all'})).earlier, null);
+  const page = await fetch(`http://127.0.0.1:${port}/en/p/${mySlug}/`);
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get('x-robots-tag'), 'noindex');
+  const html = await page.text();
+  assert.match(html, /<title>.+ on the Shark Challenge<\/title>/);
+  assert.match(html, new RegExp(`<link rel="canonical" href="https://shark-tank-egypt.directory/en/p/${mySlug}/"`));
+  assert.doesNotMatch(html, /hreflang/);
+  const embedded = JSON.parse(/<script type="application\/json" id="profileData">(.*?)<\/script>/.exec(html)[1]);
+  assert.equal(embedded.slug, mySlug);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/en/p/nobody-0000/`)).status, 404);
+  console.log('Profiles show public numbers only, count each visitor once a day and give the owner their stats');
+
+  await call(phone, 'report', {slug:mySlug, reason:'spam'}, 400);
+  await call(stranger, 'report', {slug:mySlug, reason:'because'}, 400);
+  await call(stranger, 'report', {slug:mySlug, reason:'spam'});
+  await call(stranger, 'report', {slug:mySlug, reason:'spam'});
+  assert.equal((await call(stranger, 'profile', {slug:mySlug})).company.name, company.name);
+  const critic = randomBytes(32).toString('hex');
+  await call(critic, 'signin', {credential:credential({sub:sub + '-critic', email:'critic-' + email, name:'Critic'})});
+  await call(critic, 'report', {slug:mySlug, reason:'scam'});
+  assert.equal((await call(stranger, 'profile', {slug:mySlug})).company, null);
+  const flagged = await call(phone, 'admin');
+  assert.equal(flagged.companies.find(row => row.slug === slug).note, 'reported');
+  const open = flagged.reports.find(row => row.slug === mySlug);
+  assert.equal(open.count, 2);
+  await call(critic, 'dismiss', {account:open.account_id}, 403);
+  assert.equal((await call(phone, 'dismiss', {account:open.account_id})).reports.some(row => row.slug === mySlug), false);
+  console.log('Reports reach the admin page, and a signed-in report hides the company link until review');
+
   assert.deepEqual(await call(laptop, 'signout'), {account:null});
   assert.deepEqual(await call(laptop, 'account'), {account:null});
   assert.equal((await call(laptop, 'career')).xp, 0);
@@ -197,4 +262,5 @@ try {
 } finally {
   // Wrangler runs workerd as a child, so stop the whole process group.
   try { process.kill(-wrangler.pid); } catch { wrangler.kill(); }
+  shell.close();
 }
