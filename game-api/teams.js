@@ -54,7 +54,7 @@ async function shape(db, results) {
   return results.map(row => {
     const {team, account_id, nickname, link, pitch, slug, team_slug, team_name, ...rest} = row;
     return solo(row)
-      ? {...rest, kind: 'solo', name: team_name || nickname, profile: slug ?? null, link: link || null}
+      ? {...rest, kind: 'solo', name: team_name || nickname, profile: slug ?? null, link: link || null, ...(team_slug ? {slug: team_slug} : {})}
       : {...rest, kind: 'team', slug: team_slug, name: team_name, link: link || null};
   });
 }
@@ -100,7 +100,9 @@ export async function board(db, account, guestPlayer, since, today, fresh = fals
       guest = {points: points.points, place: ahead.n + 1};
     }
   }
-  const same = row => !!own && row.kind === own.kind && (row.kind === 'team' ? row.slug === own.slug : row.profile === own.profile);
+  // Matched by team or profile rather than kind: a cached row can still show the player on their own after someone
+  // joined their team, or the other way round.
+  const same = row => !!own && (!!row.slug && row.slug === own.slug || !!row.profile && row.profile === own.profile);
   return {rows: rows.map(row => ({...row, mine: same(row)})), mine: own, guest, size: TEAM_SIZE};
 }
 
