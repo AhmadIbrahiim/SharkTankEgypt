@@ -75,6 +75,11 @@ CREATE TABLE IF NOT EXISTS profile_views (
   PRIMARY KEY (day, account_id, source)
 );
 CREATE INDEX IF NOT EXISTS profile_views_owner ON profile_views(account_id, day);
+-- A random salt for each day's visitor hashes. Deleted after two days with the hashes.
+CREATE TABLE IF NOT EXISTS view_salts (
+  day TEXT PRIMARY KEY,
+  salt TEXT NOT NULL
+);
 -- Hashes of visitor + day + profile, so a visitor counts once a day. Deleted after two days.
 CREATE TABLE IF NOT EXISTS profile_visitors (
   day TEXT NOT NULL,

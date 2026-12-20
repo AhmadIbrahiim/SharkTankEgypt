@@ -112,7 +112,7 @@ const text = {
                 : [['spam','Spam or junk ads'],['scam','Scam or fraud'],['adult','Adult content'],['gambling','Gambling or betting'],['offensive','Offensive name or words'],['other','Something else']]
               ).map(([value, label]) => <label><input type="radio" name="reason" value={value} required /> {label}</label>)}
             </fieldset>
-            <p class="note">{ar ? 'لو إنت مسجّل دخول، رابط الشركة هيختفي لحد ما نراجعه.' : 'If you’re signed in, the company link is hidden until we review it.'}</p>
+            <p class="note">{ar ? 'لما اتنين مسجّلين دخول يبلّغوا عن نفس البروفايل، رابط الشركة بيختفي لحد ما نراجعه.' : 'When two signed-in players report the same profile, its company link is hidden until we review it.'}</p>
             <button type="submit" class="danger">{ar ? 'ابعت البلاغ' : 'Send report'}</button>
             <p id="reportStatus" class="note" role="status"></p>
           </form>
@@ -259,16 +259,18 @@ const text = {
     el('statsError').textContent = '';
     let data: Stats;
     try {
-      data = await request('stats', {period: period === 'all' ? 'all' : Number(period)});
+      data = await request('stats', {slug, period: period === 'all' ? 'all' : Number(period)});
     } catch (error) {
       if (gen !== statsLoads) return;
       // Not signed in, or someone else's profile: there is nothing private to show.
-      if ((error as {status?:number}).status === 401) return;
+      if ([401, 403].includes((error as {status?:number}).status!)) return;
       if (!el('stats').hidden) el('statsError').textContent = ar ? 'معرفناش نجيب الإحصائيات. جرّب تاني.' : 'Couldn’t load your stats. Try again.';
       return;
     }
     if (gen !== statsLoads || data.slug !== slug) return;
     el('stats').hidden = false;
+    // Owners can't report themselves.
+    el('report').hidden = true;
     document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.period === period)));
     el('views').textContent = fmt.format(data.views);
     el('clicks').textContent = fmt.format(data.clicks);

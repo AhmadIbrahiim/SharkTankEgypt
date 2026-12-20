@@ -70,7 +70,8 @@ try {
   const guest = await finish(phone, 'Phone ' + phone.slice(0, 4));
   const before = await call(phone, 'career');
   const signed = await call(phone, 'signin', {credential:person});
-  assert.match(signed.account.slug, /^test-player-[a-f0-9]{4,}$/);
+  // The profile address comes from the game nickname, never from the Google name.
+  assert.match(signed.account.slug, new RegExp(`^phone-${phone.slice(0, 4)}-[a-f0-9]{4,}$`));
   assert.deepEqual(signed, {account:{name:'Test Player', email, slug:signed.account.slug}});
   assert.deepEqual(await call(phone, 'career'), before);
   assert.deepEqual(await call(phone, 'signin', {credential:person}), signed);
@@ -217,13 +218,14 @@ try {
   assert.deepEqual(await call(stranger, 'view', {slug:mySlug, source:'board'}), {counted:true});
   assert.deepEqual(await call(stranger, 'view', {slug:mySlug, source:'board'}), {counted:false});
   assert.deepEqual(await call(phone, 'view', {slug:mySlug, source:'share'}), {counted:false});
-  await call(stranger, 'stats', {period:7}, 401);
-  const mine7 = await call(phone, 'stats', {period:7});
+  await call(stranger, 'stats', {slug:mySlug, period:7}, 401);
+  await call(phone, 'stats', {slug:'someone-else-1234', period:7}, 403);
+  const mine7 = await call(phone, 'stats', {slug:mySlug, period:7});
   assert.equal(mine7.slug, mySlug);
   assert.equal(mine7.views, 1);
   assert.deepEqual(mine7.sources, [{name:'board', count:1}]);
   assert.equal(mine7.earlier.views, 0);
-  assert.equal((await call(phone, 'stats', {period:'all'})).earlier, null);
+  assert.equal((await call(phone, 'stats', {slug:mySlug, period:'all'})).earlier, null);
   const page = await fetch(`http://127.0.0.1:${port}/en/p/${mySlug}/`);
   assert.equal(page.status, 200);
   assert.equal(page.headers.get('x-robots-tag'), 'noindex');
@@ -244,14 +246,20 @@ try {
   const critic = randomBytes(32).toString('hex');
   await call(critic, 'signin', {credential:credential({sub:sub + '-critic', email:'critic-' + email, name:'Critic'})});
   await call(critic, 'report', {slug:mySlug, reason:'scam'});
+  await call(critic, 'stats', {slug:mySlug, period:7}, 403);
+  // One signed-in report isn't enough to take a company off the board; a second player's is.
+  assert.equal((await call(stranger, 'profile', {slug:mySlug})).company.name, company.name);
+  const second = randomBytes(32).toString('hex');
+  await call(second, 'signin', {credential:credential({sub:sub + '-second', email:'second-' + email, name:'Second'})});
+  await call(second, 'report', {slug:mySlug, reason:'spam'});
   assert.equal((await call(stranger, 'profile', {slug:mySlug})).company, null);
   const flagged = await call(phone, 'admin');
   assert.equal(flagged.companies.find(row => row.slug === slug).note, 'reported');
   const open = flagged.reports.find(row => row.slug === mySlug);
-  assert.equal(open.count, 2);
+  assert.equal(open.count, 3);
   await call(critic, 'dismiss', {account:open.account_id}, 403);
   assert.equal((await call(phone, 'dismiss', {account:open.account_id})).reports.some(row => row.slug === mySlug), false);
-  console.log('Reports reach the admin page, and a signed-in report hides the company link until review');
+  console.log('Reports reach the admin page, and two signed-in reports hide the company link until review');
 
   assert.deepEqual(await call(laptop, 'signout'), {account:null});
   assert.deepEqual(await call(laptop, 'account'), {account:null});

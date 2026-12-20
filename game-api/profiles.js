@@ -16,10 +16,14 @@ async function sha(text) {
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Each account gets one address, made from its nickname the first time anyone needs it, and kept after renames.
-export async function slugFor(db, accountId, name) {
+// Each account gets one address, made from its game nickname the first time anyone needs it, and kept after
+// renames. Never from the Google name: that's private to the admin page.
+export async function slugFor(db, account, nickname) {
+  const accountId = account.id;
   const found = await db.prepare('SELECT slug FROM player_pages WHERE account_id = ?').bind(accountId).first();
   if (found) return found.slug;
+  const name = nickname ?? (await db.prepare(`SELECT name FROM attempts WHERE player = ? AND name IS NOT NULL
+    ORDER BY day DESC LIMIT 1`).bind(account.player).first())?.name;
   const base = slugify(name || '').replace(/^company$/, 'player').slice(0, 30);
   for (let attempt = 0; attempt < 4; attempt++) {
     const slug = `${base}-${crypto.randomUUID().slice(0, 4 + attempt)}`;
@@ -34,7 +38,7 @@ export async function slugFor(db, accountId, name) {
 
 // The board's top rows need an address for every account on them.
 export async function slugsFor(db, rows) {
-  for (const row of rows) if (row.account_id && !row.slug) row.slug = await slugFor(db, row.account_id, row.name);
+  for (const row of rows) if (row.account_id && !row.slug) row.slug = await slugFor(db, {id: row.account_id}, row.name);
 }
 
 // Consecutive days with a finished round, counting back from today, or from yesterday when today isn't played yet.
@@ -80,27 +84,37 @@ export async function profile(db, slug, today, weekStart) {
     week, place: all, best: stats.best, games: stats.games, since: stats.since,
     streak: streakOf(days.results.map(r => r.day), today),
     badges: achievements.filter(([key, goal]) => counts[key] >= goal).map(([key]) => key),
-    company: company ? {slug: company.slug, name: company.name, pitch: company.pitch, role: company.role,
-      host: new URL(company.site).hostname.replace(/^www\./, '')} : null,
+    company: company ? {slug: company.slug, name: company.name, pitch: company.pitch, role: company.role, host: hostOf(company.site)} : null,
   };
 }
 
-// Counts a profile view once per visitor per profile per day. The visitor key is a hash of IP, day and profile,
-// kept for two days to drop repeats, then deleted. The owner's own visits don't count.
-export async function view(db, data, account, ip, today) {
+export const BOTS = /bot|preview|crawler|spider|facebookexternalhit|whatsapp|telegram|slack|discord|headless/i;
+
+// Counts a profile view once per visitor per profile per day. The visitor key is a hash of IP and profile with a
+// random salt made fresh each day. Keys and salts are deleted after two days, so the IP can't be recovered from
+// them. The owner's own visits and known bots don't count.
+export async function view(db, data, account, ip, today, agent) {
   const who = await owner(db, data.slug);
   if (!who) fail('profile', 404);
   if (account && account.id === who.id) return {counted: false};
+  if (BOTS.test(agent || '')) return {counted: false};
   const source = SOURCES.includes(data.source) ? data.source : 'other';
-  const visitor = await sha(`${ip}|${today}|${who.slug}`);
+  await db.prepare('INSERT OR IGNORE INTO view_salts(day, salt) VALUES(?,?)').bind(today, crypto.randomUUID()).run();
+  const {salt} = await db.prepare('SELECT salt FROM view_salts WHERE day = ?').bind(today).first();
+  const visitor = await sha(`${salt}|${ip}|${who.slug}`);
   const fresh = await db.prepare('INSERT OR IGNORE INTO profile_visitors(day, visitor) VALUES(?,?)').bind(today, visitor).run();
   if (fresh.meta.changes !== 1) return {counted: false};
   await db.batch([
     db.prepare(`INSERT INTO profile_views(day, account_id, source, count) VALUES(?,?,?,1)
       ON CONFLICT(day, account_id, source) DO UPDATE SET count = count + 1`).bind(today, who.id, source),
     db.prepare('DELETE FROM profile_visitors WHERE day < ?').bind(shift(today, -1)),
+    db.prepare('DELETE FROM view_salts WHERE day < ?').bind(shift(today, -1)),
   ]);
   return {counted: true};
+}
+
+function hostOf(site) {
+  try { return new URL(site).hostname.replace(/^www\./, ''); } catch { return site; }
 }
 
 const sum = rows => rows.reduce((total, row) => total + row.count, 0);
@@ -108,7 +122,10 @@ const sum = rows => rows.reduce((total, row) => total + row.count, 0);
 // The owner's numbers. `period` is 7 or 30 days, or 'all'; the comparison is with the period just before.
 export async function stats(db, account, data, today) {
   const period = data.period === 'all' ? 'all' : data.period === 30 ? 30 : 7;
-  const slug = await slugFor(db, account.id, account.name);
+  const page = await db.prepare('SELECT slug FROM player_pages WHERE account_id = ?').bind(account.id).first();
+  // Only the profile's owner gets an answer; anyone else signed in is told no without any work done.
+  if (!page || page.slug !== data.slug) fail('owner', 403);
+  const slug = page.slug;
   const since = period === 'all' ? '0000-01-01' : shift(today, 1 - period);
   const before = period === 'all' ? null : shift(since, -period);
   const company = await db.prepare(`SELECT c.id, c.status FROM profiles p JOIN companies c ON c.id = p.company_id
@@ -133,18 +150,23 @@ export async function stats(db, account, data, today) {
   };
 }
 
-// Anyone can report a profile. A signed-in report also hides the company link until an admin looks again.
+// Anyone can report a profile. Once two different signed-in players have open reports on it, the company link is
+// hidden until an admin looks again, so one account alone can't take a rival off the board.
 export async function report(db, data, account, key) {
   const who = await owner(db, data.slug);
   if (!who) fail('profile', 404);
   if (!REASONS.includes(data.reason)) fail('reason');
   if (account && account.id === who.id) fail('own');
   const reporter = account ? account.player : key;
+  // A report on a profile that was reviewed since this person last reported it opens again.
   const saved = await db.prepare(`INSERT INTO reports(id, account_id, reporter, reason, created) VALUES(?,?,?,?,?)
-    ON CONFLICT(account_id, reporter) DO NOTHING`).bind(crypto.randomUUID(), who.id, reporter, data.reason, Date.now()).run();
+    ON CONFLICT(account_id, reporter) DO UPDATE SET reason = excluded.reason, created = excluded.created, resolved = NULL
+    WHERE reports.resolved IS NOT NULL`).bind(crypto.randomUUID(), who.id, reporter, data.reason, Date.now()).run();
   if (saved.meta.changes === 1 && account) {
-    await db.prepare(`UPDATE companies SET status = 'pending', note = 'reported', reviewed = MAX(?, COALESCE(reviewed, 0) + 1)
-      WHERE status = 'live' AND id = (SELECT company_id FROM profiles WHERE account_id = ?)`).bind(Date.now(), who.id).run();
+    await db.prepare(`UPDATE companies SET status = 'pending', note = 'reported', reviewed = MAX(?1, COALESCE(reviewed, 0) + 1)
+      WHERE status = 'live' AND id = (SELECT company_id FROM profiles WHERE account_id = ?2)
+        AND (SELECT COUNT(*) FROM reports WHERE account_id = ?2 AND resolved IS NULL AND reporter LIKE 'account:%') >= 2`)
+      .bind(Date.now(), who.id).run();
   }
   return {reported: true};
 }

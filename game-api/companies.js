@@ -171,8 +171,8 @@ export async function review(db, account, data) {
     reviewer = ?4 WHERE id = ?5 AND submitted = ?6 AND reviewed IS ?7 AND status != 'removed'`)
     .bind(data.status, note, Date.now(), account.email, data.id, data.submitted, data.reviewed).run();
   if (change.meta.changes !== 1) fail('stale', 409);
-  // A decision on the company answers any reports on its owner's profile.
-  await db.prepare(`UPDATE reports SET resolved = ? WHERE resolved IS NULL AND account_id = (SELECT owner FROM companies WHERE id = ?)`)
+  // A decision on the company answers any reports on the profiles of the people who play for it.
+  await db.prepare(`UPDATE reports SET resolved = ? WHERE resolved IS NULL AND account_id IN (SELECT account_id FROM profiles WHERE company_id = ?)`)
     .bind(Date.now(), data.id).run();
   return adminOverview(db);
 }

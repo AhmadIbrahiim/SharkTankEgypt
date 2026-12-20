@@ -104,7 +104,7 @@ async function play(request, env) {
   const db = env.DB;
   const account = await resolve(db, key);
   // The signed-in player's own profile address comes with their account, for the "My profile" link.
-  const withSlug = async who => who && {...publicAccount(who), slug:await slugFor(db, who.id, who.name)};
+  const withSlug = async who => who && {...publicAccount(who), slug:await slugFor(db, who)};
   if (action === 'account') return {account:await withSlug(account)};
   if (action === 'signin') return {account:await withSlug(await signIn(db, key, account, await verifyGoogle(data.credential, env)))};
   if (action === 'signout') {
@@ -123,7 +123,7 @@ async function play(request, env) {
   }
   if (action === 'career') return progress(db, player, day);
   if (action === 'profile') return (await profile(db, data.slug, day, weekStart(day))) || fail('profile', 404);
-  if (action === 'view') return view(db, data, account, ip, day);
+  if (action === 'view') return view(db, data, account, ip, day, request.headers.get('User-Agent'));
   if (action === 'report') {
     if (!(await env.STARTS.limit({key:'report:' + ip})).success) fail('limit', 429);
     return report(db, data, account, key);
@@ -256,9 +256,12 @@ async function profilePage(env, lang, slug, day, url) {
     .on('meta[property="og:title"], meta[name="twitter:title"]', set('content', title))
     .on('meta[property="og:url"], link[rel="canonical"]', {element: el => el.setAttribute(el.tagName === 'link' ? 'href' : 'content', own)})
     .on('link[rel="alternate"][hreflang]', {element: el => el.remove()})
+    // The language switch goes to the same profile in the other language.
+    .on('a[hreflang]', {element: el => el.setAttribute('href', `${ar ? '/en' : ''}/p/${encodeURIComponent(slug)}/`)})
     .on('head', {element: el => el.append(`<script type="application/json" id="profileData">${json}</script>`, {html:true})})
     .transform(shell);
   const headers = new Headers(rewritten.headers);
+  for (const name of ['ETag', 'Last-Modified', 'Expires', 'Age']) headers.delete(name);
   headers.set('X-Robots-Tag', 'noindex');
   headers.set('Cache-Control', 'no-store');
   headers.set('Content-Type', 'text/html; charset=utf-8');
@@ -301,6 +304,12 @@ async function publicRoute(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // On the site's own domain the Worker only answers /p/ and /en/p/ profile pages. Anything else under those
+    // paths goes to the static site as usual, and the game API never runs there.
+    if (url.hostname === new URL(SITE).hostname) {
+      const page = request.method === 'GET' ? await publicRoute(request, env, url).catch(error => { console.error(error); return null; }) : null;
+      return page || fetch(request);
+    }
     if (request.method === 'GET') {
       try {
         const routed = await publicRoute(request, env, url);

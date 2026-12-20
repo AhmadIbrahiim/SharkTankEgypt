@@ -715,11 +715,13 @@ await test('Player profiles show public numbers, private stats for the owner, an
   const profile = {slug:'nour-ab12', name:'Nour Hassan', xp:31240, tier:5, week:1, place:3, best:4120, games:64, since:'2026-10-02',
     streak:12, badges:['perfect','fast','chain'], company:{slug:'fekra', name:'Fekra Labs', pitch:'Simple bookkeeping for home kitchens.', role:'Founder', host:'fekra.example'}};
   const calls = [];
+  let owner = true;
   await p.route('http://127.0.0.1:8787/**', route => {
     const data = route.request().postDataJSON() ?? {};
     calls.push(data);
     if (data.action === 'profile') return route.fulfill(data.slug === profile.slug ? {json:profile} : {status:404, json:{error:'profile'}});
     if (data.action === 'view') return route.fulfill({json:{counted:true}});
+    if (data.action === 'stats' && !owner) return route.fulfill({status:403, json:{error:'owner'}});
     if (data.action === 'stats') return route.fulfill({json:{slug:profile.slug, period:data.period, company:'live', views:40, clicks:6,
       earlier:data.period === 'all' ? null : {views:20, clicks:6}, daily:[{name:'2026-12-18', count:15}, {name:'2026-12-19', count:25}],
       sources:[{name:'board', count:30}, {name:'share', count:10}], placements:[{name:'profile', count:4}, {name:'board', count:2}]}});
@@ -743,6 +745,12 @@ await test('Player profiles show public numbers, private stats for the owner, an
   await p.click('[data-period="all"]');
   await p.waitForFunction(() => document.querySelector('[data-period="all"]').getAttribute('aria-pressed') === 'true');
   assert.equal(await p.textContent('#viewsChange'), '');
+  assert.ok(await p.locator('#report').isHidden());
+  // Anyone else sees the Report button and no stats.
+  owner = false;
+  await p.reload();
+  await p.locator('#profile').waitFor();
+  assert.ok(await p.locator('#stats').isHidden());
   await p.click('#report summary');
   await p.check('input[value="spam"]');
   await p.click('#reportForm button');
