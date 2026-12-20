@@ -761,5 +761,51 @@ await test('Player profiles show public numbers, private stats for the owner, an
   assert.ok(await p.locator('#profile').isHidden());
   await p.close();
 });
+await test('Team invite links open the company league, join the team and share the invite', async () => {
+  const p = await page({reducedMotion:'reduce'});
+  const calls = [];
+  let member = false;
+  const league = () => ({size:5, mine:member ? {slug:'fekra', name:'Fekra Labs', owner:false} : null,
+    rows:[{slug:'bedaya', name:'Bedaya Pay', points:900, place:1, players:3}, {slug:'fekra', name:'Fekra Labs', points:800 + (member ? 50 : 0), place:2, players:member ? 3 : 2}],
+    team:{slug:'fekra', name:'Fekra Labs', points:800 + (member ? 50 : 0), place:2, players:member ? 3 : 2, member, owner:false,
+      best:[{name:'Nour Hassan', slug:'nour-ab12', points:500, xp:31240}, {name:'Karim', points:300, xp:900}]}});
+  await p.route('http://127.0.0.1:8787/**', route => {
+    if (route.request().method() !== 'POST') return route.fulfill({json:{companies:[]}});
+    const data = route.request().postDataJSON() ?? {};
+    calls.push(data);
+    if (data.action === 'account') return route.fulfill({json:{account:{name:'Test', email:'t@example.com', slug:'test-1'}}});
+    if (data.action === 'join') member = true;
+    if (data.action === 'leave') member = false;
+    if (['league', 'join', 'leave'].includes(data.action)) return route.fulfill({json:league()});
+    if (data.action === 'board') return route.fulfill({json:{day:'2026-12-20', resetAt:Date.now() + 3600000, rows:[], companies:[]}});
+    return route.fulfill({json:{}});
+  });
+  p.on('dialog', dialog => dialog.accept());
+  await p.goto(`${U}/en/game/#team=fekra`);
+  await p.locator('#leagueView:not([hidden])').waitFor();
+  assert.equal(await p.getAttribute('[data-view="companies"]', 'aria-pressed'), 'true');
+  assert.equal(await p.getAttribute('.tabs [data-period="week"]', 'aria-pressed'), 'true');
+  assert.equal(calls.find(c => c.action === 'league').team, 'fekra');
+  assert.equal(await p.textContent('#teamName'), 'Fekra Labs');
+  assert.equal(await p.getAttribute('#teamVisit a', 'href'), 'http://127.0.0.1:8787/go/fekra?from=league');
+  assert.equal(await p.getAttribute('#teamBest a', 'href'), '/en/p/nour-ab12/?from=league');
+  assert.ok(await p.locator('#teamInvite').isHidden());
+  await p.click('#teamJoin');
+  await p.getByText('You’re on this team.').waitFor();
+  assert.equal(calls.find(c => c.action === 'join').team, 'fekra');
+  assert.match(await p.inputValue('#teamLink'), /\/en\/game\/#team=fekra$/);
+  assert.equal(await p.textContent('#leagueRows li:nth-child(2) small'), '3 players');
+  await p.click('#teamLeave');
+  await p.locator('#teamJoin:not([hidden])').waitFor();
+  assert.ok(calls.some(c => c.action === 'leave'));
+  // Picking another company shows its team, and the Players tab brings the player board back.
+  await p.click('#leagueRows li:first-child button');
+  await p.waitForFunction(() => document.querySelector('#leagueRows li:first-child button')?.getAttribute('aria-pressed') !== null);
+  assert.equal(calls.filter(c => c.action === 'league').at(-1).team, 'bedaya');
+  await p.click('[data-view="players"]');
+  await p.waitForFunction(() => !document.getElementById('playersView').hidden);
+  assert.ok(await p.locator('#leagueView').isHidden());
+  await p.close();
+});
 await browser.close(); server.close();
 console.log(`e2e: ${passed} passed${process.exitCode ? ', some FAILED' : ''}`);

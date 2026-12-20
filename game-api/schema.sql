@@ -96,3 +96,10 @@ CREATE TABLE IF NOT EXISTS reports (
   UNIQUE (account_id, reporter)
 );
 CREATE INDEX IF NOT EXISTS open_reports ON reports(resolved, created);
+-- Company leagues: the first day that counts for the company a player joined. Owners have no row, so all their
+-- scores count for their own company.
+CREATE TABLE IF NOT EXISTS league_joins (
+  account_id TEXT PRIMARY KEY REFERENCES accounts(id),
+  company_id TEXT NOT NULL REFERENCES companies(id),
+  since TEXT NOT NULL
+);

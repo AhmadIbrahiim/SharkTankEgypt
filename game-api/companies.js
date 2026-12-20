@@ -2,7 +2,7 @@
 const fail = (error, status = 400) => { throw Response.json({error}, {status}); };
 
 export const UNLOCK_XP = 1000;
-export const PLACEMENTS = ['board', 'strip', 'start', 'home', 'profile', 'hall'];
+export const PLACEMENTS = ['board', 'strip', 'start', 'home', 'profile', 'league', 'hall'];
 // Only marks an entry for a closer look in the review queue; it never blocks one.
 const banned = /(?:\b(?:casino|poker|bet|betting|porn|xxx|sex|escort|crack|keygen|warez)\b|1xbet|gambl|onlyfans|loan-?shark)/i;
 
@@ -35,8 +35,11 @@ export async function xpOf(db, player) {
 // What the owner sees about their own company, including why it was refused.
 export async function mine(db, account) {
   const company = await db.prepare(`SELECT c.id, c.slug, c.name, c.site, c.pitch, c.status, c.note, c.submitted AS version, p.role
-    FROM profiles p JOIN companies c ON c.id = p.company_id WHERE p.account_id = ?`).bind(account.id).first();
-  return {xp: await xpOf(db, account.player), unlock: UNLOCK_XP, company: company || null};
+    FROM profiles p JOIN companies c ON c.id = p.company_id AND c.owner = p.account_id WHERE p.account_id = ?`).bind(account.id).first();
+  // A player on someone else's team learns that adding their own company moves them off it.
+  const team = company ? null : await db.prepare(`SELECT c.name FROM profiles p JOIN companies c ON c.id = p.company_id
+    WHERE p.account_id = ? AND c.status = 'live'`).bind(account.id).first();
+  return {xp: await xpOf(db, account.player), unlock: UNLOCK_XP, company: company || null, team: team?.name || null};
 }
 
 // An owner's edit, run as one batch. Exported so the tests can replay a race between two saves on plain SQLite.
@@ -95,8 +98,11 @@ export async function removeCompany(db, account, data) {
   if (!owned) return mine(db, account);
   const [change] = await db.batch([
     db.prepare(`UPDATE companies SET status='removed' WHERE id = ? AND submitted = ? AND status != 'removed'`).bind(owned.id, data.version),
-    db.prepare(`UPDATE profiles SET company_id = NULL WHERE account_id = ? AND EXISTS (SELECT 1 FROM companies WHERE id = ? AND status = 'removed')`)
-      .bind(account.id, owned.id),
+    // Everyone on the team leaves with it, so bringing the company back later doesn't bring back its old members.
+    db.prepare(`UPDATE profiles SET company_id = NULL WHERE company_id = ?1 AND EXISTS (SELECT 1 FROM companies WHERE id = ?1 AND status = 'removed')`)
+      .bind(owned.id),
+    db.prepare(`DELETE FROM league_joins WHERE company_id = ?1 AND EXISTS (SELECT 1 FROM companies WHERE id = ?1 AND status = 'removed')`)
+      .bind(owned.id),
   ]);
   if (change.meta.changes !== 1) fail('stale', 409);
   return mine(db, account);
@@ -174,9 +180,9 @@ export async function review(db, account, data) {
     db.prepare(`UPDATE companies SET status = ?1, note = ?2, reviewed = MAX(?3, COALESCE(reviewed, 0) + 1),
       reviewer = ?4 WHERE id = ?5 AND submitted = ?6 AND reviewed IS ?7 AND status != 'removed'`)
       .bind(data.status, note, now, account.email, data.id, data.submitted, data.reviewed),
-    // A decision on the company answers any reports on the profiles of the people who play for it.
+    // A decision on the company answers the reports on its owner's profile, the only profile that shows its link.
     db.prepare(`UPDATE reports SET resolved = ?1 WHERE changes() = 1 AND ?2 != 'pending' AND resolved IS NULL
-      AND account_id IN (SELECT account_id FROM profiles WHERE company_id = ?3)`).bind(now, data.status, data.id),
+      AND account_id = (SELECT owner FROM companies WHERE id = ?3)`).bind(now, data.status, data.id),
   ]);
   if (change.meta.changes !== 1) fail('stale', 409);
   return adminOverview(db);

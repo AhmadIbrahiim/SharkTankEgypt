@@ -2,7 +2,7 @@
 // whose entry stays hidden from the board until it is reviewed.
 type Request = (action: string, args: object) => Promise<any>;
 type Company = {slug: string; name: string; site: string; pitch: string; status: string; note: string | null; role: string | null; version: number};
-type Mine = {xp: number; unlock: number; company: Company | null};
+type Mine = {xp: number; unlock: number; company: Company | null; team?: string | null};
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -23,6 +23,8 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       : 'Sign in and reach 1,000 XP to add your company next to your name on the leaderboard.',
     locked: (left: number) => ar ? `اجمع 1,000 نقطة خبرة لتضيف شركتك. باقي لك ${fmt.format(left)} نقطة.`
       : `Reach 1,000 XP to add your company. ${fmt.format(left)} XP to go.`,
+    team: (name: string) => ar ? ` أنت الآن في فريق «${name}»، وإضافة شركتك تنقلك إلى فريقها.`
+      : ` You play for ${name} now; adding your own company moves you to its team.`,
     open: ar ? 'أضف شركتك بجانب اسمك في الترتيب. من يضغط عليها يذهب إلى موقعك مباشرة.'
       : 'Put your company next to your name on the leaderboard. Anyone who taps it goes straight to your site.',
     owned: {
@@ -101,7 +103,7 @@ export function companyPanel(request: Request, ar: boolean, fmt: Intl.NumberForm
       el('companyMeter').querySelector('span')!.style.width = Math.min(100, xp / unlock * 100) + '%';
       return;
     }
-    el('companyIntro').textContent = text.open;
+    el('companyIntro').textContent = text.open + (state.team ? text.team(state.team) : '');
     el('addCompany').hidden = false;
   }
 

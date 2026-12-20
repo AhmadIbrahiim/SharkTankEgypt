@@ -61,15 +61,46 @@ const levels = {
           <button data-period="week">{ar ? 'آخر 7 أيام' : 'Last 7 days'}</button>
           <button data-period="all">{ar ? 'منذ البداية' : 'All time'}</button>
         </div>
-        <p id="summary" role="status"></p>
-        <div id="boardAccount" class="account" hidden></div>
-        <button type="button" id="boardCompany" class="boardLink" hidden>{ar ? 'أضف شركتك بجانب اسمك' : 'Put your company next to your name'} ›</button>
-        <div id="boardCompanies" class="companyStrip" hidden>
-          <h3 id="boardCompaniesTitle">{ar ? 'شركات أول 10 هذا الأسبوع' : 'Top 10 companies this week'}</h3>
-          <ol aria-labelledby="boardCompaniesTitle"></ol>
+        <div class="tabs views">
+          <button data-view="players" aria-pressed="true">{ar ? 'اللاعبون' : 'Players'}</button>
+          <button data-view="companies" aria-pressed="false">{ar ? 'الشركات' : 'Companies'}</button>
         </div>
-        <ol id="rows"></ol>
-        <p id="record"></p>
+        <p id="summary" role="status"></p>
+        <div id="playersView">
+          <div id="boardAccount" class="account" hidden></div>
+          <button type="button" id="boardCompany" class="boardLink" hidden>{ar ? 'أضف شركتك بجانب اسمك' : 'Put your company next to your name'} ›</button>
+          <div id="boardCompanies" class="companyStrip" hidden>
+            <h3 id="boardCompaniesTitle">{ar ? 'شركات أول 10 هذا الأسبوع' : 'Top 10 companies this week'}</h3>
+            <ol aria-labelledby="boardCompaniesTitle"></ol>
+          </div>
+          <ol id="rows"></ol>
+          <p id="record"></p>
+        </div>
+        <div id="leagueView" hidden>
+          <p id="leagueNote">{ar ? 'نقاط الشركة هي مجموع نقاط أفضل 5 لاعبين فيها خلال الفترة المختارة، لذلك يستطيع فريق صغير أن يتفوق على فريق كبير.' : 'A company’s score is the total of its best 5 players in the chosen period, so a small team can beat a big one.'}</p>
+          <ol id="leagueRows"></ol>
+          <section id="team" class="team" hidden aria-labelledby="teamName">
+            <div class="teamHead">
+              <span class="initials" aria-hidden="true"></span>
+              <div><h3 id="teamName"></h3><small id="teamLine"></small></div>
+              <span id="teamVisit"></span>
+            </div>
+            <ol id="teamBest"></ol>
+            <p id="teamEmpty" hidden>{ar ? 'لم يسجّل أي لاعب في هذا الفريق نقاطًا في هذه الفترة بعد.' : 'Nobody on this team has scored in this period yet.'}</p>
+            <div id="teamAccount" class="account" hidden></div>
+            <p id="teamNote" role="status" tabindex="-1"></p>
+            <button type="button" id="teamJoin" class="action" hidden></button>
+            <button type="button" id="teamLeave" class="teamLeave" hidden>{ar ? 'مغادرة الفريق' : 'Leave the team'}</button>
+          </section>
+          <section id="teamInvite" class="teamInvite" hidden aria-labelledby="teamInviteTitle">
+            <h3 id="teamInviteTitle">{ar ? 'ادعُ زملاءك' : 'Get your team playing'}</h3>
+            <p>{ar ? 'شارك هذا الرابط في العمل. كل من ينضم يلعب لشركتك، وتُحسب نقاطه بدءًا من اليوم التالي لانضمامه.' : 'Share this link at work. Anyone who joins plays for your company, and their points count from the day after they join.'}</p>
+            <div class="copyRow">
+              <input id="teamLink" readonly dir="ltr" aria-label={ar ? 'رابط دعوة الفريق' : 'Team invite link'} />
+              <button type="button" id="teamCopy">{ar ? 'نسخ' : 'Copy'}</button>
+            </div>
+          </section>
+        </div>
         <p id="resetTime" hidden>{ar ? 'التحدي التالي بعد' : 'Next challenge in'} <bdi dir="ltr"></bdi></p>
         <small>{ar ? 'نجمع نقاط التحديات اليومية التي أكملتها خلال الفترة المختارة، واللاعبون المتساوون في النقاط يتقاسمون المركز نفسه.' : 'Scores add up across completed daily challenges. Equal scores share a rank.'}</small>
       </dialog>
@@ -355,6 +386,12 @@ const levels = {
     const tabs = board.querySelectorAll<HTMLButtonElement>('[data-period]');
     tabs.forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.period === period)));
     board.dataset.period = period;
+    const companies = board.dataset.mode === 'companies';
+    board.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(tab =>
+      tab.setAttribute('aria-pressed',String((tab.dataset.view === 'companies') === companies)));
+    el('playersView').hidden = companies;
+    el('leagueView').hidden = !companies;
+    if (companies) { ++boardPrompt; return loadLeague(period); }
     // The latest board load decides the sign-in prompt; an older one finishing late must not undo it.
     const prompt = ++boardPrompt;
     boardPromptWanted = false;
@@ -433,10 +470,172 @@ const levels = {
         : `Personal best ${fmt.format(data.best)} · Daily rounds ${fmt.format(data.games)}`;
     } catch { if (prompt === boardPrompt) el('summary').textContent = offline; }
   }
-  el('openBoard').onclick = el('standing').onclick = () => { board.showModal(); loadBoard('today'); };
+  el('openBoard').onclick = el('standing').onclick = () => { board.dataset.mode = 'players'; board.showModal(); loadBoard('today'); };
   el('closeBoard').onclick = () => board.close();
   el('boardCompany').onclick = () => { board.close(); openCareer(true); };
   board.querySelectorAll<HTMLButtonElement>('[data-period]').forEach(tab => tab.onclick = () => loadBoard(tab.dataset.period!));
+  board.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(tab => tab.onclick = () => {
+    board.dataset.mode = tab.dataset.view;
+    loadBoard(board.dataset.period || 'today');
+  });
+
+  // Company league: companies ranked by their best 5 players, one team on show, and the invite link for your own.
+  type Team = {slug:string; name:string; points:number; place:number|null; players:number; member:boolean; owner:boolean;
+    best:{name:string|null; slug?:string; points:number; xp:number|null}[]};
+  type League = {rows:{slug:string; name:string; points:number; place:number; players:number}[];
+    mine:{slug:string; name:string; owner:boolean}|null; team:Team|null; size:number};
+  let leagueLoad = 0;
+  let shownTeam = '';
+  const initials = (name:string) => name.trim().split(/\s+/).slice(0,2).map(word => [...word][0] || '').join('').toUpperCase();
+  const playerCount = (n:number) => ar ? (n === 1 ? 'لاعب واحد' : n === 2 ? 'لاعبان' : `${fmt.format(n)} ${n <= 10 ? 'لاعبين' : 'لاعبًا'}`)
+    : `${fmt.format(n)} player${n === 1 ? '' : 's'}`;
+  const leagueErrors: Record<string,string> = {
+    owner: ar ? 'أنت تلعب لشركتك. أزِلها من «مسيرتي» أولًا إذا أردت الانضمام إلى فريق آخر.'
+      : 'You play for your own company. Remove it in My career first to join another team.',
+    team: ar ? 'هذا الفريق غير ظاهر في الترتيب الآن.' : 'This team isn’t on the board right now.',
+    signin: ar ? 'سجّل دخولك أولًا.' : 'Sign in first.',
+  };
+
+  async function loadLeague(period:string, action?:'join'|'leave') {
+    const load = ++leagueLoad;
+    if (!action) {
+      el('summary').textContent = ar ? 'جارٍ تحميل دوري الشركات…' : 'Loading the company league…';
+      el('leagueRows').replaceChildren();
+      el('team').hidden = el('teamInvite').hidden = true;
+    } else (['teamJoin','teamLeave'] as const).forEach(id => (el(id) as HTMLButtonElement).disabled = true);
+    let data: League;
+    try { data = await request(action || 'league', {period, team:shownTeam || undefined}); }
+    catch (error) {
+      if (load !== leagueLoad) return;
+      const message = leagueErrors[(error as Error).message];
+      if (action) {
+        (['teamJoin','teamLeave'] as const).forEach(id => (el(id) as HTMLButtonElement).disabled = false);
+        el('teamNote').textContent = message || offline;
+        return;
+      }
+      el('summary').textContent = message || offline;
+      return;
+    }
+    if (load !== leagueLoad || board.dataset.mode !== 'companies') return;
+    el('summary').textContent = data.rows.length ? (ar ? 'عدد الشركات ' : 'Companies ') + fmt.format(data.rows.length)
+      : (ar ? 'لم تسجّل أي شركة نقاطًا في هذه الفترة بعد. أضف شركتك من «مسيرتي» وادعُ فريقك.'
+        : 'No company has points in this period yet. Add your company in My career, then invite your team.');
+    const team = data.team;
+    // A team that is no longer on the board falls back to the player's own.
+    shownTeam = team?.slug || '';
+    el('leagueRows').replaceChildren(...data.rows.map(row => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(row.slug === team?.slug));
+      if (row.slug === data.mine?.slug) item.className = 'mine';
+      const place = document.createElement('b');
+      place.className = 'place';
+      place.dir = 'ltr';
+      place.textContent = fmt.format(row.place);
+      const badge = document.createElement('span');
+      badge.className = 'initials';
+      badge.setAttribute('aria-hidden','true');
+      badge.textContent = initials(row.name);
+      const label = document.createElement('span');
+      label.className = 'who';
+      const name = document.createElement('bdi');
+      name.textContent = row.name;
+      const count = document.createElement('small');
+      count.textContent = playerCount(row.players);
+      label.append(name,count);
+      const points = document.createElement('b');
+      points.dir = 'ltr';
+      points.textContent = fmt.format(row.points);
+      const unit = document.createElement('span');
+      unit.className = 'srOnly';
+      unit.textContent = ar ? ' نقطة' : ' points';
+      points.append(unit);
+      button.append(place,badge,label,points);
+      button.onclick = () => { shownTeam = row.slug; loadLeague(period); };
+      item.append(button);
+      return item;
+    }));
+    drawTeam(team, data, period);
+    (['teamJoin','teamLeave'] as const).forEach(id => (el(id) as HTMLButtonElement).disabled = false);
+    // After joining or leaving, focus lands on the note that says what changed.
+    if (action) el('teamNote').focus();
+  }
+
+  function drawTeam(team:Team|null, data:League, period:string) {
+    el('team').hidden = !team;
+    el('teamNote').textContent = '';
+    el('teamJoin').hidden = el('teamLeave').hidden = true;
+    el('teamAccount').hidden = true;
+    const mine = data.mine;
+    el('teamInvite').hidden = !mine;
+    if (mine) (el('teamLink') as HTMLInputElement).value = `${location.origin}${root}/game/#team=${encodeURIComponent(mine.slug)}`;
+    if (!team) return;
+    el('team').querySelector('.initials')!.textContent = initials(team.name);
+    el('teamName').replaceChildren(Object.assign(document.createElement('bdi'),{textContent:team.name}));
+    const parts = [team.place ? (ar ? 'المركز ' : 'Rank ') + fmt.format(team.place) : '',
+      fmt.format(team.points) + (ar ? ' نقطة' : ' points'), playerCount(team.players)].filter(Boolean);
+    // Each part stays whole on one line, so a number never wraps away from its word.
+    el('teamLine').replaceChildren(...parts.flatMap((part,i) => [...(i ? [' · '] : []), Object.assign(document.createElement('span'),{textContent:part})]));
+    const visit = companyLink(team,'league');
+    visit.className = 'teamVisit';
+    visit.replaceChildren(ar ? 'زيارة الموقع ↗' : 'Visit site ↗');
+    el('teamVisit').replaceChildren(visit);
+    el('teamBest').replaceChildren(...team.best.map(player => {
+      const item = document.createElement('li');
+      const name: HTMLElement = player.slug ? document.createElement('a') : document.createElement('span');
+      if (player.slug) (name as HTMLAnchorElement).href = `${root}/p/${encodeURIComponent(player.slug)}/?from=league`;
+      name.append(Object.assign(document.createElement('bdi'),{textContent:digits(player.name || '')}));
+      const points = document.createElement('b');
+      points.dir = 'ltr';
+      points.textContent = fmt.format(player.points);
+      item.append(medal(tierFor(player.xp ?? 0)),name,points);
+      return item;
+    }));
+    el('teamEmpty').hidden = team.best.length > 0;
+    if (!account.enabled) return;
+    if (team.member) {
+      if (team.owner) el('teamNote').textContent = ar ? 'هذه شركتك، وتُحسب نقاطك لها.' : 'This is your company, and your points count for it.';
+      else {
+        el('teamNote').textContent = ar ? 'أنت في هذا الفريق.' : 'You’re on this team.';
+        el('teamLeave').hidden = false;
+      }
+      return;
+    }
+    if (mine?.owner) {
+      el('teamNote').textContent = leagueErrors.owner;
+      return;
+    }
+    void account.show(el('teamAccount'), ar ? `سجّل دخولك بحساب جوجل لتلعب لفريق ${team.name}.`
+      : `Sign in with Google to play for ${team.name}.`).then(prompted => {
+      if (prompted || shownTeam !== team.slug || board.dataset.mode !== 'companies') return;
+      el('teamJoin').textContent = mine ? (ar ? `انتقل إلى ${team.name}` : `Switch to ${team.name}`)
+        : (ar ? `العب لفريق ${team.name}` : `Play for ${team.name}`);
+      el('teamJoin').hidden = false;
+      el('teamNote').textContent = mine
+        ? (ar ? `ستغادر ${mine.name}، وتُحسب نقاطك لفريقك الجديد بدءًا من الغد.` : `You’ll leave ${mine.name}; your points count for the new team from tomorrow.`)
+        : (ar ? 'تُحسب نقاطك للفريق بدءًا من الغد.' : 'Your points count for the team from tomorrow.');
+      el('teamJoin').onclick = () => loadLeague(period,'join');
+    });
+  }
+  el('teamLeave').onclick = () => {
+    const name = el('teamName').textContent || '';
+    if (!confirm(ar ? `مغادرة فريق ${name}؟ لن تُحسب نقاطك له بعد ذلك.` : `Leave ${name}? Your points will stop counting for it.`)) return;
+    void loadLeague(board.dataset.period || 'week','leave');
+  };
+  el('teamCopy').onclick = async () => {
+    const input = el('teamLink') as HTMLInputElement;
+    try { await navigator.clipboard.writeText(input.value); }
+    catch { input.select(); document.execCommand('copy'); }
+    el('teamCopy').textContent = ar ? 'تم النسخ' : 'Copied';
+    window.setTimeout(() => { el('teamCopy').textContent = ar ? 'نسخ' : 'Copy'; }, 2000);
+  };
+  function openLeague(team:string) {
+    shownTeam = team;
+    board.dataset.mode = 'companies';
+    if (!board.open) board.showModal();
+    loadBoard('week');
+  }
 
   function timeout() {
     clearInterval(timer);
@@ -889,6 +1088,15 @@ const levels = {
   openInvite();
   // /game/#career opens My career straight away, e.g. from the "Edit your company" link on a profile.
   if (location.hash === '#career') openCareer(true);
+  // /game/#team=<slug> is a team invite: it opens that company in the league, with a button to join.
+  function teamInvite() {
+    if (!location.hash.startsWith('#team=')) return;
+    let team = '';
+    try { team = decodeURIComponent(location.hash.slice(6)); } catch {}
+    if (/^[a-z0-9\u0600-\u06ff-]{1,48}$/.test(team)) openLeague(team);
+  }
+  teamInvite();
+  window.addEventListener('hashchange', teamInvite);
 </script>
 
 <style>
@@ -1128,6 +1336,56 @@ const levels = {
   #rows :global(li > bdi:last-child) { justify-self:end }
   #rows :global(li:nth-child(-n+3) bdi:first-child) { color:var(--gold) }
   #rows :global(.mine) { background:#00fff01c; color:var(--aqua); border-radius:10px }
+  .views { margin-top:8px }
+  :global(.srOnly) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  #teamNote:focus { outline:none }
+  #leagueNote { margin:12px 0 0; color:#c0d5e8; font-size:.88rem!important; line-height:1.55 }
+  #leagueRows { display:flex; flex-direction:column; gap:8px; margin:12px 0; padding:0; list-style:none }
+  #leagueRows :global(button) { display:grid; grid-template-columns:28px 38px minmax(0,1fr) auto; align-items:center; gap:10px; width:100%; min-height:58px; padding:9px 12px; color:white; text-align:start; font:inherit; background:#0a2a4a; border:1px solid #ffffff2e; border-radius:14px; cursor:pointer }
+  #leagueRows :global(button:hover) { border-color:#5dfff399 }
+  #leagueRows :global(button[aria-pressed=true]) { border:2px solid var(--gold); background:#123a5e }
+  #leagueRows :global(button:focus-visible),.team :global(a:focus-visible),.teamInvite button:focus-visible { outline:3px solid white; outline-offset:2px }
+  #leagueRows :global(.place) { text-align:center; font:900 1.3rem/1 var(--display); color:#c0d5e8 }
+  #leagueRows :global(li:nth-child(-n+3) .place) { color:var(--gold) }
+  #leagueRows :global(.mine button) { box-shadow:inset 0 0 0 1px var(--aqua) }
+  :global(.initials) { display:grid; place-items:center; width:38px; aspect-ratio:1; border-radius:10px; color:#081e33; background:var(--aqua); border:2px solid #081e33; font:900 .95rem/1 var(--font-body); letter-spacing:0 }
+  #leagueRows :global(li:nth-child(3n+2) .initials) { background:var(--gold) }
+  #leagueRows :global(li:nth-child(3n) .initials) { background:#ff8f9a }
+  #leagueRows :global(.who) { min-width:0 }
+  #leagueRows :global(.who bdi) { display:block; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  #leagueRows :global(.who small) { display:block; color:#c0d5e8; font-size:.8rem }
+  #leagueRows :global(button > b:last-child) { font-size:1.02rem }
+  .team { display:flex; flex-direction:column; gap:12px; margin:18px 0 12px; padding:16px; color:#081e33; background:white; border:3px solid #081e33; border-radius:18px; box-shadow:5px 5px 0 #2f8cff }
+  .team:not([hidden]) { display:flex }
+  .teamHead { display:grid; grid-template-columns:46px minmax(0,1fr); align-items:center; gap:12px }
+  #teamVisit { grid-column:1 / -1 }
+  #teamVisit:empty { display:none }
+  .teamHead .initials { width:46px; background:var(--gold); font-size:1.1rem }
+  #board .team h3 { margin:0; font-size:1.35rem; line-height:1.1; color:#081e33; overflow-wrap:anywhere }
+  #board .team small,#board .team p { color:#3d4a6b }
+  #teamLine { font-weight:600 }
+  #teamLine :global(span) { white-space:nowrap }
+  .team :global(.teamVisit) { display:flex; justify-content:center; width:100%; box-sizing:border-box; align-items:center; min-height:44px; padding:0 12px; color:#0a5bd8; font-weight:800; font-size:.9rem; text-decoration:none; border:2px solid #0a5bd8; border-radius:12px; white-space:nowrap }
+  .team :global(.teamVisit:hover) { background:#0a5bd814 }
+  #teamBest { display:flex; flex-direction:column; gap:8px; margin:0; padding:12px; list-style:none; color:white; background:#081e33; border-radius:12px }
+  #teamBest:empty { display:none }
+  #teamBest :global(li) { display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:center; gap:10px; font-size:.95rem }
+  #teamBest :global(.insignia) { width:30px }
+  #teamBest :global(a) { color:white; text-decoration:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-block:4px }
+  #teamBest :global(a:hover) { text-decoration:underline; text-decoration-color:var(--aqua) }
+  #board #teamNote { margin:0; font-size:.9rem; font-weight:600 }
+  #board #teamNote:empty { display:none }
+  .team .account { margin:0 }
+  #teamJoin { margin-top:0; width:100%; min-height:52px; font-size:1.05rem }
+  .teamLeave { align-self:flex-start; width:auto; min-height:44px; padding:0 14px; color:#a3121f; font:700 .92rem var(--font-body); background:none; border:2px solid #a3121f66; border-radius:12px; cursor:pointer }
+  .teamLeave:hover { border-color:#a3121f }
+  .teamInvite { display:flex; flex-direction:column; gap:10px; margin:18px 0 4px; padding:16px; background:#0a6cff; border:3px solid #081e33; border-radius:18px; box-shadow:4px 4px 0 var(--gold) }
+  .teamInvite:not([hidden]) { display:flex }
+  #board .teamInvite h3 { margin:0; font-size:1.3rem; line-height:1.15; color:white }
+  #board .teamInvite p { margin:0; color:white; font-size:.92rem }
+  .copyRow { display:flex; gap:8px }
+  .copyRow input { flex:1; width:auto; min-width:0; min-height:46px; margin:0; padding:0 12px; color:#081e33; background:white; border:2px solid #081e33; border-radius:10px; font-size:.9rem }
+  .copyRow button { flex:none; width:auto; min-height:46px; padding:0 16px; color:#081e33; font-weight:800; background:var(--gold); border:2px solid #081e33; border-radius:10px; cursor:pointer }
   #dailyLabel { display:block; color:var(--aqua); margin-bottom:6px; font-weight:800 }
   #notice { position:fixed; inset:auto 4vw 20px; margin:auto; z-index:50; max-width:410px; padding:14px; background:#062240; border:1px solid var(--gold); border-radius:14px; box-shadow:0 4px 30px #000a }
   #dismiss { width:44px; min-height:44px; padding:0; margin-inline-start:10px }
