@@ -1,0 +1,1 @@
+import{n as e}from"./locale.C29s4lwi.js";import{i as t,n}from"./company-links.BdNVGcPM.js";t().then(t=>{let r=document.getElementById(`challengeCompanies`);r.hidden=!n(r.querySelector(`ol`),t,`home`,new Intl.NumberFormat(e(document.documentElement.lang),{useGrouping:!1}))});
