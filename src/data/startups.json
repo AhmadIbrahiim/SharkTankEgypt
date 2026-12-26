@@ -19153,15 +19153,16 @@
     "deal": {
       "made": true,
       "sharks": [
-        "Ahmed Tarek Khalil"
+        "Abdallah Sallam",
+        "Bishoy Azmy"
       ],
       "amountEGP": 4000000,
       "equityPct": 25
     },
-    "checked": "2026-12-17",
+    "checked": "2026-12-26",
     "pitch": {
-      "en": "In Season 5, Episode 11, Zeina Ahmed and her mother, Ghada, asked for EGP 4 million for 10% of Plumpy, valuing it at EGP 40 million. They said the brand started selling in 2023 and has sold about EGP 40 million in total, EGP 13 million of it this year, and that they want to double sales in 2027 and take the products abroad. The core range is seven products, including two shampoos and hair masks made for different hair types. Ahmed Tarek Khalil's final offer was EGP 4 million for 25%, and they took it. That puts Plumpy's value at EGP 16 million, well under half of what they asked.",
-      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، طلبت زينة أحمد ووالدتها غادة 4 ملايين جنيه مقابل 10% من بلمبي، أي بتقييم 40 مليون جنيه. وقالتا إن العلامة بدأت البيع في 2023، وبلغت مبيعاتها نحو 40 مليون جنيه إجمالًا، منها 13 مليونًا هذا العام، وإنهما تستهدفان مضاعفة المبيعات في 2027 والوصول بالمنتجات إلى الأسواق الخارجية. وتضم المجموعة الأساسية سبعة منتجات، منها نوعان من الشامبو وأقنعة للشعر بتركيبات لأنواع شعر مختلفة. وكان العرض النهائي لأحمد طارق خليل 4 ملايين جنيه مقابل 25% من الشركة، فقبلتاه، ليصبح تقييم بلمبي 16 مليون جنيه، أي أقل من نصف ما طلبتاه."
+      "en": "In Season 5, Episode 11, Zeina Ahmed and her mother, Ghada, asked for EGP 4 million for 10% of Plumpy, valuing it at EGP 40 million. They said the brand started selling in 2023 and has sold about EGP 40 million in total, EGP 13 million of it this year, and that they want to double sales in 2027 and take the products abroad. The core range is seven products, including two shampoos and hair masks made for different hair types. Abdallah Sallam and Bishoy Azmy made a joint final offer of EGP 4 million for 25%, and the founders took it. The stake falls to 20% if the company hits agreed targets. At 25% Plumpy is worth EGP 16 million, well under half of what they asked, or EGP 20 million if the stake drops to 20%.",
+      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، طلبت زينة أحمد ووالدتها غادة 4 ملايين جنيه مقابل 10% من بلمبي، أي بتقييم 40 مليون جنيه. وقالتا إن العلامة بدأت البيع في 2023، وبلغت مبيعاتها نحو 40 مليون جنيه إجمالًا، منها 13 مليونًا هذا العام، وإنهما تستهدفان مضاعفة المبيعات في 2027 والوصول بالمنتجات إلى الأسواق الخارجية. وتضم المجموعة الأساسية سبعة منتجات، منها نوعان من الشامبو وأقنعة للشعر بتركيبات لأنواع شعر مختلفة. وقدّم عبد الله سلام وبيشوي عزمي عرضًا نهائيًا مشتركًا بـ4 ملايين جنيه مقابل 25% من الشركة، تنخفض إلى 20% إذا تحققت الأرقام المتفق عليها، فقبلته المؤسستان. وبنسبة 25% يبلغ تقييم بلمبي 16 مليون جنيه، أي أقل من نصف ما طلبتاه، ويصل إلى 20 مليونًا إذا انخفضت الحصة إلى 20%."
     },
     "about": {
       "highlights": {
@@ -19184,6 +19185,8 @@
     },
     "sources": [
       "https://www.youm7.com/7658352",
+      "https://www.youtube.com/watch?v=yMj0742Fqb8",
+      "https://www.facebook.com/photo/?fbid=1156131627181947",
       "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
       "https://www.facebook.com/photo/?fbid=1150889311039512",
       "https://plumpyshop.com/",
@@ -19213,7 +19216,8 @@
           "desc": "تضم مجموعة Plump Me Up غسولًا للوجه ومرطبات للبشرة."
         }
       ]
-    }
+    },
+    "video": "yMj0742Fqb8"
   },
   {
     "id": "elixir",
@@ -19323,19 +19327,11 @@
       "amountEGP": 4000000,
       "equityPct": 10
     },
-    "deal": {
-      "made": true,
-      "sharks": [
-        "Abdallah Sallam",
-        "Bishoy Azmy"
-      ],
-      "amountEGP": 4000000,
-      "equityPct": 25
-    },
-    "checked": "2026-12-17",
+    "deal": null,
+    "checked": "2026-12-26",
     "pitch": {
-      "en": "In Season 5, Episode 11, founder and CEO Mohamed Elshreef and co-founder Khaled Radwan asked for EGP 4 million for 10% of Vondera, valuing it at EGP 40 million. Radwan said he spent 15 years at Unilever before leaving to work on the company. They described Vondera as a full e-commerce system rather than a store builder, with AI that tracks orders, reads ad campaigns and suggests changes to marketing budgets. They said merchants on the platform handled 713,000 online orders worth EGP 1 billion in 2026, that one client sold EGP 7 million last month, and that the company had raised no outside money. Abdallah Sallam and Bishoy Azmy made a joint final offer of EGP 4 million for 25%, with their stake falling to 20% if the company hits agreed targets, and the founders accepted. At 25% that values Vondera at EGP 16 million, or EGP 20 million if the stake drops to 20%.",
-      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، طلب محمد الشريف، المؤسس والرئيس التنفيذي، والشريك المؤسس خالد رضوان 4 ملايين جنيه مقابل 10% من فونديرا، أي بتقييم 40 مليون جنيه. وقال رضوان إنه عمل 15 عامًا في يونيليفر قبل أن يتركها ليتفرغ للشركة. وقدّما فونديرا على أنها منظومة متكاملة للتجارة الإلكترونية لا مجرد أداة لإنشاء المتاجر، يتابع فيها الذكاء الاصطناعي الطلبات ويحلل الحملات الإعلانية ويقترح تعديل ميزانيات التسويق. وقالا إن التجار على المنصة نفذوا 713 ألف طلب بقيمة مليار جنيه في 2026، وإن أحد العملاء باع بـ7 ملايين جنيه الشهر الماضي، وإن الشركة لم تحصل على أي تمويل خارجي. وقدّم عبد الله سلام وبيشوي عزمي عرضًا نهائيًا مشتركًا بـ4 ملايين جنيه مقابل 25% من الشركة، تنخفض إلى 20% إذا حققت الأرقام المتفق عليها، فقبله المؤسسان. وبنسبة 25% تُقيَّم فونديرا بـ16 مليون جنيه، وبـ20 مليونًا إذا انخفضت الحصة إلى 20%."
+      "en": "In Season 5, Episode 11, founder and CEO Mohamed Elshreef and co-founder Khaled Radwan asked for EGP 4 million for 10% of Vondera, valuing it at EGP 40 million. Radwan said he spent 15 years at Unilever before leaving to work on the company. They described Vondera as a full e-commerce system rather than a store builder, with AI that tracks orders, reads ad campaigns and suggests changes to marketing budgets. They said merchants on the platform handled 713,000 online orders worth EGP 1 billion in 2026, that one client sold EGP 7 million last month, and that the company had raised no outside money. Near the end the founders asked Ahmed Tarek Khalil for EGP 4 million for 20%. His final offer was EGP 4 million for 25%, which would value Vondera at EGP 16 million. No public source confirms the outcome yet.",
+      "ar": "في الحلقة الحادية عشرة من الموسم الخامس، طلب محمد الشريف، المؤسس والرئيس التنفيذي، والشريك المؤسس خالد رضوان 4 ملايين جنيه مقابل 10% من فونديرا، أي بتقييم 40 مليون جنيه. وقال رضوان إنه عمل 15 عامًا في يونيليفر قبل أن يتركها ليتفرغ للشركة. وقدّما فونديرا على أنها منظومة متكاملة للتجارة الإلكترونية لا مجرد أداة لإنشاء المتاجر، يتابع فيها الذكاء الاصطناعي الطلبات ويحلل الحملات الإعلانية ويقترح تعديل ميزانيات التسويق. وقالا إن التجار على المنصة نفذوا 713 ألف طلب بقيمة مليار جنيه في 2026، وإن أحد العملاء باع بـ7 ملايين جنيه الشهر الماضي، وإن الشركة لم تحصل على أي تمويل خارجي. وقرب نهاية العرض، طلب المؤسسان من أحمد طارق خليل 4 ملايين جنيه مقابل 20%، لكن عرضه النهائي كان المبلغ نفسه مقابل 25%، أي بتقييم 16 مليون جنيه لفونديرا. ولم يؤكد أي مصدر منشور نتيجة العرض بعد."
     },
     "about": {
       "highlights": {
@@ -19358,6 +19354,7 @@
     },
     "sources": [
       "https://www.youm7.com/7658388",
+      "https://www.youtube.com/watch?v=cikQfSlN1uU",
       "https://www.facebook.com/SharkTankEgypt/posts/pfbid02nvyaF1LUcv7uivvkSpvBxxPrVXKp5K7idyGGrepELpsRi67jWy3b28iJ73cQMfPnl",
       "https://www.facebook.com/photo/?fbid=1150889314372845",
       "https://www.vondera.app/",
@@ -19386,6 +19383,303 @@
           "desc": "يربط التاجر متجره بخدمات الدفع عبر VPay وبشركات الشحن عبر VShip."
         }
       ]
+    },
+    "video": "cikQfSlN1uU"
+  },
+  {
+    "id": "claro",
+    "season": 5,
+    "episode": 12,
+    "name": {
+      "en": "Claro",
+      "ar": "كلارو"
+    },
+    "description": {
+      "en": "Claro is an Egyptian laundry brand. It makes 4-in-1 washing pods, sheets that catch loose dye in the wash, and separate removers for ink, oil and rust stains.",
+      "ar": "كلارو علامة مصرية لمنتجات الغسيل. تصنع كبسولات 4 في 1 ومناديل تلتقط الصبغات داخل الغسالة، ومزيلات منفصلة لبقع الحبر والزيوت والصدأ."
+    },
+    "category": "Home",
+    "founders": [
+      "Peter Fakhry"
+    ],
+    "website": "https://www.claro.llc/en/",
+    "links": {
+      "facebook": "https://www.facebook.com/ClaroColorCatcher",
+      "instagram": "https://www.instagram.com/clarocolorcatcher/",
+      "tiktok": "https://www.tiktok.com/@clarocolorcatcher"
+    },
+    "ask": {
+      "amountEGP": 10000000,
+      "equityPct": 15
+    },
+    "deal": {
+      "made": false,
+      "sharks": [],
+      "amountEGP": null,
+      "equityPct": null
+    },
+    "checked": "2026-12-26",
+    "pitch": {
+      "en": "In Season 5, Episode 12, founder Peter Fakhry asked for EGP 10 million for 15% of Claro, valuing it at about EGP 66.7 million. He said the idea came from a conversation with his wife about why Egyptian homes rely on imported laundry products. His older brother and partner Michael, an engineer who owns factories, helped with production. Claro began in late 2023 with Color Catcher sheets, which Fakhry tested in dyed water in front of the sharks. The pods are made in a 300-square-metre plant in Obour City that he called the first of its kind in Egypt and the Middle East. By his figures, sales rose from EGP 8 million in 2025 to about EGP 18.3 million in 2026, with EGP 8 million of that in the last six weeks after the pods launched, and about 80% of sales are online. Mohamed Farouk, Hala El-Kasem and Abdallah Sallam each offered EGP 10 million for 30%. Ayman Abbas offered the same money for 25%, paid over two years, and Farouk then said his 30% could fall to 25% if targets were met. Fakhry asked for 20% with the cash up front. None of them agreed, so he turned down all four offers and left without a deal.",
+      "ar": "في الحلقة الثانية عشرة من الموسم الخامس، طلب المؤسس بيتر فخري 10 ملايين جنيه مقابل 15% من كلارو، أي بتقييم نحو 66.7 مليون جنيه. وقال إن الفكرة بدأت من نقاش مع زوجته عن سبب اعتماد البيوت المصرية على منتجات الغسيل المستوردة، وإن شقيقه الأكبر وشريكه المهندس مايكل، وهو صاحب مصانع، ساعده في التصنيع. بدأت كلارو في أواخر 2023 بمناديل «كالر كاتشر»، وجرّبها فخري في مياه مصبوغة أمام الشاركس. أما الكبسولات فتُنتج في مصنع مساحته 300 متر مربع بمدينة العبور، وصفه بأنه الأول من نوعه في مصر والشرق الأوسط. وبحسب أرقامه، ارتفعت المبيعات من 8 ملايين جنيه في 2025 إلى نحو 18.3 مليون في 2026، منها 8 ملايين في آخر 6 أسابيع بعد طرح الكبسولات، ويأتي نحو 80% من المبيعات عبر الإنترنت. عرض كل من محمد فاروق وهالة القاسم وعبد الله سلام 10 ملايين جنيه مقابل 30%، وعرض أيمن عباس المبلغ نفسه مقابل 25% على سنتين، ثم قال فاروق إن نسبته قد تنخفض من 30% إلى 25% إذا تحققت المستهدفات. وطلب فخري أن تكون الحصة 20% وأن يُدفع المبلغ فورًا. تمسك الشاركس بعروضهم، فاعتذر عن العروض الأربعة وخرج دون صفقة."
+    },
+    "about": {
+      "highlights": {
+        "en": [
+          "Fakhry said on the show that Claro sold EGP 2 million in 2023, EGP 4.5 million in 2024 and EGP 8 million in 2025.",
+          "A tub of 20 pods costs EGP 280, or EGP 14 a wash. He put imported pods at about EGP 19 a wash.",
+          "The brand belongs to Oriana for Industrial Investment and says it exports outside Egypt."
+        ],
+        "ar": [
+          "قال فخري في البرنامج إن مبيعات كلارو بلغت مليوني جنيه في 2023 و4.5 مليون في 2024 و8 ملايين في 2025.",
+          "سعر عبوة الـ20 كبسولة 280 جنيهًا، أي 14 جنيهًا للغسلة. وقدّر فخري تكلفة الغسلة بالمنتج المستورد بنحو 19 جنيهًا.",
+          "تتبع العلامة شركة أوريانا للاستثمار الصناعي، وتقول إنها تصدّر منتجاتها خارج مصر."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "4-in-1 washing pods",
+          "desc": "Detergent, softener, colour care and fragrance in one pod, sold in tubs of 20."
+        },
+        {
+          "name": "Color Catcher sheets",
+          "desc": "Sheets that go in the drum and trap loose dye, in boxes of 25 or 50."
+        },
+        {
+          "name": "Stain removers",
+          "desc": "Three 120 ml bottles: one for ink, one for oil and grease, one for rust."
+        }
+      ],
+      "ar": [
+        {
+          "name": "كبسولات غسيل 4 في 1",
+          "desc": "منظف ومنعم وعناية بالألوان وعطر في كبسولة واحدة، في عبوة من 20 كبسولة."
+        },
+        {
+          "name": "مناديل كالر كاتشر",
+          "desc": "توضع داخل الغسالة لتلتقط الصبغات، في عبوات من 25 أو 50 منديلًا."
+        },
+        {
+          "name": "مزيلات البقع",
+          "desc": "ثلاث عبوات سعة 120 مل: للحبر، وللزيوت والشحوم، وللصدأ."
+        }
+      ]
+    },
+    "sources": [
+      "https://www.youm7.com/7666680",
+      "https://www.youtube.com/watch?v=GrP9ICuSJnA",
+      "https://www.youtube.com/watch?v=Lom7gBqsDE8",
+      "https://www.claro.llc/en/",
+      "https://www.claro.llc/en/pages/about-us",
+      "https://www.facebook.com/photo/?fbid=1158148833646893",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-12-2026-12-23.md"
+    ],
+    "video": "GrP9ICuSJnA",
+    "photo": {
+      "url": "/startups/claro.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.youtube.com/watch?v=Lom7gBqsDE8"
+    }
+  },
+  {
+    "id": "q-case",
+    "season": 5,
+    "episode": 12,
+    "name": {
+      "en": "Q Case",
+      "ar": "كيو كيس"
+    },
+    "description": {
+      "en": "Q Case designs laptop sleeves, tote bags, backpacks and pouches, and sells them online. Its Slouchy 2in1 bag is reversible, with a different print on each side.",
+      "ar": "تصمم كيو كيس حافظات اللابتوب وحقائب اليد والظهر والحقائب الصغيرة، وتبيعها عبر الإنترنت. ومن منتجاتها حقيبة Slouchy 2in1 التي تُستخدم على الوجهين، ولكل وجه نقشة مختلفة."
+    },
+    "category": "Fashion",
+    "founders": [
+      "Mohamed Ibrahim"
+    ],
+    "website": "https://qcaseeg.com/",
+    "links": {
+      "facebook": "https://www.facebook.com/profile.php?id=100087973324939",
+      "instagram": "https://www.instagram.com/qcase.eg/",
+      "tiktok": "https://www.tiktok.com/@qcasestore"
+    },
+    "ask": {
+      "amountEGP": 4000000,
+      "equityPct": 10
+    },
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Hala El-Kasem"
+      ],
+      "amountEGP": 4000000,
+      "equityPct": 30
+    },
+    "checked": "2026-12-26",
+    "pitch": {
+      "en": "In Season 5, Episode 12, founder Mohamed Ibrahim asked for EGP 4 million for 10% of Q Case, valuing it at EGP 40 million. He started at university with EGP 500, selling phone cases, which gave the brand its name. He dropped them about a year ago because he could not get their quality high enough. His wife Tasneem, co-founder and head of design, leads the in-house design team. Ibrahim said Q Case has reached more than 60,000 customers and sold more than EGP 40 million in three years. He put 2026 sales on course for EGP 28 million at a 22% net margin, and wants EGP 50 million next year plus one or two shops. A separate company of his, BG Factory, makes all the products. Mohamed Farouk offered EGP 4 million for 35%, dropping to 25% if targets were met. Hala El-Kasem offered EGP 4 million for 30%, dropping to 25% once sales reach EGP 50 million, along with design and operations support and a \"Carina by Q Case\" line in her stores. Ibrahim tried for 20%, then accepted El-Kasem's offer. At 30% that values Q Case at about EGP 13.3 million.",
+      "ar": "في الحلقة الثانية عشرة من الموسم الخامس، طلب المؤسس محمد إبراهيم 4 ملايين جنيه مقابل 10% من كيو كيس، أي بتقييم 40 مليون جنيه. بدأ المشروع وهو طالب في الجامعة بـ500 جنيه، وكان يبيع جرابات الهواتف التي أخذت العلامة اسمها منها، ثم أوقفها قبل نحو عام لأن جودتها لم تصل إلى المستوى الذي يريده. وتقود زوجته تسنيم، الشريكة المؤسسة ومديرة التصميم، فريق التصميم داخل الشركة. وقال إبراهيم إن كيو كيس وصلت إلى أكثر من 60 ألف عميل وباعت بأكثر من 40 مليون جنيه في 3 سنوات، وإن مبيعات 2026 في طريقها إلى 28 مليون جنيه بهامش ربح صافٍ 22%، وإنه يستهدف 50 مليونًا العام المقبل مع افتتاح متجر أو متجرين. ويصنّع المنتجات كلها كيان منفصل أسسه باسم BG Factory. عرض محمد فاروق 4 ملايين جنيه مقابل 35% تنخفض إلى 25% عند تحقيق مستهدفات محددة. وعرضت هالة القاسم 4 ملايين جنيه مقابل 30% تنخفض إلى 25% حين تبلغ المبيعات 50 مليون جنيه، مع دعم في التصميم والتشغيل وخط مشترك باسم Carina by Q Case في متاجرها. حاول إبراهيم النزول بالحصة إلى 20%، ثم قبل عرض القاسم. وبنسبة 30% تُقيَّم كيو كيس بنحو 13.3 مليون جنيه."
+    },
+    "about": {
+      "highlights": {
+        "en": [
+          "Ibrahim said more than 5,500 Magnet Sleeves have sold since February 2026, after more than 15 test samples.",
+          "He described Q Case as the first in Egypt to make a laptop sleeve with a magnetic closure locally.",
+          "All sales were online at the time of the pitch."
+        ],
+        "ar": [
+          "قال إبراهيم إن الشركة باعت أكثر من 5,500 قطعة من Magnet Sleeve منذ فبراير 2026، بعد أكثر من 15 عينة تجريبية.",
+          "ووصف كيو كيس بأنها أول من يصنّع في مصر حافظة لابتوب بإغلاق مغناطيسي.",
+          "كانت المبيعات كلها عبر الإنترنت وقت العرض."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Laptop sleeves",
+          "desc": "Padded sleeves, including the Magnet Cloud range with a magnetic closure."
+        },
+        {
+          "name": "Tote bags and backpacks",
+          "desc": "The Puff It Up, Ruffle and Carry All totes, plus puffy and velvet backpacks."
+        },
+        {
+          "name": "Pouches",
+          "desc": "Small pouches in prints that match the bags."
+        }
+      ],
+      "ar": [
+        {
+          "name": "حافظات اللابتوب",
+          "desc": "حافظات مبطنة، منها مجموعة Magnet Cloud بإغلاق مغناطيسي."
+        },
+        {
+          "name": "حقائب اليد والظهر",
+          "desc": "حقائب Puff It Up وRuffle وCarry All، وحقائب ظهر مبطنة ومخملية."
+        },
+        {
+          "name": "الحقائب الصغيرة",
+          "desc": "حقائب صغيرة بنقشات تناسب الحقائب الكبيرة."
+        }
+      ]
+    },
+    "sources": [
+      "https://www.youm7.com/7666704",
+      "https://www.youtube.com/watch?v=kwAxOGU5BRI",
+      "https://www.youtube.com/watch?v=YfJDrwG4j_M",
+      "https://qcaseeg.com/",
+      "https://www.facebook.com/photo/?fbid=1158148830313560",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-12-2026-12-23.md"
+    ],
+    "video": "kwAxOGU5BRI",
+    "photo": {
+      "url": "/startups/q-case.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.youtube.com/watch?v=YfJDrwG4j_M"
+    }
+  },
+  {
+    "id": "gmind",
+    "season": 5,
+    "episode": 12,
+    "name": {
+      "en": "GMind",
+      "ar": "جي مايند"
+    },
+    "description": {
+      "en": "GMind turns science and curriculum topics into virtual reality, augmented reality and physical games for children aged 3 to 13. It runs activity days in schools and has an app for use at home.",
+      "ar": "تحوّل جي مايند موضوعات العلوم والمناهج إلى ألعاب بالواقع الافتراضي والمعزز وألعاب حركية للأطفال من 3 إلى 13 سنة. وتنظم أيامًا تعليمية في المدارس، ولها تطبيق للاستخدام في المنزل."
+    },
+    "category": "Education",
+    "founders": [
+      "Omar Emam"
+    ],
+    "website": "https://www.gmind-edu.com/",
+    "links": {
+      "facebook": "https://www.facebook.com/GMind.Company",
+      "instagram": "https://www.instagram.com/gmind.company/",
+      "linkedin": "https://www.linkedin.com/company/gmind",
+      "tiktok": "https://www.tiktok.com/@gmind.company",
+      "youtube": "https://www.youtube.com/@gmindcomp.917",
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.gmind.education"
+    },
+    "ask": {
+      "amountEGP": 10000000,
+      "equityPct": 20
+    },
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Ahmed Tarek Khalil"
+      ],
+      "amountEGP": 2000000,
+      "equityPct": 40
+    },
+    "checked": "2026-12-26",
+    "pitch": {
+      "en": "In Season 5, Episode 12, founder and CEO Omar Emam asked for EGP 10 million for 20% of GMind, valuing it at EGP 50 million. He said he wanted to bring children's enthusiasm for games into lessons. His example was a class on space: pupils put on a headset and explore the planets instead of looking at pictures. By his account GMind reached more than 300,000 students and worked with more than 50 schools in three years, with revenue of about EGP 7.5 million. Schools pay about EGP 500 per student each term, and family plans cost EGP 800, 1,300 or 2,100 depending on the number of children. The sharks questioned the quality of the animation and how it compares with games made abroad. Ahmed Tarek Khalil's final offer split the EGP 10 million in two: EGP 2 million for 40% of the company, and an EGP 8 million interest-free loan for two years. Emam accepted. The equity part values GMind at EGP 5 million.",
+      "ar": "في الحلقة الثانية عشرة من الموسم الخامس، طلب المؤسس والرئيس التنفيذي عمر إمام 10 ملايين جنيه مقابل 20% من جي مايند، أي بتقييم 50 مليون جنيه. وقال إنه أراد أن ينقل حماس الأطفال للألعاب إلى الدراسة، وضرب مثلًا بدرس عن الفضاء يرتدي فيه التلميذ نظارة ويستكشف الكواكب بدلًا من مشاهدة صورها. وبحسب أرقامه، وصلت جي مايند خلال 3 سنوات إلى أكثر من 300 ألف طالب وعملت مع أكثر من 50 مدرسة، بإيرادات نحو 7.5 مليون جنيه. وتدفع المدارس نحو 500 جنيه للطالب في الفصل الدراسي، وتتراوح باقات الأسر بين 800 و1,300 و2,100 جنيه حسب عدد الأطفال. وسأل الشاركس عن جودة الرسوم المتحركة ومستواها أمام الألعاب العالمية. وقسم أحمد طارق خليل في عرضه النهائي الـ10 ملايين إلى جزأين: مليونا جنيه مقابل 40% من الشركة، و8 ملايين جنيه قرضًا لمدة سنتين دون فوائد. وقبل إمام العرض. وبحساب جزء الحصة وحده، تُقيَّم جي مايند بـ5 ملايين جنيه."
+    },
+    "about": {
+      "highlights": {
+        "en": [
+          "Emam said the content follows five school systems: Egyptian, International Baccalaureate, British, American and French.",
+          "The app works in Arabic, English and French, and its website says it carries no ads.",
+          "Parents can see which games a child has finished and how long they played."
+        ],
+        "ar": [
+          "قال إمام إن المحتوى يتوافق مع خمسة أنظمة تعليمية: المصري والبكالوريا الدولية والبريطاني والأمريكي والفرنسي.",
+          "يعمل التطبيق بالعربية والإنجليزية والفرنسية، ويقول موقع الشركة إنه خالٍ من الإعلانات.",
+          "يستطيع ولي الأمر معرفة الألعاب التي أكملها الطفل والوقت الذي قضاه في اللعب."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Educational Days",
+          "desc": "Themed days at schools and nurseries, with VR, AR and game stations run by GMind staff."
+        },
+        {
+          "name": "GMind App",
+          "desc": "Science games for children, with progress reports for parents. Schools can give students access too."
+        },
+        {
+          "name": "Events and competitions",
+          "desc": "VR and AR stations for festivals and open days, and robotics, coding and STEM contests."
+        }
+      ],
+      "ar": [
+        {
+          "name": "الأيام التعليمية",
+          "desc": "أيام في المدارس والحضانات تدور حول موضوع واحد، بمحطات للواقع الافتراضي والمعزز والألعاب يديرها فريق جي مايند."
+        },
+        {
+          "name": "تطبيق GMind",
+          "desc": "ألعاب علمية للأطفال مع متابعة لولي الأمر، ويمكن للمدارس إتاحته لطلابها."
+        },
+        {
+          "name": "الفعاليات والمسابقات",
+          "desc": "محطات للواقع الافتراضي والمعزز في المهرجانات والأيام المفتوحة، ومسابقات في الروبوتكس والبرمجة والعلوم."
+        }
+      ]
+    },
+    "sources": [
+      "https://www.youm7.com/7666734",
+      "https://www.youtube.com/watch?v=pftTImPNuR4",
+      "https://www.youtube.com/shorts/SIq7GAhE5Yo",
+      "https://www.gmind-edu.com/",
+      "https://www.facebook.com/photo/?fbid=1158148826980227",
+      "https://github.com/AhmadIbrahiim/SharkTankEgypt/blob/main/automation/episode-12-2026-12-23.md"
+    ],
+    "video": "pftTImPNuR4",
+    "photo": {
+      "url": "/startups/gmind.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.youtube.com/shorts/Qw9nFCgcHoA"
     }
   }
 ]
