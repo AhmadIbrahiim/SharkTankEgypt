@@ -2095,5 +2095,33 @@
   ],
   "source": "https://www.vondera.app/brand",
   "checked": "2026-12-16"
+ },
+ "claro": {
+  "logo": "/logos/claro.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#4daade"
+  ],
+  "source": "https://www.claro.llc/en/",
+  "checked": "2026-12-26"
+ },
+ "q-case": {
+  "logo": "/logos/q-case.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://qcaseeg.com/",
+  "checked": "2026-12-26"
+ },
+ "gmind": {
+  "logo": "/logos/gmind.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#3b3777"
+  ],
+  "source": "https://www.gmind-edu.com/",
+  "checked": "2026-12-26"
  }
 }
