@@ -32,7 +32,7 @@ const heroFallback = x.video ? `this.onerror=null;this.src='${thumb(x.video)}'` 
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', '@id': ID.founder(p.id), url: new URL(`${base}${pre(lang)}/founders/${p.id}/`, Astro.site).href, name: p.name[lang], alternateName: p.name[lang === 'ar' ? 'en' : 'ar'], ...(p.title && { jobTitle: p.title.en }),
   ...(p.bio && { description: p.bio[lang] }), sameAs: Object.values(p.links ?? {}),
-  worksFor: p.startups.map(startupRef), ...(p.photo && { image: photo(p.photo) }),
+  worksFor: p.startups.map(startupRef), ...(p.photo && !p.initialsOnly && { image: photo({ ...p.photo, url: p.pic!.url }) }),
 };
 ---
 <Base noindex={!founderIndexable(p)} lang={lang} title={`${p.name[lang]} – ${title}`} description={p.bio?.[lang] ?? `${lang === 'ar' ? `${p.name.ar} من مؤسسي ${list(p.startups.map((x) => x.name.ar), lang)}.` : `${p.name.en} is a founder of ${list(p.startups.map((x) => x.name.en), lang)}.`} ${summary(p.startups[0], lang)}`} jsonld={jsonld}
@@ -44,7 +44,7 @@ const jsonld = {
     {heroImg && <img class:list={['bg', localImage && !x.photo && 'site']} src={heroImg} alt="" width="1280" height="720" fetchpriority="high" onerror={heroFallback} />}
     <div class="container stage-in">
       <nav class="crumbs" aria-label="breadcrumb"><a href={`${base}${pre(lang)}/founders/`}>{s.navFounders}</a><span aria-hidden="true">/</span><span aria-current="page">{p.name[lang]}</span></nav>
-      <figure class="pic"><Avatar name={p.name.en} seed={p.id} photo={p.photo} size={112} loading="eager" />{p.photo?.credit && <figcaption><a href={p.photo.creditUrl} rel="nofollow noopener" target="_blank">{p.photo.credit}</a></figcaption>}</figure>
+      <figure class="pic"><Avatar name={p.name.en} seed={p.id} photo={p.pic} size={176} loading="eager" />{p.photo?.credit && !p.initialsOnly && <figcaption>{p.group && `${s.groupPhoto} · `}<a href={p.photo.creditUrl} rel="nofollow noopener" target="_blank">{p.photo.credit}</a>{p.pic?.url !== p.photo.url && ` · ${s.photoEdited}`}</figcaption>}</figure>
       <p class="ep">{ar ? 'مؤسس' : 'Founder'} · {where}</p>
       <h1>{p.name[lang]}</h1>
       <p class="lead">{digits(title)}</p>
@@ -124,7 +124,7 @@ const jsonld = {
   .stage-in { position: relative; z-index: 1; width: 100%; padding-block: 18px 72px; color: var(--on-dark); display: flex; flex-direction: column; align-items: center; text-align: center; }
   .crumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: .85rem; color: var(--on-dark-muted); margin-bottom: 28px; }
   .crumbs a { color: var(--on-dark-muted); text-decoration: none; } .crumbs [aria-current] { color: var(--on-dark); }
-  .pic { margin: 0 0 10px; } .pic :global(.person-avatar) { border: 3px solid var(--gold); }
+  .pic { margin: 0 0 10px; display: flex; flex-direction: column; align-items: center; } .pic :global(.person-avatar) { border: 3px solid var(--gold); }
   .pic figcaption { margin-top: 4px; font-size: .7rem; } .pic figcaption a { color: var(--on-dark-muted); }
   .ep { margin: 0; color: var(--gold-light); font-weight: 600; font-size: .85rem; }
   .stage h1 { color: var(--on-dark); font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.2; }

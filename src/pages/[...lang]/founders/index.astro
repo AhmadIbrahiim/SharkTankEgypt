@@ -1,11 +1,13 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Avatar from '../../../components/Avatar.astro';
-import { langs, seg, pre, founders, seasons, seasonLabel, t, num, type Lang, digits } from '../../../config';
+import { langs, seg, pre, founders, seasons, seasonLabel, t, num, money, brand, type Lang, digits } from '../../../config';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
 const s = t[lang];
+// Alphabetical, with the founders who have no usable photo after the rest.
+const cards = [...founders].sort((a, b) => +a.initialsOnly - +b.initialsOnly);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base lang={lang} title={s.foundersTitle} description={s.foundersIntro} card={{ kind: 'list', title: s.foundersTitle, sub: s.foundersIntro, faces: founders.filter((p) => p.photo).map((p) => p.photo!.url) }} altPath={`${pre(lang === 'ar' ? 'en' : 'ar')}/founders/`}>
@@ -22,18 +24,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p class="count"><b id="fc">{num(founders.length, lang)}</b></p>
     </header>
     <ul class="people" id="fl">
-      {founders.map((p) => (
-        <li data-s={` ${[...new Set(p.startups.map((x) => x.season))].join(' ')} `} data-d={p.startups.some((x) => x.deal?.made) ? '1' : p.startups.some((x) => x.deal?.made === false) ? '0' : ''} data-text={[p.name.en, p.name.ar, ...p.startups.flatMap((x) => [x.name.en, x.name.ar])].join(' ').toLowerCase()}>
+      {cards.map((p) => {
+        // The pitch on the card: the one with a deal, else one with a known outcome, else the first.
+        const x = p.startups.find((y) => y.deal?.made) ?? p.startups.find((y) => y.deal?.made === false) ?? p.startups[0];
+        const logo = brand(x.id)?.logo;
+        return (
+        <li data-s={` ${[...new Set(p.startups.map((x) => x.season))].join(' ')} `} data-d={x.deal?.made ? '1' : x.deal?.made === false ? '0' : ''} data-text={[p.name.en, p.name.ar, ...p.startups.flatMap((x) => [x.name.en, x.name.ar])].join(' ').toLowerCase()}>
           <a href={`${base}${pre(lang)}/founders/${p.id}/`}>
-            <Avatar name={p.name.en} seed={p.id} photo={p.photo} size={52} />
-            <span>
-              <strong>{p.name[lang]}</strong>
-              <small>{digits(p.title?.[lang] ?? '') || p.startups.map((x) => x.name[lang]).join(lang === 'ar' ? '، ' : ', ')}</small>
+            <span class="pic">
+              {p.pic ? <img src={`${base}${p.pic.url}`} alt="" width="480" height="480" loading="lazy" decoding="async" /> : <Avatar name={p.name.en} seed={p.id} size={120} />}
+              {p.group && <span class="group">{s.groupPhoto}</span>}
             </span>
-            
+            <span class:list={['out', x.deal?.made ? 'ok' : x.deal?.made === false ? 'no' : '']}>{x.deal?.made ? <>{s.deal}{x.deal.amountEGP != null && <b>{money(x.deal.amountEGP, lang)}</b>}</> : x.deal?.made === false ? s.noDeal : x.appearanceStatus === 'announced' ? s.announced : s.unknownOutcome}</span>
+            <strong>{p.name[lang]}</strong>
+            {p.title && <small>{digits(p.title[lang])}</small>}
+            <span class="co">
+              {logo && <img src={`${base}${logo}`} alt="" width="38" height="38" loading="lazy" decoding="async" class:list={{ dark: brand(x.id)?.logoLight }} />}
+              <span><b>{p.startups.map((y) => y.name[lang]).join(lang === 'ar' ? '، ' : ', ')}</b><i>{seasonLabel(x.season, lang)}</i></span>
+            </span>
           </a>
         </li>
-      ))}
+        );
+      })}
     </ul>
   </div>
 </Base>
@@ -67,11 +79,33 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
   select { max-width: 100%; font: inherit; font-size: .9rem; padding: 8px 14px; border: var(--edge); border-radius: 14px; background: #fff; color: var(--pop-ink); color-scheme: light; }
   #fl li[hidden] { display: none; }
-  .people { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 26px; }
-  .people a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 10px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
-  .people a:hover strong, .people a:hover b { color: var(--sun-ink); text-decoration: underline; }
-  .people span { display: flex; flex-direction: column; min-width: 0; }
-  strong { font-weight: 600; overflow-wrap: anywhere; }
-  small { color: var(--ink-2); font-size: .82rem; overflow-wrap: anywhere; }
-  i { margin-inline-start: auto; color: var(--sun); font-style: normal; }
+  .people { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 226px), 1fr)); gap: 26px 22px; }
+  /* A sticker card: the picture's water line runs into the white body. */
+  .people a { --focus: var(--yellow); position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #fff; color: var(--pop-ink); border: var(--edge); border-radius: 20px; box-shadow: 5px 5px 0 var(--pop-shadow); text-decoration: none; transition: transform .16s, box-shadow .16s; }
+  .people a:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--yellow); }
+  .pic { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-bottom: var(--edge); background: var(--aqua); }
+  .pic > img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .people a:hover .pic > img { transform: scale(1.05); }
+  .group { position: absolute; inset-block-start: 10px; inset-inline-start: 10px; padding: 1px 9px; border-radius: 99px; background: #fff; border: 2px solid var(--pop-ink); font-size: .72rem; font-weight: 700; }
+  .out { position: relative; align-self: flex-start; display: inline-flex; flex-wrap: wrap; column-gap: 6px; max-width: calc(100% - 24px); margin: -17px 12px 0; padding: 3px 11px; border: var(--edge); border-radius: 10px; background: #dfe6fb; font-size: .82rem; font-weight: 800; line-height: 1.45; transform: rotate(-2deg); }
+  .out.ok { background: #5ee69a; } .out.no { background: #ffd3d6; }
+  .out b { font-weight: 800; }
+  .people strong { margin: 10px 14px 0; font: 900 calc(1.55rem * var(--hx, 1))/1 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+  :global([dir='rtl']) .people strong { font-size: 1.2rem; line-height: 1.4; }
+  .people small { margin: 5px 14px 0; color: #44507a; font-size: .86rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .co { display: flex; align-items: center; gap: 10px; margin: auto 14px 0; padding: 12px 0 13px; }
+  .co img { flex: none; width: 38px; height: 38px; object-fit: contain; border-radius: 9px; border: 2px solid var(--pop-ink); background: #fff; }
+  .co img.dark { background: var(--pop-ink); }
+  .co span { min-width: 0; line-height: 1.3; }
+  .co b { display: block; font-size: .92rem; font-weight: 700; overflow-wrap: anywhere; }
+  .co i { font-style: normal; font-size: .78rem; color: #44507a; }
+  @media (max-width: 560px) {
+    .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    .people a { border-radius: 16px; box-shadow: 4px 4px 0 var(--pop-shadow); }
+    .out { margin-inline: 7px; padding-inline: 8px; max-width: calc(100% - 14px); font-size: .74rem; }
+    .people strong { margin-inline: 10px; font-size: calc(1.22rem * var(--hx, 1)); } :global([dir='rtl']) .people strong { font-size: 1rem; }
+    .people small { margin-inline: 10px; font-size: .78rem; }
+    .co { margin-inline: 10px; gap: 8px; } .co img { width: 32px; height: 32px; } .co b { font-size: .84rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .people a, .pic > img { transition: none; } .people a:hover, .people a:hover .pic > img { transform: none; } }
 </style>

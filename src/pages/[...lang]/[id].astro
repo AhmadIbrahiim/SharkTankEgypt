@@ -215,7 +215,7 @@ const arrow = (dir: 'back' | 'fwd') => ((dir === 'back') === (lang === 'ar') ? '
           <h2>{investors.length ? (ar ? 'الفريق والمستثمرون' : 'Team and investors') : s.secTeam}</h2>
           {team.length + investors.length > 0 ? (
             <ul class="people">
-              {team.map((f) => <li><a href={`${base}${pre(lang)}/founders/${f.id}/`}><Avatar name={f.name.en} seed={f.id} photo={f.photo} size={48} /><span><b>{f.name[lang]}</b><small>{f.title?.[lang] ?? (ar ? 'مؤسس' : 'Founder')}</small></span></a></li>)}
+              {team.map((f) => <li><a href={`${base}${pre(lang)}/founders/${f.id}/`}><Avatar name={f.name.en} seed={f.id} photo={f.pic} size={56} /><span><b>{f.name[lang]}</b><small>{f.title?.[lang] ?? (ar ? 'مؤسس' : 'Founder')}</small></span></a></li>)}
               {investors.map((q) => <li><a href={`${base}${pre(lang)}/sharks/${q.id}/`}><Avatar name={q.name.en} seed={q.id} photo={q.photo} size={48} /><span><b>{q.name[lang]}</b><small>{ar ? 'المستثمر' : 'Investor'} · {num(q.deals.length, lang)} {s.dealsCount}</small></span></a></li>)}
             </ul>
           ) : <p class="ask-help">{ar ? 'لا نعرف أسماء المؤسسين بعد.' : "We don't know the founders yet."} <a href={helpUrl} target="_blank" rel="noopener">{ar ? 'تعرفهم؟ أضفهم مع مصدر.' : 'Know them? Add them with a source.'}</a></p>}
