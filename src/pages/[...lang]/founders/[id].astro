@@ -25,7 +25,8 @@ const askVal = valuation(x.ask?.amountEGP, x.ask?.equityPct);
 const investors = [...new Set(p.startups.flatMap((y) => (y.deal?.made ? y.deal.sharks ?? [] : [])))].map((n) => sharkByKey.get(n)).filter(Boolean) as any[];
 const xInv = (x.deal?.made ? x.deal.sharks ?? [] : []).map((n) => sharkByKey.get(n)).filter(Boolean) as any[];
 const where = `${seasonLabel(x.season, lang)}${x.episode != null ? (ar ? `، الحلقة ${num(x.episode, lang)}` : `, episode ${x.episode}`) : ''}`;
-const localImage = startupImage(x.id);
+// The startup's image can show someone else, so only founders with a photo of their own get it as a banner.
+const localImage = p.photo ? startupImage(x.id) : null;
 const heroImg = localImage ? `${base}${localImage}` : x.video ? `https://i.ytimg.com/vi/${x.video}/maxresdefault.jpg` : null;
 const heroFallback = x.video ? `this.onerror=null;this.src='${thumb(x.video)}'` : 'this.remove()';
 const jsonld = {
@@ -81,7 +82,7 @@ const jsonld = {
         </section>
         <section class="sec">
           <h2>{s.theirStartups}</h2>
-          <ul class="grid">{p.startups.map((y) => <li><MiniCard x={y} lang={lang} /></li>)}</ul>
+          <ul class="grid">{p.startups.map((y) => <li><MiniCard x={y} lang={lang} hidePhoto={!p.photo} /></li>)}</ul>
         </section>
         {investors.length > 0 && (
           <section class="sec">

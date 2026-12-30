@@ -76,7 +76,7 @@ await test('priority pages fit the phone and have current Arabic text-export lin
 await test('local startup images appear on cards, heroes and share cards, with a video fallback', async () => {
   for (const prefix of ['en/', '']) {
     const p = await page();
-    for (const [id, name, image] of [['countrys', "Country's", '/startups/countrys.jpg'], ['nutrifits', 'Nutrifits', '/screenshots/nutrifits.jpg']]) {
+    for (const [id, name, image] of [['countrys', "Country's", '/startups/countrys.jpg'], ['plume', 'Plume', '/screenshots/plume.jpg']]) {
       await p.goto(`${U}/${prefix}?q=${encodeURIComponent(name)}`);
       assert.equal(await p.locator(`#grid a[href="${BASE}/${prefix}${id}/"] img.shot`).getAttribute('src'), `${BASE}${image}`);
       await p.goto(`${U}/${prefix}${id}/`);
@@ -474,6 +474,15 @@ await test('The Profile page shows rank, badges, rank thresholds and the game ba
     assert.ok(await p.locator('.gameBrand img').evaluate(img => new URL(img.src).pathname === '/logo.svg' && img.naturalWidth > 0));
     assert.ok(await p.locator('.gameBar').evaluate(bar => bar.offsetTop === 0 && bar.scrollWidth <= innerWidth));
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await p.close();
+});
+await test('a founder with no confirmed photo is not shown with someone else', async () => {
+  const p = await page();
+  for (const path of ['/founders/ebrahem-hegazy/', '/en/founders/ebrahem-hegazy/']) {
+    await p.goto(`${U}${path}`);
+    assert.equal(await p.locator('main img[src*="/startups/"], .stage img.bg').count(), 0);
+    assert.equal(await p.locator('.grid a[href$="/dark-entry/"]').count(), 1);
   }
   await p.close();
 });
