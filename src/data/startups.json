@@ -20106,7 +20106,6 @@
     "id": "dark-entry",
     "season": 5,
     "episode": 13,
-    "appearanceStatus": "announced",
     "name": {
       "en": "Dark Entry",
       "ar": "دارك إنتري"
@@ -20126,11 +20125,22 @@
       "linkedin": "https://www.linkedin.com/company/darkentry/"
     },
     "ask": {
-      "amountEGP": null,
-      "equityPct": null
+      "amountEGP": 50000000,
+      "equityPct": 10
     },
-    "deal": null,
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Ahmed Tarek Khalil"
+      ],
+      "amountEGP": null,
+      "equityPct": 25
+    },
     "checked": "2026-12-30",
+    "pitch": {
+      "en": "In Season 5, Episode 13, Dark Entry asked for EGP 50 million for 10% of the company, valuing it at EGP 500 million. Ayman Abbas offered USD 1.5 million for 50%, and another investor offered USD 1 million for 35%. Co-founder Ebrahem Hegazy accepted Ahmed Tarek Khalil's offer of USD 1 million for 25%, with the stake falling to 20% if agreed targets are met. At 25%, the deal values Dark Entry at USD 4 million.",
+      "ar": "في الحلقة الثالثة عشرة من الموسم الخامس، طلبت دارك إنتري 50 مليون جنيه مقابل 10% من الشركة، أي بتقييم 500 مليون جنيه. عرض أيمن عباس 1.5 مليون دولار مقابل 50%، وعرض مستثمر آخر مليون دولار مقابل 35%. ووافق الشريك المؤسس إبراهيم حجازي على عرض أحمد طارق خليل: مليون دولار مقابل 25%، على أن تنخفض الحصة إلى 20% إذا تحققت المستهدفات المتفق عليها. وعند نسبة 25%، تُقيَّم دارك إنتري بـ4 ملايين دولار."
+    },
     "photo": {
       "url": "/startups/dark-entry.jpg",
       "credit": "Shark Tank Egypt · CBC (background edited)",
@@ -20203,7 +20213,6 @@
     "id": "marce",
     "season": 5,
     "episode": 13,
-    "appearanceStatus": "announced",
     "name": {
       "en": "Marcé",
       "ar": "مارسيه"
@@ -20213,14 +20222,27 @@
       "ar": "تبيع مارسيه من القاهرة الجديدة ملابس وأحذية بتصميمات بسيطة عبر الإنترنت. وتشمل تشكيلتها التيشيرتات والجاكيتات والبناطيل المتناسقة والجاكيتات الجلدية والأحذية الرياضية."
     },
     "category": "Fashion",
-    "founders": [],
+    "founders": [
+      "Ahmed El Soweisy"
+    ],
     "website": "https://marce-eg.com/",
     "ask": {
-      "amountEGP": null,
-      "equityPct": null
+      "amountEGP": 4000000,
+      "equityPct": 10
     },
-    "deal": null,
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Mohamed Farouk"
+      ],
+      "amountEGP": 4000000,
+      "equityPct": 25
+    },
     "checked": "2026-12-30",
+    "pitch": {
+      "en": "In Season 5, Episode 13, founder Ahmed El Soweisy asked for EGP 4 million for 10% of Marcé, valuing it at EGP 40 million. He accepted Mohamed Farouk's offer of EGP 4 million for 25%, which values Marcé at EGP 16 million.",
+      "ar": "في الحلقة الثالثة عشرة من الموسم الخامس، طلب المؤسس أحمد السويسي 4 ملايين جنيه مقابل 10% من مارسيه، أي بتقييم 40 مليون جنيه. ووافق على عرض محمد فاروق: 4 ملايين جنيه مقابل 25%، أي بتقييم 16 مليون جنيه."
+    },
     "photo": {
       "url": "/startups/marce.jpg",
       "credit": "Shark Tank Egypt · CBC (background edited)",
@@ -20280,7 +20302,6 @@
     "id": "grillit",
     "season": 5,
     "episode": 13,
-    "appearanceStatus": "announced",
     "name": {
       "en": "Grillit",
       "ar": "جريليت"
@@ -20290,7 +20311,9 @@
       "ar": "تصنع جريليت في مصر شوايات تعمل بالفحم والحطب. وتبدأ تشكيلتها بشواية قابلة للطي وزنها 1.5 كجم تدخل صندوق السيارة، وتصل إلى أفران البيتزا وشواية حطب كبيرة للحدائق."
     },
     "category": "Home",
-    "founders": [],
+    "founders": [
+      "Amr El Saadany"
+    ],
     "website": "https://grillitegypt.com/",
     "links": {
       "facebook": "https://www.facebook.com/profile.php?id=100088689265936",
@@ -20299,10 +20322,22 @@
     },
     "ask": {
       "amountEGP": null,
-      "equityPct": null
+      "equityPct": 10
     },
-    "deal": null,
+    "deal": {
+      "made": true,
+      "sharks": [
+        "Abdallah Sallam",
+        "Abdallah Abu Sheikh"
+      ],
+      "amountEGP": null,
+      "equityPct": 25
+    },
     "checked": "2026-12-30",
+    "pitch": {
+      "en": "In Season 5, Episode 13, founder Amr El Saadany asked for USD 1 million for 10% of Grillit, valuing it at USD 10 million. He agreed a joint deal with Abdallah Sallam and Abdallah Abu Sheikh: USD 1 million for 25%, which values Grillit at USD 4 million.",
+      "ar": "في الحلقة الثالثة عشرة من الموسم الخامس، طلب المؤسس عمرو السعدني مليون دولار مقابل 10% من جريليت، أي بتقييم 10 ملايين دولار. واتفق مع عبد الله سلام وعبد الله أبو شيخ على صفقة مشتركة: مليون دولار مقابل 25%، أي بتقييم 4 ملايين دولار."
+    },
     "photo": {
       "url": "/startups/grillit.jpg",
       "credit": "Shark Tank Egypt · CBC (background edited)",

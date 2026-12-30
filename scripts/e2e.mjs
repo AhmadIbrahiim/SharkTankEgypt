@@ -159,8 +159,10 @@ await test('announced startups have searchable bilingual profiles without unveri
         await p.goto(`${U}/${prefix}season/${preview.season}/`);
       }
       await p.goto(`${U}/${prefix}season/${preview.season}/episode/${preview.episode}/`);
-      assert.equal(await p.locator('.mini').count(), preview.startups.length);
-      assert.equal(await p.locator('.pitch-results').count(), 0, 'announced episode does not imply verified pitches');
+      // Results can arrive one startup at a time, so an episode may mix announced and aired pitches.
+      const lineup = exported.filter((x) => x.season === preview.season && x.episode === preview.episode);
+      assert.equal(await p.locator('.mini').count(), lineup.length);
+      if (lineup.every((x) => x.appearanceStatus === 'announced')) assert.equal(await p.locator('.pitch-results').count(), 0, 'announced episode does not imply verified pitches');
       await p.goto(`${U}/${prefix}`);
     }
     await p.goto(`${U}/${prefix}season/1/`);
@@ -495,10 +497,15 @@ await test('Every founder card has its picture and the filters still work', asyn
 });
 await test('a founder with no confirmed photo is not shown with someone else', async () => {
   const p = await page();
-  for (const path of ['/founders/ebrahem-hegazy/', '/en/founders/ebrahem-hegazy/']) {
+  // A startup with a photo of its own whose only founder has none.
+  const people = JSON.parse(readFileSync('src/data/people.json', 'utf8')), startups = JSON.parse(readFileSync('src/data/startups.json', 'utf8'));
+  const startup = startups.find((x) => x.photo && x.founders?.length === 1 && !x.video && people.some((f) => f.kind === 'founder' && f.name.en === x.founders[0] && !f.photo));
+  assert.ok(startup, 'the data still has such a founder');
+  const { id } = people.find((f) => f.kind === 'founder' && f.name.en === startup.founders[0]);
+  for (const path of [`/founders/${id}/`, `/en/founders/${id}/`]) {
     await p.goto(`${U}${path}`);
     assert.equal(await p.locator('main img[src*="/startups/"], .stage img.bg').count(), 0);
-    assert.equal(await p.locator('.grid a[href$="/dark-entry/"]').count(), 1);
+    assert.equal(await p.locator(`.grid a[href$="/${startup.id}/"]`).count(), 1);
   }
   await p.close();
 });
