@@ -7,6 +7,7 @@ import namesAr from './data/names.json';
 import previews from './data/episode-previews.json';
 import siteStatus from './data/website-status.json';
 import brandsData from './data/brands.json';
+import founderPics from './data/founder-pics.json';
 import { digits, locale } from './locale.mjs';
 
 export { digits, locale };
@@ -143,6 +144,7 @@ export const t = {
     faqBySector: 'حسب القطاع',
     sharksTitle: 'مستثمرو شارك تانك مصر',
     sharksIntro: 'مستثمرو البرنامج عبر المواسم، والشركات التي اتفقوا معها، ومن شاركهم في الصفقات.',
+    groupPhoto: 'صورة جماعية', photoEdited: 'الخلفية معدّلة',
     foundersTitle: 'مؤسسو شركات شارك تانك مصر',
     foundersIntro: 'ابحث عن مؤسسي الشركات التي ظهرت في البرنامج، واقرأ عن عملهم وما قدّموه في عروضهم.',
     dealsCount: 'صفقة',
@@ -270,6 +272,7 @@ export const t = {
     faqBySector: 'By sector',
     sharksTitle: 'The Sharks of Shark Tank Egypt',
     sharksIntro: 'Meet the investors across every season: who they are, what they backed, and who they like to invest with.',
+    groupPhoto: 'Group photo', photoEdited: 'background edited',
     foundersTitle: 'Founders who faced the Sharks',
     foundersIntro: 'The entrepreneurs who pitched on Shark Tank Egypt, their companies and professional stories.',
     dealsCount: 'deals',
@@ -402,7 +405,9 @@ export const founders = (() => {
     // Only for sole founders: with several founders the frame may show a co-founder.
     const v = f.startups.filter((x) => (x.founders ?? []).length === 1).map((x) => x.video).find((v) => v && existsSync(`public/people/pitch-${v}.jpg`));
     const photo = p?.photo ?? (v ? { url: `/people/pitch-${v}.jpg`, credit: 'Shark Tank Egypt · CBC', creditUrl: `https://www.youtube.com/watch?v=${v}` } : undefined);
-    return { ...p, id, kind: 'founder' as const, key: f.key, name: p?.name ?? { en: f.key, ar: (namesAr as Record<string, string>)[f.key] ?? f.key }, photo, startups: f.startups };
+    // House-style profile picture (scripts/founder-pics.mjs); a founder added since the last run keeps the plain photo.
+    const pic = existsSync(`public/people/pp/${id}.webp`) ? { url: `/people/pp/${id}.webp` } : photo;
+    return { ...p, id, pic, group: founderPics.group.includes(id), initialsOnly: founderPics.initials.includes(id), kind: 'founder' as const, key: f.key, name: p?.name ?? { en: f.key, ar: (namesAr as Record<string, string>)[f.key] ?? f.key }, photo, startups: f.startups };
   }).sort((a, b) => a.name.en.localeCompare(b.name.en));
 })();
 

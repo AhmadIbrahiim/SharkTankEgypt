@@ -477,6 +477,22 @@ await test('The Profile page shows rank, badges, rank thresholds and the game ba
   }
   await p.close();
 });
+await test('Every founder card has its picture and the filters still work', async () => {
+  const p = await page();
+  await p.goto(`${U}/en/founders/`);
+  const cards = p.locator('#fl li'), total = await cards.count();
+  assert.equal(await p.locator('#fl .pic > img[src*="/people/pp/"]').count(), total);
+  assert.equal(await p.locator('#fl img[src*="/startups/"]').count(), 0, 'no startup photo stands in for a founder');
+  const bad = await p.evaluate(async () => (await Promise.all([...document.querySelectorAll('#fl img')].map(async (i) => (await fetch(i.src)).ok ? null : i.src))).filter(Boolean));
+  assert.deepEqual(bad, []);
+  await p.selectOption('#fd', '1');
+  const shown = await p.locator('#fl li:visible').count();
+  assert.ok(shown > 0 && shown < total);
+  assert.equal(await p.locator('#fl li:visible .out.ok').count(), shown);
+  await p.selectOption('#fd', ''); await p.fill('#fq', 'raseedi');
+  assert.deepEqual(await p.locator('#fl li:visible strong').allTextContents(), ['Ahmed Attallah']);
+  await p.close();
+});
 await test('a founder with no confirmed photo is not shown with someone else', async () => {
   const p = await page();
   for (const path of ['/founders/ebrahem-hegazy/', '/en/founders/ebrahem-hegazy/']) {
