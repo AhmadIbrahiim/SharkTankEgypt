@@ -477,6 +477,15 @@ await test('The Profile page shows rank, badges, rank thresholds and the game ba
   }
   await p.close();
 });
+await test('a founder with no confirmed photo is not shown with someone else', async () => {
+  const p = await page();
+  for (const path of ['/founders/ebrahem-hegazy/', '/en/founders/ebrahem-hegazy/']) {
+    await p.goto(`${U}${path}`);
+    assert.equal(await p.locator('main img[src*="/startups/"], .stage img.bg').count(), 0);
+    assert.equal(await p.locator('.grid a[href$="/dark-entry/"]').count(), 1);
+  }
+  await p.close();
+});
 await test('Arabic founder titles wrap and ranked scores line up at 320px', async () => {
   const p = await page({viewport:{width:320,height:720},reducedMotion:'reduce'});
   await p.goto(`${U}/founders/`);

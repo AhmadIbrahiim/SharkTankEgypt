@@ -1,13 +1,15 @@
 ---
 import Shot from './Shot.astro';
-import { t, money, pct, seasonLabel, category, type Lang, type Startup, pre } from '../config';
-interface Props { x: Startup; lang: Lang }
-const { x, lang } = Astro.props;
+import { t, money, pct, seasonLabel, category, brand, type Lang, type Startup, pre } from '../config';
+/** hidePhoto: on the page of a founder with no confirmed photo, show the logo, as the startup's photo may be of someone else. */
+interface Props { x: Startup; lang: Lang; hidePhoto?: boolean }
+const { x, lang, hidePhoto } = Astro.props;
+const logo = brand(x.id)?.logo;
 const s = t[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <a class="mini" href={`${base}${pre(lang)}/${x.id}/`}>
-  <Shot id={x.id} name={x.name[lang]} lang={lang} video={x.video} />
+  {!hidePhoto ? <Shot id={x.id} name={x.name[lang]} lang={lang} video={x.video} /> : logo && <img class="logo" src={`${base}${logo}`} alt="" width="96" height="96" loading="lazy" />}
   <span class="mb">
     <strong>{x.name[lang]}</strong>
     <small>{seasonLabel(x.season, lang)}{x.category && ` · ${category(x.category, lang)}`}</small>
@@ -22,6 +24,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .mini { display: flex; flex-direction: column; height: 100%; padding-top: 10px; border-top: 2px solid var(--ink); color: inherit; text-decoration: none; }
   .mini:hover strong { color: var(--sun-ink); text-decoration: underline; text-decoration-thickness: 1px; }
   .mini :global(.frame-bar) { display: none; }
+  .logo { width: 96px; height: 96px; object-fit: contain; border-radius: 14px; background: #fff; }
   .mb { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 4px; }
   strong { font-family: var(--serif); font-weight: 800; font-size: 1.1rem; line-height: 1.25; }
   small { color: var(--ink-2); font-size: .82rem; }
