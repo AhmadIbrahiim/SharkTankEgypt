@@ -2150,5 +2150,29 @@
   ],
   "source": "https://grillitegypt.com/",
   "checked": "2026-12-30"
+ },
+ "duaya": {
+  "logo": "/logos/duaya.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.duaya.net/",
+  "checked": "2026-12-30"
+ },
+ "cover-spore": {
+  "logo": "/logos/cover-spore.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.youtube.com/@CoverSpore",
+  "checked": "2026-12-30"
+ },
+ "the-potcast": {
+  "logo": "/logos/the-potcast.png",
+  "logoKind": "icon",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://www.youtube.com/channel/UCgh7hDxRUy44n2C0fpuweuA",
+  "checked": "2026-12-30"
  }
 }

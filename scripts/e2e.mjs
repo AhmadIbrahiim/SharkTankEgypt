@@ -76,7 +76,7 @@ await test('priority pages fit the phone and have current Arabic text-export lin
 await test('local startup images appear on cards, heroes and share cards, with a video fallback', async () => {
   for (const prefix of ['en/', '']) {
     const p = await page();
-    for (const [id, name, image] of [['countrys', "Country's", '/startups/countrys.jpg'], ['nutrifits', 'Nutrifits', '/screenshots/nutrifits.jpg']]) {
+    for (const [id, name, image] of [['countrys', "Country's", '/startups/countrys.jpg'], ['plume', 'Plume', '/screenshots/plume.jpg']]) {
       await p.goto(`${U}/${prefix}?q=${encodeURIComponent(name)}`);
       assert.equal(await p.locator(`#grid a[href="${BASE}/${prefix}${id}/"] img.shot`).getAttribute('src'), `${BASE}${image}`);
       await p.goto(`${U}/${prefix}${id}/`);
