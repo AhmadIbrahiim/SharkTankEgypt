@@ -6773,12 +6773,97 @@
       "en": "Ebrahem Hegazy is the co-founder and chief technology officer of the cybersecurity company Dark Entry. In January 2026, Egypt's Information Technology Institute announced a lecture by him on design flaws in agentic AI and common attacks against it.",
       "ar": "إبراهيم حجازي شريك مؤسس لشركة الأمن السيبراني دارك إنتري ورئيسها التنفيذي للتكنولوجيا. وفي يناير 2026، أعلن معهد تكنولوجيا المعلومات عن محاضرة له حول عيوب التصميم في الذكاء الاصطناعي الوكيل وأشهر الهجمات عليه."
     },
+    "photo": {
+      "url": "/people/ebrahem-hegazy.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.facebook.com/SharkTankEgypt/posts/pfbid0oxBETYTQBZ1UtpKoE4u6XrJsLPSEJaeGHXnxcenAPg5ZRaQwppkkHzUm3JoAPEfVl"
+    },
     "links": {
       "linkedin": "https://www.linkedin.com/in/ebrahimhegazy"
     },
     "sources": [
       "https://www.linkedin.com/in/ebrahimhegazy",
       "https://fintechgate.net/2026/01/09/%D8%A8%D8%B9%D8%AF-%D8%BA%D8%AF%D8%A7-%D9%85%D8%B9%D9%87%D8%AF-%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%8A%D9%86/"
+    ]
+  },
+  {
+    "id": "ahmed-el-soweisy",
+    "kind": "founder",
+    "name": {
+      "en": "Ahmed El Soweisy",
+      "ar": "أحمد السويسي"
+    },
+    "title": {
+      "en": "Founder, Marcé",
+      "ar": "مؤسس مارسيه"
+    },
+    "photo": {
+      "url": "/people/ahmed-el-soweisy.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.facebook.com/SharkTankEgypt/posts/pfbid0oxBETYTQBZ1UtpKoE4u6XrJsLPSEJaeGHXnxcenAPg5ZRaQwppkkHzUm3JoAPEfVl"
+    },
+    "sources": [
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid0oxBETYTQBZ1UtpKoE4u6XrJsLPSEJaeGHXnxcenAPg5ZRaQwppkkHzUm3JoAPEfVl"
+    ]
+  },
+  {
+    "id": "abdallah-abu-sheikh",
+    "kind": "shark",
+    "name": {
+      "en": "Abdallah Abu Sheikh",
+      "ar": "عبد الله أبو شيخ"
+    },
+    "title": {
+      "en": "Founder & CEO of Mal",
+      "ar": "مؤسس مال ورئيسها التنفيذي"
+    },
+    "bio": {
+      "en": "Abdallah Abu Sheikh is a UAE-based entrepreneur and the founder and CEO of Mal, an Islamic digital bank that raised $230 million in January 2026. He founded the technology group Astra Tech in 2022, which bought the calling app Botim in January 2023, and left it in November 2024. He is also an investor on the fourth season of Shark Tank Dubai. He sat on the Shark Tank Egypt panel in Season 5, Episode 13.",
+      "ar": "عبد الله أبو شيخ رائد أعمال مقيم في الإمارات، ومؤسس البنك الإسلامي الرقمي مال ورئيسه التنفيذي، وقد جمع البنك 230 مليون دولار في يناير 2026. أسس مجموعة أسترا تك للتكنولوجيا عام 2022، واستحوذت المجموعة على تطبيق الاتصال بوتيم في يناير 2023، ثم غادرها في نوفمبر 2024. وهو أيضًا من مستثمري الموسم الرابع من شارك تانك دبي. وشارك في لجنة شارك تانك مصر في الحلقة الثالثة عشرة من الموسم الخامس."
+    },
+    "companies": [
+      {
+        "name": "Mal",
+        "role": "Founder & CEO",
+        "url": "https://www.mal.ai/"
+      }
+    ],
+    "links": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Abdallah_Abu_Sheikh"
+    },
+    "sameAs": [
+      "https://en.wikipedia.org/wiki/Abdallah_Abu_Sheikh"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Abdallah_Abu_Sheikh",
+      "https://en.incarabia.com/banking-40-inside-the-next-chapter-of-the-meas-most-funded-entrepreneur-mal-founder-abdallah-abusheikh-864612.html",
+      "https://www.emirates247.com/uae/shark-tank-dubai-returns-for-fourth-season-on-dubai-tv/6672",
+      "https://gulfnews.com/business/markets/astra-tech-founder-abdallah-abu-sheikh-is-selling-his-stake-steps-down-as-ceo-1.1731397262279"
+    ],
+    "photo": {
+      "url": "/people/abdallah-abu-sheikh.jpg",
+      "credit": "Abdallah Abu Sheikh, CC BY 2.0, cropped",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Abdallah_Abu_Sheikh_at_Astra_Tech.jpg"
+    }
+  },
+  {
+    "id": "amr-el-saadany",
+    "kind": "founder",
+    "name": {
+      "en": "Amr El Saadany",
+      "ar": "عمرو السعدني"
+    },
+    "title": {
+      "en": "Founder, Grillit",
+      "ar": "مؤسس جريليت"
+    },
+    "photo": {
+      "url": "/people/amr-el-saadany.jpg",
+      "credit": "Shark Tank Egypt · CBC",
+      "creditUrl": "https://www.facebook.com/SharkTankEgypt/posts/pfbid0oxBETYTQBZ1UtpKoE4u6XrJsLPSEJaeGHXnxcenAPg5ZRaQwppkkHzUm3JoAPEfVl"
+    },
+    "sources": [
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid0oxBETYTQBZ1UtpKoE4u6XrJsLPSEJaeGHXnxcenAPg5ZRaQwppkkHzUm3JoAPEfVl"
     ]
   }
 ]
