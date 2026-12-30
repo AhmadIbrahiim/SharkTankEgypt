@@ -19681,5 +19681,263 @@
       "credit": "Shark Tank Egypt · CBC",
       "creditUrl": "https://www.youtube.com/shorts/Qw9nFCgcHoA"
     }
+  },
+  {
+    "id": "dark-entry",
+    "season": 5,
+    "episode": 13,
+    "appearanceStatus": "announced",
+    "name": {
+      "en": "Dark Entry",
+      "ar": "دارك إنتري"
+    },
+    "description": {
+      "en": "Dark Entry is a cybersecurity company based in the Netherlands. It searches the dark web for its clients' leaked passwords and data, and looks for fake sites and apps that use their names.",
+      "ar": "دارك إنتري شركة أمن سيبراني مقرها هولندا. تبحث في الويب المظلم عن كلمات المرور والبيانات المسربة من عملائها، وترصد المواقع والتطبيقات المزيفة التي تنتحل أسماءهم."
+    },
+    "category": "Tech",
+    "founders": [
+      "Ebrahem Hegazy"
+    ],
+    "website": "https://darkentry.net/",
+    "links": {
+      "facebook": "https://www.facebook.com/DarkEntryAms",
+      "x": "https://twitter.com/DarkEntryAms",
+      "linkedin": "https://www.linkedin.com/company/darkentry/"
+    },
+    "ask": {
+      "amountEGP": null,
+      "equityPct": null
+    },
+    "deal": null,
+    "checked": "2026-12-30",
+    "photo": {
+      "url": "/startups/dark-entry.jpg",
+      "credit": "Shark Tank Egypt · CBC (background edited)",
+      "creditUrl": "https://www.facebook.com/photo/?fbid=1165476489580794"
+    },
+    "sources": [
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid0oxBETYTQBZ1UtpKoE4u6XrJsLPSEJaeGHXnxcenAPg5ZRaQwppkkHzUm3JoAPEfVl",
+      "https://www.facebook.com/photo/?fbid=1165476489580794",
+      "https://darkentry.net/",
+      "https://darkentry.net/company",
+      "https://www.linkedin.com/company/darkentry/people/",
+      "https://www.linkedin.com/in/ebrahimhegazy"
+    ],
+    "about": {
+      "city": {
+        "en": "Amsterdam",
+        "ar": "أمستردام"
+      },
+      "highlights": {
+        "en": [
+          "On 30 December 2026, LinkedIn placed 19 of the company's 22 listed members in Egypt.",
+          "Its website has a free check that shows whether an email address or domain appears in leaked data."
+        ],
+        "ar": [
+          "في 30 ديسمبر 2026، أظهرت صفحة الشركة على لينكدإن أن 19 من أصل 22 عضوًا مسجلين فيها موجودون في مصر.",
+          "يتيح موقعها فحصًا مجانيًا يبيّن إن كان بريد إلكتروني أو نطاق قد ظهر في بيانات مسربة."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Dark web monitoring",
+          "desc": "Looks for leaked logins, exposed data and infected devices."
+        },
+        {
+          "name": "Attack surface management",
+          "desc": "Maps the client's internet-facing systems and flags weak points."
+        },
+        {
+          "name": "Brand protection",
+          "desc": "Finds phishing pages, fake domains and apps that copy the client."
+        },
+        {
+          "name": "Security testing",
+          "desc": "Penetration tests, red teaming and phishing simulations."
+        }
+      ],
+      "ar": [
+        {
+          "name": "مراقبة الويب المظلم",
+          "desc": "رصد بيانات الدخول المسربة والبيانات المكشوفة والأجهزة المصابة."
+        },
+        {
+          "name": "إدارة سطح الهجوم",
+          "desc": "حصر أنظمة العميل المتصلة بالإنترنت وكشف نقاط ضعفها."
+        },
+        {
+          "name": "حماية العلامة التجارية",
+          "desc": "كشف صفحات التصيد والنطاقات والتطبيقات التي تقلد العميل."
+        },
+        {
+          "name": "اختبارات الأمان",
+          "desc": "اختبارات اختراق ومحاكاة لهجمات فعلية ولرسائل التصيد."
+        }
+      ]
+    }
+  },
+  {
+    "id": "marce",
+    "season": 5,
+    "episode": 13,
+    "appearanceStatus": "announced",
+    "name": {
+      "en": "Marcé",
+      "ar": "مارسيه"
+    },
+    "description": {
+      "en": "Marcé sells plain clothing and shoes online from New Cairo. The range covers T-shirts, matching jackets and trousers, leather jackets and sneakers.",
+      "ar": "تبيع مارسيه من القاهرة الجديدة ملابس وأحذية بتصميمات بسيطة عبر الإنترنت. وتشمل تشكيلتها التيشيرتات والجاكيتات والبناطيل المتناسقة والجاكيتات الجلدية والأحذية الرياضية."
+    },
+    "category": "Fashion",
+    "founders": [],
+    "website": "https://marce-eg.com/",
+    "ask": {
+      "amountEGP": null,
+      "equityPct": null
+    },
+    "deal": null,
+    "checked": "2026-12-30",
+    "photo": {
+      "url": "/startups/marce.jpg",
+      "credit": "Shark Tank Egypt · CBC (background edited)",
+      "creditUrl": "https://www.facebook.com/photo/?fbid=1165476486247461"
+    },
+    "sources": [
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid0oxBETYTQBZ1UtpKoE4u6XrJsLPSEJaeGHXnxcenAPg5ZRaQwppkkHzUm3JoAPEfVl",
+      "https://www.facebook.com/photo/?fbid=1165476486247461",
+      "https://marce-eg.com/"
+    ],
+    "about": {
+      "city": {
+        "en": "New Cairo",
+        "ar": "القاهرة الجديدة"
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "T-shirts",
+          "desc": "Short-sleeved and long-sleeved, in plain colours."
+        },
+        {
+          "name": "Jackets and trousers",
+          "desc": "The Essential range, sold as separate pieces that match."
+        },
+        {
+          "name": "Leather jackets",
+          "desc": "Nappa leather, in black or brown."
+        },
+        {
+          "name": "Shoes",
+          "desc": "Sneakers and trainers."
+        }
+      ],
+      "ar": [
+        {
+          "name": "تيشيرتات",
+          "desc": "بأكمام قصيرة أو طويلة وألوان سادة."
+        },
+        {
+          "name": "جاكيتات وبناطيل",
+          "desc": "مجموعة Essential، وتُباع كل قطعة منها على حدة."
+        },
+        {
+          "name": "جاكيتات جلدية",
+          "desc": "من جلد النابا، بالأسود أو البني."
+        },
+        {
+          "name": "أحذية",
+          "desc": "أحذية رياضية للاستخدام اليومي."
+        }
+      ]
+    }
+  },
+  {
+    "id": "grillit",
+    "season": 5,
+    "episode": 13,
+    "appearanceStatus": "announced",
+    "name": {
+      "en": "Grillit",
+      "ar": "جريليت"
+    },
+    "description": {
+      "en": "Grillit makes charcoal and wood-fired grills in Egypt. Its range runs from a 1.5 kg folding grill that fits in a car boot to pizza ovens and a large wood-fired grill for gardens.",
+      "ar": "تصنع جريليت في مصر شوايات تعمل بالفحم والحطب. وتبدأ تشكيلتها بشواية قابلة للطي وزنها 1.5 كجم تدخل صندوق السيارة، وتصل إلى أفران البيتزا وشواية حطب كبيرة للحدائق."
+    },
+    "category": "Home",
+    "founders": [],
+    "website": "https://grillitegypt.com/",
+    "links": {
+      "facebook": "https://www.facebook.com/profile.php?id=100088689265936",
+      "instagram": "https://www.instagram.com/grillit_egypt/",
+      "tiktok": "https://www.tiktok.com/@grillitegypt"
+    },
+    "ask": {
+      "amountEGP": null,
+      "equityPct": null
+    },
+    "deal": null,
+    "checked": "2026-12-30",
+    "photo": {
+      "url": "/startups/grillit.jpg",
+      "credit": "Shark Tank Egypt · CBC (background edited)",
+      "creditUrl": "https://www.facebook.com/photo/?fbid=1165476492914127"
+    },
+    "sources": [
+      "https://www.facebook.com/SharkTankEgypt/posts/pfbid0oxBETYTQBZ1UtpKoE4u6XrJsLPSEJaeGHXnxcenAPg5ZRaQwppkkHzUm3JoAPEfVl",
+      "https://www.facebook.com/photo/?fbid=1165476492914127",
+      "https://grillitegypt.com/",
+      "https://grillitegypt.com/pages/about-us",
+      "https://www.instagram.com/grillit_egypt/"
+    ],
+    "about": {
+      "city": {
+        "en": "Cairo",
+        "ar": "القاهرة"
+      },
+      "highlights": {
+        "en": [
+          "On 30 December 2026 the website listed the Slim BBQ at EGP 1,250 and the ARK80 at EGP 19,100."
+        ],
+        "ar": [
+          "في 30 ديسمبر 2026، كان سعر Slim BBQ على الموقع 1,250 جنيهًا وسعر ARK80 19,100 جنيه."
+        ]
+      }
+    },
+    "services": {
+      "en": [
+        {
+          "name": "Portable charcoal grills",
+          "desc": "The Slim BBQ folds down to 5 cm. The Double Barrel has two separate cooking zones."
+        },
+        {
+          "name": "Pizza oven",
+          "desc": "A wood-fired oven that the company says reaches 400°C."
+        },
+        {
+          "name": "ARK80 grill",
+          "desc": "A wood-fired outdoor grill with an 85 cm cooking plate."
+        }
+      ],
+      "ar": [
+        {
+          "name": "شوايات فحم محمولة",
+          "desc": "تُطوى Slim BBQ حتى سُمك 5 سم، وفي Double Barrel منطقتان منفصلتان للشوي."
+        },
+        {
+          "name": "فرن بيتزا",
+          "desc": "فرن يعمل بالحطب، وتقول الشركة إن حرارته تصل إلى 400 درجة مئوية."
+        },
+        {
+          "name": "شواية ARK80",
+          "desc": "شواية حطب خارجية بسطح طهي قياسه 85 سم."
+        }
+      ]
+    }
   }
 ]

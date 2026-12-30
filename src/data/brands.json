@@ -2123,5 +2123,32 @@
   ],
   "source": "https://www.gmind-edu.com/",
   "checked": "2026-12-26"
+ },
+ "dark-entry": {
+  "logo": "/logos/dark-entry.webp",
+  "logoKind": "mark",
+  "logoLight": true,
+  "colors": [],
+  "source": "https://darkentry.net/",
+  "checked": "2026-12-30"
+ },
+ "marce": {
+  "logo": "/logos/marce.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [],
+  "source": "https://marce-eg.com/",
+  "checked": "2026-12-30"
+ },
+ "grillit": {
+  "logo": "/logos/grillit.png",
+  "logoKind": "mark",
+  "logoLight": false,
+  "colors": [
+   "#f29428",
+   "#231f20"
+  ],
+  "source": "https://grillitegypt.com/",
+  "checked": "2026-12-30"
  }
 }

@@ -6757,5 +6757,28 @@
     "sources": [
       "https://www.youm7.com/7666734"
     ]
+  },
+  {
+    "id": "ebrahem-hegazy",
+    "kind": "founder",
+    "name": {
+      "en": "Ebrahem Hegazy",
+      "ar": "إبراهيم حجازي"
+    },
+    "title": {
+      "en": "Co-founder and CTO, Dark Entry",
+      "ar": "الشريك المؤسس والرئيس التنفيذي للتكنولوجيا في دارك إنتري"
+    },
+    "bio": {
+      "en": "Ebrahem Hegazy is the co-founder and chief technology officer of the cybersecurity company Dark Entry. In January 2026, Egypt's Information Technology Institute announced a lecture by him on design flaws in agentic AI and common attacks against it.",
+      "ar": "إبراهيم حجازي شريك مؤسس لشركة الأمن السيبراني دارك إنتري ورئيسها التنفيذي للتكنولوجيا. وفي يناير 2026، أعلن معهد تكنولوجيا المعلومات عن محاضرة له حول عيوب التصميم في الذكاء الاصطناعي الوكيل وأشهر الهجمات عليه."
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/ebrahimhegazy"
+    },
+    "sources": [
+      "https://www.linkedin.com/in/ebrahimhegazy",
+      "https://fintechgate.net/2026/01/09/%D8%A8%D8%B9%D8%AF-%D8%BA%D8%AF%D8%A7-%D9%85%D8%B9%D9%87%D8%AF-%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%8A%D9%86/"
+    ]
   }
 ]
