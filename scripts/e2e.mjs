@@ -497,10 +497,10 @@ await test('Every founder card has its picture and the filters still work', asyn
 });
 await test('a deal agreed in dollars shows its amount', async () => {
   const p = await page();
-  for (const [prefix, amount] of [['', 'مليون دولار'], ['en/', '$1M']]) {
+  for (const prefix of ['', 'en/']) {
     for (const path of ['', 'dark-entry/', 'founders/ebrahem-hegazy/', 'deals/', 'season/5/episode/13/']) {
       await p.goto(`${U}/${prefix}${path}`);
-      assert.ok((await p.locator('main').textContent()).replaceAll('\u00a0', ' ').includes(amount), `/${prefix}${path}`);
+      assert.ok((await p.locator('main').textContent()).includes('$1M'), `/${prefix}${path}`);
     }
   }
   await p.close();
