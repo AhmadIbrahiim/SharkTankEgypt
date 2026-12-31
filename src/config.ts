@@ -329,7 +329,7 @@ export const money = (n: number | null | undefined, lang: Lang) =>
 /** A deal's amount as agreed on air. Dollar deals keep their own currency and stay out of the EGP totals and valuations. */
 export const dealMoney = (d: { amountEGP?: number | null; amountUSD?: number | null } | null | undefined, lang: Lang) =>
   money(d?.amountEGP, lang) ?? (d?.amountUSD == null ? null
-    : new Intl.NumberFormat(locale(lang), { notation: 'compact', maximumFractionDigits: 1, ...(lang === 'en' && { style: 'currency', currency: 'USD' }) }).format(d.amountUSD) + (lang === 'ar' ? ' دولار' : ''));
+    : `${lang === 'en' ? '$' : ''}${new Intl.NumberFormat(locale(lang), { notation: 'compact', maximumFractionDigits: 1 }).format(d.amountUSD)}${lang === 'ar' ? ' دولار' : ''}`);
 export const pct = (n: number, lang: Lang) => new Intl.NumberFormat(locale(lang), { style: 'percent', maximumFractionDigits: 1 }).format(n / 100);
 export const valuation = (amount?: number | null, pct?: number | null) =>
   amount && pct ? Math.round(amount / (pct / 100)) : null;
