@@ -5,7 +5,7 @@ import Avatar from '../../../components/Avatar.astro';
 import Links from '../../../components/Links.astro';
 import MiniCard from '../../../components/MiniCard.astro';
 import { summary, list } from '../../../faq';
-import { langs, seg, pre, founders, founderIndexable, t, founderId, suggestUrl, seasonLabel, num, money, pct, valuation, startupImage, thumb, category, catSlug, sharkByKey, scheduledAppearance, type Lang, digits } from '../../../config';
+import { langs, seg, pre, founders, founderIndexable, t, founderId, suggestUrl, seasonLabel, num, money, dealMoney, pct, valuation, startupImage, thumb, category, catSlug, sharkByKey, scheduledAppearance, type Lang, digits } from '../../../config';
 
 export const getStaticPaths = () => langs.flatMap((lang) => founders.map((p) => ({ params: { lang: seg(lang), id: p.id }, props: { p } })));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
@@ -64,7 +64,7 @@ const jsonld = {
       <div class="side">
         {outcome === 'deal' ? <>
           <p class="k">{s.finalDeal}</p>
-          <p class="v ok">{x.deal!.amountEGP != null ? money(x.deal!.amountEGP, lang) : s.deal}</p>
+          <p class="v ok">{dealMoney(x.deal, lang) ?? s.deal}</p>
           {xInv.length > 0 && <p class="who">{xInv.map((q) => <a href={`${base}${pre(lang)}/sharks/${q.id}/`}><Avatar name={q.name.en} seed={q.id} photo={q.photo} size={36} /></a>)}<span><b>{list(xInv.map((q) => q.name[lang]), lang)}</b></span></p>}
         </> : outcome === 'no' ? <>
           <p class="k">{ar ? 'النتيجة' : 'Result'}</p><p class="v muted">{ar ? 'لا استثمار' : 'No investment'}</p>

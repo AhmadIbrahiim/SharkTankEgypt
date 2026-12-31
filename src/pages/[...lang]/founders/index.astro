@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Avatar from '../../../components/Avatar.astro';
-import { langs, seg, pre, founders, seasons, seasonLabel, t, num, money, brand, type Lang, digits } from '../../../config';
+import { langs, seg, pre, founders, seasons, seasonLabel, t, num, money, dealMoney, brand, type Lang, digits } from '../../../config';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
 const lang = (Astro.params.lang ?? 'ar') as Lang;
@@ -35,7 +35,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               {p.pic ? <img src={`${base}${p.pic.url}`} alt="" width="480" height="480" loading="lazy" decoding="async" /> : <Avatar name={p.name.en} seed={p.id} size={120} />}
               {p.group && <span class="group">{s.groupPhoto}</span>}
             </span>
-            <span class:list={['out', x.deal?.made ? 'ok' : x.deal?.made === false ? 'no' : '']}>{x.deal?.made ? <>{s.deal}{x.deal.amountEGP != null && <b>{money(x.deal.amountEGP, lang)}</b>}</> : x.deal?.made === false ? s.noDeal : x.appearanceStatus === 'announced' ? s.announced : s.unknownOutcome}</span>
+            <span class:list={['out', x.deal?.made ? 'ok' : x.deal?.made === false ? 'no' : '']}>{x.deal?.made ? <>{s.deal}{dealMoney(x.deal, lang) && <b>{dealMoney(x.deal, lang)}</b>}</> : x.deal?.made === false ? s.noDeal : x.appearanceStatus === 'announced' ? s.announced : s.unknownOutcome}</span>
             <strong>{p.name[lang]}</strong>
             {p.title && <small>{digits(p.title[lang])}</small>}
             <span class="co">

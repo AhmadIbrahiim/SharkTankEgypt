@@ -5,7 +5,7 @@ import Shot from '../../components/Shot.astro';
 import Sharks from '../../components/Sharks.astro';
 import Avatar from '../../components/Avatar.astro';
 import EpisodePreview from '../../components/EpisodePreview.astro';
-import { langs, seg, pre, listCard, startups, seasons, sharks, founders, founderId, t, num, money, pct, category, seasonLabel, shark, suggestUrl, thumb, valuation, digits, type Lang, dir } from '../../config';
+import { langs, seg, pre, listCard, startups, seasons, sharks, founders, founderId, t, num, money, dealMoney, pct, category, seasonLabel, shark, suggestUrl, thumb, valuation, digits, type Lang, dir } from '../../config';
 import { norm } from '../../search.mjs';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
@@ -147,7 +147,7 @@ const jsonld = {
             </div>
             <dl class="nums">
               <div><dt>{s.asked}</dt><dd>{x.ask?.amountEGP != null ? <>{money(x.ask.amountEGP, lang)}{x.ask.equityPct != null && <small> · {pct(x.ask.equityPct, lang)}</small>}</> : '—'}</dd></div>
-              <div><dt>{s.deal}</dt><dd class:list={[x.deal?.made && 'ok']}>{x.deal?.made ? (x.deal.amountEGP != null ? <>{money(x.deal.amountEGP, lang)}{x.deal.equityPct != null && <small> · {pct(x.deal.equityPct, lang)}</small>}</> : (ar ? 'غير معلنة' : 'Undisclosed')) : x.deal?.made === false ? (ar ? 'لا' : 'None') : '—'}</dd></div>
+              <div><dt>{s.deal}</dt><dd class:list={[x.deal?.made && 'ok']}>{x.deal?.made ? (dealMoney(x.deal, lang) ? <>{dealMoney(x.deal, lang)}{x.deal.equityPct != null && <small> · {pct(x.deal.equityPct, lang)}</small>}</> : (ar ? 'غير معلنة' : 'Undisclosed')) : x.deal?.made === false ? (ar ? 'لا' : 'None') : '—'}</dd></div>
             </dl>
             {x.deal?.made && x.deal.sharks?.length ? <div class="by"><Sharks names={x.deal.sharks} lang={lang} /><span>{x.deal.sharks.map((n) => shark(n, lang)).join(ar ? '، ' : ', ')}</span></div> : null}
           </a>

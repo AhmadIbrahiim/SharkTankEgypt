@@ -20134,7 +20134,8 @@
         "Ahmed Tarek Khalil"
       ],
       "amountEGP": null,
-      "equityPct": 25
+      "equityPct": 25,
+      "amountUSD": 1000000
     },
     "checked": "2026-12-30",
     "pitch": {

@@ -1,7 +1,7 @@
 // FAQ built from the data, in both languages, phrased the way people search
 // ("How much did Ayman Abbas invest on Shark Tank Egypt?", "كم استثمر أيمن عباس في شارك تانك مصر؟").
 // Every answer states only what the data records; unknowns are said plainly, never guessed.
-import { scheduledAppearance, startups, seasons, sharks, founders, sharkByKey, categories, category, money, pct, num, valuation, seasonLabel, shark, founderId, stats, type Lang, type Startup } from './config';
+import { scheduledAppearance, startups, seasons, sharks, founders, sharkByKey, categories, category, money, dealMoney, pct, num, valuation, seasonLabel, shark, founderId, stats, type Lang, type Startup } from './config';
 
 export type QA = { q: string; a: string; href?: string };
 type Shark = (typeof sharks)[number];
@@ -39,12 +39,12 @@ export const summary = (x: Startup, lang: Lang) => {
   return lang === 'ar'
     ? [`عرض فريق ${x.name.ar} مشروعه في ${where(x, lang)}.`,
        x.ask?.amountEGP != null && `طلب المؤسسون ${money(x.ask.amountEGP, lang)}${x.ask.equityPct != null ? ` مقابل ${pct(x.ask.equityPct, lang)}` : ''}${askV ? `، أي بتقييم ${money(askV, lang)}` : ''}.`,
-       x.deal?.made === true && `انتهى العرض بصفقة${names ? ` مع ${names}` : ''}${x.deal.amountEGP != null ? ` بقيمة ${money(x.deal.amountEGP, lang)}` : ''}${x.deal.equityPct != null ? ` مقابل ${pct(x.deal.equityPct, lang)}` : ''}.`,
+       x.deal?.made === true && `انتهى العرض بصفقة${names ? ` مع ${names}` : ''}${dealMoney(x.deal, lang) ? ` بقيمة ${dealMoney(x.deal, lang)}` : ''}${x.deal.equityPct != null ? ` مقابل ${pct(x.deal.equityPct, lang)}` : ''}.`,
        x.deal?.made === false && 'غادر الفريق دون صفقة.',
        x.deal?.made == null && 'لا يوجد مصدر علني يؤكد نتيجة العرض حتى الآن.'].filter(Boolean).join(' ')
     : [`${x.name.en} pitched in ${where(x, lang)}.`,
        x.ask?.amountEGP != null && `The founders asked for ${money(x.ask.amountEGP, lang)}${x.ask.equityPct != null ? ` for ${pct(x.ask.equityPct, lang)}` : ''}${askV ? `, valuing the company at ${money(askV, lang)}` : ''}.`,
-       x.deal?.made === true && `They walked away with a deal${names ? ` with ${names}` : ''}${x.deal.amountEGP != null ? `: ${money(x.deal.amountEGP, lang)}` : ''}${x.deal.equityPct != null ? ` for ${pct(x.deal.equityPct, lang)}` : ''}.`,
+       x.deal?.made === true && `They walked away with a deal${names ? ` with ${names}` : ''}${dealMoney(x.deal, lang) ? `: ${dealMoney(x.deal, lang)}` : ''}${x.deal.equityPct != null ? ` for ${pct(x.deal.equityPct, lang)}` : ''}.`,
        x.deal?.made === false && 'They left without a deal.',
        x.deal?.made == null && 'No public source confirms the outcome yet.'].filter(Boolean).join(' ');
 };

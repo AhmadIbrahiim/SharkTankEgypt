@@ -80,6 +80,7 @@ for (const p of previews) {
 }
 for (const s of startups) {
   assert.ok(s.appearanceStatus == null || s.appearanceStatus === 'announced', `${s.id}: unknown appearance status`);
+  assert.ok(s.deal?.amountUSD == null || (s.deal.amountUSD > 0 && s.deal.amountEGP == null), `${s.id}: a deal is in dollars or pounds, not both`);
   if (s.appearanceStatus !== 'announced') continue;
   assert.ok(previews.some((p) => p.season === s.season && p.episode === s.episode && p.startups.some((x) => x.id === s.id)), `${s.id}: missing announcement`);
   assert.ok(s.deal === null && s.ask?.amountEGP === null && s.ask?.equityPct === null && !s.video, `${s.id}: announced profiles cannot have unverified pitch terms or video`);
