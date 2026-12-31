@@ -3,7 +3,7 @@
 import Base from '../../../layouts/Base.astro';
 import Faq from '../../../components/Faq.astro';
 import { ROOT, ID } from '../../../schema';
-import { langs, seg, pre, startups, sharks, seasons, money, pct, num, seasonLabel, shark, valuation, dataUpdated, dataModified, category, categories, catSlug, locale, type Lang } from '../../../config';
+import { langs, seg, pre, startups, sharks, seasons, money, dealMoney, pct, num, seasonLabel, shark, valuation, dataUpdated, dataModified, category, categories, catSlug, locale, type Lang } from '../../../config';
 import { programFaq, list } from '../../../faq';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: seg(lang) } }));
@@ -136,7 +136,7 @@ const jsonld = {
             <td><a href={`${base}${pre(lang)}/${x.id}/`}>{x.name[lang]}</a></td>
             <td>{seasonLabel(x.season, lang, true)}{x.episode != null && ` · ${ar ? 'ح' : 'E'}${num(x.episode, lang)}`}</td>
             <td>{x.deal!.sharks?.length ? list(x.deal!.sharks.map((n) => shark(n, lang)), lang) : (ar ? 'غير مذكور' : 'not named')}</td>
-            <td>{money(x.deal!.amountEGP, lang) ?? '—'}</td>
+            <td>{dealMoney(x.deal, lang) ?? '—'}</td>
             <td>{x.deal!.equityPct != null ? pct(x.deal!.equityPct, lang) : '—'}</td>
             <td>{v ? money(v, lang) : '—'}</td>
           </tr>;

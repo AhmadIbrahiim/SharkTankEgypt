@@ -1,6 +1,6 @@
 ---
 import Shot from './Shot.astro';
-import { t, money, pct, seasonLabel, category, brand, type Lang, type Startup, pre } from '../config';
+import { t, money, dealMoney, pct, seasonLabel, category, brand, type Lang, type Startup, pre } from '../config';
 /** hidePhoto: on the page of a founder with no confirmed photo, show the logo, as the startup's photo may be of someone else. */
 interface Props { x: Startup; lang: Lang; hidePhoto?: boolean }
 const { x, lang, hidePhoto } = Astro.props;
@@ -13,11 +13,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <span class="mb">
     <strong>{x.name[lang]}</strong>
     <small>{seasonLabel(x.season, lang)}{x.category && ` · ${category(x.category, lang)}`}</small>
-    {x.deal?.made && x.deal.amountEGP != null && <em>{s.deal}: {money(x.deal.amountEGP, lang)}{x.deal.equityPct != null && ` · ${pct(x.deal.equityPct, lang)}`}</em>}
+    {x.deal?.made && dealMoney(x.deal, lang) && <em>{s.deal}: {dealMoney(x.deal, lang)}{x.deal.equityPct != null && ` · ${pct(x.deal.equityPct, lang)}`}</em>}
     {x.deal?.made === false && <small><b>{s.noDeal}</b></small>}
     {x.deal?.made == null && <small class="unk">{x.appearanceStatus === 'announced' ? s.announced : s.unknownOutcome}</small>}
     {!x.deal?.made && x.ask?.amountEGP != null && <small class="amount">{s.asked} {money(x.ask.amountEGP, lang)}{x.ask.equityPct != null && ` · ${pct(x.ask.equityPct, lang)}`}</small>}
-    {x.deal?.made && x.deal.amountEGP == null && <em>{s.deal}</em>}
+    {x.deal?.made && !dealMoney(x.deal, lang) && <em>{s.deal}</em>}
   </span>
 </a>
 <style>

@@ -20134,12 +20134,13 @@
         "Ahmed Tarek Khalil"
       ],
       "amountEGP": null,
-      "equityPct": 25
+      "equityPct": 25,
+      "amountUSD": 1000000
     },
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "pitch": {
-      "en": "In Season 5, Episode 13, Dark Entry asked for EGP 50 million for 10% of the company, valuing it at EGP 500 million. Ayman Abbas offered USD 1.5 million for 50%, and another investor offered USD 1 million for 35%. Co-founder Ebrahem Hegazy accepted Ahmed Tarek Khalil's offer of USD 1 million for 25%, with the stake falling to 20% if agreed targets are met. At 25%, the deal values Dark Entry at USD 4 million.",
-      "ar": "في الحلقة الثالثة عشرة من الموسم الخامس، طلبت دارك إنتري 50 مليون جنيه مقابل 10% من الشركة، أي بتقييم 500 مليون جنيه. عرض أيمن عباس 1.5 مليون دولار مقابل 50%، وعرض مستثمر آخر مليون دولار مقابل 35%. ووافق الشريك المؤسس إبراهيم حجازي على عرض أحمد طارق خليل: مليون دولار مقابل 25%، على أن تنخفض الحصة إلى 20% إذا تحققت المستهدفات المتفق عليها. وعند نسبة 25%، تُقيَّم دارك إنتري بـ4 ملايين دولار."
+      "en": "In Season 5, Episode 13, Dark Entry asked for EGP 50 million for 10% of the company, valuing it at EGP 500 million. Ayman Abbas offered USD 1.5 million for 50%, and Abdallah Abu Sheikh offered USD 1 million for 35%. Co-founder Ebrahem Hegazy accepted Ahmed Tarek Khalil's offer of USD 1 million for 25%, with the stake falling to 20% if agreed targets are met. At 25%, the deal values Dark Entry at USD 4 million.",
+      "ar": "في الحلقة الثالثة عشرة من الموسم الخامس، طلبت دارك إنتري 50 مليون جنيه مقابل 10% من الشركة، أي بتقييم 500 مليون جنيه. عرض أيمن عباس 1.5 مليون دولار مقابل 50%، وعرض عبد الله أبو شيخ مليون دولار مقابل 35%. ووافق الشريك المؤسس إبراهيم حجازي على عرض أحمد طارق خليل: مليون دولار مقابل 25%، على أن تنخفض الحصة إلى 20% إذا تحققت المستهدفات المتفق عليها. وعند نسبة 25%، تُقيَّم دارك إنتري بـ4 ملايين دولار."
     },
     "photo": {
       "url": "/startups/dark-entry.jpg",
@@ -20152,7 +20153,8 @@
       "https://darkentry.net/",
       "https://darkentry.net/company",
       "https://www.linkedin.com/company/darkentry/people/",
-      "https://www.linkedin.com/in/ebrahimhegazy"
+      "https://www.linkedin.com/in/ebrahimhegazy",
+      "https://www.youm7.com/story/2026/12/30/%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9-%D9%82%D9%88%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AF%D8%A7%D8%B1%D9%83-%D8%A5%D9%86%D8%AA%D8%B1%D9%8A-%D9%84%D9%84%D8%A3%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A-%D9%81%D9%8A-%D8%B4%D8%A7%D8%B1%D9%83/7674820"
     ],
     "about": {
       "city": {
@@ -20321,7 +20323,7 @@
       "tiktok": "https://www.tiktok.com/@grillitegypt"
     },
     "ask": {
-      "amountEGP": null,
+      "amountEGP": 1000000,
       "equityPct": 10
     },
     "deal": {
@@ -20330,13 +20332,13 @@
         "Abdallah Sallam",
         "Abdallah Abu Sheikh"
       ],
-      "amountEGP": null,
+      "amountEGP": 1000000,
       "equityPct": 25
     },
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "pitch": {
-      "en": "In Season 5, Episode 13, founder Amr El Saadany asked for USD 1 million for 10% of Grillit, valuing it at USD 10 million. He agreed a joint deal with Abdallah Sallam and Abdallah Abu Sheikh: USD 1 million for 25%, which values Grillit at USD 4 million.",
-      "ar": "في الحلقة الثالثة عشرة من الموسم الخامس، طلب المؤسس عمرو السعدني مليون دولار مقابل 10% من جريليت، أي بتقييم 10 ملايين دولار. واتفق مع عبد الله سلام وعبد الله أبو شيخ على صفقة مشتركة: مليون دولار مقابل 25%، أي بتقييم 4 ملايين دولار."
+      "en": "In Season 5, Episode 13, founder Amr El Saadany asked for EGP 1 million for 10% of Grillit, valuing it at EGP 10 million. He agreed a joint deal with Abdallah Sallam and Abdallah Abu Sheikh: EGP 1 million for 25%, which values Grillit at EGP 4 million.",
+      "ar": "في الحلقة الثالثة عشرة من الموسم الخامس، طلب المؤسس عمرو السعدني مليون جنيه مقابل 10% من جريليت، أي بتقييم 10 ملايين جنيه. واتفق مع عبد الله سلام وعبد الله أبو شيخ على صفقة مشتركة: مليون جنيه مقابل 25%، أي بتقييم 4 ملايين جنيه."
     },
     "photo": {
       "url": "/startups/grillit.jpg",
@@ -20348,7 +20350,8 @@
       "https://www.facebook.com/photo/?fbid=1165476492914127",
       "https://grillitegypt.com/",
       "https://grillitegypt.com/pages/about-us",
-      "https://www.instagram.com/grillit_egypt/"
+      "https://www.instagram.com/grillit_egypt/",
+      "https://www.youm7.com/story/2026/12/30/%D9%85%D9%86-%D8%B4%D9%88%D8%A7%D9%8A%D8%A9-%D9%84%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA-%D8%A5%D9%84%D9%89-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A8%D8%A5%D9%8A%D8%B1%D8%A7%D8%AF%D8%A7%D8%AA-4-8-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87/7674846"
     ],
     "about": {
       "city": {
