@@ -1,0 +1,1 @@
+var e=e=>e===`ar`?`ar-EG-u-nu-latn`:`en-US`,t=e=>e.replace(/[\u0660-\u0669]/g,e=>String(e.charCodeAt(0)-1632)).replace(/[\u06f0-\u06f9]/g,e=>String(e.charCodeAt(0)-1776));export{e as n,t};

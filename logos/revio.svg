@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 0 380 420" role="img" aria-label="Revio">
+  <g transform="rotate(5 220 90)">
+    <rect x="135" y="12" width="170" height="165" rx="16" fill="#0298DB"/>
+    <path d="M220.0 48.0 L231.5 79.2 L264.7 80.5 L238.5 101.0 L247.6 133.0 L220.0 114.5 L192.4 133.0 L201.5 101.0 L175.3 80.5 L208.5 79.2Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <rect x="44" y="130" width="310" height="262" rx="28" fill="#fff" stroke="#1D2E6A" stroke-width="18"/>
+  <path d="M44 162H330" stroke="#1D2E6A" stroke-width="16" stroke-linecap="round"/>
+  <rect x="281" y="243" width="98" height="80" rx="26" fill="#fff" stroke="#1D2E6A" stroke-width="18"/>
+  <circle cx="319" cy="283" r="16" fill="#1D2E6A"/>
+</svg>
